@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared patterns",
+  "description": "Patterns, records and system components that several domains adopt. Each domain keeps its own copy of the parts a pattern, record or system fixes, so a domain file still reads on its own, and the build checks that no copy drifts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "patterns"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "const": "0.47.0"
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "description",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^pattern\\.[a-z][a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "home": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$",
+            "description": "The slug of the domain that does this work for the agency as a whole, such as the contact center for public contact. The other adopting domains link to it."
+          },
+          "capability": {
+            "type": "string",
+            "pattern": "^cap\\.[a-z][a-z0-9-]+$",
+            "description": "The shared capability every adopting requirement uses. Leave it out when each domain uses its own, as conflicts of interest do."
+          },
+          "requirement": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "rule"
+            ],
+            "description": "The parts of the requirement every domain keeps: its ID, its title and the rule its own rule opens with.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^req\\.[a-z][a-z0-9-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "record": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "title",
+              "fields"
+            ],
+            "description": "The data record every domain keeps. A domain may add fields of its own, such as links to its other records. Leave it out when the pattern only reads the domain’s own records, as the caseload does.",
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z]+Id$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "everyAgent": {
+            "type": "boolean",
+            "description": "Every AI agent except a public guide carries the requirement, and the control protects each one."
+          },
+          "control": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "family"
+            ],
+            "description": "The security control every adopting domain keeps, with this ID, title and family. Its description, threat, components and check are the domain’s own.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^control\\.[a-z][a-z0-9-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "family": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "description": "Records that several domains hold, such as a position. A domain whose record has the same key keeps its title and fields, and may add fields of its own.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "key",
+          "title",
+          "description",
+          "fields"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^record\\.[a-z][a-z0-9-]+$"
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z]+Id$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "description": "System components that several domains connect to, such as the personnel and payroll system. A domain keeps the shared title, kind, owner and description, and its own layer, entities and integrations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "owner",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^component\\.[a-z][a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "system",
+              "service",
+              "partner"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

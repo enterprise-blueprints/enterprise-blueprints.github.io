@@ -1,0 +1,2013 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public Sector Blueprints · Domain reference model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "formatVersion",
+    "release",
+    "status",
+    "level",
+    "id",
+    "topic",
+    "title",
+    "summary",
+    "overview",
+    "example",
+    "variation",
+    "personas",
+    "processes",
+    "capabilities",
+    "outcomes",
+    "measures",
+    "valueModels",
+    "sources"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formatVersion": {
+      "const": "0.47.0"
+    },
+    "release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "illustrative"
+    },
+    "level": {
+      "enum": [
+        "overview",
+        "core"
+      ],
+      "description": "An overview describes the people, work, capabilities and outcomes. A core domain adds the core of all four reference models. See docs/core-models.md."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z0-9-]+)+$"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "overview": {
+      "type": "string",
+      "minLength": 1
+    },
+    "example": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/persona"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/process"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/outcome"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "The results the agency exists to deliver, written from the public's point of view. Measures show progress toward each one."
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measure"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "architecture": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/description"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "Only for an overview domain: how systems can support the work. A core domain describes its systems as components instead."
+    },
+    "valueModels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/valueModel"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "referenceModels": {
+      "$ref": "#/$defs/referenceModels"
+    }
+  },
+  "$defs": {
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "persona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "responsibility",
+        "need"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^role\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responsibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "need": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "staff",
+            "party",
+            "public",
+            "partner"
+          ],
+          "description": "Staff work for the organization. Parties take part in a case or application. The public reads published results. Partners are outside organizations that support the work."
+        },
+        "goals": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What the person is trying to achieve."
+        },
+        "painPoints": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What gets in the way today."
+        }
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "capabilities"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^process\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "example": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The process followed through one running case."
+        },
+        "personas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^role\\.[a-z][a-z0-9-]+$"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "description": "Only for a process without steps. A process with steps takes its people from them."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^cap\\.[a-z][a-z0-9-]+$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "ongoing": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Each persona's part in the process, in order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "persona",
+              "title",
+              "handoff"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^step\\.[a-z][a-z0-9-]+$"
+              },
+              "persona": {
+                "type": "string",
+                "pattern": "^role\\.[a-z][a-z0-9-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "handoff": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What this persona does and passes to the next person."
+              },
+              "tasks": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "The smaller tasks the persona does in this step, in order. The lowest level of the process hierarchy."
+              },
+              "leadsTo": {
+                "type": "array",
+                "minItems": 1,
+                "description": "The steps in other domains where this step’s work can continue, such as a claim’s Board appeal in the Board of Appeals domain, or a contact the contact center passes to each program that can answer it.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "domain",
+                    "step"
+                  ],
+                  "properties": {
+                    "domain": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z-]*$",
+                      "description": "The other domain's slug, the last part of its ID."
+                    },
+                    "step": {
+                      "type": "string",
+                      "pattern": "^step\\.[a-z][a-z0-9-]+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "steps"
+          ],
+          "not": {
+            "required": [
+              "personas"
+            ]
+          }
+        },
+        {
+          "required": [
+            "personas"
+          ],
+          "not": {
+            "required": [
+              "steps"
+            ]
+          }
+        }
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^cap\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When the capability applies in this domain and how it varies between agencies or programs. Each domain's copy of a shared capability writes its own."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The domain's own law or guidance sources that set the standard the capability must meet, never product documentation.",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "category",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^outcome\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "service",
+            "quality",
+            "stewardship"
+          ],
+          "description": "service: people can use the service easily and get a timely answer. quality: the agency reaches the right result and explains it. stewardship: the agency uses public resources as intended and can show what they achieved."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The domain's own law or guidance sources that set the result the agency must deliver, never product documentation.",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "outcome",
+        "kind",
+        "title",
+        "measure",
+        "method",
+        "process",
+        "owner"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^measure\\.[a-z][a-z0-9-]+$"
+        },
+        "outcome": {
+          "type": "string",
+          "pattern": "^outcome\\.[a-z][a-z0-9-]+$",
+          "description": "The outcome this measure shows progress toward."
+        },
+        "kind": {
+          "enum": [
+            "result",
+            "driver"
+          ],
+          "description": "A result measure shows the outcome itself. A driver measure shows something a process controls that moves a result."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the measure shows, as a short sentence."
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "process": {
+          "type": "string",
+          "pattern": "^process\\.[a-z][a-z0-9-]+$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^role\\.[a-z][a-z0-9-]+$"
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to calculate the measure, written so a reader can reproduce it."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "description": "Whether a lower or higher value is better."
+        },
+        "frequency": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How often the measure is calculated."
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Keys of the data records the measure reads."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The domain's own law or guidance sources that set the standard the measure checks, such as a deadline, never product documentation.",
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]+$"
+          }
+        },
+        "reported": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the agency already reports or publishes this figure, or the public data it can be computed from."
+        }
+      }
+    },
+    "valueModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A benefit calculation tied to the measure it should move, with where the benefit comes from, how to check it and example inputs for the calculator.",
+      "required": [
+        "id",
+        "measure",
+        "title",
+        "description",
+        "lever",
+        "method",
+        "operation",
+        "inputs",
+        "output"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^value\\.[a-z][a-z0-9-]+$"
+        },
+        "measure": {
+          "type": "string",
+          "pattern": "^measure\\.[a-z][a-z0-9-]+$"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^component\\.[a-z][a-z0-9-]+$",
+          "description": "The AI agent whose saved staff time this calculation counts."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lever": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the solution changes to produce the benefit."
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the team would check the benefit in practice."
+        },
+        "operation": {
+          "enum": [
+            "time_saved",
+            "rework_avoided"
+          ],
+          "description": "time_saved is (baseline - future) x volume x adoption. rework_avoided is volume x (baseline - future) x fix, where baseline and future are the shares of work that need to be done again."
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label",
+              "unit",
+              "example"
+            ],
+            "properties": {
+              "key": {
+                "enum": [
+                  "baseline",
+                  "future",
+                  "volume",
+                  "adoption",
+                  "fix"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "example": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "description",
+        "url",
+        "checked"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^source\\.[a-z][a-z0-9-]+$"
+        },
+        "kind": {
+          "enum": [
+            "overview",
+            "agency-example",
+            "vendor",
+            "guidance",
+            "learning"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "referenceModels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "business",
+        "functional",
+        "technical",
+        "experience"
+      ],
+      "properties": {
+        "business": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capabilityGroups",
+            "domain",
+            "challenges"
+          ],
+          "properties": {
+            "capabilityGroups": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "title",
+                  "capabilities"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^group\\.[a-z][a-z0-9-]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^cap\\.[a-z][a-z0-9-]+$"
+                    },
+                    "uniqueItems": true
+                  }
+                }
+              },
+              "uniqueItems": true
+            },
+            "domain": {
+              "$ref": "#/$defs/domainProfile"
+            },
+            "challenges": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/challenge"
+              }
+            }
+          }
+        },
+        "functional": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirements",
+            "lifecycles"
+          ],
+          "properties": {
+            "requirements": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/requirement"
+              },
+              "uniqueItems": true
+            },
+            "lifecycles": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/lifecycle"
+              }
+            }
+          }
+        },
+        "technical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pattern",
+            "components",
+            "integrations",
+            "entities",
+            "id",
+            "layers",
+            "controls",
+            "focusEntity",
+            "relationships"
+          ],
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            },
+            "principles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "components": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "layer": {
+                    "type": "string",
+                    "pattern": "^layer\\.[a-z][a-z0-9-]+$"
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^cap\\.[a-z][a-z0-9-]+$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "requirements": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^req\\.[a-z][a-z0-9-]+$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "entities": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "system",
+                      "service",
+                      "partner",
+                      "agent"
+                    ],
+                    "description": "Set for a system component, which the agency or another organization already runs: the agency’s own system of record, a government-wide service or a partner’s system. Set to agent for an AI agent, which suggests, drafts and checks work for people and sits in the agents layer."
+                  },
+                  "owner": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "For a system component, who runs it."
+                  },
+                  "job": {
+                    "type": "string",
+                    "enum": [
+                      "intake",
+                      "research",
+                      "drafting",
+                      "review",
+                      "monitoring",
+                      "guide"
+                    ],
+                    "description": "For an AI agent, the job it does: one of six that recur across the domains."
+                  },
+                  "checkedBy": {
+                    "type": "string",
+                    "pattern": "^role\\.[a-z][a-z0-9-]+$",
+                    "description": "For an AI agent, the staff persona who accepts, changes or rejects its suggestions."
+                  },
+                  "limits": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "For an AI agent, what it never does."
+                  },
+                  "tools": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "component": {
+                          "type": "string",
+                          "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "description",
+                        "component"
+                      ]
+                    },
+                    "description": "For an AI agent, what it can do, each through a component of the architecture."
+                  },
+                  "skills": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "description"
+                      ]
+                    },
+                    "description": "For an AI agent, the procedures it follows, such as matching a filing to its case."
+                  },
+                  "knowledge": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^source\\.[a-z][a-z0-9-]+$"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "description"
+                      ]
+                    },
+                    "description": "For an AI agent, what it consults beyond the records it reads, such as rules, standards, templates and past decisions, with a source where one is public."
+                  },
+                  "highImpact": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "category",
+                      "reason",
+                      "source"
+                    ],
+                    "description": "For an AI agent whose use OMB’s memo M-25-21 presumes is high-impact: the memo’s category, why the agent falls in it, and the memo as a source.",
+                    "properties": {
+                      "category": {
+                        "enum": [
+                          "benefits",
+                          "employment",
+                          "law-enforcement"
+                        ],
+                        "description": "The memo’s section 6 category: benefits (m), employment (n) or law enforcement (j)."
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^source\\.[a-z][a-z0-9-]+$"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "description",
+                  "layer",
+                  "capabilities",
+                  "requirements",
+                  "entities"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "integrations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exchange": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fromComponent": {
+                    "type": "string",
+                    "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                  },
+                  "toComponent": {
+                    "type": "string",
+                    "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^integration\\.[a-z][a-z0-9-]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "fromComponent",
+                  "toComponent",
+                  "exchange"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "entities": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "key",
+                  "fields",
+                  "relationship"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "relationship": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "uniqueItems": true
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^layer\\.[a-z][a-z0-9-]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "description"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^architecture\\.[a-z][a-z0-9-]+$"
+            },
+            "controls": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^control\\.[a-z][a-z0-9-]+$"
+                  },
+                  "family": {
+                    "enum": [
+                      "access",
+                      "audit",
+                      "integrity",
+                      "protection",
+                      "privacy",
+                      "recovery"
+                    ]
+                  },
+                  "threat": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What goes wrong without the control."
+                  },
+                  "components": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                    }
+                  },
+                  "check": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "How a team tests that the control works."
+                  }
+                },
+                "required": [
+                  "title",
+                  "description"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "focusEntity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "relationships": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "parent",
+                  "child",
+                  "field"
+                ],
+                "properties": {
+                  "parent": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "child": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "field": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "uniqueItems": true
+            },
+            "implementations": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Ways a vendor's products could build the whole logical architecture. A vendor can have several, such as a low-code design and a custom one. Each is a proposal for illustration, not an endorsement.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "vendor",
+                  "title",
+                  "description",
+                  "consideration",
+                  "hosting",
+                  "zones",
+                  "nodes",
+                  "connections",
+                  "bindings"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^impl\\.[a-z][a-z0-9-]+$"
+                  },
+                  "vendor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The company whose products the design uses."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "How the products work together, in a paragraph."
+                  },
+                  "consideration": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What the agency would need to weigh or decide before choosing this design."
+                  },
+                  "bindings": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "One for each component: the product that builds it and how.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "component",
+                        "product",
+                        "implementation",
+                        "node"
+                      ],
+                      "properties": {
+                        "component": {
+                          "type": "string",
+                          "pattern": "^component\\.[a-z][a-z0-9-]+$"
+                        },
+                        "product": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "implementation": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "How to build the component with the product."
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^source\\.[a-z][a-z0-9-]+$",
+                          "description": "The product’s documentation, from the domain’s sources. Every binding has one except an existing one."
+                        },
+                        "existing": {
+                          "type": "boolean",
+                          "const": true,
+                          "description": "For a system component, the implementation keeps the system the agency already has, so the binding cites no product documentation."
+                        },
+                        "node": {
+                          "type": "string",
+                          "pattern": "^node\\.[a-z][a-z0-9-]+$",
+                          "description": "The node the component runs on, when the implementation describes its deployment."
+                        }
+                      }
+                    }
+                  },
+                  "hosting": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Where the implementation runs and the authorization its data needs, in a sentence."
+                  },
+                  "zones": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "The trust zones the implementation uses, each with its own label. Every implementation draws them in the same order: the public, the implementation’s own hosting, providers, the agency and partners.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "title"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "enum": [
+                            "public",
+                            "cloud",
+                            "provider",
+                            "agency",
+                            "partner"
+                          ]
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "The deployable units: an app, a site, an environment, a function app, a database, a software-as-a-service tenant or a system the agency keeps. Each binding names the node its component runs on.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "title",
+                        "zone"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^node\\.[a-z][a-z0-9-]+$"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "zone": {
+                          "type": "string",
+                          "enum": [
+                            "public",
+                            "cloud",
+                            "provider",
+                            "agency",
+                            "partner"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "connections": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "How information crosses between two nodes, and the integrations that cross there. A connection that carries no integration is how a node reaches the data it shows, such as a site reading its tables.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "between",
+                        "method",
+                        "integrations"
+                      ],
+                      "properties": {
+                        "between": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^node\\.[a-z][a-z0-9-]+$"
+                          }
+                        },
+                        "method": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "How it connects, such as a connector, an API over HTTPS or a file over SFTP."
+                        },
+                        "integrations": {
+                          "type": "array",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^integration\\.[a-z][a-z0-9-]+$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "experience": {
+          "$ref": "#/$defs/experience"
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "step",
+        "capability",
+        "measure",
+        "problem",
+        "statement",
+        "story",
+        "rule",
+        "acceptance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^req\\.[a-z][a-z0-9-]+$"
+        },
+        "pattern": {
+          "type": "string",
+          "pattern": "^pattern\\.[a-z][a-z0-9-]+$",
+          "description": "The shared pattern this requirement adopts, from shared.json. The requirement keeps the pattern’s ID, title and capability, opens its rule with the pattern’s rule and keeps its record."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step": {
+          "type": "string",
+          "pattern": "^step\\.[a-z][a-z0-9-]+$"
+        },
+        "capability": {
+          "type": "string",
+          "pattern": "^cap\\.[a-z][a-z0-9-]+$"
+        },
+        "measure": {
+          "type": "string",
+          "pattern": "^measure\\.[a-z][a-z0-9-]+$",
+          "description": "The measure this requirement is meant to move."
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The situation in the work that makes this requirement necessary."
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z][a-z0-9-]+$"
+          },
+          "description": "The law, regulation or guidance the requirement rests on, from the domain’s own sources, never product documentation. Leave it out when the requirement is good practice with no published rule behind it."
+        },
+        "acceptance": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "entities": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]+Id$"
+          }
+        }
+      },
+      "description": "Something the solution must do to support a process step. It names the step, the capability it uses and the measure it should move."
+    },
+    "experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screens"
+      ],
+      "properties": {
+        "screens": {
+          "type": "array",
+          "minItems": 2,
+          "description": "The screens each persona needs, grouped by experience component, each component’s opening screen first.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "component",
+              "type",
+              "purpose",
+              "personas",
+              "requirements"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^screen\\.[a-z][a-z0-9-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "component": {
+                "type": "string",
+                "pattern": "^component\\.[a-z][a-z0-9-]+$",
+                "description": "The experience component the screen belongs to. A component opens on its first screen."
+              },
+              "type": {
+                "enum": [
+                  "queue",
+                  "list",
+                  "detail",
+                  "form",
+                  "reader",
+                  "review",
+                  "dashboard",
+                  "search",
+                  "calendar"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "personas": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^role\\.[a-z][a-z0-9-]+$"
+                }
+              },
+              "requirements": {
+                "type": "array",
+                "minItems": 0,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^req\\.[a-z][a-z0-9-]+$"
+                }
+              },
+              "layout": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "description": "Where the screen’s parts go. The viewer draws the top bar and the component’s navigation around them.",
+                "properties": {
+                  "header": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/uiPart"
+                    }
+                  },
+                  "main": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/uiPart"
+                    }
+                  },
+                  "aside": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/uiPart"
+                    }
+                  },
+                  "footer": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/uiPart"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The states one type of record moves through and the transitions allowed between them.",
+      "required": [
+        "id",
+        "title",
+        "entity",
+        "description",
+        "initial",
+        "states",
+        "transitions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^life\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z]+Id$",
+          "description": "The technical entity key whose records follow this lifecycle."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial": {
+          "type": "string",
+          "pattern": "^state\\.[a-z][a-z0-9-]+\\.[a-z][a-z0-9-]+$"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^state\\.[a-z][a-z0-9-]+\\.[a-z][a-z0-9-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "final": {
+                "type": "boolean",
+                "description": "A final state has no outgoing transitions."
+              }
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label",
+              "event",
+              "actor",
+              "condition",
+              "result"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^move\\.[a-z][a-z0-9-]+\\.[a-z][a-z0-9-]+$"
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^state\\.[a-z][a-z0-9-]+\\.[a-z][a-z0-9-]+$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^state\\.[a-z][a-z0-9-]+\\.[a-z][a-z0-9-]+$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24,
+                "description": "A short label for the diagram."
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What happens to trigger the transition."
+              },
+              "actor": {
+                "type": "string",
+                "pattern": "^role\\.[a-z][a-z0-9-]+$",
+                "description": "The persona who takes the action, or who answers for it when a system acts."
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What must be true for the transition to be allowed."
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What changes for the record and the people involved."
+              },
+              "requirement": {
+                "type": "string",
+                "pattern": "^req\\.[a-z][a-z0-9-]+$",
+                "description": "An optional requirement whose acceptance criteria test this transition."
+              }
+            }
+          }
+        }
+      }
+    },
+    "domainProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The domain overview: why the work exists, what it is and how it is governed, where the model starts and stops, the conditions that shape the work and the words people use for it.",
+      "required": [
+        "mission",
+        "background",
+        "includes",
+        "excludes",
+        "environment",
+        "glossary"
+      ],
+      "properties": {
+        "mission": {
+          "type": "string",
+          "minLength": 1
+        },
+        "background": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Paragraphs that explain the work to a reader new to it. Each cites the domain sources that support it.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "sources"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "includes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A paragraph naming the work the model covers, from where it starts to where it ends."
+        },
+        "excludes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A paragraph naming nearby work the model leaves out, and who handles it."
+        },
+        "environment": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "description"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "glossary": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "term",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^term\\.[a-z][a-z0-9-]+$"
+              },
+              "term": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The key of the data record that holds this term, when there is one."
+              }
+            }
+          }
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A business challenge is a recurring operational problem. Its causes explain why it happens, and its requirements describe how the solution responds.",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "causes",
+        "requirements"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^challenge\\.[a-z][a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "causes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^req\\.[a-z][a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "uiPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ui"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "label"
+          ]
+        },
+        {
+          "required": [
+            "items"
+          ]
+        }
+      ],
+      "description": "One part of a screen’s layout, drawn by its kind in its region.",
+      "properties": {
+        "ui": {
+          "enum": [
+            "heading",
+            "text",
+            "form",
+            "table",
+            "list",
+            "buttons",
+            "tabs",
+            "steps",
+            "notice",
+            "upload",
+            "document",
+            "metric",
+            "search",
+            "calendar",
+            "chart",
+            "checklist",
+            "timeline",
+            "suggestions"
+          ],
+          "description": "What to draw."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Its title or text."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "description": "What it lists: table columns, list rows, form fields, tabs, steps, checklist items, buttons or suggestions. A metric, calendar day, chart bar or timeline event is written \"value · label\". A button can name the screen it opens. A suggestion gives its label and its basis.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label",
+                  "to"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^screen\\.[a-z][a-z0-9-]+$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label",
+                  "basis"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What the suggestion rests on, so the person who checks it can see why."
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "requirement": {
+          "type": "string",
+          "pattern": "^req\\.[a-z][a-z0-9-]+$",
+          "description": "The requirement this part carries out, one of its screen’s."
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "For steps and tabs, the one selected; for a checklist, how many are ticked. Counted from 0."
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^component\\.[a-z][a-z0-9-]+$",
+          "description": "For suggestions, the AI agent that made them."
+        }
+      }
+    }
+  }
+}

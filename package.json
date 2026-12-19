@@ -1,45 +1,19 @@
 {
-  "name": "enterprise-blueprints",
-  "version": "0.1.0",
+  "name": "public-sector-blueprints",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
-  "license": "MIT",
-  "packageManager": "pnpm@10.4.1",
+  "description": "Domain reference models for U.S. public sector work, published as a static GitHub Pages site.",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "astro dev",
-    "editor": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/editor.ts",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "test": "vitest run",
-    "content:build": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/content.ts build",
-    "content:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/content.ts check",
-    "content:show": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/inspect.ts show",
-    "content:report": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/inspect.ts report",
-    "check:dist": "node scripts/check-dist.mjs dist",
-    "check:published": "node scripts/check-published.mjs dist",
-    "engine:check": "node scripts/engine.mjs check",
-    "verify": "pnpm engine:check && pnpm content:check && pnpm check && pnpm test && pnpm build && pnpm check:dist"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  },
-  "dependencies": {
-    "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1",
-    "astro": "6.4.8"
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/test-model-lib.mjs && node scripts/verify-viewer.mjs && node scripts/check-dist.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@types/node": "^22",
-    "sharp": "0.34.5",
-    "typescript": "^6",
-    "vitest": "^5.0.5",
-    "yaml": "2.9.1"
+    "ajv": "8.20.0"
   }
 }

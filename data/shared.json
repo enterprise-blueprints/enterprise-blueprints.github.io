@@ -1,0 +1,381 @@
+{
+  "$schema": "shared.schema.json",
+  "formatVersion": "0.47.0",
+  "patterns": [
+    {
+      "id": "pattern.letters",
+      "title": "Letters",
+      "description": "Letters are how an agency tells the people a case is about what it received, what it needs and what it decided. Each letter comes from a template when its event happens, goes by the person’s chosen method and stays with the case, with any reply. A domain that uses the pattern names its own step, measure, kinds of letter and the record each letter belongs to.",
+      "capability": "cap.communication",
+      "requirement": {
+        "id": "req.correspond",
+        "title": "Send letters from templates and keep each one",
+        "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent."
+      },
+      "record": {
+        "key": "messageId",
+        "title": "Message",
+        "fields": [
+          "kind",
+          "direction",
+          "template",
+          "sentAt",
+          "method"
+        ]
+      }
+    },
+    {
+      "id": "pattern.fees",
+      "title": "Fees and waivers",
+      "description": "Some services charge a fee, and the person asking can request a waiver or a reduction. The agency works out the fee from its schedule, takes payment through its payment service and decides any waiver with a reason. A domain that uses the pattern names its own step, measure, fee schedule and the record the fee belongs to.",
+      "capability": "cap.fees",
+      "requirement": {
+        "id": "req.fee",
+        "title": "Set the fee and decide any waiver",
+        "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details."
+      },
+      "record": {
+        "key": "feeId",
+        "title": "Fee",
+        "fields": [
+          "amount",
+          "status",
+          "waiverRequestedAt",
+          "waiverRuling",
+          "ruledAt"
+        ]
+      }
+    },
+    {
+      "id": "pattern.conflicts",
+      "title": "Conflicts of interest",
+      "description": "Whoever reviews or decides a case must have no personal or financial tie to the people in it. Each reviewer declares any relationship before seeing the case, a person with a conflict steps aside and someone else takes their place. A domain that uses the pattern names its own step, measure, reviewers and the case they review, and uses its own capability for the review.",
+      "requirement": {
+        "id": "req.conflict",
+        "title": "Declare conflicts before reviewing",
+        "rule": "No one reviews a case until they have declared any conflict with the people in it, and anyone with a conflict takes no part in it."
+      },
+      "record": {
+        "key": "declarationId",
+        "title": "Conflict declaration",
+        "fields": [
+          "signedAt",
+          "conflicts"
+        ]
+      }
+    },
+    {
+      "id": "pattern.release",
+      "title": "Public release",
+      "description": "An agency publishes a public copy of some of its work, such as a decision, a budget justification or released records. Someone approves the exact copy, the agency publishes it at a stable address and a correction becomes a new edition. A domain that uses the pattern names its own step, measure, what it publishes and the record the public copy comes from.",
+      "capability": "cap.publication",
+      "requirement": {
+        "id": "req.release",
+        "title": "Publish an approved public copy and keep each edition",
+        "rule": "Only a copy approved for release is published, and a correction becomes a new edition that says what changed and which edition it replaces."
+      },
+      "record": {
+        "key": "releaseId",
+        "title": "Public release",
+        "fields": [
+          "edition",
+          "approvedBy",
+          "publishedAt",
+          "address",
+          "replacesId",
+          "correction"
+        ]
+      }
+    },
+    {
+      "id": "pattern.tasks",
+      "title": "Staff tasks",
+      "description": "A task is a piece of a case that one person must finish by a date, such as a search, a review or returning a certificate. Each task has one owner and a due date, the owner is reminded before it is due, and a supervisor sees every task that is late. A domain that uses the pattern names its own step, kinds of task, due dates and the record each task belongs to.",
+      "requirement": {
+        "id": "req.task",
+        "title": "Give each task an owner and a due date, and remind the owner",
+        "rule": "Every open task has one owner and a due date. The owner is reminded before the due date, and their supervisor is told when it passes."
+      },
+      "record": {
+        "key": "taskId",
+        "title": "Task",
+        "fields": [
+          "ownerId",
+          "dueAt",
+          "state",
+          "remindedAt"
+        ]
+      }
+    },
+    {
+      "id": "pattern.caseload",
+      "title": "Caseload",
+      "description": "The manager of an office sees every open case by stage and age, who has it and what it is waiting for. They act on the ones that are stuck: they move a case when its owner is away or has too many, add help or press whoever the case is waiting for. The office’s reports draw on the same counts. The pattern has no record of its own, because a saved copy of the counts could disagree with the cases. A domain that uses the pattern names its own step, manager, measure, stages, age limits and the records it counts, and uses its own capability.",
+      "requirement": {
+        "id": "req.caseload",
+        "title": "See every open case and act on the stuck ones",
+        "rule": "Every count comes from the case files, so the view and the cases agree. A case that moves to someone else takes its open tasks with it and keeps the reason. No count shared outside the office lets a reader identify a person."
+      }
+    },
+    {
+      "id": "pattern.quality",
+      "title": "Quality review",
+      "description": "Each month the system picks a random sample of finished work, and a reviewer who took no part in it checks each piece against the same checklist. Each error is recorded, and one that affects a person goes to whoever can correct it. The share of work with an error shows whether quality is rising or falling, and the errors that recur show where training or a change is needed. A domain that uses the pattern names its own step, reviewer, measure, checklist and sample size, who corrects an error and what it does with the lessons. Checking work before it is final, or a whole office’s system of quality, is different work and stays outside the pattern.",
+      "capability": "cap.assurance",
+      "requirement": {
+        "id": "req.sample",
+        "title": "Review a random sample of finished work",
+        "rule": "The system picks the sample at random from finished work, and no one reviews work they took part in. Every error that affects a person is sent to be corrected, not only counted. Work with several errors counts once in the error rate."
+      },
+      "record": {
+        "key": "qualityId",
+        "title": "Quality review",
+        "fields": [
+          "sampledAt",
+          "reviewerId",
+          "result",
+          "errors",
+          "correctedAt"
+        ]
+      }
+    },
+    {
+      "id": "pattern.contact",
+      "title": "Public contact",
+      "description": "People reach an agency by phone, chat, email, mail or in person to ask a general question, ask about their own case, change something on it or report a problem. Each contact is recorded with its channel, how the person’s identity was checked, what they wanted, who or what answered and how it ended. The answers come from the same rules and records, so every channel gives the same answer, and a problem that can’t be resolved at once becomes a task with an owner. The Contact center domain takes contacts for all the agency’s programs. A program domain that uses the pattern names its own step, measure, the requests only its staff can resolve and the record each contact concerns.",
+      "home": "contact",
+      "capability": "cap.contact",
+      "requirement": {
+        "id": "req.contact",
+        "title": "Answer questions and take requests by any channel",
+        "rule": "Every channel gives the same answer from the same rules and records, and nothing about a person’s case is shown or changed until their identity has been checked to the level that needs."
+      },
+      "record": {
+        "key": "contactId",
+        "title": "Contact",
+        "fields": [
+          "channel",
+          "kind",
+          "topic",
+          "identityLevel",
+          "receivedAt",
+          "handledBy",
+          "assistant",
+          "resolution",
+          "resolvedAt",
+          "handedOffTo"
+        ]
+      }
+    },
+    {
+      "id": "pattern.assist",
+      "title": "AI assistance",
+      "description": "An AI agent suggests, drafts and checks work, and a named person accepts, changes or rejects each suggestion before it changes a record, a route or a deadline. Each suggestion keeps what it applies to, its basis, the agent and version that made it and the person’s decision, so the agency can tell what a person checked and measure each agent’s accuracy. Every agent except a public guide carries the requirement, and one control protects them all: people review what agents suggest, and each agent is tested before it is used and after every change, compared across the groups of people it affects, and switched off after a serious incident. A domain that uses the pattern names its own step, measure and the record each suggestion belongs to.",
+      "capability": "cap.assist",
+      "everyAgent": true,
+      "requirement": {
+        "id": "req.assist",
+        "title": "Keep people in charge of AI suggestions",
+        "rule": "A suggestion stays marked as one until a named person accepts, changes or rejects it, and only that person’s action changes a record, a route or a deadline."
+      },
+      "record": {
+        "key": "suggestionId",
+        "title": "Suggestion",
+        "fields": [
+          "subjectRef",
+          "kind",
+          "basis",
+          "agent",
+          "agentVersion",
+          "createdAt",
+          "status",
+          "rating",
+          "reviewerId",
+          "decidedAt"
+        ]
+      },
+      "control": {
+        "id": "control.oversight",
+        "title": "Human review and testing of AI agents",
+        "family": "integrity"
+      }
+    },
+    {
+      "id": "pattern.retention",
+      "title": "Records retention",
+      "description": "An agency keeps each closed file for the period its approved records schedule sets, counted from a cutoff such as the day a case closes or a contract’s final payment. A hold, such as for litigation, an audit, an appeal or a records request, stops disposal until it is lifted. When the period ends, an authorized person approves destroying the file or, for a permanent record, transferring it to the National Archives, and the disposal is recorded with the schedule item it followed. One control protects the files: each is tagged with its schedule, held while a hold is open and disposed of only by a recorded, approved action. A domain that uses the pattern names its own step, measure, what it keeps and the event that starts each period.",
+      "capability": "cap.retention",
+      "requirement": {
+        "id": "req.retain",
+        "title": "Keep each file for its records schedule",
+        "rule": "A file is destroyed or transferred only when its schedule allows, no hold is open and an authorized person approves, and each disposal is recorded with the schedule item it followed."
+      },
+      "record": {
+        "key": "retentionId",
+        "title": "Retention",
+        "fields": [
+          "schedule",
+          "item",
+          "cutoffAt",
+          "disposeAfter",
+          "action",
+          "hold",
+          "holdReason",
+          "approvedBy",
+          "disposedAt"
+        ]
+      },
+      "control": {
+        "id": "control.retention",
+        "title": "Records schedule",
+        "family": "protection"
+      }
+    },
+    {
+      "id": "pattern.debt",
+      "title": "Debts owed to the agency",
+      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for.",
+      "capability": "cap.debt",
+      "requirement": {
+        "id": "req.debt",
+        "title": "Demand and collect each debt",
+        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies."
+      },
+      "record": {
+        "key": "debtId",
+        "title": "Debt",
+        "fields": [
+          "debtor",
+          "amount",
+          "basis",
+          "demandAt",
+          "dueAt",
+          "interestRate",
+          "penalty",
+          "adminCosts",
+          "balance",
+          "disputeAt",
+          "waiverRequestAt",
+          "waiverDecision",
+          "paymentPlan",
+          "offsets",
+          "delinquentAt",
+          "transferredAt",
+          "closedAt"
+        ]
+      }
+    },
+    {
+      "id": "pattern.search",
+      "title": "Records searches and holds",
+      "home": "foia",
+      "description": "When someone asks for an agency’s records, the office that keeps them searches its own files. The request can be a FOIA or Privacy Act request from the FOIA office, a litigation hold or a discovery request from agency counsel, or a document request from an auditor or an investigator. The person who keeps the files gets a search task with the request’s scope and its due date and places a hold on the records it names at once, so nothing they name is destroyed while the request, any appeal and any lawsuit are open. They search each place the records could be, record where they looked, the terms they used and what they found, even when they found nothing, and return the records. The FOIA office is the pattern’s home: it sends the tasks for the whole agency, and each program adopts the step its own staff do.",
+      "capability": "cap.search",
+      "requirement": {
+        "id": "req.recordsearch",
+        "title": "Search for and hold the records a request names",
+        "rule": "Each search records where the custodian looked, the terms used and what was found, even when nothing was found, and the records the request names stay on hold until the requester releases them."
+      },
+      "record": {
+        "key": "searchId",
+        "title": "Records search",
+        "fields": [
+          "request",
+          "kind",
+          "requestedBy",
+          "scope",
+          "dueAt",
+          "custodian",
+          "holdPlacedAt",
+          "locations",
+          "terms",
+          "result",
+          "returnedAt",
+          "holdReleasedAt"
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "record.position",
+      "key": "positionId",
+      "title": "Position",
+      "description": "A position is a set of duties an agency has established for one person, whether or not someone holds it. Its number identifies it in every system that uses it. Position management establishes and counts it, budget projects what it costs, classification sets its series and grade, and hiring fills it. Each domain keeps the same core fields and adds the ones its own work needs.",
+      "fields": [
+        "positionNumber",
+        "organization",
+        "title",
+        "series",
+        "payPlan",
+        "grade",
+        "status"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "component.payroll",
+      "title": "Personnel and payroll system",
+      "kind": "system",
+      "owner": "The agency’s human resources office, often with a shared payroll provider",
+      "description": "The agency’s system of record for its employees: who holds each position, their pay, grade and supervisor, and every personnel action. Most agencies run personnel actions and pay through one of a few federal shared service providers."
+    },
+    {
+      "id": "component.finance",
+      "title": "Financial management system",
+      "kind": "system",
+      "owner": "The agency’s chief financial officer",
+      "description": "The agency’s core accounting system: its funds, obligations, vendors and payments, and the general ledger its financial statements come from."
+    },
+    {
+      "id": "component.positionsystem",
+      "title": "Position management system",
+      "kind": "system",
+      "owner": "The agency’s human resources office",
+      "description": "The agency’s register of established positions, with each position’s number, organization, title, series, grade and whether it is funded, filled or released for filling."
+    },
+    {
+      "id": "component.payservice",
+      "title": "Payment service",
+      "kind": "service",
+      "owner": "The Department of the Treasury, through a service such as Pay.gov",
+      "description": "A government-wide service that takes card and bank payments for an agency and returns a payment reference, so card and bank details never reach the agency’s own systems."
+    },
+    {
+      "id": "component.contactcenter",
+      "title": "Agency contact center",
+      "kind": "system",
+      "owner": "The agency’s contact center",
+      "description": "The agency’s contact center, which answers the public for all its programs by phone, chat, email, mail and in person, checks each caller’s identity and passes on what only a program office can resolve. The Contact center domain describes it."
+    },
+    {
+      "id": "component.sam",
+      "title": "SAM.gov",
+      "kind": "service",
+      "owner": "The General Services Administration",
+      "description": "The government-wide System for Award Management, where every contractor and grant applicant registers and renews each year, agencies post contract opportunities and award notices, and agencies record and check exclusions from federal awards."
+    },
+    {
+      "id": "component.cpars",
+      "title": "Contractor Performance Assessment Reporting System",
+      "kind": "service",
+      "owner": "The federal government, for every agency",
+      "description": "The government-wide system where agencies record contractors’ performance evaluations, contractors comment on them and source selection officials read them for past performance."
+    },
+    {
+      "id": "component.fpds",
+      "title": "Federal Procurement Data System",
+      "kind": "service",
+      "owner": "The General Services Administration",
+      "description": "The government-wide system where agencies report each contract award, order and modification, and from which lead time, competition and small business results are measured."
+    },
+    {
+      "id": "component.login",
+      "title": "Login.gov",
+      "kind": "service",
+      "owner": "The General Services Administration",
+      "description": "The government’s shared sign-in service. It confirms that a person signing in owns their account and, when a program needs it, verifies who they are."
+    }
+  ]
+}

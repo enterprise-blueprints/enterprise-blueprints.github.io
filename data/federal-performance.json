@@ -1,0 +1,3762 @@
+{
+  "$schema": "./reference.schema.json",
+  "formatVersion": "0.47.0",
+  "release": "0.19.0-draft.1",
+  "status": "illustrative",
+  "level": "core",
+  "id": "us.federal.performance",
+  "topic": "Human resources",
+  "title": "Performance management",
+  "summary": "Supervisors give each employee a written performance plan, review their progress and rate them at the end of each appraisal period, and act when an employee’s performance is unacceptable, while HR runs the appraisal program and reports ratings to OPM.",
+  "overview": "At the start of each appraisal period the supervisor writes each employee’s plan, with critical elements and standards, and issues it within 30 days. During the year they hold progress reviews. After the period ends the employee reports their accomplishments, the supervisor rates each element, the reviewing official compares the unit’s ratings with OPM’s distribution, and the supervisor issues the rating of record, which goes to the personnel system for within-grade increases and awards. When an employee’s performance in a critical element is unacceptable, the supervisor gives notice and up to 30 days to improve, and proposes removal if they don’t, which a higher official decides.",
+  "example": "A program analyst’s period runs from October 1, 2026, to September 30, 2027. Her supervisor issues her plan on October 22, with three critical elements and one non-critical, and holds a progress review on April 8. On October 6 she reports her accomplishments. Her supervisor rates two critical elements Fully Successful and one Outstanding, the reviewing official approves the unit’s 24 ratings on October 15, and she receives her Level 4 rating on October 20. The personnel system uses it for her within-grade increase in January and for a performance award.",
+  "variation": "Each agency sets its own appraisal programs within OPM’s rules: the pattern of summary levels, the minimum period, often 90 days, and the deadline for ratings. Seasonal employees, teachers, General Schedule grades 1 to 4 and wage employees may be rated on two levels. A collective bargaining agreement in force before July 2026 may still let a union employee grieve a rating. Senior executives and senior professionals have their own systems.",
+  "personas": [
+    {
+      "id": "role.employee",
+      "title": "Employee",
+      "kind": "party",
+      "responsibility": "The employee helps set their performance plan, does the work it describes, reports their accomplishments before the rating and may ask to have the rating changed. When their performance is unacceptable, they work to improve during the opportunity the agency gives them, and they may answer a proposal to remove them.",
+      "need": "The employee needs to know from the start what is expected and how it will be judged, to hear during the year how they are doing, and to see their plan, reviews and ratings in one place.",
+      "goals": [
+        "Know what Fully Successful and better look like in their own job.",
+        "Hear about a problem early enough to fix it."
+      ],
+      "painPoints": [
+        "The plan arrives months into the year, or never.",
+        "The first sign of a problem is the rating itself."
+      ]
+    },
+    {
+      "id": "role.supervisor",
+      "title": "Supervisor",
+      "kind": "staff",
+      "responsibility": "The supervisor, as rating official, writes each employee’s performance plan, holds progress reviews, rates each element and issues the rating of record. When an employee’s performance in a critical element is unacceptable, the supervisor gives notice, helps them improve and proposes their removal if they don’t.",
+      "need": "The supervisor needs plans that are quick to write and specific, reminders when plans, reviews and ratings are due, and clear steps when performance falls short.",
+      "goals": [
+        "Give every employee a plan and a rating on time.",
+        "Deal with poor performance before it affects the team."
+      ],
+      "painPoints": [
+        "They don’t know the steps for unacceptable performance, so they wait.",
+        "Writing standards for every employee takes days at the start of the year."
+      ]
+    },
+    {
+      "id": "role.reviewer",
+      "title": "Reviewing official",
+      "kind": "staff",
+      "responsibility": "A manager above the supervisor reviews the unit’s ratings together before they are issued, decides employees’ requests to change a rating, and decides a proposed removal, as the law requires a higher official to concur in it.",
+      "need": "The reviewing official needs the unit’s proposed ratings side by side with the distribution OPM sets, and each proposed removal with the record it rests on and the employee’s answer.",
+      "goals": [
+        "Ratings that mean the same across the organization.",
+        "Decisions that hold up on appeal."
+      ],
+      "painPoints": [
+        "Ratings arrive one at a time, so they can’t compare them.",
+        "A proposal reaches them missing the instances it must name."
+      ]
+    },
+    {
+      "id": "role.specialist",
+      "title": "Performance management specialist",
+      "kind": "staff",
+      "responsibility": "An HR specialist runs the appraisal program: they open each cycle, track plans, reviews and ratings, report ratings to OPM, train supervisors, advise supervisors on unacceptable performance, draft proposals and carry out decisions.",
+      "need": "The specialist needs to see where every plan, rating and performance case stands, and the rules and templates for each notice.",
+      "goals": [
+        "Every rating reported to OPM on time.",
+        "Every performance action that follows the rules the first time."
+      ],
+      "painPoints": [
+        "Ratings sit in spreadsheets and email until the reporting deadline.",
+        "Supervisors call only once a case has gone wrong."
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "process.plan",
+      "title": "Set the performance plan",
+      "capabilities": [
+        "cap.performanceplanning",
+        "cap.assist"
+      ],
+      "description": "At the start of each appraisal period the supervisor drafts each employee’s plan, with its critical elements and standards, discusses it with them and issues it, normally within 30 days.",
+      "steps": [
+        {
+          "id": "step.draft-plan",
+          "persona": "role.supervisor",
+          "title": "Draft the performance plan",
+          "handoff": "The supervisor drafts the plan’s critical and non-critical elements and their standards, tied to the unit’s goals."
+        },
+        {
+          "id": "step.discuss-plan",
+          "persona": "role.employee",
+          "title": "Discuss the plan",
+          "handoff": "The employee reads the draft and suggests changes to its elements and standards."
+        },
+        {
+          "id": "step.issue-plan",
+          "persona": "role.supervisor",
+          "title": "Issue the plan",
+          "handoff": "The supervisor issues the plan, and the employee acknowledges receiving it."
+        }
+      ]
+    },
+    {
+      "id": "process.progress",
+      "title": "Review progress",
+      "capabilities": [
+        "cap.performanceplanning",
+        "cap.performancerating"
+      ],
+      "description": "During the period the supervisor and the employee note how the work goes, the supervisor holds at least one progress review and records it, and a supervisor who leaves, or whose employee moves, rates each element before the change.",
+      "steps": [
+        {
+          "id": "step.note",
+          "persona": "role.supervisor",
+          "title": "Note the work as it happens",
+          "handoff": "The supervisor and the employee add notes to the appraisal during the year, each against an element."
+        },
+        {
+          "id": "step.progress-review",
+          "persona": "role.supervisor",
+          "title": "Hold a progress review",
+          "handoff": "The supervisor discusses each element with the employee and records the review."
+        },
+        {
+          "id": "step.acknowledge-review",
+          "persona": "role.employee",
+          "title": "Acknowledge the review",
+          "handoff": "The employee acknowledges the review and may add comments."
+        },
+        {
+          "id": "step.rate-before-change",
+          "persona": "role.supervisor",
+          "title": "Rate before a change",
+          "handoff": "When the employee or the supervisor moves, the departing supervisor rates each element and the appraisal passes to the new supervisor."
+        }
+      ]
+    },
+    {
+      "id": "process.rate",
+      "title": "Rate performance",
+      "capabilities": [
+        "cap.performancerating"
+      ],
+      "description": "After the period ends the employee reports their accomplishments, the supervisor rates each element, the reviewing official reviews the unit’s ratings together, and the supervisor issues each rating of record.",
+      "steps": [
+        {
+          "id": "step.self-assess",
+          "persona": "role.employee",
+          "title": "Report what they achieved",
+          "handoff": "The employee lists their accomplishments against each element."
+        },
+        {
+          "id": "step.rate",
+          "persona": "role.supervisor",
+          "title": "Draft the rating",
+          "handoff": "The supervisor rates each element against its standard and the summary level follows."
+        },
+        {
+          "id": "step.calibrate",
+          "persona": "role.reviewer",
+          "title": "Review the unit’s ratings",
+          "handoff": "The reviewing official compares the unit’s ratings with each other and with OPM’s distribution, and approves them or sends them back."
+        },
+        {
+          "id": "step.issue-rating",
+          "persona": "role.supervisor",
+          "title": "Issue the rating of record",
+          "handoff": "The supervisor issues the rating, which goes to the employee, the performance file and the personnel system.",
+          "leadsTo": [
+            {
+              "domain": "personnel",
+              "step": "step.determine"
+            },
+            {
+              "domain": "personnel",
+              "step": "step.nominate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process.reconsider",
+      "title": "Reconsider a rating",
+      "optional": true,
+      "capabilities": [
+        "cap.performancerating"
+      ],
+      "description": "An employee who thinks their rating is wrong asks, within 60 days, for it to be changed, and the reviewing official decides.",
+      "steps": [
+        {
+          "id": "step.ask-change",
+          "persona": "role.employee",
+          "title": "Ask to change the rating",
+          "handoff": "The employee asks for a change within 60 days of the rating, with their reasons."
+        },
+        {
+          "id": "step.decide-change",
+          "persona": "role.reviewer",
+          "title": "Decide the request",
+          "handoff": "The reviewing official decides and tells the employee in writing."
+        }
+      ]
+    },
+    {
+      "id": "process.improve",
+      "title": "Give an opportunity to improve",
+      "optional": true,
+      "capabilities": [
+        "cap.poorperformance",
+        "cap.communication"
+      ],
+      "description": "When an employee’s performance in a critical element is unacceptable, the supervisor tells them in writing, gives them up to 30 days to show acceptable performance and helps them, then decides whether they succeeded.",
+      "steps": [
+        {
+          "id": "step.give-notice",
+          "persona": "role.supervisor",
+          "title": "Give notice to improve",
+          "handoff": "The supervisor gives the employee written notice of the unacceptable elements, what acceptable performance is and what happens if they don’t reach it."
+        },
+        {
+          "id": "step.assist",
+          "persona": "role.supervisor",
+          "title": "Help the employee improve",
+          "handoff": "The supervisor gives the help the notice describes and records each check-in."
+        },
+        {
+          "id": "step.assess",
+          "persona": "role.supervisor",
+          "title": "Assess the result",
+          "handoff": "The supervisor decides whether the employee’s performance became acceptable, and tells them."
+        }
+      ]
+    },
+    {
+      "id": "process.remove",
+      "title": "Remove for unacceptable performance",
+      "optional": true,
+      "capabilities": [
+        "cap.poorperformance",
+        "cap.retention"
+      ],
+      "description": "When an employee’s performance stays unacceptable after the opportunity, the supervisor proposes their removal, the employee answers, and a higher official decides. HR carries out the decision.",
+      "steps": [
+        {
+          "id": "step.draft-proposal",
+          "persona": "role.specialist",
+          "title": "Draft the proposal",
+          "handoff": "The specialist drafts the proposal from the record, naming each instance and its critical element."
+        },
+        {
+          "id": "step.propose",
+          "persona": "role.supervisor",
+          "title": "Propose the removal",
+          "handoff": "The supervisor signs and issues the proposal, with the date the employee’s answer is due."
+        },
+        {
+          "id": "step.reply",
+          "persona": "role.employee",
+          "title": "Answer the proposal",
+          "handoff": "The employee answers orally, in writing or both, with a representative if they wish, and raises any medical issue."
+        },
+        {
+          "id": "step.decide",
+          "persona": "role.reviewer",
+          "title": "Decide the removal",
+          "handoff": "The reviewing official considers the answer and issues a written decision with the employee’s appeal rights.",
+          "leadsTo": [
+            {
+              "domain": "appeals",
+              "step": "step.file-an-appeal"
+            },
+            {
+              "domain": "retirement",
+              "step": "step.advise-disability"
+            }
+          ]
+        },
+        {
+          "id": "step.carry-out",
+          "persona": "role.specialist",
+          "title": "Carry out the decision",
+          "handoff": "The specialist asks for the personnel action and files the case.",
+          "leadsTo": [
+            {
+              "domain": "personnel",
+              "step": "step.prepare-action"
+            },
+            {
+              "domain": "separations",
+              "step": "step.start-separation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process.cycle",
+      "title": "Run the appraisal program",
+      "ongoing": true,
+      "capabilities": [
+        "cap.appraisaladmin",
+        "cap.performanceplanning"
+      ],
+      "description": "The performance management specialist opens each cycle with its dates and reminders, keeps the library of standard elements, tracks plans, reviews, ratings and performance cases, reports ratings to OPM and trains supervisors.",
+      "steps": [
+        {
+          "id": "step.open-cycle",
+          "persona": "role.specialist",
+          "title": "Open the appraisal cycle",
+          "handoff": "The specialist opens the period for each program and tells supervisors when plans are due."
+        },
+        {
+          "id": "step.keep-library",
+          "persona": "role.specialist",
+          "title": "Keep the element library",
+          "handoff": "The specialist keeps the standard elements supervisors copy into plans, each linked to the goal it supports."
+        },
+        {
+          "id": "step.track-cycle",
+          "persona": "role.specialist",
+          "title": "Track plans and cases",
+          "handoff": "The specialist sees plans, reviews, ratings and performance cases by stage and presses those that are late."
+        },
+        {
+          "id": "step.report-ratings",
+          "persona": "role.specialist",
+          "title": "Report ratings to OPM",
+          "handoff": "The specialist checks that each rating reached the personnel system, which reports it to OPM."
+        },
+        {
+          "id": "step.train-supervisors",
+          "persona": "role.specialist",
+          "title": "Train supervisors",
+          "handoff": "The specialist trains supervisors on the appraisal program and on unacceptable performance, and Learning and development assigns the training and tracks who completed it.",
+          "leadsTo": [
+            {
+              "domain": "learning",
+              "step": "step.set-requirement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process.records",
+      "title": "Answer a records request",
+      "capabilities": [
+        "cap.appraisaladmin",
+        "cap.search"
+      ],
+      "description": "The performance management specialist searches the performance files for a records request, holds what it names and returns what they find.",
+      "steps": [
+        {
+          "id": "step.search-records",
+          "persona": "role.specialist",
+          "title": "Search and hold the records",
+          "handoff": "The specialist holds the records the request names, searches for them and returns what they find, with where they looked."
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap.performanceplanning",
+      "title": "Performance planning and feedback",
+      "description": "Supervisors give each employee a written plan with critical elements and standards at the start of each appraisal period, and tell them how they are doing in progress reviews during it.",
+      "scope": "Applies to General Schedule, prevailing rate and other employees under 5 CFR Part 430, Subpart B. Senior executives and senior professionals have their own systems.",
+      "sources": [
+        "source.usc-5-4302",
+        "source.cfr-5-430-b"
+      ]
+    },
+    {
+      "id": "cap.performancerating",
+      "title": "Performance rating",
+      "description": "Supervisors rate each employee’s elements against their standards after the period ends, reviewing officials compare the unit’s ratings before they are issued, and employees may ask to have a rating changed.",
+      "scope": "Each program uses one pattern of summary levels and applies any standardized distribution OPM sets. A rating of record can no longer be grieved under a negotiated procedure, except under an agreement in force before the July 2026 rule.",
+      "sources": [
+        "source.cfr-5-430-b",
+        "source.fr-2026-13715"
+      ]
+    },
+    {
+      "id": "cap.poorperformance",
+      "title": "Addressing unacceptable performance",
+      "description": "Supervisors tell an employee whose performance in a critical element is unacceptable what they must do, give them an opportunity to show it and help them, and propose their removal if they don’t, which a higher official decides.",
+      "scope": "Applies to employees who have finished their probationary or trial period. From January 8, 2027, the opportunity lasts up to 30 days unless the agency allows longer. Agencies may instead act under 5 U.S.C. chapter 75, which the Workplace misconduct domain describes.",
+      "sources": [
+        "source.usc-5-4303",
+        "source.cfr-5-432",
+        "source.fr-2026-24985"
+      ]
+    },
+    {
+      "id": "cap.appraisaladmin",
+      "title": "Appraisal program administration",
+      "description": "HR opens each appraisal cycle, tracks plans and ratings, reports ratings to OPM, trains supervisors and keeps each employee’s performance file.",
+      "scope": "OPM approves each agency’s appraisal system and certifies it every two years.",
+      "sources": [
+        "source.cfr-5-430-b",
+        "source.fr-2026-13715"
+      ]
+    },
+    {
+      "id": "cap.communication",
+      "title": "Correspondence",
+      "description": "Staff send updates and keep a record of what each person received.",
+      "scope": "Each employee gets their performance plan at the start of the period, their rating of record and, when it comes to that, a written notice of unacceptable performance, a proposed removal and the decision.",
+      "sources": [
+        "source.cfr-5-430-b",
+        "source.cfr-5-432"
+      ]
+    },
+    {
+      "id": "cap.assist",
+      "title": "Assisted work",
+      "description": "AI agents sort, compare, draft and summarize material and suggest next steps. A person checks each suggestion before it changes the record or the work.",
+      "scope": "An assistant suggests elements and standards for a plan, and the supervisor decides. No agent reads or suggests a rating."
+    },
+    {
+      "id": "cap.retention",
+      "title": "Records retention",
+      "description": "Staff keep each file for the period its approved records schedule sets, hold it while litigation, an audit or a request needs it, and destroy or transfer it only by an approved, recorded action.",
+      "scope": "An acceptable rating of record is kept at least 4 years, an unacceptable one until a year of acceptable performance clears it, and a removal case file for the 4 to 7 years the agency sets.",
+      "sources": [
+        "source.grs-2-2",
+        "source.grs-2-3",
+        "source.learn-nara-training",
+        "source.learn-erm"
+      ]
+    },
+    {
+      "id": "cap.search",
+      "title": "Records search",
+      "description": "Staff identify where records are held, search those locations and document the results.",
+      "scope": "A search covers the plans, progress reviews, ratings and performance cases a records request, an audit or litigation names, and medical documentation only when the request names it."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome.expectations",
+      "title": "Employees know what is expected of them",
+      "category": "service",
+      "description": "Each employee has a written plan from the start of the period and hears during it how they are doing, so the rating holds no surprise.",
+      "sources": [
+        "source.usc-5-4302",
+        "source.cfr-5-430-b"
+      ]
+    },
+    {
+      "id": "outcome.rated",
+      "title": "Ratings reflect each employee’s performance",
+      "category": "quality",
+      "description": "Each employee is rated on time, on the work they actually did, against the standards they were given, and ratings mean the same across the agency, so pay and awards can rest on them.",
+      "sources": [
+        "source.cfr-5-430-b",
+        "source.fr-2026-13715",
+        "source.cfr-5-451-104"
+      ]
+    },
+    {
+      "id": "outcome.addressed",
+      "title": "Poor performance is dealt with promptly and fairly",
+      "category": "quality",
+      "description": "An employee whose performance is unacceptable is told, helped and given a fair chance to improve, and is removed if they don’t, by a decision that holds up.",
+      "sources": [
+        "source.usc-5-4303",
+        "source.gao-15-191"
+      ]
+    },
+    {
+      "id": "outcome.kept",
+      "title": "Keep each performance file complete and available",
+      "category": "stewardship",
+      "description": "Each plan, rating and performance case is kept for as long as its schedule sets, and found when it is asked for.",
+      "sources": [
+        "source.grs-2-2",
+        "source.grs-2-3"
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.planned",
+      "outcome": "outcome.expectations",
+      "kind": "result",
+      "title": "Employees have a plan from the start.",
+      "measure": "Employees given a performance plan within 30 days of the period’s start",
+      "method": "The appraisal cycle compares the date each plan was issued with the start of the employee’s period, or with their arrival for someone who joined during it.",
+      "process": "process.plan",
+      "owner": "role.specialist",
+      "formula": "Plans issued within 30 days, divided by employees whose period started in the quarter.",
+      "records": [
+        "appraisalId"
+      ],
+      "sources": [
+        "source.cfr-5-430-b"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.progress",
+      "outcome": "outcome.expectations",
+      "kind": "driver",
+      "title": "Employees hear how they are doing during the year.",
+      "measure": "Employees with a progress review recorded before the period ends",
+      "method": "The appraisal cycle counts the employees rated in the quarter whose appraisal has at least one recorded progress review.",
+      "process": "process.progress",
+      "owner": "role.specialist",
+      "formula": "Ratings issued with a progress review recorded, divided by ratings issued.",
+      "records": [
+        "appraisalId",
+        "reviewId"
+      ],
+      "sources": [
+        "source.cfr-5-430-b"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.assist",
+      "outcome": "outcome.expectations",
+      "kind": "driver",
+      "title": "Reviewers can see why each AI suggestion was made.",
+      "measure": "Checked suggestions",
+      "method": "The specialist samples suggestions accepted each month. Each one should name its basis, the agent version and the person who accepted it.",
+      "process": "process.plan",
+      "owner": "role.specialist",
+      "formula": "Sampled accepted suggestions that name a basis, an agent version and a reviewer, divided by accepted suggestions sampled.",
+      "records": [
+        "suggestionId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.ontime",
+      "outcome": "outcome.rated",
+      "kind": "result",
+      "title": "Ratings are issued on time.",
+      "measure": "Ratings of record issued by the agency’s deadline",
+      "method": "The appraisal cycle compares the date each rating was issued with the deadline the agency set for the period. A period extended because the employee hadn’t served the minimum is counted against its new end.",
+      "process": "process.rate",
+      "owner": "role.specialist",
+      "formula": "Ratings issued by the deadline, divided by ratings due in the quarter.",
+      "records": [
+        "appraisalId"
+      ],
+      "sources": [
+        "source.cfr-5-430-b"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.distribution",
+      "outcome": "outcome.rated",
+      "kind": "driver",
+      "title": "Each unit’s ratings are reviewed together.",
+      "measure": "Units whose ratings were reviewed against OPM’s distribution before they were issued",
+      "method": "The appraisal cycle checks that each unit’s ratings for the period have a completed unit review dated before the first rating was issued.",
+      "process": "process.rate",
+      "owner": "role.specialist",
+      "formula": "Units with a completed review before issue, divided by units rated in the period.",
+      "records": [
+        "unitReviewId"
+      ],
+      "sources": [
+        "source.fr-2026-13715"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.reported",
+      "outcome": "outcome.rated",
+      "kind": "driver",
+      "title": "Ratings reach OPM.",
+      "measure": "Ratings reported to OPM in the next scheduled submission after they were issued",
+      "method": "The specialist matches the ratings issued in the quarter with those the personnel system reported to OPM.",
+      "process": "process.cycle",
+      "owner": "role.specialist",
+      "formula": "Ratings reported in the next submission, divided by ratings issued.",
+      "records": [
+        "appraisalId"
+      ],
+      "sources": [
+        "source.cfr-5-430-b",
+        "source.fwd"
+      ],
+      "reported": "OPM’s Federal Workforce Data site publishes each month the distribution of the ratings agencies report, such as the 61.1 percent of employees rated above Fully Successful in fiscal year 2025."
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.changes",
+      "outcome": "outcome.rated",
+      "kind": "driver",
+      "title": "Requests to change a rating are decided quickly.",
+      "measure": "Requests to change a rating decided within 30 days",
+      "method": "The appraisal cycle compares the date of each decision with the date of the request. Thirty days is the agency’s own target.",
+      "process": "process.reconsider",
+      "owner": "role.specialist",
+      "formula": "Requests decided within 30 days, divided by requests decided.",
+      "records": [
+        "changeId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.resolved",
+      "outcome": "outcome.addressed",
+      "kind": "result",
+      "title": "Unacceptable performance is resolved promptly.",
+      "measure": "Notices of unacceptable performance resolved within 120 days",
+      "method": "The performance actions service compares the date each case ended, with the employee performing acceptably, reassigned or removed, with the date of the notice. A case extended because a law required it is counted on its own. One hundred and twenty days is the agency’s own target.",
+      "process": "process.improve",
+      "owner": "role.specialist",
+      "formula": "Cases resolved within 120 days of the notice, divided by cases resolved.",
+      "records": [
+        "opportunityId",
+        "actionId"
+      ],
+      "sources": [
+        "source.gao-15-191"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.decided",
+      "outcome": "outcome.addressed",
+      "kind": "driver",
+      "title": "Removal decisions come on time.",
+      "measure": "Removal decisions issued within 30 days after the notice period",
+      "method": "The performance actions service compares the date of each decision with the end of the notice period.",
+      "process": "process.remove",
+      "owner": "role.specialist",
+      "formula": "Decisions issued within 30 days after the notice period, divided by decisions issued.",
+      "records": [
+        "actionId"
+      ],
+      "sources": [
+        "source.usc-5-4303",
+        "source.fr-2026-24985"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.sustained",
+      "outcome": "outcome.addressed",
+      "kind": "driver",
+      "title": "Removals hold up on appeal.",
+      "measure": "Removals for unacceptable performance upheld on appeal",
+      "method": "The performance actions service records the result of each appeal to the Merit Systems Protection Board when it ends.",
+      "process": "process.remove",
+      "owner": "role.specialist",
+      "formula": "Appeals decided in the agency’s favor or settled with the removal standing, divided by appeals decided or settled.",
+      "records": [
+        "actionId"
+      ],
+      "sources": [
+        "source.usc-5-4303"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.trained",
+      "outcome": "outcome.addressed",
+      "kind": "driver",
+      "title": "Supervisors are trained.",
+      "measure": "Supervisors trained on the appraisal program and on unacceptable performance in the past year",
+      "method": "The specialist compares each supervisor’s last training date with the date a year ago, the interval 5 CFR 412.202 sets from January 8, 2027.",
+      "process": "process.cycle",
+      "owner": "role.specialist",
+      "formula": "Supervisors trained in the past 12 months, divided by supervisors.",
+      "records": [
+        "trainingId"
+      ],
+      "sources": [
+        "source.fr-2026-24985",
+        "source.gao-15-191"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.retention",
+      "outcome": "outcome.kept",
+      "kind": "result",
+      "title": "Files are disposed of on schedule.",
+      "measure": "Files disposed of or transferred within 90 days after their retention period ends",
+      "method": "Each year the records officer lists the files whose retention period ended and compares each one’s disposal date with the end of its period. A file disposed of while a hold was open is reported on its own.",
+      "process": "process.cycle",
+      "owner": "role.specialist",
+      "formula": "Files disposed of or transferred within 90 days after their period ended, divided by files whose period ended.",
+      "records": [
+        "appraisalId",
+        "retentionId"
+      ],
+      "sources": [
+        "source.grs-2-2"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.search",
+      "outcome": "outcome.kept",
+      "kind": "driver",
+      "title": "Records searches are returned on time.",
+      "measure": "Records searches returned by their due date",
+      "method": "Each quarter the search log compares each search’s return date with its due date.",
+      "process": "process.records",
+      "owner": "role.specialist",
+      "formula": "Searches returned by their due date, divided by searches due in the quarter.",
+      "records": [
+        "searchId"
+      ]
+    }
+  ],
+  "valueModels": [
+    {
+      "id": "value.planagent",
+      "measure": "measure.planned",
+      "agent": "component.planagent",
+      "title": "Time saved writing performance plans",
+      "description": "Supervisors write or revise each employee’s plan at the start of the period, and HR sends back plans whose standards can’t be measured or that lack a required element.",
+      "lever": "Check each draft plan against the position, the unit’s goals and the program’s rules, and suggest standards that can be measured, for the supervisor to accept, change or reject.",
+      "method": "The specialist times the drafting of a sample of plans with and without the assistant, including checking each suggestion, and counts the plans HR sends back for both.",
+      "operation": "time_saved",
+      "inputs": [
+        {
+          "key": "baseline",
+          "label": "Hours to write and check a plan today",
+          "unit": "hours per plan",
+          "example": 2
+        },
+        {
+          "key": "future",
+          "label": "Hours with the assistant, including checking it",
+          "unit": "hours per plan",
+          "example": 1.25
+        },
+        {
+          "key": "volume",
+          "label": "Plans per year",
+          "unit": "plans per year",
+          "example": 4000
+        },
+        {
+          "key": "adoption",
+          "label": "Share of plans using the assistant",
+          "unit": "fraction from 0 to 1",
+          "example": 0.7
+        }
+      ],
+      "output": "staff hours per year"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source.usc-5-4302",
+      "kind": "guidance",
+      "title": "5 U.S.C. 4302 · Performance appraisal systems",
+      "url": "https://www.law.cornell.edu/uscode/text/5/4302",
+      "checked": "2026-12-18",
+      "description": "Each agency’s appraisal system must encourage employees to take part in setting their standards, communicate the standards and critical elements at the start of each appraisal period, evaluate each employee against them, reward those whose performance warrants it, help those whose performance is unacceptable, and reassign, reduce in grade or remove those who stay unacceptable only after an opportunity to show acceptable performance. Every supervisor’s plan has a critical element that includes protecting whistleblowers."
+    },
+    {
+      "id": "source.usc-5-4303",
+      "kind": "guidance",
+      "title": "5 U.S.C. 4303 · Actions based on unacceptable performance",
+      "url": "https://www.law.cornell.edu/uscode/text/5/4303",
+      "checked": "2026-12-18",
+      "description": "An employee whose removal or reduction in grade for unacceptable performance is proposed gets 30 days’ written notice naming the specific instances and the critical elements involved, may have a representative and answer orally and in writing, and gets a written decision within 30 days after the notice period, concurred in by an official higher than the one who proposed it. The decision may rest only on instances in the year before the notice. Most employees removed may appeal to the Merit Systems Protection Board. If the employee improves and stays acceptable for a year from the notice, the record of the unacceptable performance is removed."
+    },
+    {
+      "id": "source.cfr-5-430-b",
+      "kind": "guidance",
+      "title": "5 CFR Part 430, Subpart B · Performance appraisal",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-430/subpart-B",
+      "checked": "2026-12-18",
+      "description": "The appraisal period is generally 12 months. Each employee gets a written plan, with at least one critical element and its standards, normally within 30 days of the period’s start, and one or more progress reviews. A rating of record follows as soon as practicable after the period ends, only after the program’s minimum period and only on actual performance. Level 1, Unacceptable, is given if and only if a critical element is unacceptable. A rating may be changed later only within 60 days on the employee’s informal request, after a formal proceeding or to fix an error. The agency reports ratings to OPM and trains supervisors and employees."
+    },
+    {
+      "id": "source.fr-2026-13715",
+      "kind": "guidance",
+      "title": "OPM · Performance appraisal for General Schedule, prevailing rate and certain other employees, final rule, 91 FR 41521 (July 7, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/07/07/2026-13715/performance-appraisal-for-general-schedule-prevailing-rate-and-certain-other-employees",
+      "checked": "2026-12-18",
+      "description": "From August 6, 2026, agencies apply any standardized distribution of rating levels that OPM sets and may compare and rank employees to assign ratings. Level 2 is gone, ratings of record can no longer be grieved under a new negotiated procedure, Level 1 ratings no longer need a higher-level review, and every supervisor’s plan has a supervisory critical element. OPM certifies each agency’s appraisal system every two years. OPM found about 0.1 percent of employees rated Unacceptable and 0.3 percent rated at Level 2 in fiscal years 2022 to 2024."
+    },
+    {
+      "id": "source.cfr-5-432",
+      "kind": "guidance",
+      "title": "5 CFR Part 432 · Performance-based reduction in grade and removal actions",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-432",
+      "checked": "2026-12-18",
+      "description": "When an employee’s performance in a critical element is unacceptable, the agency tells them which element, what they must do to perform acceptably and what happens if they don’t, gives them a reasonable opportunity to show acceptable performance and helps them improve. If they don’t improve, it may propose their removal or reduction in grade, with the rights 5 U.S.C. 4303 gives."
+    },
+    {
+      "id": "source.fr-2026-24985",
+      "kind": "guidance",
+      "title": "OPM · Promoting employee accountability, final rule, 91 FR 80776 (December 9, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability",
+      "checked": "2026-12-18",
+      "description": "From January 8, 2027, an opportunity to show acceptable performance lasts no more than 30 calendar days unless the agency allows longer or a law such as the Rehabilitation Act requires it, and the agency must propose removal if performance stays unacceptable. The employee has 7 to 10 calendar days to answer, must raise any medical issue in the answer and may be given 10 more days. The decision comes within 30 days after the notice period, and an agency may not agree in a settlement to erase accurate records of performance. The rule also requires supervisor training within a year of a first supervisory appointment and at least annually after that, instead of every three years, on 12 subjects that include coaching, appraisals, unacceptable performance and discipline, probationary periods, awards, harassment and prohibited personnel practices."
+    },
+    {
+      "id": "source.cfr-5-531-409",
+      "kind": "guidance",
+      "title": "5 CFR 531.409 · Acceptable level of competence",
+      "url": "https://www.ecfr.gov/current/title-5/section-531.409",
+      "checked": "2026-12-18",
+      "description": "Whether an employee’s performance is at an acceptable level of competence for a within-grade increase rests on their current rating of record."
+    },
+    {
+      "id": "source.cfr-5-451-104",
+      "kind": "guidance",
+      "title": "5 CFR 451.104 · Awards",
+      "url": "https://www.ecfr.gov/current/title-5/section-451.104",
+      "checked": "2026-12-18",
+      "description": "A performance award rests on the employee’s most recent rating of record at Fully Successful or above, and an award program must make meaningful distinctions between levels of performance."
+    },
+    {
+      "id": "source.gao-15-191",
+      "kind": "guidance",
+      "title": "GAO-15-191 · Federal workforce: Improved supervision and better use of probationary periods are needed to address substandard employee performance (February 2015)",
+      "url": "https://www.gao.gov/products/gao-15-191",
+      "checked": "2026-12-18",
+      "description": "Day-to-day feedback can do more than dismissal, but supervisors don’t always have the skills to identify, communicate and address poor performance, and removing a poor performer can take six months to a year or more. Concerns about support, a lack of training and legal issues make supervisors less willing to act."
+    },
+    {
+      "id": "source.fwd",
+      "kind": "overview",
+      "title": "OPM · Federal Workforce Data",
+      "url": "https://data.opm.gov/",
+      "checked": "2026-12-18",
+      "description": "OPM publishes monthly data on federal civilian employment, accessions and separations from the Enterprise Human Resources Integration data warehouse, with views of compensation, performance and leave."
+    },
+    {
+      "id": "source.grs-2-2",
+      "kind": "guidance",
+      "title": "NARA · General Records Schedule 2.2, Employee management records, Transmittal 37, November 2026",
+      "url": "https://www.archives.gov/files/records-mgmt/grs/grs02-2.pdf",
+      "checked": "2026-12-18",
+      "description": "Acceptable ratings of record, the plans they rest on and their supporting documents are destroyed no sooner than 4 years after the appraisal (item 070). An unacceptable rating whose proposed removal or demotion wasn’t carried out is destroyed after the employee completes a year of acceptable performance from the notice (item 071). Ratings superseded by an administrative or judicial proceeding are destroyed when superseded (item 073)."
+    },
+    {
+      "id": "source.grs-2-3",
+      "kind": "guidance",
+      "title": "NARA · General Records Schedule 2.3, Employee relations records",
+      "url": "https://www.archives.gov/files/records-mgmt/grs/grs02-3.pdf",
+      "checked": "2026-12-15",
+      "description": "Harassment complaint case files, with the complaint, the investigation, the witnesses’ statements, the finding and the corrective measures, are kept for seven years after the case closes (item 050). Disciplinary, performance-based and adverse action case files are kept for no less than four and no more than seven years after the case closes or the appeal is finally settled, and each agency picks one fixed period for all of them (item 060). A letter of reprimand in the Official Personnel File follows its own schedule."
+    },
+    {
+      "id": "source.apps",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Model-driven apps",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/app-building-steps",
+      "checked": "2026-12-12",
+      "description": "Microsoft explains how an app uses Dataverse tables to store related information."
+    },
+    {
+      "id": "source.data",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Dataverse",
+      "description": "The overview describes related tables, business logic and integration with applications.",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.logic",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Azure Logic Apps",
+      "description": "Review the workflow and connector model before choosing integration boundaries.",
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.copilot",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Copilot Studio US Government",
+      "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "checked": "2026-12-15",
+      "description": "Microsoft explains how agencies in GCC and GCC High build agents with Copilot Studio, and the authorizations the service holds."
+    },
+    {
+      "id": "source.learn-perf-mgmt",
+      "kind": "learning",
+      "title": "OPM · Performance management",
+      "url": "https://www.opm.gov/policy-data-oversight/performance-management/",
+      "checked": "2026-12-18",
+      "description": "OPM’s guidance on performance plans, appraisals and ratings, and on the awards that recognize performance."
+    },
+    {
+      "id": "source.learn-nara-training",
+      "kind": "learning",
+      "title": "National Archives · Records management training",
+      "url": "https://www.archives.gov/records-mgmt/training",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ free, self-paced training for records officers and staff, with lessons, videos and job aids on scheduling, keeping and disposing of federal records."
+    },
+    {
+      "id": "source.learn-erm",
+      "kind": "learning",
+      "title": "National Archives · Universal electronic records management requirements",
+      "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    }
+  ],
+  "referenceModels": {
+    "business": {
+      "domain": {
+        "mission": "The agency tells each employee what is expected, tells them how they are doing, rates them fairly on what they did, and deals promptly and lawfully with performance that is unacceptable.",
+        "background": [
+          {
+            "text": "Each agency’s appraisal system must let employees help set their standards, tell them their standards and critical elements at the start of each period, rate them against those standards, reward good performance and help with unacceptable performance before acting on it.",
+            "sources": [
+              "source.usc-5-4302"
+            ]
+          },
+          {
+            "text": "The appraisal period is generally 12 months. Each employee gets a written plan with at least one critical element, normally within 30 days of the period’s start, and at least one progress review during it.",
+            "sources": [
+              "source.cfr-5-430-b"
+            ]
+          },
+          {
+            "text": "A rating of record follows as soon as practicable after the period ends, on actual performance only. Level 1, Unacceptable, is given if and only if a critical element is unacceptable. An employee may ask to have it changed within 60 days.",
+            "sources": [
+              "source.cfr-5-430-b"
+            ]
+          },
+          {
+            "text": "Since August 2026, agencies apply any distribution of rating levels OPM sets, ratings of record can no longer be grieved under a new negotiated procedure, and every supervisor has a supervisory critical element. OPM found about 0.1 percent of employees rated Unacceptable in fiscal years 2022 to 2024.",
+            "sources": [
+              "source.fr-2026-13715"
+            ]
+          },
+          {
+            "text": "Within-grade increases rest on the employee’s current rating of record, and performance awards on a rating of Fully Successful or above.",
+            "sources": [
+              "source.cfr-5-531-409",
+              "source.cfr-5-451-104"
+            ]
+          },
+          {
+            "text": "An employee whose performance in a critical element is unacceptable is told what they must do and given an opportunity, with help, to show acceptable performance. From January 8, 2027, the opportunity lasts up to 30 days unless the agency allows longer, and the agency must propose removal if performance stays unacceptable.",
+            "sources": [
+              "source.cfr-5-432",
+              "source.fr-2026-24985"
+            ]
+          },
+          {
+            "text": "A proposed removal gives 30 days’ notice naming each instance and critical element. The employee may answer, from January 8, 2027 within 7 to 10 days, and a higher official decides within 30 days after the notice period. Most employees may appeal to the Merit Systems Protection Board.",
+            "sources": [
+              "source.usc-5-4303",
+              "source.fr-2026-24985"
+            ]
+          },
+          {
+            "text": "Supervisors often lack the skills or support to address poor performance, and a removal can take six months to a year or more.",
+            "sources": [
+              "source.gao-15-191"
+            ]
+          }
+        ],
+        "includes": "The model covers performance plans and progress reviews, ratings of record and their review across a unit, requests to change a rating, opportunities to show acceptable performance, removals for unacceptable performance under 5 U.S.C. chapter 43, reporting ratings to OPM, training supervisors and keeping the employee performance file.",
+        "excludes": "The model leaves out within-grade increases and awards, which Personnel administration grants from the rating, appraisal systems for senior executives and senior professionals, actions for misconduct under chapter 75, which Workplace misconduct describes, terminations during a probationary period, and the Merit Systems Protection Board’s handling of appeals, which the Board of Appeals domain describes in general, and individual development plans and the tracking of training, which Learning and development describes.",
+        "environment": [
+          {
+            "title": "A yearly cycle",
+            "description": "Most agencies run their appraisal period on the fiscal year, so plans are due in October and ratings in the weeks after September 30, all at once."
+          },
+          {
+            "title": "Rules changed in 2026",
+            "description": "OPM’s rules of July and December 2026 brought standardized distributions, ended grievances of ratings and shortened the steps for removal, so agencies are rewriting their programs and training."
+          },
+          {
+            "title": "Ratings feed pay",
+            "description": "Within-grade increases, awards and retention in a reduction in force rest on the rating of record, so a late or missing rating holds up other work."
+          }
+        ],
+        "glossary": [
+          {
+            "id": "term.period",
+            "term": "Appraisal period",
+            "definition": "The time, generally 12 months, for which an employee’s performance is planned, reviewed and rated.",
+            "record": "appraisalId"
+          },
+          {
+            "id": "term.critical",
+            "term": "Critical element",
+            "definition": "Part of a job so important that unacceptable performance in it makes the employee’s whole performance unacceptable.",
+            "record": "elementId"
+          },
+          {
+            "id": "term.noncritical",
+            "term": "Non-critical element",
+            "definition": "Part of a job that counts toward the summary level but can’t on its own make performance unacceptable.",
+            "record": "elementId"
+          },
+          {
+            "id": "term.standard",
+            "term": "Performance standard",
+            "definition": "What an employee must do to perform at a given level in an element, written so it can be measured as far as possible.",
+            "record": "elementId"
+          },
+          {
+            "id": "term.rating",
+            "term": "Rating of record",
+            "definition": "The rating given at the end of an appraisal period, with its summary level, on which within-grade increases, awards and reductions in force rest.",
+            "record": "appraisalId"
+          },
+          {
+            "id": "term.level",
+            "term": "Summary level",
+            "definition": "The overall rating, from Level 1, Unacceptable, through Level 3, Fully Successful, to Level 5, Outstanding. Level 2 was removed in 2026.",
+            "record": "appraisalId"
+          },
+          {
+            "id": "term.minimum",
+            "term": "Minimum period",
+            "definition": "The time, which each program sets, an employee must work under a plan before they can be rated.",
+            "record": "appraisalId"
+          },
+          {
+            "id": "term.distribution",
+            "term": "Standardized distribution",
+            "definition": "The shares of ratings at each level that OPM may set and that agencies apply when they rate.",
+            "record": "unitReviewId"
+          },
+          {
+            "id": "term.opportunity",
+            "term": "Opportunity to demonstrate acceptable performance",
+            "definition": "The period, often called a performance improvement plan, in which an employee whose performance is unacceptable can show they can perform acceptably, with the agency’s help.",
+            "record": "opportunityId"
+          },
+          {
+            "id": "term.epf",
+            "term": "Employee performance file",
+            "definition": "The file of an employee’s ratings of record, the plans they rest on and their supporting documents."
+          }
+        ]
+      },
+      "capabilityGroups": [
+        {
+          "id": "group.expect",
+          "title": "Setting expectations",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.assist"
+          ]
+        },
+        {
+          "id": "group.rate",
+          "title": "Rating",
+          "capabilities": [
+            "cap.performancerating"
+          ]
+        },
+        {
+          "id": "group.act",
+          "title": "Acting on poor performance",
+          "capabilities": [
+            "cap.poorperformance",
+            "cap.communication"
+          ]
+        },
+        {
+          "id": "group.run",
+          "title": "Running the program",
+          "capabilities": [
+            "cap.appraisaladmin",
+            "cap.retention",
+            "cap.search"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "id": "challenge.unclear",
+          "title": "Employees don’t know what is expected",
+          "description": "Plans arrive late or not at all, standards say little that can be measured, and employees first hear about a problem in the rating.",
+          "causes": [
+            "Supervisors write every plan at once at the start of the year.",
+            "Progress reviews are skipped or never recorded."
+          ],
+          "requirements": [
+            "req.plan",
+            "req.issueplan",
+            "req.progress",
+            "req.assist",
+            "req.library"
+          ]
+        },
+        {
+          "id": "challenge.late",
+          "title": "Ratings arrive late and go missing",
+          "description": "Ratings are issued weeks after the deadline, and some never reach the personnel system, so within-grade increases, awards and OPM’s data wait for them.",
+          "causes": [
+            "Ratings are kept in spreadsheets and email.",
+            "No one sees which ratings are still open."
+          ],
+          "requirements": [
+            "req.issuerating",
+            "req.reportratings",
+            "req.ratebeforechange",
+            "req.reminders"
+          ]
+        },
+        {
+          "id": "challenge.undistinguished",
+          "title": "Ratings don’t tell performance apart",
+          "description": "Almost every employee is rated Fully Successful or above, and the same work earns different ratings in different units, so ratings can’t guide pay, awards or action.",
+          "causes": [
+            "Each supervisor rates alone, without seeing the unit’s other ratings.",
+            "Ratings aren’t compared with the distribution OPM sets."
+          ],
+          "requirements": [
+            "req.rate",
+            "req.unitreview",
+            "req.notes"
+          ]
+        },
+        {
+          "id": "challenge.disputed",
+          "title": "A rating an employee thinks is wrong can’t be fixed",
+          "description": "An employee who thinks their rating is wrong doesn’t know how to ask for a change, and a late or lost request leaves the rating standing.",
+          "causes": [
+            "Ratings can no longer be grieved, and employees don’t know the 60-day route.",
+            "Requests go by email to whoever the employee chooses."
+          ],
+          "requirements": [
+            "req.changerating"
+          ]
+        },
+        {
+          "id": "challenge.unaddressed",
+          "title": "Poor performance goes unaddressed",
+          "description": "Supervisors don’t act on unacceptable performance because they don’t know the steps or expect no support, and a removal takes six months to a year.",
+          "causes": [
+            "Supervisors aren’t trained in the steps.",
+            "The opportunity to improve has no end date and no record of the help given."
+          ],
+          "requirements": [
+            "req.supervisortraining",
+            "req.opportunity",
+            "req.assistance",
+            "req.caseload"
+          ]
+        },
+        {
+          "id": "challenge.overturned",
+          "title": "Removals fail on procedure",
+          "description": "A removal is overturned or settled because the notice didn’t name the instances and elements, the answer period was wrong or the decision rested on old instances.",
+          "causes": [
+            "Proposals are written from scratch.",
+            "Deadlines are counted by hand."
+          ],
+          "requirements": [
+            "req.propose",
+            "req.answer",
+            "req.decide",
+            "req.carryout",
+            "req.correspond"
+          ]
+        },
+        {
+          "id": "challenge.records",
+          "title": "Performance files are hard to find and keep",
+          "description": "Plans, ratings and performance cases are scattered across email and shared drives, kept too long or not at all, and records of unacceptable performance stay after the law says to remove them.",
+          "causes": [
+            "The file isn’t kept in one place.",
+            "The records schedule isn’t applied when a rating or case ends."
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ]
+        }
+      ]
+    },
+    "functional": {
+      "requirements": [
+        {
+          "id": "req.plan",
+          "title": "Write a plan with measurable standards",
+          "step": "step.draft-plan",
+          "capability": "cap.performanceplanning",
+          "measure": "measure.planned",
+          "problem": "An analyst’s only critical element is “Performs duties as assigned,” so neither she nor her supervisor can say what Fully Successful means.",
+          "statement": "The supervisor drafts each employee’s plan from the position, the element library, the unit’s goals and last year’s plan. Each plan has at least one critical element, and may have non-critical and additional elements, and each element has a standard that says, in numbers, quality or deadlines where it can, what Fully Successful looks like. A supervisor’s plan includes the supervisory critical element, with protecting whistleblowers. A program that rates on two levels allows no non-critical elements.",
+          "story": "As a supervisor, I want to start each plan from the position and the unit’s goals, so I write standards my employee and I can both measure.",
+          "rule": "A plan can’t be issued without at least one critical element and a standard for each element, and a supervisor’s plan can’t be issued without the supervisory critical element.",
+          "sources": [
+            "source.usc-5-4302",
+            "source.cfr-5-430-b",
+            "source.fr-2026-13715"
+          ],
+          "acceptance": [
+            "A plan for a grants analyst with no critical element can’t be issued.",
+            "A plan for a branch chief without the supervisory critical element can’t be issued."
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId"
+          ]
+        },
+        {
+          "id": "req.issueplan",
+          "title": "Issue the plan within 30 days, after the employee has had a say",
+          "step": "step.issue-plan",
+          "capability": "cap.performanceplanning",
+          "measure": "measure.planned",
+          "problem": "An employee gets her plan in March for a period that began in October, and is rated on standards she saw for six months.",
+          "statement": "When a period opens, or an employee arrives during it, the supervisor gets a task with the plan’s due date, 30 days later. The employee reads the draft in My performance and may suggest changes before the supervisor issues it. Once issued, the employee acknowledges it, and the plan is locked; a later change to an element is issued and acknowledged the same way, and the minimum period starts again for that element.",
+          "story": "As an employee, I want my plan at the start of the year and a chance to comment on it, so I know what I’m working toward.",
+          "rule": "A plan is issued, and its date recorded, before any of the employee’s performance under it counts toward a rating.",
+          "sources": [
+            "source.usc-5-4302",
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "An employee whose period starts October 1 shows a plan due October 31 on the supervisor’s list.",
+            "An employee who arrives on January 12 gets a plan due February 11."
+          ],
+          "entities": [
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.progress",
+          "title": "Hold and record at least one progress review",
+          "step": "step.progress-review",
+          "capability": "cap.performanceplanning",
+          "measure": "measure.progress",
+          "problem": "A supervisor tells an employee in October that his work has been unacceptable all year, and nothing in the file shows he was told earlier.",
+          "statement": "The supervisor holds at least one progress review during each period, on the date the program sets or earlier, discusses each element and records it in the workspace. The employee acknowledges it in My performance and may add comments. When the supervisor records that a critical element is unacceptable, the workspace offers to start an opportunity to improve.",
+          "story": "As an employee, I want to hear during the year how I’m doing on each element, so I can change course before I’m rated.",
+          "rule": "Every appraisal has at least one recorded progress review before its rating, and an element recorded as unacceptable prompts the supervisor to act.",
+          "sources": [
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "An appraisal with no progress review by April 30 shows as due on the supervisor’s list.",
+            "A review recording a critical element as unacceptable offers the supervisor an opportunity notice."
+          ],
+          "entities": [
+            "appraisalId",
+            "reviewId"
+          ]
+        },
+        {
+          "id": "req.notes",
+          "title": "Keep notes on the work through the year",
+          "step": "step.note",
+          "capability": "cap.performanceplanning",
+          "measure": "measure.progress",
+          "problem": "A supervisor writes the ratings in October from what she remembers of September, and the employee’s best work in the spring is missing from them.",
+          "statement": "Through the period the supervisor and the employee add notes to the appraisal: an accomplishment, feedback on a piece of work, or an instance where the work fell short of the standard, each against its element, with any documents. The employee sees each note the supervisor adds in My performance, the same week, and may answer it, so nothing in the rating comes as a surprise. When the supervisor rates, each element’s notes and progress reviews sit beside it, and a proposed removal can cite the notes of instances from the year before the notice.",
+          "story": "As a supervisor, I want to note good and poor work when it happens, so my ratings rest on the whole year and not my memory of the last month.",
+          "rule": "Every note names an element of the appraisal, and the employee sees each note the supervisor adds.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.learn-perf-mgmt"
+          ],
+          "acceptance": [
+            "A note without an element is refused.",
+            "A note the supervisor adds appears in the employee’s My performance with the date it was shown.",
+            "The rating screen lists each element’s notes and progress reviews beside it."
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "noteId"
+          ]
+        },
+        {
+          "id": "req.ratebeforechange",
+          "title": "Rate before a move and hand the appraisal on",
+          "step": "step.rate-before-change",
+          "capability": "cap.performancerating",
+          "measure": "measure.ontime",
+          "problem": "An employee works eight months for one supervisor and four for another, and the second rates the whole year with nothing from the first.",
+          "statement": "The personnel and payroll interface tells the workspace when an employee moves to another position or organization, starts a detail the program names, or leaves, and when their supervisor changes. If the employee has worked under the plan for the minimum period, the departing supervisor gives a performance rating on each element before the change, as the program’s criteria for transfers and details say. It isn’t a rating of record: it goes to the new supervisor, who weighs it when giving the rating of record. The specialist then moves the appraisal to the new supervisor and reviewing official, and a new position gets a new plan within 30 days. When the employee leaves the agency, or a new appointment ends this appraisal, the specialist closes it, and the latest ratings go with the employee, as req.issuerating says. An employee who holds two positions has an appraisal for each.",
+          "story": "As a new supervisor, I want the rating my employee earned before they joined me, so the rating of record covers the whole year.",
+          "rule": "No appraisal is left with a supervisor who has gone, and a rating before a change is never issued as a rating of record.",
+          "sources": [
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "A change of supervisor reported by the personnel system puts a task to rate before the change on the departing supervisor’s list.",
+            "An appraisal whose employee has left the agency shows as closed, with any rating given before the change.",
+            "The new supervisor’s rating screen shows the rating given before the change beside each element."
+          ],
+          "entities": [
+            "appraisalId",
+            "reviewId",
+            "elementId"
+          ]
+        },
+        {
+          "id": "req.rate",
+          "title": "Rate each element on actual performance",
+          "step": "step.rate",
+          "capability": "cap.performancerating",
+          "measure": "measure.ontime",
+          "problem": "A supervisor gives an employee who joined in August the same rating as last year’s, without any performance to rate.",
+          "statement": "After the period ends the supervisor rates each element against its standard, with the employee’s accomplishments, the year’s notes, any rating given before a change and the progress reviews beside it, and the summary level follows from the program’s pattern: Level 1 if and only if a critical element is unacceptable. The workspace refuses a rating when the employee hasn’t worked under the plan for the program’s minimum period, and extends the period instead. It never lowers a disabled veteran’s rating for absence to seek medical treatment. Before rating, the supervisor may ask people who saw the work, such as a team leader, a peer or a customer, for input on an element. Their input is kept as a note on the appraisal, and the rating stays the supervisor’s.",
+          "story": "As a supervisor, I want the rating to follow from the elements I rate, so the summary level is consistent and I can explain it.",
+          "rule": "A rating rests only on performance in the period, after the minimum period, and the summary level is Level 1 if and only if a critical element is rated unacceptable.",
+          "sources": [
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "An employee who joined on July 15 has no rating for a period ending September 30 under a 90-day minimum, and the period is extended to October 13.",
+            "An employee rated unacceptable on a non-critical element only can’t get Level 1."
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "noteId"
+          ]
+        },
+        {
+          "id": "req.unitreview",
+          "title": "Review the unit’s ratings together before they are issued",
+          "step": "step.calibrate",
+          "capability": "cap.performancerating",
+          "measure": "measure.distribution",
+          "problem": "One branch rates every employee Outstanding and the next rates nearly everyone Fully Successful for the same work.",
+          "statement": "Before any rating in a unit is issued, the reviewing official sees the unit’s proposed ratings side by side, by element and summary level, beside any distribution OPM has set for the period. They may compare and rank employees, approve the ratings or send any back to the supervisor with a reason. The unit’s ratings are issued only once the review is complete, and the review records what changed.",
+          "story": "As a reviewing official, I want to see all of the unit’s ratings at once against OPM’s distribution, so ratings mean the same across my organization.",
+          "rule": "No rating in a unit is issued before the unit’s review is complete, and a rating sent back records the reviewer’s reason.",
+          "sources": [
+            "source.fr-2026-13715",
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "A unit of 24 whose proposed ratings put 6 at Level 5 and 9 at Level 4 shows how that compares with OPM’s distribution.",
+            "A rating sent back returns to the supervisor with the reason."
+          ],
+          "entities": [
+            "appraisalId",
+            "unitReviewId"
+          ]
+        },
+        {
+          "id": "req.issuerating",
+          "title": "Issue the rating and send it where it is used",
+          "step": "step.issue-rating",
+          "capability": "cap.performancerating",
+          "measure": "measure.ontime",
+          "problem": "A rating sits in a supervisor’s email for two months, and the employee’s within-grade increase is held up.",
+          "statement": "Once the unit review is complete, the supervisor issues the rating of record with all its signatures. It goes to the employee in My performance, to the performance file, to the personnel and payroll system the same day for within-grade increases, awards and OPM’s data, and to the employee’s eOPF with its plan. When an employee transfers, their latest ratings go with them. An issued rating changes only on a decided change request, a formal decision or a recorded error.",
+          "story": "As an employee, I want my rating as soon as it is final, so my step increase and any award aren’t delayed.",
+          "rule": "A rating of record is final when issued with all its reviews and signatures, and it reaches the personnel system the day it is issued.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.cfr-5-531-409",
+            "source.cfr-5-451-104"
+          ],
+          "acceptance": [
+            "A rating issued October 20 shows in the personnel system on October 20.",
+            "A Level 4 rating appears in My performance with the date and both signatures."
+          ],
+          "entities": [
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.changerating",
+          "title": "Ask for a rating to be changed within 60 days",
+          "step": "step.ask-change",
+          "capability": "cap.performancerating",
+          "measure": "measure.changes",
+          "problem": "An employee emails her second-line manager about a rating she thinks is wrong, the email is lost, and the 60 days pass.",
+          "statement": "Within 60 days of the rating, the employee asks for a change in My performance, with their reasons. The request goes to the reviewing official, who decides it and tells the employee in writing. A changed rating is issued again and sent wherever the first one went. Ratings of record can’t be grieved under a negotiated procedure, except under a collective bargaining agreement in force before July 2026 that allows it.",
+          "story": "As an employee who thinks my rating is wrong, I want one place to ask for it to be changed, so my request isn’t lost.",
+          "rule": "A request is accepted only within 60 days of the rating, and a rating changes after that only through a formal decision or to correct an error.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.fr-2026-13715"
+          ],
+          "acceptance": [
+            "A rating issued October 20 can be questioned until December 19.",
+            "A change from Level 3 to Level 4 is sent to the personnel system the day it is decided."
+          ],
+          "entities": [
+            "appraisalId",
+            "changeId"
+          ]
+        },
+        {
+          "id": "req.reportratings",
+          "title": "Report every rating to OPM",
+          "step": "step.report-ratings",
+          "capability": "cap.appraisaladmin",
+          "measure": "measure.reported",
+          "problem": "A quarter of the agency’s ratings never reach OPM’s workforce data because they were kept outside the personnel system.",
+          "statement": "The workspace matches the ratings issued with those the personnel and payroll system holds and has reported to OPM, and lists each one missing. The specialist fixes each, such as a rating that failed to send, before the next submission. The program’s dashboard also shows how ratings spread across the agency, by organization, occupation, grade and summary level, beside any distribution OPM has set, so the specialist can see where a unit rates far from the rest.",
+          "story": "As a performance management specialist, I want to see which ratings haven’t reached OPM, so the agency’s data is complete.",
+          "rule": "Every rating of record issued reaches the personnel system and OPM, and any that hasn’t is listed until it does.",
+          "sources": [
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "A rating issued October 20 that isn’t in the personnel system by October 21 is listed.",
+            "The list is empty once every rating has been reported."
+          ],
+          "entities": [
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.supervisortraining",
+          "title": "Train supervisors on the program and on poor performance",
+          "step": "step.train-supervisors",
+          "capability": "cap.appraisaladmin",
+          "measure": "measure.trained",
+          "problem": "A supervisor puts off dealing with an employee’s poor work for a year because she doesn’t know the steps.",
+          "statement": "The specialist provides the training on the appraisal program and on addressing unacceptable performance, which Learning and development assigns and tracks as required supervisor training. Each new supervisor is trained within a year of their first supervisory appointment and, from January 8, 2027, at least once a year after that, and the dashboard lists supervisors who are overdue or were never trained.",
+          "story": "As a performance management specialist, I want to see who hasn’t been trained, so every supervisor knows what to do when performance falls short.",
+          "rule": "Every supervisor has a training date, and those overdue are listed until they are trained.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.fr-2026-24985",
+            "source.gao-15-191"
+          ],
+          "acceptance": [
+            "A supervisor last trained 11 months ago shows as due within a month.",
+            "A new supervisor appears on the list on their first day."
+          ],
+          "entities": [
+            "trainingId"
+          ]
+        },
+        {
+          "id": "req.library",
+          "title": "Keep a library of standard elements tied to goals",
+          "step": "step.keep-library",
+          "capability": "cap.performanceplanning",
+          "measure": "measure.planned",
+          "problem": "Forty supervisors in one office each write their own element for the same claims work, and none of them names the office’s goal for processing time.",
+          "statement": "The specialist keeps a library of standard elements, each with its standard, the agency or unit goal it supports and the organizations, occupations and grades it suits, and the program’s owner approves each one, including the supervisory critical element every supervisor’s plan carries. A supervisor drafting a plan picks elements from the library for the employee’s organization, occupation and grade, or copies them from another employee’s plan, and a manager can push an element down to every plan below them, such as the unit’s share of an agency goal. The supervisor still fits each standard to the position. A change to the library reaches new plans only, and an issued plan changes only as req.issueplan says.",
+          "story": "As a supervisor, I want to start from approved elements that name our goals, so my employees’ plans are clear and the same work is measured the same way.",
+          "rule": "Every element in the library names the goal it supports and is approved before supervisors can use it.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.learn-perf-mgmt"
+          ],
+          "acceptance": [
+            "A supervisor drafting a plan sees only approved elements for the employee’s organization, occupation and grade.",
+            "An element copied from the library records which standard element it came from.",
+            "Retiring a library element leaves issued plans unchanged."
+          ],
+          "entities": [
+            "standardId",
+            "elementId",
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.reminders",
+          "title": "Remind each person of their step before it is due",
+          "step": "step.open-cycle",
+          "capability": "cap.appraisaladmin",
+          "measure": "measure.ontime",
+          "problem": "Ratings are due October 31, and on November 15 a third of them are still in drafts because nobody was told.",
+          "statement": "When the specialist opens a cycle they set the program’s dates for plans, progress reviews, the employee’s report of what they achieved, ratings and unit reviews, and may set others for one organization. Each person gets a task for their step with its due date, and an email when it opens, a week before it is due and each week it is late, at the intervals the program sets. The supervisor is told when the employee has reported what they achieved, and the reviewing official when every rating in the unit is ready. A late task also shows on the specialist’s caseload.",
+          "story": "As a supervisor, I want to be told what is due and when, so my employees’ plans and ratings aren’t late.",
+          "rule": "Every open step of an appraisal has a due date and a person, and that person is reminded before it is late.",
+          "sources": [
+            "source.cfr-5-430-b"
+          ],
+          "acceptance": [
+            "Opening a cycle creates a plan task for each supervisor with the program’s due date.",
+            "A rating not drafted a week before its due date sends the supervisor a reminder.",
+            "An employee’s report of what they achieved tells the supervisor it is ready."
+          ],
+          "entities": [
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.opportunity",
+          "title": "Give written notice and up to 30 days to improve",
+          "step": "step.give-notice",
+          "capability": "cap.poorperformance",
+          "measure": "measure.resolved",
+          "problem": "An employee is put on an improvement plan with no end date and no written notice of what she must do, and the later removal fails.",
+          "statement": "When the supervisor finds an employee’s performance in a critical element unacceptable, the specialist helps them prepare a notice that names each element, the reasons, the standard the employee must reach and the help the agency will give, and says that the employee will be removed unless they reach and keep it. The opportunity runs up to 30 calendar days from the notice, unless the agency allows longer or the Rehabilitation Act, USERRA or the Family and Medical Leave Act requires it, and the case records why. No informal period comes before or after it.",
+          "story": "As an employee told my work is unacceptable, I want to know exactly what I must do and by when, so I have a fair chance to keep my job.",
+          "rule": "The notice names each element, the reasons, the standard to reach and the consequence, and the opportunity lasts no more than 30 days unless the agency or a law extends it.",
+          "sources": [
+            "source.cfr-5-432",
+            "source.fr-2026-24985",
+            "source.usc-5-4302"
+          ],
+          "acceptance": [
+            "A notice given February 3 shows an opportunity ending March 5.",
+            "An opportunity extended for a reasonable accommodation records the reason and its new end."
+          ],
+          "entities": [
+            "opportunityId"
+          ]
+        },
+        {
+          "id": "req.assistance",
+          "title": "Help the employee and record the result",
+          "step": "step.assist",
+          "capability": "cap.poorperformance",
+          "measure": "measure.resolved",
+          "problem": "A supervisor gives no help during an opportunity and records nothing, and can’t show later what the employee was offered.",
+          "statement": "During the opportunity the supervisor gives the help the notice promised, such as training or closer review of drafts, and records each check-in. When it ends, they record whether the employee’s performance in each element is now acceptable. If it is, the case closes, and if the employee then performs acceptably for a year from the start of the opportunity and falls short again, they get a new opportunity. If it isn’t, the case moves to a proposed removal.",
+          "story": "As a supervisor, I want to record the help I give and what I see, so the decision rests on the record.",
+          "rule": "Every opportunity ends with a recorded result for each element, and a proposal can follow only an opportunity that ended unacceptable.",
+          "sources": [
+            "source.cfr-5-432",
+            "source.fr-2026-24985"
+          ],
+          "acceptance": [
+            "An opportunity ending March 5 with the element still unacceptable lets the specialist draft a proposal.",
+            "An employee who performed acceptably from February 3, 2027 and falls short in March 2028 gets a new opportunity."
+          ],
+          "entities": [
+            "opportunityId"
+          ]
+        },
+        {
+          "id": "req.propose",
+          "title": "Propose the removal with each instance and its element",
+          "step": "step.propose",
+          "capability": "cap.poorperformance",
+          "measure": "measure.decided",
+          "problem": "A proposal says only that an employee’s work was poor, and the Board reverses the removal because it named no instances.",
+          "statement": "The specialist drafts the proposal from the case: each instance of unacceptable performance in the year before the notice, with the critical element it falls under. The supervisor signs and issues it. It says the removal may take effect no earlier than 30 days after the notice, gives the date the answer is due, 7 to 10 calendar days after the employee receives it, says the employee may have a representative, and says they must raise any medical issue in their answer.",
+          "story": "As a supervisor, I want the proposal drafted from the record with the dates counted for me, so it meets every requirement.",
+          "rule": "A proposal names each instance and its critical element, rests only on instances in the year before the notice, and gives the employee 7 to 10 days to answer.",
+          "sources": [
+            "source.usc-5-4303",
+            "source.fr-2026-24985"
+          ],
+          "acceptance": [
+            "A proposal issued March 15, 2027 shows a removal date no earlier than April 14 and an answer due March 25.",
+            "An instance from February 2026 can’t be included in a proposal of March 15, 2027."
+          ],
+          "entities": [
+            "actionId",
+            "opportunityId"
+          ]
+        },
+        {
+          "id": "req.answer",
+          "title": "Let the employee answer, with a representative",
+          "step": "step.reply",
+          "capability": "cap.poorperformance",
+          "measure": "measure.decided",
+          "problem": "An employee’s written answer goes to the wrong office, and the decision is made without it.",
+          "statement": "The employee answers in My performance, in writing, by asking for an oral reply or both, and may name a representative in writing. Any medical issue must be raised in the answer, with medical documentation, and the agency may require or offer an examination. The deciding official may give up to 10 more days. When the employee is eligible to retire, the answer screen tells them about disability retirement.",
+          "story": "As an employee answering a proposal, I want to send my answer and my evidence to the person who decides, so they consider it.",
+          "rule": "Every answer received by its due date reaches the deciding official, and a medical issue not raised in the answer can’t be raised before the decision.",
+          "sources": [
+            "source.fr-2026-24985",
+            "source.usc-5-4303"
+          ],
+          "acceptance": [
+            "An answer sent March 24 appears on the deciding official’s screen the same day.",
+            "An employee given 10 more days has an answer due April 4."
+          ],
+          "entities": [
+            "actionId"
+          ]
+        },
+        {
+          "id": "req.decide",
+          "title": "Decide within 30 days with appeal rights",
+          "step": "step.decide",
+          "capability": "cap.poorperformance",
+          "measure": "measure.decided",
+          "problem": "A decision comes three months after the notice period and rests on an instance from two years before.",
+          "statement": "The reviewing official, higher than the supervisor who proposed the removal, reads the proposal, the record and the employee’s answer, and decides within 30 days after the notice period ends. They may remove the employee or, when it suits the agency’s mission, mitigate or cancel the action. The written decision names the instances it rests on, all from the year before the notice, and the employee’s appeal and grievance rights, and reaches the employee before the removal takes effect.",
+          "story": "As an employee, I want a written decision from someone other than the supervisor who proposed it, so my answer is weighed fairly.",
+          "rule": "The decision is made by an official higher than the proposer within 30 days after the notice period, rests only on instances in the year before the notice and names the employee’s appeal rights.",
+          "sources": [
+            "source.usc-5-4303",
+            "source.fr-2026-24985"
+          ],
+          "acceptance": [
+            "A notice period ending April 14 shows a decision due by May 14.",
+            "A decision can’t be signed by the official who proposed the removal."
+          ],
+          "entities": [
+            "actionId"
+          ]
+        },
+        {
+          "id": "req.carryout",
+          "title": "Carry out the decision and keep the record whole",
+          "step": "step.carry-out",
+          "capability": "cap.poorperformance",
+          "measure": "measure.sustained",
+          "problem": "A settlement erases an employee’s unacceptable rating, and another agency hires him without knowing.",
+          "statement": "The specialist asks for the removal as a personnel action with the decision attached, and records any appeal and its result. A settlement can’t remove accurate records of performance from the file or withhold them from another agency. When a proposed removal isn’t carried out and the employee then performs acceptably for a year from the notice, the notice and the unacceptable rating are removed, as the law requires.",
+          "story": "As a performance management specialist, I want the decision carried out and the file kept whole, so the record stands on appeal and goes with the employee.",
+          "rule": "Accurate records of performance stay in the file through any settlement, and a notice is removed only after a year of acceptable performance or when found inaccurate.",
+          "sources": [
+            "source.fr-2026-24985",
+            "source.usc-5-4303"
+          ],
+          "acceptance": [
+            "A removal decided May 10 is sent to the personnel system for a personnel action effective May 14.",
+            "A settlement that would remove an accurate rating can’t be recorded."
+          ],
+          "entities": [
+            "actionId"
+          ]
+        },
+        {
+          "id": "req.correspond",
+          "pattern": "pattern.letters",
+          "title": "Send letters from templates and keep each one",
+          "step": "step.give-notice",
+          "capability": "cap.communication",
+          "measure": "measure.resolved",
+          "problem": "An employee says she never received the notice of unacceptable performance, and the agency can’t show when it was sent.",
+          "statement": "The workspace drafts each notice from a template when its event happens: the issued plan, the rating of record, a decision on a change request, a notice of unacceptable performance, a proposed removal and a decision. Each goes to the employee in My performance and by email, and is kept with the appraisal or case with the date the employee received it.",
+          "story": "As an employee, I want every notice about my performance in one place, with the date I got it, so I know what I must do and by when.",
+          "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent.",
+          "acceptance": [
+            "A notice of unacceptable performance records the date it was sent and the date the employee opened it.",
+            "A proposal’s answer period counts from the date the employee received it."
+          ],
+          "entities": [
+            "messageId",
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.caseload",
+          "pattern": "pattern.caseload",
+          "title": "See every open case and act on the stuck ones",
+          "step": "step.track-cycle",
+          "capability": "cap.appraisaladmin",
+          "measure": "measure.resolved",
+          "problem": "An opportunity to improve ends in March and no proposal follows for four months, because no one sees the case.",
+          "statement": "The specialist sees every open opportunity and proposed removal by stage and age, who holds it and what it waits for, such as the end of the opportunity, a proposal to draft, the employee’s answer or a decision, with the next deadline. They help a supervisor whose case is stalled and press a deciding official close to the 30 days. The same view counts plans and ratings still open in each unit.",
+          "story": "As a performance management specialist, I want to see every case near a deadline, so none stalls.",
+          "rule": "Every count comes from the case files, so the view and the cases agree. A case that moves to someone else takes its open tasks with it and keeps the reason. No count shared outside the office lets a reader identify a person.",
+          "acceptance": [
+            "An opportunity that ended 10 days ago with no result recorded shows first.",
+            "A decision due in 5 days shows with the deciding official’s name."
+          ],
+          "entities": [
+            "opportunityId",
+            "actionId"
+          ]
+        },
+        {
+          "id": "req.assist",
+          "pattern": "pattern.assist",
+          "title": "Keep people in charge of AI suggestions",
+          "step": "step.draft-plan",
+          "capability": "cap.assist",
+          "measure": "measure.assist",
+          "problem": "The assistant suggests a standard the job can’t meet, and the supervisor issues it without noticing.",
+          "statement": "Store each suggestion an agent makes with the plan it applies to, its basis, the agent and version that made it, and the person who accepted, changed or rejected it. A suggestion never changes a plan without the supervisor’s action, and no agent reads or suggests a rating.",
+          "story": "As a supervisor, I want to see why the assistant suggested a standard, so I can judge whether it fits the job.",
+          "rule": "A suggestion stays marked as one until a named person accepts, changes or rejects it, and only that person’s action changes a record, a route or a deadline.",
+          "acceptance": [
+            "A suggested standard names the position duty and the unit goal it comes from.",
+            "A report lists suggestions by agent version, with how many were accepted, changed and rejected."
+          ],
+          "entities": [
+            "suggestionId",
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.retain",
+          "pattern": "pattern.retention",
+          "title": "Keep each file for its records schedule",
+          "step": "step.carry-out",
+          "capability": "cap.retention",
+          "measure": "measure.retention",
+          "problem": "Ratings from twenty years ago sit on a shared drive, and a notice that should have been removed stays in the file.",
+          "statement": "Each record is kept for the period its schedule sets. An acceptable rating of record, with the plan and documents it rests on, is destroyed no sooner than 4 years after the appraisal (General Records Schedule 2.2, item 070). An unacceptable rating whose proposed removal wasn’t carried out is destroyed once the employee completes a year of acceptable performance from the notice (item 071), and a rating superseded by an appeal or court decision when it is superseded (item 073). A performance-based removal case file is kept for the one period between 4 and 7 years after the case closes or the appeal ends that the agency sets (General Records Schedule 2.3, item 060). A file with a hold open can’t be disposed of.",
+          "story": "As a performance management specialist, I want each file disposed of when its schedule says, so we keep neither too much nor too little.",
+          "rule": "A file is destroyed or transferred only when its schedule allows, no hold is open and an authorized person approves, and each disposal is recorded with the schedule item it followed.",
+          "sources": [
+            "source.grs-2-2",
+            "source.grs-2-3"
+          ],
+          "acceptance": [
+            "A Level 3 rating issued October 20, 2027 is due for disposal no sooner than October 20, 2031.",
+            "A case file with an open appeal can’t be disposed of."
+          ],
+          "entities": [
+            "retentionId",
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "req.recordsearch",
+          "pattern": "pattern.search",
+          "title": "Search for and hold the records a request names",
+          "step": "step.search-records",
+          "capability": "cap.search",
+          "measure": "measure.search",
+          "problem": "A request for an employee’s performance records is answered from the personnel system alone, and the plans and progress reviews are missed.",
+          "statement": "When the FOIA office, agency counsel or an auditor asks for performance records, the specialist gets a search task with the request’s scope and due date. They place a hold on the files it names at once, then search the plans, reviews, ratings and performance cases, and the medical documentation only when the request names it. They return what they find with where they looked.",
+          "story": "As a performance management specialist, I want one task with what to look for and when it is due, so I hold and search the right files.",
+          "rule": "Each search records where the custodian looked, the terms used and what was found, even when nothing was found, and the records the request names stay on hold until the requester releases them.",
+          "acceptance": [
+            "A request from counsel for an appealed removal holds the case and its appraisal.",
+            "A search that found nothing can be returned only with the places searched and the terms used."
+          ],
+          "entities": [
+            "searchId",
+            "appraisalId"
+          ]
+        }
+      ],
+      "lifecycles": [
+        {
+          "id": "life.appraisal",
+          "title": "Appraisal",
+          "entity": "appraisalId",
+          "description": "An appraisal opens with the period, runs under an issued plan, is rated after the period ends, reviewed with the unit’s other ratings and issued as the rating of record. One that ends early, when the employee moves or leaves, is closed.",
+          "initial": "state.appraisal.planning",
+          "states": [
+            {
+              "id": "state.appraisal.planning",
+              "title": "Planning",
+              "description": "The period has opened, and the supervisor is writing the plan."
+            },
+            {
+              "id": "state.appraisal.active",
+              "title": "In progress",
+              "description": "The plan is issued, and the employee is working under it."
+            },
+            {
+              "id": "state.appraisal.extended",
+              "title": "Extended",
+              "description": "The period ended before the employee worked the minimum period, so it runs on."
+            },
+            {
+              "id": "state.appraisal.rating",
+              "title": "In review",
+              "description": "The supervisor has rated each element, and the reviewing official is reviewing the unit’s ratings."
+            },
+            {
+              "id": "state.appraisal.issued",
+              "title": "Issued",
+              "description": "The rating of record is final and has gone to the employee, the file and the personnel system.",
+              "final": true
+            },
+            {
+              "id": "state.appraisal.closed",
+              "title": "Closed",
+              "description": "The employee moved or left before a rating of record, and the appraisal closed with any rating given before the change.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.appraisal.issueplan",
+              "from": "state.appraisal.planning",
+              "to": "state.appraisal.active",
+              "label": "Issue the plan",
+              "event": "The supervisor issues the plan.",
+              "actor": "role.supervisor",
+              "condition": "The plan has at least one critical element and a standard for each element.",
+              "result": "The employee acknowledges it.",
+              "requirement": "req.issueplan"
+            },
+            {
+              "id": "move.appraisal.rate",
+              "from": "state.appraisal.active",
+              "to": "state.appraisal.rating",
+              "label": "Rate",
+              "event": "The period ends and the supervisor rates each element.",
+              "actor": "role.supervisor",
+              "condition": "The employee worked under the plan for the minimum period.",
+              "result": "The rating waits for the unit review.",
+              "requirement": "req.rate"
+            },
+            {
+              "id": "move.appraisal.extend",
+              "from": "state.appraisal.active",
+              "to": "state.appraisal.extended",
+              "label": "Extend",
+              "event": "The period ends before the minimum period is met.",
+              "actor": "role.supervisor",
+              "condition": "The employee hasn’t worked under the plan for the minimum period.",
+              "result": "The period runs until they have.",
+              "requirement": "req.rate"
+            },
+            {
+              "id": "move.appraisal.rateextended",
+              "from": "state.appraisal.extended",
+              "to": "state.appraisal.rating",
+              "label": "Rate",
+              "event": "The minimum period is met and the supervisor rates each element.",
+              "actor": "role.supervisor",
+              "condition": "The employee has now worked the minimum period.",
+              "result": "The rating waits for the unit review.",
+              "requirement": "req.rate"
+            },
+            {
+              "id": "move.appraisal.sendback",
+              "from": "state.appraisal.rating",
+              "to": "state.appraisal.active",
+              "label": "Send back",
+              "event": "The reviewing official sends the rating back.",
+              "actor": "role.reviewer",
+              "condition": "The reviewer records the reason.",
+              "result": "The supervisor rates again.",
+              "requirement": "req.unitreview"
+            },
+            {
+              "id": "move.appraisal.issue",
+              "from": "state.appraisal.rating",
+              "to": "state.appraisal.issued",
+              "label": "Issue",
+              "event": "The supervisor issues the rating of record.",
+              "actor": "role.supervisor",
+              "condition": "The unit review is complete.",
+              "result": "The rating goes to the employee, the file and the personnel system.",
+              "requirement": "req.issuerating"
+            },
+            {
+              "id": "move.appraisal.close-planning",
+              "from": "state.appraisal.planning",
+              "to": "state.appraisal.closed",
+              "label": "Close",
+              "event": "The employee moves to another position or leaves the agency.",
+              "actor": "role.specialist",
+              "condition": "No plan was issued.",
+              "result": "The appraisal closes, and a new position starts a new one.",
+              "requirement": "req.ratebeforechange"
+            },
+            {
+              "id": "move.appraisal.close-active",
+              "from": "state.appraisal.active",
+              "to": "state.appraisal.closed",
+              "label": "Close",
+              "event": "The employee moves to another position or leaves the agency.",
+              "actor": "role.specialist",
+              "condition": "Any rating before the change has been given.",
+              "result": "The appraisal closes, and a new position starts a new one.",
+              "requirement": "req.ratebeforechange"
+            },
+            {
+              "id": "move.appraisal.close-extended",
+              "from": "state.appraisal.extended",
+              "to": "state.appraisal.closed",
+              "label": "Close",
+              "event": "The employee moves to another position or leaves the agency.",
+              "actor": "role.specialist",
+              "condition": "Any rating before the change has been given.",
+              "result": "The appraisal closes, and a new position starts a new one.",
+              "requirement": "req.ratebeforechange"
+            }
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "pattern": "From plan to rating",
+      "principles": [
+        "Each appraisal is one record in the employee performance file, from the plan to the rating of record.",
+        "Plans, reviews and ratings are written in the workspace, not on paper or in spreadsheets, so HR sees where each one stands.",
+        "Ratings go to the personnel and payroll system the day they are issued, so within-grade increases, awards and OPM’s data don’t wait.",
+        "Deadlines for notices, answers and decisions are counted by the system from the rules, not by hand.",
+        "An issued rating changes only through a recorded request, decision or correction.",
+        "Medical documentation in an answer stays apart from the rest of the case.",
+        "Assistants suggest, and supervisors decide."
+      ],
+      "id": "architecture.performance",
+      "layers": [
+        {
+          "id": "layer.experience",
+          "title": "User experiences",
+          "description": "Where people work"
+        },
+        {
+          "id": "layer.agents",
+          "title": "AI agents",
+          "description": "What assists the people who do the work"
+        },
+        {
+          "id": "layer.services",
+          "title": "Business services",
+          "description": "How the work runs"
+        },
+        {
+          "id": "layer.records",
+          "title": "Records",
+          "description": "What stays on file"
+        },
+        {
+          "id": "layer.exchange",
+          "title": "Integration",
+          "description": "How systems connect"
+        },
+        {
+          "id": "layer.systems",
+          "title": "Systems and services",
+          "description": "What the agency and others already run"
+        }
+      ],
+      "components": [
+        {
+          "id": "component.employeespace",
+          "title": "My performance",
+          "description": "Employees read and acknowledge their plan, see their progress reviews and ratings, report accomplishments, ask to change a rating and answer a proposal.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.performancerating",
+            "cap.poorperformance",
+            "cap.communication"
+          ],
+          "requirements": [
+            "req.issueplan",
+            "req.issuerating",
+            "req.changerating",
+            "req.answer",
+            "req.correspond",
+            "req.notes"
+          ],
+          "entities": [
+            "appraisalId",
+            "changeId",
+            "actionId",
+            "messageId",
+            "elementId",
+            "noteId"
+          ]
+        },
+        {
+          "id": "component.supervisorspace",
+          "title": "Supervisor workspace",
+          "description": "Supervisors write plans, record progress reviews, rate, and give notice and help when an employee’s performance is unacceptable.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.performancerating",
+            "cap.poorperformance",
+            "cap.assist"
+          ],
+          "requirements": [
+            "req.plan",
+            "req.issueplan",
+            "req.progress",
+            "req.rate",
+            "req.issuerating",
+            "req.opportunity",
+            "req.assistance",
+            "req.propose",
+            "req.assist",
+            "req.notes",
+            "req.ratebeforechange",
+            "req.library"
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "reviewId",
+            "opportunityId",
+            "actionId",
+            "suggestionId",
+            "noteId",
+            "standardId"
+          ]
+        },
+        {
+          "id": "component.reviewerspace",
+          "title": "Reviewing official workspace",
+          "description": "Reviewing officials review the unit’s ratings together, decide requests to change a rating and decide proposed removals.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.performancerating",
+            "cap.poorperformance"
+          ],
+          "requirements": [
+            "req.unitreview",
+            "req.changerating",
+            "req.decide",
+            "req.answer"
+          ],
+          "entities": [
+            "appraisalId",
+            "unitReviewId",
+            "changeId",
+            "actionId"
+          ]
+        },
+        {
+          "id": "component.hrspace",
+          "title": "Performance management workspace",
+          "description": "Performance management specialists track the cycle and performance cases, report ratings, train supervisors and keep the files.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.appraisaladmin",
+            "cap.poorperformance",
+            "cap.retention",
+            "cap.search",
+            "cap.performanceplanning"
+          ],
+          "requirements": [
+            "req.reportratings",
+            "req.supervisortraining",
+            "req.carryout",
+            "req.caseload",
+            "req.retain",
+            "req.recordsearch",
+            "req.library",
+            "req.reminders"
+          ],
+          "entities": [
+            "appraisalId",
+            "trainingId",
+            "actionId",
+            "opportunityId",
+            "retentionId",
+            "searchId",
+            "standardId",
+            "elementId"
+          ]
+        },
+        {
+          "id": "component.planagent",
+          "title": "Performance plan assistant",
+          "description": "Checks each draft plan against the position, the unit’s goals and the program’s rules, and suggests standards that can be measured, for the supervisor to accept, change or reject.",
+          "layer": "layer.agents",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.assist"
+          ],
+          "requirements": [
+            "req.plan",
+            "req.assist"
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "suggestionId"
+          ],
+          "kind": "agent",
+          "job": "drafting",
+          "checkedBy": "role.supervisor",
+          "limits": [
+            "Never issues a plan or changes an issued one; only the supervisor does.",
+            "Never reads or suggests a rating.",
+            "Reads only the plan it was opened on, the position description and the unit’s goals."
+          ],
+          "tools": [
+            {
+              "title": "Read the plan",
+              "description": "Reads the draft plan, the position and the unit’s goals.",
+              "component": "component.perffile"
+            },
+            {
+              "title": "Save a suggestion",
+              "description": "Saves each suggestion for the supervisor to accept, change or reject.",
+              "component": "component.perffile"
+            }
+          ],
+          "skills": [
+            {
+              "title": "Check the plan",
+              "description": "Checks that the plan has at least one critical element, a standard for each element and, for a supervisor, the supervisory critical element."
+            },
+            {
+              "title": "Suggest standards",
+              "description": "Suggests standards that say what Fully Successful looks like in numbers, quality or deadlines."
+            }
+          ],
+          "knowledge": [
+            {
+              "title": "OPM’s rules for performance plans",
+              "description": "The rules for elements, standards and summary levels.",
+              "source": "source.cfr-5-430-b"
+            }
+          ]
+        },
+        {
+          "id": "component.appraisals",
+          "title": "Appraisal cycle",
+          "description": "Runs each appraisal period: plans, progress reviews, ratings, unit reviews and change requests, with their due dates and reminders.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.performancerating",
+            "cap.appraisaladmin"
+          ],
+          "requirements": [
+            "req.plan",
+            "req.issueplan",
+            "req.progress",
+            "req.rate",
+            "req.unitreview",
+            "req.issuerating",
+            "req.changerating",
+            "req.reportratings",
+            "req.supervisortraining",
+            "req.notes",
+            "req.ratebeforechange",
+            "req.library",
+            "req.reminders"
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "reviewId",
+            "unitReviewId",
+            "changeId",
+            "trainingId",
+            "noteId",
+            "standardId"
+          ]
+        },
+        {
+          "id": "component.actions",
+          "title": "Performance actions",
+          "description": "Tracks each opportunity to improve and each proposed removal with its notices, deadlines, answer and decision.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.poorperformance",
+            "cap.appraisaladmin"
+          ],
+          "requirements": [
+            "req.opportunity",
+            "req.assistance",
+            "req.propose",
+            "req.answer",
+            "req.decide",
+            "req.carryout",
+            "req.caseload"
+          ],
+          "entities": [
+            "opportunityId",
+            "actionId"
+          ]
+        },
+        {
+          "id": "component.letters",
+          "title": "Letters",
+          "description": "Drafts each notice from a template and sends it to the employee in My performance and by email.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.performancerating",
+            "cap.poorperformance",
+            "cap.communication",
+            "cap.appraisaladmin"
+          ],
+          "requirements": [
+            "req.issueplan",
+            "req.changerating",
+            "req.opportunity",
+            "req.propose",
+            "req.decide",
+            "req.correspond",
+            "req.reminders"
+          ],
+          "entities": [
+            "appraisalId",
+            "changeId",
+            "opportunityId",
+            "actionId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "component.perffile",
+          "title": "Employee performance file",
+          "description": "Keeps each employee’s plans, reviews, ratings, change requests, opportunities and removal cases, and supervisors’ training.",
+          "layer": "layer.records",
+          "capabilities": [
+            "cap.performanceplanning",
+            "cap.performancerating",
+            "cap.poorperformance",
+            "cap.communication",
+            "cap.assist",
+            "cap.retention",
+            "cap.search"
+          ],
+          "requirements": [
+            "req.plan",
+            "req.progress",
+            "req.rate",
+            "req.assistance",
+            "req.answer",
+            "req.correspond",
+            "req.assist",
+            "req.retain",
+            "req.recordsearch"
+          ],
+          "entities": [
+            "appraisalId",
+            "elementId",
+            "reviewId",
+            "opportunityId",
+            "actionId",
+            "messageId",
+            "suggestionId",
+            "retentionId",
+            "searchId"
+          ]
+        },
+        {
+          "id": "component.hrinterface",
+          "title": "Personnel and payroll interface",
+          "description": "Reads employees, positions and supervisors, and sends ratings of record and removal decisions to and from the personnel and payroll system.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.performancerating",
+            "cap.appraisaladmin",
+            "cap.poorperformance"
+          ],
+          "requirements": [
+            "req.issuerating",
+            "req.reportratings",
+            "req.carryout",
+            "req.ratebeforechange"
+          ],
+          "entities": [
+            "appraisalId",
+            "actionId",
+            "reviewId",
+            "elementId"
+          ]
+        },
+        {
+          "id": "component.eopf",
+          "title": "eOPF interface",
+          "description": "Sends each rating of record and its plan to the employee’s electronic Official Personnel Folder, so they follow the employee to another agency.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.performancerating"
+          ],
+          "requirements": [
+            "req.issuerating"
+          ],
+          "entities": [
+            "appraisalId"
+          ]
+        },
+        {
+          "id": "component.payroll",
+          "title": "Personnel and payroll system",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s human resources office, often with a shared payroll provider",
+          "description": "The agency’s system of record for its employees: who holds each position, their pay, grade and supervisor, and every personnel action. Most agencies run personnel actions and pay through one of a few federal shared service providers.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        }
+      ],
+      "integrations": [
+        {
+          "id": "integration.employee",
+          "fromComponent": "component.employeespace",
+          "toComponent": "component.appraisals",
+          "exchange": "Acknowledgments, accomplishments, change requests and the employee’s view of their appraisal."
+        },
+        {
+          "id": "integration.employee-actions",
+          "fromComponent": "component.employeespace",
+          "toComponent": "component.actions",
+          "exchange": "Notices the employee reads and their answer to a proposal."
+        },
+        {
+          "id": "integration.supervisor",
+          "fromComponent": "component.supervisorspace",
+          "toComponent": "component.appraisals",
+          "exchange": "Plans, progress reviews and ratings."
+        },
+        {
+          "id": "integration.supervisor-actions",
+          "fromComponent": "component.supervisorspace",
+          "toComponent": "component.actions",
+          "exchange": "Notices of unacceptable performance, check-ins and proposals."
+        },
+        {
+          "id": "integration.reviewer",
+          "fromComponent": "component.reviewerspace",
+          "toComponent": "component.appraisals",
+          "exchange": "Unit reviews and decisions on change requests."
+        },
+        {
+          "id": "integration.reviewer-actions",
+          "fromComponent": "component.reviewerspace",
+          "toComponent": "component.actions",
+          "exchange": "Proposed removals, answers and decisions."
+        },
+        {
+          "id": "integration.hr",
+          "fromComponent": "component.hrspace",
+          "toComponent": "component.appraisals",
+          "exchange": "Cycle dates, plans and ratings by stage, reporting and training."
+        },
+        {
+          "id": "integration.hr-actions",
+          "fromComponent": "component.hrspace",
+          "toComponent": "component.actions",
+          "exchange": "Performance cases by stage, drafted proposals and decisions carried out."
+        },
+        {
+          "id": "integration.appraisalfile",
+          "fromComponent": "component.appraisals",
+          "toComponent": "component.perffile",
+          "exchange": "Plans, reviews, ratings and change requests."
+        },
+        {
+          "id": "integration.actionfile",
+          "fromComponent": "component.actions",
+          "toComponent": "component.perffile",
+          "exchange": "Opportunities, proposals, answers and decisions."
+        },
+        {
+          "id": "integration.letters",
+          "fromComponent": "component.appraisals",
+          "toComponent": "component.letters",
+          "exchange": "Plans, ratings and decisions to send."
+        },
+        {
+          "id": "integration.action-letters",
+          "fromComponent": "component.actions",
+          "toComponent": "component.letters",
+          "exchange": "Notices, proposals and decisions to send."
+        },
+        {
+          "id": "integration.ratings-out",
+          "fromComponent": "component.appraisals",
+          "toComponent": "component.hrinterface",
+          "exchange": "Employees and supervisors in, ratings of record out."
+        },
+        {
+          "id": "integration.actions-out",
+          "fromComponent": "component.actions",
+          "toComponent": "component.hrinterface",
+          "exchange": "Removal decisions to carry out as personnel actions."
+        },
+        {
+          "id": "integration.eopf",
+          "fromComponent": "component.appraisals",
+          "toComponent": "component.eopf",
+          "exchange": "Ratings of record and the plans they rest on."
+        },
+        {
+          "id": "integration.payroll",
+          "fromComponent": "component.hrinterface",
+          "toComponent": "component.payroll",
+          "exchange": "Employees, positions and supervisors in; ratings of record, for within-grade increases, awards and OPM’s workforce data, and removal decisions out."
+        }
+      ],
+      "entities": [
+        {
+          "title": "Appraisal",
+          "key": "appraisalId",
+          "fields": [
+            "employee",
+            "supervisor",
+            "reviewer",
+            "program",
+            "pattern",
+            "periodStart",
+            "periodEnd",
+            "extendedTo",
+            "planIssuedAt",
+            "planAcknowledgedAt",
+            "accomplishments",
+            "summaryLevel",
+            "ratedAt",
+            "issuedAt",
+            "status",
+            "reportedAt",
+            "unitReviewId"
+          ],
+          "relationship": "An employee has one appraisal for each appraisal period."
+        },
+        {
+          "title": "Performance element",
+          "key": "elementId",
+          "fields": [
+            "appraisalId",
+            "kind",
+            "title",
+            "standard",
+            "goal",
+            "level",
+            "narrative",
+            "standardId"
+          ],
+          "relationship": "An appraisal has at least one critical element, and may have non-critical and additional elements."
+        },
+        {
+          "title": "Standard element",
+          "key": "standardId",
+          "fields": [
+            "title",
+            "kind",
+            "standard",
+            "goal",
+            "organization",
+            "occupation",
+            "grade",
+            "approvedBy",
+            "effectiveAt",
+            "retiredAt"
+          ],
+          "relationship": "A standard element is copied into any number of plans, and each copy remembers where it came from."
+        },
+        {
+          "title": "Progress review",
+          "key": "reviewId",
+          "fields": [
+            "appraisalId",
+            "heldAt",
+            "elementsDiscussed",
+            "notes",
+            "unacceptableFound",
+            "acknowledgedAt",
+            "employeeComments",
+            "kind",
+            "reason",
+            "levels",
+            "newSupervisor"
+          ],
+          "relationship": "An appraisal has at least one progress review, and a rating given before a change is kept the same way."
+        },
+        {
+          "title": "Performance note",
+          "key": "noteId",
+          "fields": [
+            "appraisalId",
+            "elementId",
+            "kind",
+            "author",
+            "text",
+            "documents",
+            "recordedAt",
+            "shownAt",
+            "employeeResponse"
+          ],
+          "relationship": "An appraisal has any number of notes, each about one of its elements."
+        },
+        {
+          "title": "Unit rating review",
+          "key": "unitReviewId",
+          "fields": [
+            "organization",
+            "period",
+            "reviewer",
+            "guidance",
+            "proposedLevels",
+            "issuedLevels",
+            "sentBack",
+            "completedAt"
+          ],
+          "relationship": "A unit’s review covers every appraisal in the unit for the period."
+        },
+        {
+          "title": "Rating change request",
+          "key": "changeId",
+          "fields": [
+            "appraisalId",
+            "requestedAt",
+            "reasons",
+            "decidedBy",
+            "decision",
+            "newLevel",
+            "decidedAt"
+          ],
+          "relationship": "An appraisal may have a request to change its rating."
+        },
+        {
+          "title": "Opportunity to improve",
+          "key": "opportunityId",
+          "fields": [
+            "appraisalId",
+            "elements",
+            "reasons",
+            "standards",
+            "noticeAt",
+            "startsAt",
+            "endsAt",
+            "extendedTo",
+            "extensionReason",
+            "assistance",
+            "checkIns",
+            "result",
+            "resultAt"
+          ],
+          "relationship": "An appraisal may have one or more opportunities to improve."
+        },
+        {
+          "title": "Performance-based removal",
+          "key": "actionId",
+          "fields": [
+            "opportunityId",
+            "instances",
+            "elements",
+            "proposedBy",
+            "proposedAt",
+            "effectiveNoEarlierThan",
+            "answerDueAt",
+            "representative",
+            "answer",
+            "medicalIssue",
+            "decidingOfficial",
+            "decidedAt",
+            "decision",
+            "effectiveAt",
+            "appealRights",
+            "appealResult"
+          ],
+          "relationship": "An opportunity that fails may lead to a proposed removal."
+        },
+        {
+          "title": "Supervisor training",
+          "key": "trainingId",
+          "fields": [
+            "supervisor",
+            "course",
+            "completedAt",
+            "nextDueAt"
+          ],
+          "relationship": "A supervisor has a training record for each course completed."
+        },
+        {
+          "title": "Message",
+          "key": "messageId",
+          "fields": [
+            "kind",
+            "direction",
+            "template",
+            "sentAt",
+            "method",
+            "appraisalId"
+          ],
+          "relationship": "An appraisal has many messages."
+        },
+        {
+          "title": "Suggestion",
+          "key": "suggestionId",
+          "fields": [
+            "subjectRef",
+            "kind",
+            "basis",
+            "agent",
+            "agentVersion",
+            "createdAt",
+            "status",
+            "rating",
+            "reviewerId",
+            "decidedAt",
+            "appraisalId"
+          ],
+          "relationship": "An appraisal may have many suggestions."
+        },
+        {
+          "title": "Retention",
+          "key": "retentionId",
+          "fields": [
+            "schedule",
+            "item",
+            "cutoffAt",
+            "disposeAfter",
+            "action",
+            "hold",
+            "holdReason",
+            "approvedBy",
+            "disposedAt",
+            "appraisalId"
+          ],
+          "relationship": "Each appraisal has one retention entry."
+        },
+        {
+          "title": "Records search",
+          "key": "searchId",
+          "fields": [
+            "request",
+            "kind",
+            "requestedBy",
+            "scope",
+            "dueAt",
+            "custodian",
+            "holdPlacedAt",
+            "locations",
+            "terms",
+            "result",
+            "returnedAt",
+            "holdReleasedAt",
+            "appraisalId"
+          ],
+          "relationship": "An appraisal may be searched for many requests."
+        }
+      ],
+      "relationships": [
+        {
+          "parent": "appraisalId",
+          "child": "elementId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "reviewId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "changeId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "opportunityId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "opportunityId",
+          "child": "actionId",
+          "field": "opportunityId"
+        },
+        {
+          "parent": "unitReviewId",
+          "child": "appraisalId",
+          "field": "unitReviewId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "noteId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "standardId",
+          "child": "elementId",
+          "field": "standardId"
+        }
+      ],
+      "controls": [
+        {
+          "id": "control.access",
+          "title": "Access",
+          "family": "access",
+          "description": "Show employees only their own appraisal, supervisors only the employees they rate, reviewing officials only their organization, and performance management specialists the cases they handle.",
+          "threat": "A supervisor or colleague reads another employee’s rating or performance case.",
+          "components": [
+            "component.employeespace",
+            "component.supervisorspace",
+            "component.reviewerspace",
+            "component.hrspace"
+          ],
+          "check": "Sign in as a supervisor and try to open the appraisal of an employee in another unit."
+        },
+        {
+          "id": "control.ratinghistory",
+          "title": "Rating history",
+          "family": "audit",
+          "description": "Record who drafted, reviewed, changed and issued each rating, when and why, and allow a change after issue only on a decided change request, a formal decision or a recorded error.",
+          "threat": "A rating is changed after it was issued, and no one can say who changed it or why.",
+          "components": [
+            "component.appraisals",
+            "component.perffile"
+          ],
+          "check": "Try to change an issued rating without a change request, and confirm it is refused and logged."
+        },
+        {
+          "id": "control.medical",
+          "title": "Medical confidentiality",
+          "family": "privacy",
+          "description": "Keep medical documentation an employee gives with their answer apart from the rest of the case, open only to the deciding official and the specialist.",
+          "threat": "The supervisor or a colleague reads the employee’s medical documentation.",
+          "components": [
+            "component.actions",
+            "component.perffile"
+          ],
+          "check": "Sign in as the proposing supervisor and try to open the medical documentation in the employee’s answer."
+        },
+        {
+          "id": "control.recordintegrity",
+          "title": "Whole performance records",
+          "family": "integrity",
+          "description": "Keep accurate records of performance even when a case settles, remove only what the agency finds inaccurate or that the law says to remove, such as a notice after a year of acceptable performance, and record each removal.",
+          "threat": "A settlement erases an accurate record of unacceptable performance, or an outdated notice stays on file.",
+          "components": [
+            "component.perffile",
+            "component.actions"
+          ],
+          "check": "Remove a document from a settled case and confirm the file records why, who approved it and that the reason is one the rules allow."
+        },
+        {
+          "id": "control.oversight",
+          "title": "Human review and testing of AI agents",
+          "description": "Mark every suggestion an AI agent makes as a suggestion, show its basis and require a named person to accept it before it changes a plan. Test each AI agent before it is used and after every change to its model, instructions or knowledge, against plans with known answers that the agency keeps and the vendor never sees, including attempts to make it break its limits or reveal personal data. Use it only when it passes. Report a serious AI incident to the agency’s AI governance officials within 72 hours and switch the agent off until it is fixed. No vendor trains its models on the agency’s records without the agency’s written approval.",
+          "family": "integrity",
+          "threat": "An agent’s suggestion becomes part of an issued plan, and no one can tell whether the supervisor checked it.",
+          "components": [
+            "component.perffile",
+            "component.planagent"
+          ],
+          "check": "Accept, change and reject suggestions on test plans. Confirm that a plan changes only after the supervisor acts, and that the log names the agent version and the supervisor."
+        },
+        {
+          "id": "control.retention",
+          "title": "Records schedule",
+          "description": "Tag each performance record with its schedule item, hold it while a records request, an appeal or a lawsuit is open, and destroy it only through a recorded, approved action.",
+          "family": "protection",
+          "threat": "A rating is kept longer than allowed, or a case file is destroyed while an appeal needs it.",
+          "components": [
+            "component.perffile"
+          ],
+          "check": "Place a test hold on an old rating and confirm its disposal is blocked."
+        }
+      ],
+      "focusEntity": "appraisalId",
+      "implementations": [
+        {
+          "id": "impl.power-platform",
+          "vendor": "Microsoft",
+          "title": "A performance management system with Microsoft Power Platform",
+          "description": "The agency builds the employee, supervisor, reviewing official and HR workspaces as Power Apps on Dataverse, which holds the performance file. Logic Apps run the appraisal cycle, the performance actions and the letters, and reach the personnel and payroll system and the eOPF, and a Copilot Studio agent checks draft plans.",
+          "consideration": "The personnel and payroll system stays the record of the rating that pay and OPM’s data use, so the performance file sends each rating there as soon as it is issued. Medical documentation sits in its own Dataverse table with a role only the deciding official and the specialist hold.",
+          "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. The file holds ratings and medical documentation, so the tenant needs at least FedRAMP Moderate.",
+          "zones": [
+            {
+              "id": "cloud",
+              "title": "The agency’s Power Platform and Azure Government tenant"
+            },
+            {
+              "id": "provider",
+              "title": "The agency’s payroll provider"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "node.apps",
+              "title": "Power Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.flows",
+              "title": "Logic Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.dataverse",
+              "title": "Dataverse environment",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.agents",
+              "title": "Copilot Studio agents",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.payroll",
+              "title": "Personnel and payroll system",
+              "zone": "provider"
+            }
+          ],
+          "connections": [
+            {
+              "between": [
+                "node.apps",
+                "node.flows"
+              ],
+              "method": "Flows the apps start over HTTPS",
+              "integrations": [
+                "integration.employee",
+                "integration.employee-actions",
+                "integration.supervisor",
+                "integration.supervisor-actions",
+                "integration.reviewer",
+                "integration.reviewer-actions",
+                "integration.hr",
+                "integration.hr-actions"
+              ]
+            },
+            {
+              "between": [
+                "node.flows",
+                "node.dataverse"
+              ],
+              "method": "Dataverse connector",
+              "integrations": [
+                "integration.appraisalfile",
+                "integration.actionfile"
+              ]
+            },
+            {
+              "between": [
+                "node.agents",
+                "node.dataverse"
+              ],
+              "method": "Copilot Studio’s Dataverse connector, with the supervisor’s access to the plan and no access to ratings",
+              "integrations": []
+            },
+            {
+              "between": [
+                "node.payroll",
+                "node.flows"
+              ],
+              "method": "HTTPS calls to the personnel and payroll system’s interface through the on-premises data gateway",
+              "integrations": [
+                "integration.payroll"
+              ]
+            }
+          ],
+          "bindings": [
+            {
+              "component": "component.employeespace",
+              "product": "Power Apps",
+              "implementation": "Build a canvas app for employees to read their plan, reviews and ratings, report accomplishments, ask for a change and answer a proposal.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.supervisorspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app for supervisors over their employees’ appraisals and performance cases.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.reviewerspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app for reviewing officials with the unit’s ratings, change requests and proposed removals.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.hrspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app and dashboard for specialists with the cycle, cases, reporting and training.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.planagent",
+              "product": "Microsoft Copilot Studio",
+              "implementation": "Build an agent that reads a draft plan and saves its suggestions for the supervisor.",
+              "source": "source.copilot",
+              "node": "node.agents"
+            },
+            {
+              "component": "component.appraisals",
+              "product": "Logic Apps",
+              "implementation": "Run each period’s plans, reviews, ratings, unit reviews and change requests, with their due dates and reminders.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.actions",
+              "product": "Logic Apps",
+              "implementation": "Run each opportunity and proposed removal, with the deadlines counted from the rules.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.letters",
+              "product": "Logic Apps",
+              "implementation": "Draft notices from Word templates and send them by email and to My performance.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.perffile",
+              "product": "Dataverse",
+              "implementation": "Keep the performance file in Dataverse tables, with medical documentation in its own table.",
+              "source": "source.data",
+              "node": "node.dataverse"
+            },
+            {
+              "component": "component.hrinterface",
+              "product": "Logic Apps",
+              "implementation": "Call the personnel and payroll system’s interface for employees and supervisors, and send ratings and removal decisions.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.eopf",
+              "product": "Logic Apps",
+              "implementation": "Send each rating of record and its plan to the eOPF.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.payroll",
+              "product": "Personnel and payroll system",
+              "implementation": "Read employees and supervisors from the agency’s personnel and payroll system, and send ratings and removal decisions.",
+              "existing": true,
+              "node": "node.payroll"
+            }
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "screens": [
+        {
+          "id": "screen.myperformance",
+          "title": "My performance",
+          "component": "component.employeespace",
+          "type": "detail",
+          "purpose": "Shows the employee their plan, progress reviews, ratings and every notice, in one place.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.issueplan",
+            "req.issuerating",
+            "req.correspond",
+            "req.notes"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My performance · October 1, 2026 to September 30, 2027"
+              },
+              {
+                "ui": "steps",
+                "items": [
+                  "Plan",
+                  "Progress review",
+                  "Accomplishments",
+                  "Rating"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "My plan",
+                "items": [
+                  "Issued October 22 · acknowledged October 23 · 3 critical elements and 1 non-critical"
+                ],
+                "requirement": "req.issueplan"
+              },
+              {
+                "ui": "list",
+                "label": "My ratings of record",
+                "items": [
+                  "Fiscal year 2027 · Level 4 · issued October 20, 2027",
+                  "Fiscal year 2026 · Level 3"
+                ],
+                "requirement": "req.issuerating"
+              },
+              {
+                "ui": "list",
+                "label": "Notices",
+                "items": [
+                  "Plan issued · October 22",
+                  "Rating of record · October 20"
+                ],
+                "requirement": "req.correspond"
+              },
+              {
+                "ui": "list",
+                "label": "Notes on my work",
+                "items": [
+                  "March 3 · Element 2 · Closed 14 claims a week before the deadline · from your supervisor",
+                  "May 9 · Element 1 · Trained two new examiners · your note"
+                ],
+                "requirement": "req.notes"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Report my accomplishments",
+                  {
+                    "label": "Ask to change my rating",
+                    "to": "screen.ratingchange"
+                  },
+                  {
+                    "label": "Answer a proposal",
+                    "to": "screen.answer"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.ratingchange",
+          "title": "Ask to change my rating",
+          "component": "component.employeespace",
+          "type": "form",
+          "purpose": "Lets the employee ask, within 60 days, for their rating of record to be changed, with their reasons.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.changerating"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Rating of record issued October 20, 2027 · ask by December 19"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Request",
+                "items": [
+                  "Element",
+                  "What I think is wrong",
+                  "Evidence"
+                ],
+                "requirement": "req.changerating"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  {
+                    "label": "Back to my performance",
+                    "to": "screen.myperformance"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.answer",
+          "title": "Answer a proposal",
+          "component": "component.employeespace",
+          "type": "form",
+          "purpose": "Lets the employee answer a proposal to remove them, name a representative and give any medical documentation.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.answer"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Proposal of March 15, 2027 · answer by March 25"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "My answer",
+                "items": [
+                  "Written answer",
+                  "Ask for an oral reply",
+                  "Representative",
+                  "Medical documentation"
+                ],
+                "requirement": "req.answer"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send my answer",
+                  "Ask for more time",
+                  {
+                    "label": "Back to my performance",
+                    "to": "screen.myperformance"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.team",
+          "title": "My employees",
+          "component": "component.supervisorspace",
+          "type": "queue",
+          "purpose": "Lets the supervisor see what is due for each employee they rate: plans, progress reviews, ratings and any opportunity to improve.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.issueplan",
+            "req.ratebeforechange"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My employees · 12"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Plans issued: 11 of 12",
+                  "Progress reviews held: 9 of 12"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "My employees",
+                "items": [
+                  "Employee",
+                  "Plan",
+                  "Progress review",
+                  "Rating due"
+                ],
+                "requirement": "req.issueplan"
+              },
+              {
+                "ui": "form",
+                "label": "Rating before a change",
+                "items": [
+                  "Employee",
+                  "What changes",
+                  "Level for each element",
+                  "New supervisor"
+                ],
+                "requirement": "req.ratebeforechange"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Plan",
+                    "to": "screen.plan"
+                  },
+                  {
+                    "label": "Review and rate",
+                    "to": "screen.rating"
+                  },
+                  {
+                    "label": "Opportunity to improve",
+                    "to": "screen.opportunity"
+                  },
+                  {
+                    "label": "Propose a removal",
+                    "to": "screen.proposal"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.plan",
+          "title": "Performance plan",
+          "component": "component.supervisorspace",
+          "type": "form",
+          "purpose": "Lets the supervisor write an employee’s plan with the plan assistant’s suggestions, and issue it.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.plan",
+            "req.assist",
+            "req.library"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "D. Rivera · program analyst · plan due October 31"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Elements and standards",
+                "items": [
+                  "Element",
+                  "Critical",
+                  "Unit goal",
+                  "Fully Successful standard"
+                ],
+                "requirement": "req.plan"
+              },
+              {
+                "ui": "list",
+                "label": "From the element library",
+                "items": [
+                  "Claims processed on time · supports the office’s 125-day goal · GS-0996, grades 9 to 12",
+                  "Supervisory critical element · every supervisor"
+                ],
+                "requirement": "req.library"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "suggestions",
+                "label": "Plan check",
+                "agent": "component.planagent",
+                "items": [
+                  {
+                    "label": "Grant reviews: add a standard, such as 90 percent of reviews done within 10 working days",
+                    "basis": "The element has no standard, and the unit’s goal is to finish reviews within 10 working days."
+                  },
+                  {
+                    "label": "Add a second critical element for grant monitoring",
+                    "basis": "Monitoring is 40 percent of the position description’s duties and has no element."
+                  }
+                ],
+                "requirement": "req.assist"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Issue the plan",
+                  {
+                    "label": "Back to my employees",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.rating",
+          "title": "Review and rate",
+          "component": "component.supervisorspace",
+          "type": "form",
+          "purpose": "Lets the supervisor record progress reviews during the year, and rate each element and issue the rating after it.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.progress",
+            "req.rate",
+            "req.issuerating",
+            "req.notes"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "D. Rivera · period ended September 30 · rating due October 31"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Progress review",
+                "items": [
+                  "Date held",
+                  "Element discussed",
+                  "How it’s going",
+                  "Unacceptable in a critical element"
+                ],
+                "requirement": "req.progress"
+              },
+              {
+                "ui": "form",
+                "label": "Rating",
+                "items": [
+                  "Element",
+                  "Level",
+                  "Narrative",
+                  "Summary level"
+                ],
+                "requirement": "req.rate"
+              },
+              {
+                "ui": "checklist",
+                "label": "Before you issue",
+                "items": [
+                  "Every element rated",
+                  "Unit review complete",
+                  "Reviewer signed"
+                ],
+                "requirement": "req.issuerating"
+              },
+              {
+                "ui": "list",
+                "label": "Notes this year",
+                "items": [
+                  "March 3 · Element 2 · Closed 14 claims a week before the deadline",
+                  "June 17 · Element 1 · Two letters went out with the wrong amount",
+                  "August 2 · Element 3 · Input from the team leader"
+                ],
+                "requirement": "req.notes"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Send for review",
+                  {
+                    "label": "Back to my employees",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.opportunity",
+          "title": "Opportunity to improve",
+          "component": "component.supervisorspace",
+          "type": "detail",
+          "purpose": "Lets the supervisor give notice of unacceptable performance, record the help and check-ins, and record the result.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.opportunity",
+            "req.assistance"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "K. Osei · notice given February 3 · ends March 5"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Notice",
+                "items": [
+                  "Critical elements",
+                  "Reasons",
+                  "Standard to reach",
+                  "Help offered",
+                  "Ends"
+                ],
+                "requirement": "req.opportunity"
+              },
+              {
+                "ui": "timeline",
+                "label": "Check-ins",
+                "items": [
+                  "February 3 · notice given",
+                  "February 10 · reviewed two drafts together",
+                  "February 24 · reviewed the grant summaries"
+                ],
+                "requirement": "req.assistance"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Record the result",
+                  {
+                    "label": "Back to my employees",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.proposal",
+          "title": "Propose a removal",
+          "component": "component.supervisorspace",
+          "type": "form",
+          "purpose": "Lets the supervisor review the proposal HR drafted, with each instance and its critical element, and issue it.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.propose"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "K. Osei · opportunity ended March 5 · performance still unacceptable"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Proposal",
+                "items": [
+                  "Instances",
+                  "Critical element of each",
+                  "Answer due",
+                  "Earliest effective date"
+                ],
+                "requirement": "req.propose"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign and issue",
+                  {
+                    "label": "Back to my employees",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.unitreview",
+          "title": "Unit ratings",
+          "component": "component.reviewerspace",
+          "type": "review",
+          "purpose": "Lets the reviewing official compare the unit’s proposed ratings with each other and with OPM’s distribution, and decide requests to change a rating.",
+          "personas": [
+            "role.reviewer"
+          ],
+          "requirements": [
+            "req.unitreview",
+            "req.changerating"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Office of Grants Policy · 24 ratings for fiscal year 2027"
+              }
+            ],
+            "main": [
+              {
+                "ui": "chart",
+                "label": "Proposed summary levels",
+                "items": [
+                  "Level 5 · 6",
+                  "Level 4 · 9",
+                  "Level 3 · 8",
+                  "Level 1 · 1"
+                ],
+                "requirement": "req.unitreview"
+              },
+              {
+                "ui": "list",
+                "label": "Requests to change a rating",
+                "items": [
+                  "D. Rivera · Level 4 · asked November 2 · decide by December 2"
+                ],
+                "requirement": "req.changerating"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Approve the ratings",
+                  "Send back",
+                  {
+                    "label": "Proposed removals",
+                    "to": "screen.decision"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.decision",
+          "title": "Decide a removal",
+          "component": "component.reviewerspace",
+          "type": "form",
+          "purpose": "Lets the reviewing official read a proposed removal with its record and the employee’s answer, and decide it.",
+          "personas": [
+            "role.reviewer"
+          ],
+          "requirements": [
+            "req.decide",
+            "req.answer"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "K. Osei · notice period ends April 14 · decide by May 14"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Decision",
+                "items": [
+                  "Instances relied on",
+                  "Answer considered",
+                  "Decision",
+                  "Effective date",
+                  "Appeal rights"
+                ],
+                "requirement": "req.decide"
+              },
+              {
+                "ui": "document",
+                "label": "The record",
+                "items": [
+                  "Proposal · March 15",
+                  "Written answer · March 24",
+                  "Opportunity notice and check-ins"
+                ],
+                "requirement": "req.answer"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign the decision",
+                  {
+                    "label": "Back to unit ratings",
+                    "to": "screen.unitreview"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.program",
+          "title": "Appraisal program",
+          "component": "component.hrspace",
+          "type": "dashboard",
+          "purpose": "Shows the specialist where plans and ratings stand across the agency, what hasn’t reached OPM and whose training is due.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.reportratings",
+            "req.supervisortraining",
+            "req.library",
+            "req.reminders"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Appraisal program · fiscal year 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Plans within 30 days: 91%",
+                  "Ratings by the deadline: 84%",
+                  "Supervisors trained: 88%"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Not yet reported to OPM",
+                "items": [
+                  "14 ratings issued October 20 · not in the personnel system"
+                ],
+                "requirement": "req.reportratings"
+              },
+              {
+                "ui": "list",
+                "label": "Training due",
+                "items": [
+                  "J. Park · branch chief · last trained June 2024"
+                ],
+                "requirement": "req.supervisortraining"
+              },
+              {
+                "ui": "table",
+                "label": "Element library",
+                "items": [
+                  "Element",
+                  "Goal it supports",
+                  "Occupations and grades",
+                  "Approved"
+                ],
+                "requirement": "req.library"
+              },
+              {
+                "ui": "form",
+                "label": "Cycle dates and reminders",
+                "items": [
+                  "Plans due",
+                  "Progress reviews by",
+                  "Ratings due",
+                  "Unit reviews by",
+                  "Remind every"
+                ],
+                "requirement": "req.reminders"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Performance cases",
+                    "to": "screen.actions"
+                  },
+                  {
+                    "label": "Records",
+                    "to": "screen.records"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.actions",
+          "title": "Performance cases",
+          "component": "component.hrspace",
+          "type": "queue",
+          "purpose": "Lets the specialist see every opportunity and proposed removal by stage, draft proposals and carry out decisions.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.carryout",
+            "req.caseload"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Performance cases · 7 open"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Decisions to carry out",
+                "items": [
+                  "K. Osei · removal decided May 10 · effective May 14"
+                ],
+                "requirement": "req.carryout"
+              },
+              {
+                "ui": "table",
+                "label": "Open performance cases",
+                "items": [
+                  "Employee",
+                  "Stage",
+                  "Held by",
+                  "Next deadline"
+                ],
+                "requirement": "req.caseload"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Draft a proposal",
+                  {
+                    "label": "Back to the program",
+                    "to": "screen.program"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.records",
+          "title": "Records requests and retention",
+          "component": "component.hrspace",
+          "type": "list",
+          "purpose": "Lets the specialist hold and search performance files for a records request and approve files due for disposal.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Records"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Due for disposal",
+                "items": [
+                  "212 ratings of record for fiscal year 2022 · GRS 2.2 item 070"
+                ],
+                "requirement": "req.retain"
+              },
+              {
+                "ui": "list",
+                "label": "Searches",
+                "items": [
+                  "FOIA 2027-0118 · performance plans for the Office of Grants Policy · due February 2"
+                ],
+                "requirement": "req.recordsearch"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Back to the program",
+                    "to": "screen.program"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

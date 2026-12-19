@@ -1,0 +1,4153 @@
+{
+  "$schema": "./reference.schema.json",
+  "formatVersion": "0.47.0",
+  "release": "0.19.0-draft.1",
+  "status": "illustrative",
+  "level": "core",
+  "id": "us.federal.learning",
+  "topic": "Human resources",
+  "title": "Learning and development",
+  "summary": "The agency assesses its training needs each year, employees plan their development with their supervisors and ask for the training they need, everyone completes the training laws require, and the training office records each event with its cost, reports it to OPM and holds employees to their service agreements.",
+  "overview": "Each year the chief learning officer assesses the skill gaps in the agency’s mission-critical occupations and sets the training plan and budget. Employees agree development plans with their supervisors. An employee who needs a course, conference or degree program asks for it on the SF-182: the supervisor approves the need, the training office checks and funds it, the employee signs a continued service agreement when the training is long enough, and the training office enrolls them. After the training it records the completion, its hours and cost, and reports it to OPM each month. The training office also assigns the courses laws require, such as ethics, No FEAR Act, security awareness and supervisor training, and tracks them to their due dates. An employee who leaves early under an agreement may owe the training’s cost.",
+  "example": "A contract specialist’s development plan calls for a cost and price analysis course. On February 2, 2027, she asks for a 5-day course costing $2,400. Her supervisor approves the need on February 3, the training office confirms the funds and, because the agency’s minimum is 80 hours, no agreement is needed. She is enrolled on February 5, completes the course on March 12, and the completion goes to OPM with the April report. In the same year she completes her annual ethics and security awareness courses, both assigned and tracked in My learning.",
+  "variation": "Each agency sets its own minimum length of training that needs a service agreement, its approval levels and which employees need a development plan. Some agencies run one training office, and others give each bureau its own. Training for a particular occupation, such as contracting or law enforcement, follows its own certification rules, and some agencies schedule mission training records themselves.",
+  "personas": [
+    {
+      "id": "role.employee",
+      "title": "Employee",
+      "kind": "party",
+      "responsibility": "The employee plans their own development with their supervisor, asks for the training they need, completes it and the courses everyone must take, and keeps any agreement to stay on after training the agency paid for.",
+      "need": "The employee needs one place to see what they must take and by when, find and ask for training, follow their request and keep the record of everything they have completed.",
+      "goals": [
+        "Build the skills for their job and the next one.",
+        "Finish required courses before they are overdue."
+      ],
+      "painPoints": [
+        "A paper training form waits weeks for signatures, and the course starts first.",
+        "They learn a course was required from an overdue notice."
+      ]
+    },
+    {
+      "id": "role.supervisor",
+      "title": "Supervisor",
+      "kind": "staff",
+      "responsibility": "The supervisor agrees each employee’s development plan, approves the need for each training request and makes sure their employees complete required training.",
+      "need": "The supervisor needs each request with its purpose, cost and the employee’s plan beside it, and a list of who on the team is due or overdue for required training.",
+      "goals": [
+        "Grow the skills the team will need next year.",
+        "Keep the whole team current on required training."
+      ],
+      "painPoints": [
+        "Requests reach them by email with nothing about why the course is needed.",
+        "They hear about overdue training from the training office, not before."
+      ]
+    },
+    {
+      "id": "role.specialist",
+      "title": "Training specialist",
+      "kind": "staff",
+      "responsibility": "An HR specialist in the training office checks and funds training requests, enrolls employees, records completions, assigns required courses, manages continued service agreements and reports training to OPM.",
+      "need": "The specialist needs every request in one queue with what is missing, each completion with its cost, and the agreements that end when an employee leaves.",
+      "goals": [
+        "Every request decided before the training starts.",
+        "Every completed course reported to OPM with its cost."
+      ],
+      "painPoints": [
+        "Completions sit in vendors’ emails and are never recorded.",
+        "An employee leaves, and no one checks whether they owe for training."
+      ]
+    },
+    {
+      "id": "role.clo",
+      "title": "Chief learning officer",
+      "kind": "staff",
+      "responsibility": "The agency’s chief learning officer, or the official the agency names, assesses training needs each year, sets the training plan and budget, decides waivers of training debts and evaluates the training programs.",
+      "need": "The chief learning officer needs the skill gaps in the mission-critical occupations, what development plans ask for, what training cost and what it achieved.",
+      "goals": [
+        "Spend the training budget on the gaps that matter most to the mission.",
+        "Show what the training achieved."
+      ],
+      "painPoints": [
+        "Training cost data is incomplete, so no one knows what was spent.",
+        "Programs are judged by course ratings alone."
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "process.needs",
+      "title": "Plan training",
+      "ongoing": true,
+      "capabilities": [
+        "cap.trainingneeds",
+        "cap.developmentplans"
+      ],
+      "description": "Each year the chief learning officer assesses the agency’s training needs, starting with its mission-critical occupations, and sets the training plan and budget, and the training office turns the plan into learning paths for the people each one is for.",
+      "steps": [
+        {
+          "id": "step.assess-needs",
+          "persona": "role.clo",
+          "title": "Assess training needs",
+          "handoff": "The chief learning officer identifies the skill gaps in mission-critical occupations and what development plans ask for."
+        },
+        {
+          "id": "step.plan-training",
+          "persona": "role.clo",
+          "title": "Set the training plan",
+          "handoff": "The chief learning officer sets the year’s priorities, programs and budget, and publishes how employees are chosen for training."
+        },
+        {
+          "id": "step.set-paths",
+          "persona": "role.specialist",
+          "title": "Set learning paths",
+          "handoff": "The specialist sets the learning paths for roles and positions, such as new employees and new supervisors, and announces each one to the people it is for."
+        }
+      ]
+    },
+    {
+      "id": "process.idp",
+      "title": "Plan an employee’s development",
+      "capabilities": [
+        "cap.developmentplans"
+      ],
+      "description": "The employee drafts an individual development plan, agrees it with their supervisor and keeps it current during the year.",
+      "steps": [
+        {
+          "id": "step.draft-idp",
+          "persona": "role.employee",
+          "title": "Draft a development plan",
+          "handoff": "The employee drafts their goals, the skills to build and the activities that build them."
+        },
+        {
+          "id": "step.agree-idp",
+          "persona": "role.supervisor",
+          "title": "Agree the plan",
+          "handoff": "The supervisor discusses the plan with the employee, and both sign it."
+        },
+        {
+          "id": "step.update-idp",
+          "persona": "role.employee",
+          "title": "Update the plan",
+          "handoff": "The employee records progress, and completed training fills in on its own."
+        }
+      ]
+    },
+    {
+      "id": "process.request",
+      "title": "Request and approve training",
+      "capabilities": [
+        "cap.trainingrequests",
+        "cap.communication",
+        "cap.assist"
+      ],
+      "description": "An employee asks for a course, conference or degree program the agency would pay for. The supervisor approves the need, the training office checks and funds it, the employee signs any service agreement, and the training office enrolls them.",
+      "steps": [
+        {
+          "id": "step.request-training",
+          "persona": "role.employee",
+          "title": "Request the training",
+          "handoff": "The employee asks for the training with its dates, cost and purpose."
+        },
+        {
+          "id": "step.approve-need",
+          "persona": "role.supervisor",
+          "title": "Approve the need",
+          "handoff": "The supervisor confirms the training serves the job or the development plan, or denies it with a reason."
+        },
+        {
+          "id": "step.check-request",
+          "persona": "role.specialist",
+          "title": "Check and fund it",
+          "handoff": "The specialist checks the request against the rules, confirms the funds and decides whether an agreement is needed."
+        },
+        {
+          "id": "step.sign-agreement",
+          "persona": "role.employee",
+          "title": "Sign the agreement",
+          "handoff": "The employee signs a continued service agreement before the training, when it is long enough to need one."
+        },
+        {
+          "id": "step.enroll",
+          "persona": "role.specialist",
+          "title": "Enroll and pay",
+          "handoff": "The specialist registers the employee, obligates the cost and pays the provider."
+        }
+      ]
+    },
+    {
+      "id": "process.complete",
+      "title": "Complete training",
+      "capabilities": [
+        "cap.trainingrecords",
+        "cap.retention"
+      ],
+      "description": "The training office schedules the classes the agency teaches itself, the employee completes the training, the training office records it with its cost, and the employee and supervisor say whether it helped.",
+      "steps": [
+        {
+          "id": "step.schedule-class",
+          "persona": "role.specialist",
+          "title": "Schedule a class",
+          "handoff": "The specialist schedules each class the agency teaches, with its room, instructor and seats, and registers the people enrolled."
+        },
+        {
+          "id": "step.attend",
+          "persona": "role.employee",
+          "title": "Complete the training",
+          "handoff": "The employee completes the course and sends any certificate."
+        },
+        {
+          "id": "step.record-completion",
+          "persona": "role.specialist",
+          "title": "Record the completion",
+          "handoff": "The specialist records the completion, the hours and the actual cost."
+        },
+        {
+          "id": "step.rate-training",
+          "persona": "role.employee",
+          "title": "Rate the training",
+          "handoff": "The employee rates the training, and later the supervisor says whether it is used in the work."
+        }
+      ]
+    },
+    {
+      "id": "process.mandatory",
+      "title": "Complete required training",
+      "capabilities": [
+        "cap.mandatorytraining"
+      ],
+      "description": "The training office sets which courses each group of employees must take and by when, employees take them, and supervisors follow up on anyone overdue.",
+      "steps": [
+        {
+          "id": "step.set-requirement",
+          "persona": "role.specialist",
+          "title": "Set required training",
+          "handoff": "The specialist records each requirement, its authority, who it covers and how often, and assigns it."
+        },
+        {
+          "id": "step.take-mandatory",
+          "persona": "role.employee",
+          "title": "Take required courses",
+          "handoff": "The employee completes each assigned course by its due date."
+        },
+        {
+          "id": "step.follow-up",
+          "persona": "role.supervisor",
+          "title": "Follow up overdue training",
+          "handoff": "The supervisor sees who on the team is due or overdue and gives them time to finish."
+        }
+      ]
+    },
+    {
+      "id": "process.agreement",
+      "title": "Settle a service agreement",
+      "optional": true,
+      "capabilities": [
+        "cap.trainingrequests",
+        "cap.debt"
+      ],
+      "description": "When an employee with an open continued service agreement leaves, the training office works out whether they owe the cost of the training, the employee may ask for a waiver, and any debt is collected.",
+      "steps": [
+        {
+          "id": "step.check-service",
+          "persona": "role.specialist",
+          "title": "Check the agreement",
+          "handoff": "The specialist works out whether the employee owes and how much."
+        },
+        {
+          "id": "step.decide-waiver",
+          "persona": "role.clo",
+          "title": "Decide a waiver",
+          "handoff": "The chief learning officer decides any request to waive or reduce the debt."
+        },
+        {
+          "id": "step.collect",
+          "persona": "role.specialist",
+          "title": "Collect the cost",
+          "handoff": "The specialist demands what is owed and follows it until it is paid, offset or sent to Treasury."
+        }
+      ]
+    },
+    {
+      "id": "process.program",
+      "title": "Report and evaluate training",
+      "ongoing": true,
+      "capabilities": [
+        "cap.trainingrecords",
+        "cap.trainingneeds"
+      ],
+      "description": "The training office reports each completed training event to OPM every month, and the chief learning officer evaluates the training programs each year.",
+      "steps": [
+        {
+          "id": "step.report-opm",
+          "persona": "role.specialist",
+          "title": "Report training to OPM",
+          "handoff": "The specialist checks each month’s training records and sends them to OPM."
+        },
+        {
+          "id": "step.evaluate-programs",
+          "persona": "role.clo",
+          "title": "Evaluate the programs",
+          "handoff": "The chief learning officer judges each program against the mission and performance goals, and changes it."
+        }
+      ]
+    },
+    {
+      "id": "process.records",
+      "title": "Answer a records request",
+      "capabilities": [
+        "cap.trainingrecords",
+        "cap.search"
+      ],
+      "description": "The training specialist searches the training records for a records request, holds what it names and returns what they find.",
+      "steps": [
+        {
+          "id": "step.search-records",
+          "persona": "role.specialist",
+          "title": "Search and hold the records",
+          "handoff": "The specialist holds the records the request names, searches for them and returns what they find, with where they looked."
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap.trainingneeds",
+      "title": "Training needs and program evaluation",
+      "description": "The agency assesses its training needs each year, starting with the skill gaps in its mission-critical occupations, sets its training plan and budget, and evaluates each training program against its mission and performance goals.",
+      "scope": "Applies to the training of federal employees under 5 U.S.C. chapter 41. Training for military members and contractors follows other rules.",
+      "sources": [
+        "source.usc-5-4103",
+        "source.cfr-5-410-b"
+      ]
+    },
+    {
+      "id": "cap.developmentplans",
+      "title": "Individual development planning",
+      "description": "Each employee and their supervisor agree a plan of the skills the employee will build and the activities that build them, and keep it current.",
+      "scope": "No regulation requires a development plan for most employees, but many agencies and development programs do. Senior executives have executive development plans under 5 CFR 412.401.",
+      "sources": [
+        "source.learn-idp",
+        "source.grs-2-6"
+      ]
+    },
+    {
+      "id": "cap.trainingrequests",
+      "title": "Training requests and service agreements",
+      "description": "Employees ask for training the agency pays for, supervisors and the training office approve and fund it, and an employee whose training is long enough agrees to stay on afterwards or repay its cost.",
+      "scope": "Each agency sets the minimum length of training that needs a continued service agreement.",
+      "sources": [
+        "source.cfr-5-410-c",
+        "source.cfr-5-410-d",
+        "source.usc-5-4108"
+      ]
+    },
+    {
+      "id": "cap.mandatorytraining",
+      "title": "Mandatory training",
+      "description": "The training office assigns the courses laws and rules require, such as ethics, No FEAR Act, information security and supervisor training, and tracks each employee’s completion by its due date.",
+      "scope": "Each requirement covers its own group: ethics training covers financial disclosure filers each year, and No FEAR Act and security training cover everyone.",
+      "sources": [
+        "source.cfr-5-2638-c",
+        "source.cfr-5-724-203",
+        "source.cfr-5-930-301",
+        "source.cfr-5-412-202"
+      ]
+    },
+    {
+      "id": "cap.trainingrecords",
+      "title": "Training records and reporting",
+      "description": "The training office records each completed training event with its hours and cost, reports it to OPM each month and keeps each employee’s training record.",
+      "scope": "Every completed training event is reported, whatever its type, with its cost even when it is $0.",
+      "sources": [
+        "source.cfr-5-410-601",
+        "source.opm-training-data"
+      ]
+    },
+    {
+      "id": "cap.communication",
+      "title": "Correspondence",
+      "description": "Staff send updates and keep a record of what each person received.",
+      "scope": "An employee hears the decision on each training request, with the reason for a denial, gets each required training assignment and its reminders, and gets a copy of any service agreement they sign.",
+      "sources": [
+        "source.cfr-5-410-d",
+        "source.usc-5-4108"
+      ]
+    },
+    {
+      "id": "cap.assist",
+      "title": "Assisted work",
+      "description": "AI agents sort, compare, draft and summarize material and suggest next steps. A person checks each suggestion before it changes the record or the work.",
+      "scope": "An assistant checks training requests against the plan, the budget and the rules, and only the specialist approves, denies or funds one."
+    },
+    {
+      "id": "cap.debt",
+      "title": "Debt collection",
+      "description": "Staff set up each amount owed to the agency, demand it with the debtor’s rights, charge interest and penalties as the law sets, offset it or agree a payment plan, and transfer what stays unpaid to Treasury.",
+      "scope": "An employee who leaves voluntarily before their service agreement ends repays the training’s cost unless it is waived, and any collection from pay follows written notice of the debt and the employee’s rights.",
+      "sources": [
+        "source.usc-5-4108",
+        "source.cfr-5-550-k"
+      ]
+    },
+    {
+      "id": "cap.retention",
+      "title": "Records retention",
+      "description": "Staff keep each file for the period its approved records schedule sets, hold it while litigation, an audit or a request needs it, and destroy or transfer it only by an approved, recorded action.",
+      "scope": "Most training records are destroyed when superseded, 3 years old or 1 year after the employee leaves, ethics training records are kept 6 years, and mission-related training follows the agency’s own schedule.",
+      "sources": [
+        "source.grs-2-6",
+        "source.learn-nara-training",
+        "source.learn-erm"
+      ]
+    },
+    {
+      "id": "cap.search",
+      "title": "Records search",
+      "description": "Staff identify where records are held, search those locations and document the results.",
+      "scope": "A search covers the training requests, completions, assignments, agreements and development plans a records request, an audit or litigation names."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome.skills",
+      "title": "The workforce has the skills the mission needs",
+      "category": "quality",
+      "description": "Training goes to the skill gaps that matter most to the agency’s mission, and each employee builds the skills their plan sets out.",
+      "sources": [
+        "source.usc-5-4103",
+        "source.cfr-5-410-b",
+        "source.gao-26-108218"
+      ]
+    },
+    {
+      "id": "outcome.access",
+      "title": "Employees get the training they need on time",
+      "category": "service",
+      "description": "An employee who asks for training hears quickly and is enrolled before it starts.",
+      "sources": [
+        "source.cfr-5-410-c"
+      ]
+    },
+    {
+      "id": "outcome.compliant",
+      "title": "Everyone completes required training on time",
+      "category": "quality",
+      "description": "Each employee completes the ethics, No FEAR Act, security and supervisor training that applies to them by its due date.",
+      "sources": [
+        "source.cfr-5-2638-c",
+        "source.cfr-5-724-203",
+        "source.cfr-5-930-301",
+        "source.cfr-5-412-202"
+      ]
+    },
+    {
+      "id": "outcome.stewardship",
+      "title": "Training money is accounted for and well spent",
+      "category": "stewardship",
+      "description": "Every training event is recorded and reported with its cost, service agreements are kept or repaid, programs are judged on what they achieve, and training records are kept as long as their schedule says.",
+      "sources": [
+        "source.cfr-5-410-601",
+        "source.usc-5-4108",
+        "source.gao-14-132"
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.gaps",
+      "outcome": "outcome.skills",
+      "kind": "result",
+      "title": "Skill gaps close.",
+      "measure": "Skill gaps in mission-critical occupations closed since the last needs assessment",
+      "method": "The chief learning officer compares each gap the last needs assessment found with the same gap in this year’s assessment.",
+      "process": "process.needs",
+      "owner": "role.clo",
+      "formula": "Gaps closed or narrowed to the target, divided by gaps found in the last assessment.",
+      "records": [
+        "needsId"
+      ],
+      "sources": [
+        "source.cfr-5-410-b"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.idps",
+      "outcome": "outcome.skills",
+      "kind": "driver",
+      "title": "Employees have a development plan.",
+      "measure": "Employees with a development plan agreed or updated in the past year",
+      "method": "The training record counts employees whose plan both signed, or updated, within the past 12 months. The agency decides which employees need a plan.",
+      "process": "process.idp",
+      "owner": "role.specialist",
+      "formula": "Employees with a current agreed plan, divided by employees who need one.",
+      "records": [
+        "idpId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.applied",
+      "outcome": "outcome.skills",
+      "kind": "driver",
+      "title": "Training is used in the work.",
+      "measure": "Completed training that the supervisor says the employee uses in their work",
+      "method": "Ninety days after each completion the supervisor is asked whether the employee uses what they learned. Courses everyone must take are left out.",
+      "process": "process.complete",
+      "owner": "role.specialist",
+      "formula": "Completions the supervisor says are used, divided by completions with an answer.",
+      "records": [
+        "completionId"
+      ],
+      "sources": [
+        "source.gao-14-132"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.decided",
+      "outcome": "outcome.access",
+      "kind": "result",
+      "title": "Requests are decided quickly.",
+      "measure": "Training requests decided within 10 working days of being submitted",
+      "method": "The request service compares the date of the last approval or denial with the date the employee submitted it. Ten working days is the agency’s own target.",
+      "process": "process.request",
+      "owner": "role.specialist",
+      "formula": "Requests decided within 10 working days, divided by requests decided.",
+      "records": [
+        "requestId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.beforestart",
+      "outcome": "outcome.access",
+      "kind": "driver",
+      "title": "Training is approved before it starts.",
+      "measure": "Training requests approved and enrolled before the training starts",
+      "method": "The request service compares the enrollment date of each completed training with its start date.",
+      "process": "process.request",
+      "owner": "role.specialist",
+      "formula": "Requests enrolled before the start date, divided by training completed in the quarter.",
+      "records": [
+        "requestId"
+      ],
+      "sources": [
+        "source.cfr-5-410-c"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.assist",
+      "outcome": "outcome.access",
+      "kind": "driver",
+      "title": "Reviewers can see why each AI suggestion was made.",
+      "measure": "Checked suggestions",
+      "method": "The specialist samples suggestions accepted each month. Each one should name its basis, the agent version and the person who accepted it.",
+      "process": "process.request",
+      "owner": "role.specialist",
+      "formula": "Sampled accepted suggestions that name a basis, an agent version and a reviewer, divided by accepted suggestions sampled.",
+      "records": [
+        "suggestionId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.mandatory",
+      "outcome": "outcome.compliant",
+      "kind": "result",
+      "title": "Required training is completed on time.",
+      "measure": "Required training assignments completed by their due date",
+      "method": "The learning management service compares each assignment’s completion date with its due date. An assignment for someone who left before it was due is left out.",
+      "process": "process.mandatory",
+      "owner": "role.specialist",
+      "formula": "Assignments completed by the due date, divided by assignments due in the quarter.",
+      "records": [
+        "assignmentId"
+      ],
+      "sources": [
+        "source.cfr-5-2638-c",
+        "source.cfr-5-724-203",
+        "source.cfr-5-930-301"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.supervisors",
+      "outcome": "outcome.compliant",
+      "kind": "driver",
+      "title": "New supervisors are trained within a year.",
+      "measure": "Supervisors trained within a year of their first supervisory appointment",
+      "method": "The learning management service compares the date each new supervisor completed supervisor training with the date of their first supervisory appointment, which the personnel system sends.",
+      "process": "process.mandatory",
+      "owner": "role.specialist",
+      "formula": "New supervisors trained within 12 months, divided by supervisors who reached a year in the quarter.",
+      "records": [
+        "assignmentId"
+      ],
+      "sources": [
+        "source.cfr-5-412-202",
+        "source.usc-5-4121"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.reported",
+      "outcome": "outcome.stewardship",
+      "kind": "result",
+      "title": "Training reaches OPM with its cost.",
+      "measure": "Completed training events reported to OPM within a month, with their cost",
+      "method": "The specialist matches each month’s completions with the records OPM accepted, and counts those reported with a cost, including $0.",
+      "process": "process.program",
+      "owner": "role.specialist",
+      "formula": "Completions accepted by OPM within a month with a cost, divided by completions.",
+      "records": [
+        "completionId"
+      ],
+      "sources": [
+        "source.opm-training-data",
+        "source.gao-14-132"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.agreements",
+      "outcome": "outcome.stewardship",
+      "kind": "driver",
+      "title": "Agreements are signed before training.",
+      "measure": "Training that needs a service agreement with one signed before it starts",
+      "method": "The request service compares the date each agreement was signed with the start of its training.",
+      "process": "process.request",
+      "owner": "role.specialist",
+      "formula": "Agreements signed before the start date, divided by training that needed one.",
+      "records": [
+        "agreementId"
+      ],
+      "sources": [
+        "source.usc-5-4108",
+        "source.cfr-5-410-c"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.settled",
+      "outcome": "outcome.stewardship",
+      "kind": "driver",
+      "title": "Broken agreements are settled.",
+      "measure": "Agreements broken by a voluntary separation that were demanded within 30 days or waived",
+      "method": "The request service compares the date of each demand or waiver with the employee’s separation date. Thirty days is the agency’s own target.",
+      "process": "process.agreement",
+      "owner": "role.specialist",
+      "formula": "Broken agreements demanded or waived within 30 days of separation, divided by agreements broken.",
+      "records": [
+        "agreementId",
+        "debtId"
+      ],
+      "sources": [
+        "source.usc-5-4108"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.evaluated",
+      "outcome": "outcome.stewardship",
+      "kind": "driver",
+      "title": "Programs are evaluated against the mission.",
+      "measure": "Training programs evaluated in the past year against mission and performance goals",
+      "method": "The chief learning officer counts the programs with an evaluation in the past year that measures more than participants’ reactions.",
+      "process": "process.program",
+      "owner": "role.clo",
+      "formula": "Programs evaluated against goals, divided by programs.",
+      "records": [
+        "evaluationId"
+      ],
+      "sources": [
+        "source.cfr-5-410-b",
+        "source.gao-14-132"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.retention",
+      "outcome": "outcome.stewardship",
+      "kind": "driver",
+      "title": "Records are disposed of on schedule.",
+      "measure": "Training records disposed of within 90 days after their retention period ends",
+      "method": "Each year the records officer lists the records whose retention period ended and compares each one’s disposal date with the end of its period. A record disposed of while a hold was open is reported on its own.",
+      "process": "process.complete",
+      "owner": "role.specialist",
+      "formula": "Records disposed of within 90 days after their period ended, divided by records whose period ended.",
+      "records": [
+        "completionId",
+        "retentionId"
+      ],
+      "sources": [
+        "source.grs-2-6"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.search",
+      "outcome": "outcome.stewardship",
+      "kind": "driver",
+      "title": "Records searches are returned on time.",
+      "measure": "Records searches returned by their due date",
+      "method": "Each quarter the search log compares each search’s return date with its due date.",
+      "process": "process.records",
+      "owner": "role.specialist",
+      "formula": "Searches returned by their due date, divided by searches due in the quarter.",
+      "records": [
+        "searchId"
+      ]
+    }
+  ],
+  "valueModels": [
+    {
+      "id": "value.requestagent",
+      "measure": "measure.decided",
+      "agent": "component.requestagent",
+      "title": "Time saved checking training requests",
+      "description": "The training office checks each request by hand: whether it is complete, whether a conference counts as training, whether it needs a service agreement and which funds pay for it, and sends incomplete ones back.",
+      "lever": "Check each request against the reporting fields, the rules for conferences, degrees and promotion training and the agency’s minimum for an agreement, and suggest what is missing and the funds, for the specialist to accept, change or reject.",
+      "method": "The specialist times the checking of a sample of requests with and without the assistant, including checking each suggestion, and counts the requests sent back for both.",
+      "operation": "time_saved",
+      "inputs": [
+        {
+          "key": "baseline",
+          "label": "Minutes to check a request today",
+          "unit": "minutes per request",
+          "example": 25
+        },
+        {
+          "key": "future",
+          "label": "Minutes with the assistant, including checking it",
+          "unit": "minutes per request",
+          "example": 12
+        },
+        {
+          "key": "volume",
+          "label": "Requests per year",
+          "unit": "requests per year",
+          "example": 9000
+        },
+        {
+          "key": "adoption",
+          "label": "Share of requests using the assistant",
+          "unit": "fraction from 0 to 1",
+          "example": 0.8
+        }
+      ],
+      "output": "staff minutes per year"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source.usc-5-4103",
+      "kind": "guidance",
+      "title": "5 U.S.C. 4103 · Establishment of training programs",
+      "url": "https://www.law.cornell.edu/uscode/text/5/4103",
+      "checked": "2026-12-18",
+      "description": "The head of each agency sets up, runs and evaluates training programs, and plans under them, to help achieve the agency’s mission and performance goals by improving employee and organizational performance. Each program tells employees how people are selected for training and its limits, and encourages self-development. The agency evaluates each program regularly against its performance plans and strategic goals and changes it as needed."
+    },
+    {
+      "id": "source.usc-5-4108",
+      "kind": "guidance",
+      "title": "5 U.S.C. 4108 · Employee agreements; service after training",
+      "url": "https://www.law.cornell.edu/uscode/text/5/4108",
+      "checked": "2026-12-18",
+      "description": "An employee selected for training longer than the minimum the agency sets agrees in writing, before the training, to serve the agency for at least three times the length of the training, and to repay the additional expenses if they leave voluntarily before then. An employee who moves to another agency repays only if the training agency told them before the move. The agency may recover the debt by offset or other lawful means, and may waive it when recovery would be against equity and good conscience or the public interest."
+    },
+    {
+      "id": "source.usc-5-4121",
+      "kind": "guidance",
+      "title": "5 U.S.C. 4121 · Specific training programs",
+      "url": "https://www.law.cornell.edu/uscode/text/5/4121",
+      "checked": "2026-12-18",
+      "description": "Each agency, consulting OPM, sets up a management succession program to develop managers, and a program that trains managers to deal with unacceptable performance, to mentor employees and improve their performance, and to conduct performance appraisals."
+    },
+    {
+      "id": "source.cfr-5-410-b",
+      "kind": "guidance",
+      "title": "5 CFR Part 410, Subpart B · Planning and evaluating training",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-410/subpart-B",
+      "checked": "2026-12-18",
+      "description": "The agency head plans, budgets for and evaluates training, sets training policy in line with the agency’s strategic plan, delegates approval to the lowest practical level, identifies mission-critical occupations and competencies and the gaps in them, and assesses training needs at least once a year. The agency evaluates its training programs each year against its mission and performance goals. Training can be classroom, on the job, online, self-development, coaching, mentoring, details or rotations."
+    },
+    {
+      "id": "source.cfr-5-410-c",
+      "kind": "guidance",
+      "title": "5 CFR Part 410, Subpart C · Establishing and implementing training programs",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-410/subpart-C",
+      "checked": "2026-12-18",
+      "description": "The agency selects employees for training on merit and by fair criteria, and keeps written procedures for continued service agreements. Training that makes an employee eligible for a noncompetitive promotion follows the competitive procedures of Part 335, and a degree must come from an accredited school. A continued service agreement is signed before the training and runs at least three times its length, and the agency may recover its costs, other than pay, from an employee who leaves voluntarily, after offering reconsideration or a waiver. Employees are responsible for their own development, for completing training and for keeping their agreements."
+    },
+    {
+      "id": "source.cfr-5-410-d",
+      "kind": "guidance",
+      "title": "5 CFR Part 410, Subpart D · Paying for training expenses",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-410/subpart-D",
+      "checked": "2026-12-18",
+      "description": "An agency may pay tuition, travel, materials and other necessary costs of training. A conference counts as training only when it is announced as training or education, its content is mostly planned instruction, it develops competencies the employee’s job needs, and attendance is documented. The agency protects the government’s interest when it pays in advance."
+    },
+    {
+      "id": "source.cfr-5-410-601",
+      "kind": "guidance",
+      "title": "5 CFR 410.601 · Training records and reporting",
+      "url": "https://www.ecfr.gov/current/title-5/section-410.601",
+      "checked": "2026-12-18",
+      "description": "Each agency keeps records of its training plans, expenditures and activities, and reports training data to OPM’s government-wide electronic data collection system as OPM’s Guide to Human Resources Reporting describes."
+    },
+    {
+      "id": "source.opm-training-data",
+      "kind": "guidance",
+      "title": "OPM · Reporting training data",
+      "url": "https://www.opm.gov/policy-data-oversight/training-and-development/reporting-training-data/",
+      "checked": "2026-12-18",
+      "description": "Agencies report 27 mandatory data elements, all of them on the SF-182, Authorization, Agreement and Certification of Training, to OPM at least monthly for each completed training event of every employee, for every type of training, with its cost even when the cost is $0. Overhead costs, such as the learning management system, online libraries, licenses and course development, are reported by the end of the fiscal year."
+    },
+    {
+      "id": "source.cfr-5-412-202",
+      "kind": "guidance",
+      "title": "5 CFR 412.202 · Systematic training and development of supervisors, managers and executives",
+      "url": "https://www.ecfr.gov/current/title-5/section-412.202",
+      "checked": "2026-12-18",
+      "description": "Agencies develop supervisors, managers and executives, and the people their succession plans identify, and train each new supervisor within a year of their first supervisory appointment, with training at least every three years after that. From January 8, 2027, the follow-up training comes at least once a year."
+    },
+    {
+      "id": "source.fr-2026-24985",
+      "kind": "guidance",
+      "title": "OPM · Promoting employee accountability, final rule, 91 FR 80776 (December 9, 2026)",
+      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability",
+      "checked": "2026-12-18",
+      "description": "From January 8, 2027, an opportunity to show acceptable performance lasts no more than 30 calendar days unless the agency allows longer or a law such as the Rehabilitation Act requires it, and the agency must propose removal if performance stays unacceptable. The employee has 7 to 10 calendar days to answer, must raise any medical issue in the answer and may be given 10 more days. The decision comes within 30 days after the notice period, and an agency may not agree in a settlement to erase accurate records of performance. The rule also requires supervisor training within a year of a first supervisory appointment and at least annually after that, instead of every three years, on 12 subjects that include coaching, appraisals, unacceptable performance and discipline, probationary periods, awards, harassment and prohibited personnel practices."
+    },
+    {
+      "id": "source.cfr-5-2638-c",
+      "kind": "guidance",
+      "title": "5 CFR Part 2638, Subpart C · Government ethics training",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2638/subpart-C",
+      "checked": "2026-12-18",
+      "description": "Each new employee completes initial ethics training within 3 months of appointment. Public financial disclosure filers, confidential filers, contracting officers and others the agency names complete ethics training each calendar year, with an hour of duty time to do it."
+    },
+    {
+      "id": "source.cfr-5-724-203",
+      "kind": "guidance",
+      "title": "5 CFR 724.203 · No FEAR Act training obligations",
+      "url": "https://www.ecfr.gov/current/title-5/section-724.203",
+      "checked": "2026-12-18",
+      "description": "Each agency has a written plan to train all employees, supervisors included, on their rights and remedies under the antidiscrimination and whistleblower protection laws, trains them at least every 2 years and trains new employees within 90 days of appointment, and documents who completed it."
+    },
+    {
+      "id": "source.cfr-5-930-301",
+      "kind": "guidance",
+      "title": "5 CFR 930.301 · Information systems security awareness training",
+      "url": "https://www.ecfr.gov/current/title-5/section-930.301",
+      "checked": "2026-12-18",
+      "description": "Every user of a federal information system gets security awareness training at least once a year, and executives, managers and people with significant security duties get training for their roles, following NIST guidance."
+    },
+    {
+      "id": "source.gao-26-108218",
+      "kind": "guidance",
+      "title": "GAO-26-108218 · Human capital: A guide for developing and assessing strategic training and development efforts in the federal government (July 2026)",
+      "url": "https://www.gao.gov/products/gao-26-108218",
+      "checked": "2026-12-18",
+      "description": "GAO’s guide divides training into four linked parts: planning, design and development, implementation and evaluation, with evaluation results feeding the next round of planning. It notes the shift from classroom instruction to blended learning, a closer tie between learning and the agency’s mission, and the support coaching and mentoring give."
+    },
+    {
+      "id": "source.gao-14-132",
+      "kind": "guidance",
+      "title": "GAO-14-132 · Human capital: Agencies should more fully evaluate the costs and benefits of executive training (January 2014)",
+      "url": "https://www.gao.gov/products/gao-14-132",
+      "checked": "2026-12-18",
+      "description": "Half of the agencies GAO asked said their training cost data was incomplete, such as missing travel or materials or whole components, and OPM agreed that the cost data agencies report is unreliable and probably too low. Most agencies measured how participants reacted to training, but fewer assessed its effect on the agency’s mission."
+    },
+    {
+      "id": "source.grs-2-6",
+      "kind": "guidance",
+      "title": "NARA · General Records Schedule 2.6, Employee training records",
+      "url": "https://www.archives.gov/files/records-mgmt/grs/grs02-6.pdf",
+      "checked": "2026-12-18",
+      "description": "Covers training that isn’t mission-related, such as ethics, security and anti-harassment courses. Training program records, such as plans, needs assessments, course materials and evaluations, are destroyed when 3 years old or 3 years after they are superseded (item 010). Ethics training records are kept 6 years or until superseded, whichever is later (item 020). An employee’s own training records, such as completions, development plans and mentoring agreements, are destroyed when superseded, 3 years old or 1 year after the employee leaves, whichever comes first (item 030). Mission-related training records follow the agency’s own schedule."
+    },
+    {
+      "id": "source.apps",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Model-driven apps",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/app-building-steps",
+      "checked": "2026-12-12",
+      "description": "Microsoft explains how an app uses Dataverse tables to store related information."
+    },
+    {
+      "id": "source.data",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Dataverse",
+      "description": "The overview describes related tables, business logic and integration with applications.",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.logic",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Azure Logic Apps",
+      "description": "Review the workflow and connector model before choosing integration boundaries.",
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.copilot",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Copilot Studio US Government",
+      "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "checked": "2026-12-15",
+      "description": "Microsoft explains how agencies in GCC and GCC High build agents with Copilot Studio, and the authorizations the service holds."
+    },
+    {
+      "id": "source.cfr-5-550-k",
+      "kind": "guidance",
+      "title": "5 CFR Part 550, Subpart K · Collection by offset from indebted government employees",
+      "url": "https://www.ecfr.gov/current/title-5/part-550/subpart-K",
+      "checked": "2026-12-16",
+      "description": "Before an agency takes a debt from an employee’s pay, it gives at least 30 days’ written notice of the debt, the deductions it intends, which generally can’t exceed 15 percent of disposable pay, and the employee’s rights to inspect the records, to agree a repayment schedule and to a hearing. A petition for a hearing filed on time stops the collection, and the decision generally comes within 60 days of the petition."
+    },
+    {
+      "id": "source.learn-nara-training",
+      "kind": "learning",
+      "title": "National Archives · Records management training",
+      "url": "https://www.archives.gov/records-mgmt/training",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ free, self-paced training for records officers and staff, with lessons, videos and job aids on scheduling, keeping and disposing of federal records."
+    },
+    {
+      "id": "source.learn-erm",
+      "kind": "learning",
+      "title": "National Archives · Universal electronic records management requirements",
+      "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.learn-idp",
+      "kind": "learning",
+      "title": "OPM · Career development and individual development plans",
+      "url": "https://www.opm.gov/policy-data-oversight/training-and-development/career-development/",
+      "checked": "2026-12-18",
+      "description": "OPM explains what an individual development plan is for and what it should hold, from the employee’s goals to the activities and their dates, and offers a template. No regulation requires one, but many agencies and development programs do."
+    }
+  ],
+  "referenceModels": {
+    "business": {
+      "domain": {
+        "mission": "The agency gives its employees the skills its mission needs, spends its training money where it matters most, makes sure everyone completes the training laws require and accounts for what it spent.",
+        "background": [
+          {
+            "text": "The head of each agency sets up, runs and evaluates training programs to help achieve the agency’s mission and performance goals, tells employees how people are selected for training and encourages self-development.",
+            "sources": [
+              "source.usc-5-4103"
+            ]
+          },
+          {
+            "text": "The agency assesses its training needs at least once a year, starting with the skill gaps in its mission-critical occupations, delegates approval to the lowest practical level and evaluates its programs each year against its goals.",
+            "sources": [
+              "source.cfr-5-410-b"
+            ]
+          },
+          {
+            "text": "An employee selected for training longer than the agency’s minimum agrees in writing, before the training, to serve three times its length, and repays its additional costs if they leave voluntarily before then, unless the agency waives the debt.",
+            "sources": [
+              "source.usc-5-4108",
+              "source.cfr-5-410-c"
+            ]
+          },
+          {
+            "text": "A conference counts as training only when it is mostly planned instruction that develops skills the employee’s job needs, and attendance is documented.",
+            "sources": [
+              "source.cfr-5-410-d"
+            ]
+          },
+          {
+            "text": "Agencies report each completed training event to OPM at least monthly, with the 27 data elements on the SF-182 and its cost even when it is $0.",
+            "sources": [
+              "source.cfr-5-410-601",
+              "source.opm-training-data"
+            ]
+          },
+          {
+            "text": "New employees complete ethics training within 3 months and No FEAR Act training within 90 days, financial disclosure filers take ethics training each year, everyone takes No FEAR Act training every 2 years and security awareness training each year.",
+            "sources": [
+              "source.cfr-5-2638-c",
+              "source.cfr-5-724-203",
+              "source.cfr-5-930-301"
+            ]
+          },
+          {
+            "text": "New supervisors are trained within a year of their first supervisory appointment. From January 8, 2027, they are trained again at least once a year instead of every three years, on 12 subjects from coaching and appraisals to probationary periods and prohibited personnel practices.",
+            "sources": [
+              "source.cfr-5-412-202",
+              "source.fr-2026-24985",
+              "source.usc-5-4121"
+            ]
+          },
+          {
+            "text": "OPM has found the training cost data agencies report unreliable and probably too low, and few agencies assess what training does for the mission.",
+            "sources": [
+              "source.gao-14-132"
+            ]
+          },
+          {
+            "text": "GAO’s guide treats training as a cycle of planning, design, delivery and evaluation, with evaluation feeding the next year’s plan, and notes the shift to blended learning, coaching and mentoring.",
+            "sources": [
+              "source.gao-26-108218"
+            ]
+          }
+        ],
+        "includes": "The model covers the yearly needs assessment and training plan, individual development plans, requesting, approving, funding and enrolling in training, continued service agreements and the debts that follow a broken one, recording completions with their costs, mandatory training, monthly reporting to OPM, evaluating training programs and keeping training records.",
+        "excludes": "The model leaves out designing and teaching courses, which an agency’s instructors or vendors do, though it schedules the agency’s own classes and records who attended, executive development plans and the Senior Executive Service candidate development program, occupational certification programs such as those for contracting officers, training for military members and the training contractors need for their own work, beyond the agency’s required courses, and buying training under a contract, which Acquisition describes. The content of supervisor training on performance comes from Performance management. It also leaves out selling training to other agencies or the public for a fee, 180- and 360-degree leadership assessments and the agency’s MD-715 report, which counts who takes part in career development programs.",
+        "environment": [
+          {
+            "title": "A yearly cycle",
+            "description": "Needs are assessed and budgets set once a year, and ethics and security training fall due by the end of each calendar year, so much of the work comes at once."
+          },
+          {
+            "title": "Many sources of training",
+            "description": "Employees learn from agency courses, online libraries, other agencies, universities and vendors, so completions arrive from many places."
+          },
+          {
+            "title": "Rules changed in 2026",
+            "description": "OPM’s rule of December 2026 makes supervisor training yearly from January 2027, so agencies are rebuilding their supervisor programs and tracking."
+          }
+        ],
+        "glossary": [
+          {
+            "id": "term.training",
+            "term": "Training",
+            "definition": "Planned instruction in a skill or subject that helps an employee do their job and meet the agency’s goals, whether in a classroom, online, on the job or through coaching.",
+            "record": "courseId"
+          },
+          {
+            "id": "term.idp",
+            "term": "Individual development plan",
+            "definition": "A plan an employee and their supervisor agree, setting out the employee’s goals, the skills to build and the activities that build them, with dates.",
+            "record": "idpId"
+          },
+          {
+            "id": "term.sf182",
+            "term": "SF-182",
+            "definition": "The Authorization, Agreement and Certification of Training form, whose 27 mandatory data elements each training record holds and the agency reports to OPM.",
+            "record": "requestId"
+          },
+          {
+            "id": "term.csa",
+            "term": "Continued service agreement",
+            "definition": "A written promise an employee makes before training longer than the agency’s minimum to stay with the agency for three times its length, or repay its additional costs.",
+            "record": "agreementId"
+          },
+          {
+            "id": "term.mandatory",
+            "term": "Mandatory training",
+            "definition": "Training a law or rule requires of a group of employees, such as ethics, No FEAR Act, information security or supervisor training.",
+            "record": "mandateId"
+          },
+          {
+            "id": "term.mco",
+            "term": "Mission-critical occupation",
+            "definition": "An occupation the agency names as essential to its mission, whose skill gaps it assesses first.",
+            "record": "needsId"
+          },
+          {
+            "id": "term.needs",
+            "term": "Training needs assessment",
+            "definition": "The yearly review of the skills the agency needs, the skills its workforce has and the training that would close the gap.",
+            "record": "needsId"
+          },
+          {
+            "id": "term.ehri",
+            "term": "EHRI",
+            "definition": "OPM’s Enterprise Human Resources Integration, the government-wide data collection to which agencies report training data."
+          }
+        ]
+      },
+      "capabilityGroups": [
+        {
+          "id": "group.plan",
+          "title": "Planning development",
+          "capabilities": [
+            "cap.trainingneeds",
+            "cap.developmentplans"
+          ]
+        },
+        {
+          "id": "group.deliver",
+          "title": "Getting training",
+          "capabilities": [
+            "cap.trainingrequests",
+            "cap.communication",
+            "cap.assist",
+            "cap.debt"
+          ]
+        },
+        {
+          "id": "group.require",
+          "title": "Required training",
+          "capabilities": [
+            "cap.mandatorytraining"
+          ]
+        },
+        {
+          "id": "group.run",
+          "title": "Running the program",
+          "capabilities": [
+            "cap.trainingrecords",
+            "cap.retention",
+            "cap.search"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "id": "challenge.unaligned",
+          "title": "Training isn’t tied to the mission",
+          "description": "Training goes to whatever courses employees find or vendors offer, because no one has assessed which skills the mission needs or what development plans ask for.",
+          "causes": [
+            "Needs are assessed rarely or not at all.",
+            "Development plans are on paper and never added up."
+          ],
+          "requirements": [
+            "req.needs",
+            "req.trainingplan",
+            "req.idp",
+            "req.agreeidp",
+            "req.updateidp",
+            "req.paths"
+          ]
+        },
+        {
+          "id": "challenge.slow",
+          "title": "Requests take weeks and get lost",
+          "description": "A paper or emailed training form waits for signatures, comes back incomplete, and is approved after the course has started or not at all.",
+          "causes": [
+            "Each approver signs in turn by email.",
+            "Requests miss facts the training office needs, so they go back."
+          ],
+          "requirements": [
+            "req.request",
+            "req.approveneed",
+            "req.checkrequest",
+            "req.enroll",
+            "req.correspond",
+            "req.assist"
+          ]
+        },
+        {
+          "id": "challenge.overdue",
+          "title": "Required training is missed",
+          "description": "Employees miss the ethics, No FEAR Act, security or supervisor training that applies to them, and no one sees it until a report is due.",
+          "causes": [
+            "Each requirement is tracked in its own spreadsheet.",
+            "New employees and new supervisors aren’t assigned what they need when they start."
+          ],
+          "requirements": [
+            "req.mandate",
+            "req.takemandatory",
+            "req.followup"
+          ]
+        },
+        {
+          "id": "challenge.unrecorded",
+          "title": "Training data is incomplete",
+          "description": "Completions and costs never reach the training record, so the data the agency reports to OPM is incomplete and its costs too low.",
+          "causes": [
+            "Completions arrive as certificates in email.",
+            "Travel, materials and free training are left out of the cost."
+          ],
+          "requirements": [
+            "req.complete",
+            "req.recordcompletion",
+            "req.reporttraining",
+            "req.classes"
+          ]
+        },
+        {
+          "id": "challenge.unrecovered",
+          "title": "Service agreements aren’t kept",
+          "description": "Agreements aren’t signed before costly training, and employees who leave early are never asked to repay, or are billed without being told their rights.",
+          "causes": [
+            "No one checks agreements when an employee separates.",
+            "The agency’s minimum length for an agreement isn’t applied."
+          ],
+          "requirements": [
+            "req.agreement",
+            "req.checkservice",
+            "req.waiver",
+            "req.debt"
+          ]
+        },
+        {
+          "id": "challenge.unevaluated",
+          "title": "No one knows whether training works",
+          "description": "Programs are judged by how participants liked them, not by whether the work improved, so money stays on programs that don’t help.",
+          "causes": [
+            "Evaluation stops at a course survey.",
+            "Results don’t feed the next year’s plan."
+          ],
+          "requirements": [
+            "req.ratetraining",
+            "req.evaluateprograms"
+          ]
+        },
+        {
+          "id": "challenge.records",
+          "title": "Training records are hard to find and keep",
+          "description": "Training records sit in vendors’ systems, shared drives and email, are kept too long or not at all, and can’t be found when an employee, auditor or court asks for them.",
+          "causes": [
+            "Records aren’t kept in one place.",
+            "The records schedule isn’t applied when a record is superseded or an employee leaves."
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ]
+        }
+      ]
+    },
+    "functional": {
+      "requirements": [
+        {
+          "id": "req.needs",
+          "title": "Assess training needs each year",
+          "step": "step.assess-needs",
+          "capability": "cap.trainingneeds",
+          "measure": "measure.gaps",
+          "problem": "The agency spends its training budget on the courses employees happen to find, while its acquisition workforce lacks the cost analysis skills its audits keep flagging.",
+          "statement": "At least once a year the chief learning officer assesses the agency’s training needs. They start with the mission-critical occupations and the competencies each needs, record the gap between what the workforce has and what it needs, add up what agreed development plans ask for, and set priorities. Each gap keeps its occupation, its competency and its size, so next year’s assessment can show whether it closed.",
+          "story": "As a chief learning officer, I want the skill gaps and the development plans in one place, so I put the budget where the mission needs it most.",
+          "rule": "The agency has a needs assessment for each year that names each mission-critical occupation’s gaps and their priority.",
+          "sources": [
+            "source.cfr-5-410-b",
+            "source.usc-5-4103",
+            "source.gao-26-108218"
+          ],
+          "acceptance": [
+            "A needs assessment for fiscal year 2027 lists contract specialists’ gap in cost and price analysis as a top priority.",
+            "Next year’s assessment shows whether that gap closed."
+          ],
+          "entities": [
+            "needsId"
+          ]
+        },
+        {
+          "id": "req.trainingplan",
+          "title": "Set the plan and budget, and say how people are chosen",
+          "step": "step.plan-training",
+          "capability": "cap.trainingneeds",
+          "measure": "measure.gaps",
+          "problem": "Employees in one office get every course they ask for and those in another get none, and no one can say why.",
+          "statement": "From the needs assessment the chief learning officer sets the year’s programs, the budget for each and who approves what, at the lowest level that makes sense. The plan follows the agency’s strategic plan. My learning tells employees how people are chosen for training, which must be on merit and by fair criteria, and what limits apply, such as training for a promotion, which follows the competitive procedures of Part 335, or a degree, which must come from an accredited school.",
+          "story": "As an employee, I want to know how training is decided and what the limits are, so I know what I can ask for.",
+          "rule": "Each program in the plan has a budget, an approver and the gap it serves, and employees can see how people are selected.",
+          "sources": [
+            "source.cfr-5-410-b",
+            "source.cfr-5-410-c",
+            "source.usc-5-4103"
+          ],
+          "acceptance": [
+            "The plan for fiscal year 2027 shows the cost analysis program, its $180,000 budget and the gap it closes.",
+            "My learning shows the agency’s selection criteria and limits."
+          ],
+          "entities": [
+            "needsId"
+          ]
+        },
+        {
+          "id": "req.paths",
+          "title": "Set learning paths for roles and positions",
+          "step": "step.set-paths",
+          "capability": "cap.developmentplans",
+          "measure": "measure.gaps",
+          "problem": "A new supervisor gets a welcome email with links to forty courses, and no one says which three to take first.",
+          "statement": "From the plan the specialist sets learning paths: a set of courses and other activities, in order, such as on-the-job tasks, details and mentoring, for the people in a role, position, occupation or competency gap. A path for new employees covers their first months, and one for new supervisors builds on the training they must take. A path recommends and doesn’t require: required courses stay with their requirements. Personnel data shows each employee the paths that fit their position in My learning, where they can add a path to their development plan, and the training office announces a new path to the people it is for. A supervisor can recommend a course or a path to an employee, which shows in My learning as a recommendation.",
+          "story": "As a new supervisor, I want a path that says what to take first and what comes next, so I build the skills the job needs in a sensible order.",
+          "rule": "Every path names the people it is for and the gap or role it serves, and a path is never assigned as required training.",
+          "sources": [
+            "source.cfr-5-410-b"
+          ],
+          "acceptance": [
+            "An employee who becomes a supervisor sees the new supervisor path in My learning on their first day as a supervisor.",
+            "Adding a path to a development plan adds its activities, in order, with target dates.",
+            "A course a supervisor recommends shows in the employee’s My learning with the supervisor’s name."
+          ],
+          "entities": [
+            "pathId",
+            "courseId",
+            "idpId",
+            "needsId"
+          ]
+        },
+        {
+          "id": "req.idp",
+          "title": "Draft a development plan the work needs",
+          "step": "step.draft-idp",
+          "capability": "cap.developmentplans",
+          "measure": "measure.idps",
+          "problem": "An employee’s development plan lists courses she found online, none of which build the skills her job is short of.",
+          "statement": "The employee drafts their plan in My learning. It holds their profile, short- and long-term career goals, the objectives tied to the unit’s goals and their own needs, and the activities that build them, such as courses, details, rotations, coaching, mentoring or on-the-job training, each with a target date. My learning shows the competencies of the employee’s position and the gaps the needs assessment found, and suggests courses from the catalog for each objective.",
+          "story": "As an employee, I want to plan my development from my job’s skills and the courses that build them, so the plan leads somewhere.",
+          "rule": "A plan can be sent to the supervisor only when each objective has at least one activity with a target date.",
+          "sources": [
+            "source.learn-idp",
+            "source.cfr-5-410-b"
+          ],
+          "acceptance": [
+            "A plan with an objective and no activity can’t be sent.",
+            "A contract specialist’s plan shows cost and price analysis as a competency to build."
+          ],
+          "entities": [
+            "idpId"
+          ]
+        },
+        {
+          "id": "req.agreeidp",
+          "title": "Agree the plan with the supervisor",
+          "step": "step.agree-idp",
+          "capability": "cap.developmentplans",
+          "measure": "measure.idps",
+          "problem": "A supervisor never sees an employee’s plan, then denies every course in it as unrelated to the job.",
+          "statement": "The supervisor reads the draft beside the employee’s position and the unit’s needs, discusses it with the employee and either signs it or sends it back with comments. Once both have signed it, the plan is agreed, its activities can be requested without restating why, and what it asks for counts in the next needs assessment.",
+          "story": "As a supervisor, I want to read the plan beside the job, so the training I later approve is training I already agreed to.",
+          "rule": "A plan is agreed only when both the employee and the supervisor have signed it.",
+          "acceptance": [
+            "A plan sent back returns to the employee with the supervisor’s comments.",
+            "A request for an activity in an agreed plan shows the plan beside it."
+          ],
+          "entities": [
+            "idpId"
+          ]
+        },
+        {
+          "id": "req.updateidp",
+          "title": "Keep the plan current",
+          "step": "step.update-idp",
+          "capability": "cap.developmentplans",
+          "measure": "measure.idps",
+          "problem": "A plan agreed three years ago still lists a course the employee took in its first month.",
+          "statement": "During the year the employee records progress on each activity, and training completed through the training office fills in on its own. Each year, or when the employee changes jobs, My learning asks the employee to update the plan and send it to the supervisor again.",
+          "story": "As an employee, I want my completed training to show on my plan, so I can see what is left.",
+          "rule": "A plan more than 12 months old is flagged as due for an update.",
+          "acceptance": [
+            "A course completed March 12 marks its activity done.",
+            "A plan agreed November 4, 2026 is due for an update on November 4, 2027."
+          ],
+          "entities": [
+            "idpId",
+            "completionId"
+          ]
+        },
+        {
+          "id": "req.request",
+          "title": "Ask for training with what the agency needs to know",
+          "step": "step.request-training",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.decided",
+          "problem": "A request arrives as an email with a vendor’s link, and the training office asks the employee three times for the cost and dates.",
+          "statement": "The employee asks for training in My learning, from the catalog or by entering an outside course, conference or degree program. The request fills in what the agency already knows about the employee and the course, and asks for the rest: the dates and hours, the purpose and type of training, how it is delivered, the costs of tuition, materials and travel, and the activity in the development plan it serves. Together these hold every field OPM needs. A conference request also asks for the agenda. A catalog course open to everyone at no cost, such as an agency online course, needs no request: the employee enrolls from My learning. Before any enrollment My learning checks the course’s prerequisites, and the specialist can waive one with a reason.",
+          "story": "As an employee, I want the request to fill in what the agency already knows, so I give each fact once.",
+          "rule": "A request can be submitted only with every field OPM requires, and a conference only with its agenda.",
+          "sources": [
+            "source.opm-training-data",
+            "source.cfr-5-410-601"
+          ],
+          "acceptance": [
+            "A request for a catalog course fills in its provider, hours and cost.",
+            "A conference request without an agenda can’t be submitted.",
+            "An employee enrolls in a free agency online course without a request.",
+            "An employee without a course’s prerequisite can’t enroll until they complete it or the specialist waives it with a reason."
+          ],
+          "entities": [
+            "requestId",
+            "courseId"
+          ]
+        },
+        {
+          "id": "req.approveneed",
+          "title": "Approve the need, or deny it with a reason",
+          "step": "step.approve-need",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.decided",
+          "problem": "A supervisor approves every request without reading it, and the training office later finds half of them unrelated to the job.",
+          "statement": "The supervisor sees each request with its purpose, cost and the development plan activity it serves, and confirms that the training serves the employee’s job, their plan or the agency’s needs. A denial needs a reason, which the employee sees. The supervisor can’t approve their own request, which goes to their own supervisor.",
+          "story": "As a supervisor, I want each request with the reason it is needed, so I approve the right training quickly.",
+          "rule": "A request goes to the training office only after a supervisor other than the requester approves it, and a denial records the reason.",
+          "sources": [
+            "source.cfr-5-410-c"
+          ],
+          "acceptance": [
+            "A denial without a reason can’t be saved.",
+            "A supervisor’s own request goes to their supervisor."
+          ],
+          "entities": [
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.checkrequest",
+          "title": "Check the request against the rules and fund it",
+          "step": "step.check-request",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.decided",
+          "problem": "The agency pays for a trade show as training, and the Inspector General finds it was mostly a sales floor.",
+          "statement": "The specialist checks each approved request against the rules. A conference counts as training only when it is announced as training, its content is mostly planned instruction, it builds skills the job needs and attendance will be documented. Training that leads to a noncompetitive promotion must follow the competitive procedures of Part 335, a degree must come from an accredited school, and an offer from an outside organization to pay must be authorized in writing. The specialist confirms the funds, and decides that the training needs a continued service agreement when it is longer than the agency’s minimum. They approve, send back for what is missing, or deny with a reason.",
+          "story": "As a training specialist, I want each request checked against the rules with what is missing listed, so I decide it in one pass.",
+          "rule": "A request is approved only when the rules for its type are met and the funds are confirmed, and a denial records the reason.",
+          "sources": [
+            "source.cfr-5-410-d",
+            "source.cfr-5-410-c",
+            "source.usc-5-4108"
+          ],
+          "acceptance": [
+            "A conference without planned instruction is flagged before approval.",
+            "An 88-hour course, over an 80-hour minimum, is marked as needing an agreement."
+          ],
+          "entities": [
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.agreement",
+          "title": "Sign the service agreement before the training",
+          "step": "step.sign-agreement",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.agreements",
+          "problem": "An employee leaves six months after a $40,000 program and says no one asked her to sign anything.",
+          "statement": "When the training is longer than the agency’s minimum, the employee reads and signs a continued service agreement in My learning before enrollment. It gives the length of the training, the service it requires, at least three times that length, the costs the agency may recover, which leave out pay, and that the debt applies if they leave voluntarily, including for another agency that tells them before they move. It also says how to ask for reconsideration or a waiver. Service is counted from the end of the training.",
+          "story": "As an employee, I want to see exactly what I’m promising and what I could owe, so I decide before the training starts.",
+          "rule": "No training that needs an agreement is enrolled before the employee signs it, and the service is at least three times the training’s length.",
+          "sources": [
+            "source.usc-5-4108",
+            "source.cfr-5-410-c"
+          ],
+          "acceptance": [
+            "A 10-week program can’t be enrolled until the agreement is signed.",
+            "An agreement for 400 hours of training requires 1,200 hours of service."
+          ],
+          "entities": [
+            "agreementId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.enroll",
+          "title": "Enroll the employee and pay before the start",
+          "step": "step.enroll",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.beforestart",
+          "problem": "An employee arrives at a course the agency never registered her for, and pays the fee herself.",
+          "statement": "Once a request is approved and any agreement signed, the specialist enrolls the employee, through the learning management service for an agency course or with the provider for an outside one. The cost is obligated in the financial management system, and the provider is paid against the training form or by purchase card. If the employee withdraws, the specialist cancels the enrollment and records any refund.",
+          "story": "As a training specialist, I want enrollment and payment to follow from the approval, so the employee is registered before the training starts.",
+          "rule": "No enrollment is made before the request is approved and any agreement is signed, and every enrollment has an obligation.",
+          "sources": [
+            "source.cfr-5-410-d"
+          ],
+          "acceptance": [
+            "An approved request is enrolled and obligated the same day.",
+            "A cancelled enrollment records the refund."
+          ],
+          "entities": [
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.complete",
+          "title": "Record completion from the source",
+          "step": "step.attend",
+          "capability": "cap.trainingrecords",
+          "measure": "measure.reported",
+          "problem": "An employee finishes a week-long course, the certificate stays in her inbox, and the training never reaches her record.",
+          "statement": "An online course in the learning management service records its own completion. For other training the employee confirms the dates and hours in My learning and adds the certificate, or the provider sends the completion. The training then shows in the employee’s record and their development plan. An employee can also record training they took on their own, such as an academic course or a professional conference, with its certificate, and the specialist verifies it before it counts. Each completion keeps any test score and the continuing education credits the course carries, so an employee can show the credits their certification needs and the training office can report them.",
+          "story": "As an employee, I want my training to reach my record without chasing it, so I can show what I’ve completed.",
+          "rule": "Every enrolled training ends with a completion, a withdrawal or a recorded no-show.",
+          "sources": [
+            "source.cfr-5-410-601"
+          ],
+          "acceptance": [
+            "An online course finished at 3 p.m. shows in the employee’s record at 3 p.m.",
+            "Training whose end date passed a week ago without a completion asks the employee for it.",
+            "A conference the employee records on their own shows as awaiting verification until the specialist checks the certificate.",
+            "A course worth 8 continuing education credits adds 8 credits to the employee’s record."
+          ],
+          "entities": [
+            "completionId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.classes",
+          "title": "Schedule the agency’s own classes and take attendance",
+          "step": "step.schedule-class",
+          "capability": "cap.trainingrecords",
+          "measure": "measure.reported",
+          "problem": "The agency runs a two-day writing class from a sign-up sheet, and when the room changes on Friday half the class goes to the old one.",
+          "statement": "For a course the agency teaches itself, the specialist schedules each class session with its dates, place or online link, room, instructor and number of seats, and the room and instructor can’t be booked twice. Employees register in My learning, or the specialist registers them from approved requests, and a full class keeps a waiting list in order. When a session changes or is cancelled, the employees registered, their supervisors and the instructor are told the same day. The instructor takes attendance from the roster, and each person who attended gets a completion, with any test score, so a classroom course reaches the record the same way an online one does.",
+          "story": "As a training specialist, I want classes, rooms and rosters in the same system as the rest of the training, so attendance becomes a record without a sign-up sheet.",
+          "rule": "Every session has a roster, every change reaches the people registered, and attendance on the roster is what makes a completion.",
+          "sources": [
+            "source.cfr-5-410-601"
+          ],
+          "acceptance": [
+            "A room booked for March 9 can’t be booked for another session that day.",
+            "Cancelling a session tells each person registered, their supervisor and the instructor, and offers the next session.",
+            "Marking 18 of 20 people present creates 18 completions."
+          ],
+          "entities": [
+            "sessionId",
+            "courseId",
+            "completionId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "req.recordcompletion",
+          "title": "Record the completion with its actual cost",
+          "step": "step.record-completion",
+          "capability": "cap.trainingrecords",
+          "measure": "measure.reported",
+          "problem": "The agency reports $40 million of training to OPM, but its travel and materials costs were never recorded.",
+          "statement": "The specialist checks each completion, with its hours and its actual cost, including tuition, materials and travel, and $0 for free training. A completion with a cost that differs from the request, or with no cost, shows until it is resolved.",
+          "story": "As a training specialist, I want every completion with its real cost, so what we report to OPM is right.",
+          "rule": "A completion is recorded only with its hours and a cost, even when the cost is $0.",
+          "sources": [
+            "source.opm-training-data",
+            "source.gao-14-132"
+          ],
+          "acceptance": [
+            "A completion with no cost can’t be recorded.",
+            "A course whose travel cost $600 more than requested shows the difference."
+          ],
+          "entities": [
+            "completionId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.ratetraining",
+          "title": "Rate the training and say whether it is used",
+          "step": "step.rate-training",
+          "capability": "cap.trainingrecords",
+          "measure": "measure.applied",
+          "problem": "The agency renews a $200,000 program every year because participants liked it, without knowing whether anyone uses it.",
+          "statement": "When training is completed the employee rates it in My learning. Ninety days later the supervisor is asked whether the employee uses what they learned in their work. Both answers stay with the completion, and the chief learning officer sees them by program.",
+          "story": "As a chief learning officer, I want to know whether training is used in the work, not just whether people liked it.",
+          "rule": "Every completed training other than required courses asks the supervisor, 90 days later, whether it is used.",
+          "sources": [
+            "source.gao-14-132",
+            "source.gao-26-108218"
+          ],
+          "acceptance": [
+            "A course completed March 12 asks the supervisor on June 10.",
+            "A program’s page shows the share of completions its supervisors say are used."
+          ],
+          "entities": [
+            "completionId"
+          ]
+        },
+        {
+          "id": "req.mandate",
+          "title": "Set each requirement from its authority",
+          "step": "step.set-requirement",
+          "capability": "cap.mandatorytraining",
+          "measure": "measure.mandatory",
+          "problem": "The agency adds an ethics course for new employees in one spreadsheet and No FEAR Act training in another, and new supervisors are assigned neither.",
+          "statement": "The specialist records each requirement with its authority, the employees it covers, the course that meets it, the time a new employee or new supervisor has to complete it and how often it repeats. Examples are initial ethics training within 3 months and yearly training for financial disclosure filers, No FEAR Act training within 90 days and every 2 years, security awareness every year, and supervisor training within a year of a first supervisory appointment and, from January 8, 2027, at least yearly. Personnel data assigns each requirement to the people it covers, so a new employee or new supervisor is assigned on their first day. A requirement can cover people who aren’t the agency’s employees when its authority does, such as security awareness training, which covers every user of the agency’s systems, including detailees from other agencies, contractors, students and guest researchers. Their accounts come from the agency’s account records. A completion of the same course, or an equivalent one the requirement names, within its interval counts, so no one is assigned a course they just took. An assignment that no longer applies, because the person left or moved out of the group, is removed with its reason, and one for a person on long leave or out of pay status is paused until they return.",
+          "story": "As a training specialist, I want each requirement assigned by rule from personnel data, so no one who needs it is missed.",
+          "rule": "Every requirement names its authority, who it covers, when it is first due and how often it repeats, and assigns itself from personnel data.",
+          "sources": [
+            "source.cfr-5-2638-c",
+            "source.cfr-5-724-203",
+            "source.cfr-5-930-301",
+            "source.cfr-5-412-202",
+            "source.fr-2026-24985"
+          ],
+          "acceptance": [
+            "An employee who becomes a supervisor on April 6, 2027 is assigned supervisor training due by April 5, 2028.",
+            "A new employee is assigned ethics training due within 3 months.",
+            "A contractor with an account on the agency’s systems is assigned security awareness training.",
+            "An employee who completed an equivalent ethics course two months ago isn’t assigned the course again.",
+            "An employee who leaves the agency has their open assignments removed with the reason “separated.”"
+          ],
+          "entities": [
+            "mandateId",
+            "assignmentId",
+            "completionId",
+            "courseId"
+          ]
+        },
+        {
+          "id": "req.takemandatory",
+          "title": "Show each assignment with its due date and remind",
+          "step": "step.take-mandatory",
+          "capability": "cap.mandatorytraining",
+          "measure": "measure.mandatory",
+          "problem": "An employee learns from an overdue notice in January that she needed ethics training by December 31.",
+          "statement": "My learning shows each required course with its due date and opens it in one step. The employee is reminded 30 days and 7 days before it is due, and their supervisor when it is overdue. Ethics training comes with an hour of duty time.",
+          "story": "As an employee, I want to see what I must take and by when, so I finish it before it is due.",
+          "rule": "Every assignment shows its due date, and reminders go out before it is due.",
+          "sources": [
+            "source.cfr-5-2638-c",
+            "source.cfr-5-724-203"
+          ],
+          "acceptance": [
+            "An assignment due December 31 sends reminders on December 1 and December 24.",
+            "Completing the course marks the assignment done."
+          ],
+          "entities": [
+            "assignmentId"
+          ]
+        },
+        {
+          "id": "req.followup",
+          "title": "Show the supervisor who is due or overdue",
+          "step": "step.follow-up",
+          "capability": "cap.mandatorytraining",
+          "measure": "measure.mandatory",
+          "problem": "A supervisor hears that three of her employees missed security training only when their system access is cut off.",
+          "statement": "The supervisor sees each employee’s required training due in the next 30 days and any overdue, and gives them time to finish it. An assignment that stays overdue goes to the next-level supervisor, and the specialist can record an exemption, such as long leave, with its reason. A supervisor can also assign a course to their own employees, with a due date, and it shows to the employee and the supervisor like any other assignment. A manager sees the required training of everyone in their organization, including the units below them, and can run its compliance report without asking the training office.",
+          "story": "As a supervisor, I want to see what my team owes before it is overdue, so they finish on time.",
+          "rule": "An overdue assignment shows to the supervisor until it is completed or exempted with a reason.",
+          "sources": [
+            "source.cfr-5-724-203",
+            "source.cfr-5-930-301"
+          ],
+          "acceptance": [
+            "An assignment overdue by 30 days shows to the next-level supervisor.",
+            "An exemption can’t be recorded without a reason.",
+            "A supervisor assigns a course due June 30, and it shows in the employee’s My learning with the supervisor’s name.",
+            "A division director sees the overdue training of every branch in the division."
+          ],
+          "entities": [
+            "assignmentId"
+          ]
+        },
+        {
+          "id": "req.checkservice",
+          "title": "Check open agreements when an employee leaves",
+          "step": "step.check-service",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.settled",
+          "problem": "An employee with two years left on an agreement resigns, and no one notices until the debt is too old to collect easily.",
+          "statement": "When the personnel system reports a separation, any open agreement for that employee shows to the specialist. An involuntary separation releases it. A move to another federal agency releases it unless the agency told the employee before the move that it would recover the costs. For a voluntary separation, the specialist works out the additional costs to recover in proportion to the service left, never pay, and the case moves to collection.",
+          "story": "As a training specialist, I want each departing employee’s agreements in front of me, so we recover what is owed and release what isn’t.",
+          "rule": "Every separation is checked against open agreements, and only a voluntary separation, or a move after notice, leaves a debt.",
+          "sources": [
+            "source.usc-5-4108",
+            "source.cfr-5-410-c"
+          ],
+          "acceptance": [
+            "An employee who resigns with half the service left owes half the additional costs.",
+            "An employee who moves to another agency without notice owes nothing."
+          ],
+          "entities": [
+            "agreementId"
+          ]
+        },
+        {
+          "id": "req.waiver",
+          "title": "Decide a waiver on its merits",
+          "step": "step.decide-waiver",
+          "capability": "cap.trainingrequests",
+          "measure": "measure.settled",
+          "problem": "An employee who left to care for a dying parent is billed $12,000 with no chance to explain.",
+          "statement": "The employee can ask for reconsideration or a waiver from My learning. The chief learning officer, or the official the agency names, decides it in writing and may waive all or part of the debt when recovery would be against equity and good conscience or the public interest.",
+          "story": "As an employee who owes for training, I want my circumstances weighed, so a debt that would be unfair can be waived.",
+          "rule": "Every request for a waiver gets a written decision with its reason before collection goes on.",
+          "sources": [
+            "source.usc-5-4108",
+            "source.cfr-5-410-c"
+          ],
+          "acceptance": [
+            "A waiver request stops collection until it is decided.",
+            "A partial waiver records the amount left."
+          ],
+          "entities": [
+            "agreementId"
+          ]
+        },
+        {
+          "id": "req.reporttraining",
+          "title": "Report every completed training event to OPM each month",
+          "step": "step.report-opm",
+          "capability": "cap.trainingrecords",
+          "measure": "measure.reported",
+          "problem": "A bureau’s training is never reported, so the agency’s training data to OPM is missing a fifth of its employees.",
+          "statement": "Each month the specialist checks the training completed in every part of the agency, of every type, with its cost even when it is $0, lists any record missing a field OPM needs and sends the rest to OPM. Rejected records come back to the list until they are fixed. By the end of the fiscal year the specialist also reports overhead costs, such as the learning management system, online libraries, licenses and course development.",
+          "story": "As a training specialist, I want each month’s records checked before they go, so OPM accepts them the first time.",
+          "rule": "Every completed training event is reported to OPM within the following month with its cost, and every rejected record is fixed and sent again.",
+          "sources": [
+            "source.opm-training-data",
+            "source.cfr-5-410-601"
+          ],
+          "acceptance": [
+            "January’s completions go to OPM by the end of February.",
+            "A record rejected for a missing cost appears on the list until it is fixed."
+          ],
+          "entities": [
+            "completionId"
+          ]
+        },
+        {
+          "id": "req.evaluateprograms",
+          "title": "Evaluate each program against the mission",
+          "step": "step.evaluate-programs",
+          "capability": "cap.trainingneeds",
+          "measure": "measure.evaluated",
+          "problem": "The agency’s leadership program has run for ten years, and the only evidence it works is a course survey.",
+          "statement": "Each year the chief learning officer evaluates each training program against the mission and performance goals it serves: who took part and what it cost, how participants rated it, whether they learned, whether supervisors say they use it and whether the gap it targets closed. The evaluation records what will change, and feeds the next needs assessment.",
+          "story": "As a chief learning officer, I want each program judged on what it changed, so next year’s budget goes to what works.",
+          "rule": "Each program has an evaluation each year that goes beyond participants’ reactions and records what will change.",
+          "sources": [
+            "source.cfr-5-410-b",
+            "source.usc-5-4103",
+            "source.gao-14-132",
+            "source.gao-26-108218"
+          ],
+          "acceptance": [
+            "The cost analysis program’s evaluation shows its cost, its completions, the share used in the work and the gap’s change.",
+            "An evaluation can’t be completed with reactions alone."
+          ],
+          "entities": [
+            "evaluationId",
+            "needsId"
+          ]
+        },
+        {
+          "id": "req.correspond",
+          "pattern": "pattern.letters",
+          "title": "Send letters from templates and keep each one",
+          "step": "step.enroll",
+          "capability": "cap.communication",
+          "measure": "measure.beforestart",
+          "problem": "An employee is approved for a course but never told where or when to go.",
+          "statement": "The workspace drafts each notice from a template when its event happens: a decision on a request, with the reason for a denial, the enrollment with how to join, a copy of a signed agreement, each required training assignment and its reminders, and a demand to repay. Each goes to the employee in My learning and by email and is kept with the request, assignment or agreement, with the date it was sent.",
+          "story": "As an employee, I want every notice about my training in one place, so I know what was decided and what to do next.",
+          "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent.",
+          "acceptance": [
+            "An enrollment notice gives the date, place or link and the provider’s contact.",
+            "A denial notice gives the reason."
+          ],
+          "entities": [
+            "messageId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.assist",
+          "pattern": "pattern.assist",
+          "title": "Keep people in charge of AI suggestions",
+          "step": "step.check-request",
+          "capability": "cap.assist",
+          "measure": "measure.assist",
+          "problem": "The assistant marks a conference as training, and the specialist approves it without reading the agenda.",
+          "statement": "Store each suggestion an agent makes with the request it applies to, its basis, the agent and version that made it, and the person who accepted, changed or rejected it. A suggestion never approves, denies or funds a request without the specialist’s action.",
+          "story": "As a training specialist, I want to see why the assistant flagged a request, so I can judge it myself.",
+          "rule": "A suggestion stays marked as one until a named person accepts, changes or rejects it, and only that person’s action changes a record, a route or a deadline.",
+          "acceptance": [
+            "A suggestion that a conference doesn’t count as training quotes the agenda it rests on.",
+            "A report lists suggestions by agent version, with how many were accepted, changed and rejected."
+          ],
+          "entities": [
+            "suggestionId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "req.debt",
+          "pattern": "pattern.debt",
+          "title": "Demand and collect each debt",
+          "step": "step.collect",
+          "capability": "cap.debt",
+          "measure": "measure.settled",
+          "problem": "A former employee is sent to Treasury for a training debt she was never told about.",
+          "statement": "When an employee who left voluntarily owes for training, the specialist sets up the debt and sends the demand: the amount and how it was worked out from the agreement, the date to pay, the interest, penalty and costs that apply, and the employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A debt still owed at separation can be offset against the final pay. A former employee’s debt is collected like any other debt to the government and, if still unpaid, goes to Treasury.",
+          "story": "As a training specialist, I want each debt demanded with the employee’s rights and then followed to the end, so the agency recovers what it is owed fairly.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies.",
+          "sources": [
+            "source.usc-5-4108",
+            "source.cfr-5-550-k"
+          ],
+          "acceptance": [
+            "A demand gives the amount, the date to pay and the right to ask for a waiver.",
+            "A debt with a waiver request pending isn’t sent to Treasury."
+          ],
+          "entities": [
+            "debtId",
+            "agreementId"
+          ]
+        },
+        {
+          "id": "req.retain",
+          "pattern": "pattern.retention",
+          "title": "Keep each file for its records schedule",
+          "step": "step.record-completion",
+          "capability": "cap.retention",
+          "measure": "measure.retention",
+          "problem": "Training certificates from twenty years ago sit on a shared drive, while an ethics record needed for an inquiry was destroyed.",
+          "statement": "Each record is kept for the period its schedule sets. For training that isn’t mission-related, an employee’s training records, such as completions, development plans and mentoring agreements, are destroyed when superseded, 3 years old or 1 year after the employee leaves, whichever comes first (General Records Schedule 2.6, item 030). Ethics training records are kept 6 years or until superseded, whichever is later (item 020). Program records, such as needs assessments, plans and evaluations, are destroyed when 3 years old or 3 years after they are superseded (item 010). Mission-related training follows the agency’s own schedule. A record with a hold open can’t be disposed of.",
+          "story": "As a training specialist, I want each record disposed of when its schedule says, so we keep neither too much nor too little.",
+          "rule": "A file is destroyed or transferred only when its schedule allows, no hold is open and an authorized person approves, and each disposal is recorded with the schedule item it followed.",
+          "sources": [
+            "source.grs-2-6"
+          ],
+          "acceptance": [
+            "An ethics completion from 2027 is kept until at least 2033.",
+            "A record with an open hold can’t be disposed of."
+          ],
+          "entities": [
+            "retentionId",
+            "completionId"
+          ]
+        },
+        {
+          "id": "req.recordsearch",
+          "pattern": "pattern.search",
+          "title": "Search for and hold the records a request names",
+          "step": "step.search-records",
+          "capability": "cap.search",
+          "measure": "measure.search",
+          "problem": "A request for an employee’s ethics training is answered from the course platform, and the in-person session she attended is missed.",
+          "statement": "When the FOIA office, agency counsel or an auditor asks for training records, the specialist gets a search task with the request’s scope and due date. They place a hold on the records it names at once, then search the requests, completions, assignments, agreements and development plans, and return what they find with where they looked.",
+          "story": "As a training specialist, I want one task with what to look for and when it is due, so I hold and search the right records.",
+          "rule": "Each search records where the custodian looked, the terms used and what was found, even when nothing was found, and the records the request names stay on hold until the requester releases them.",
+          "acceptance": [
+            "A request from counsel for an employee’s ethics training holds every completion of that requirement.",
+            "A search that found nothing can be returned only with the places searched and the terms used."
+          ],
+          "entities": [
+            "searchId",
+            "completionId"
+          ]
+        }
+      ],
+      "lifecycles": [
+        {
+          "id": "life.request",
+          "title": "Training request",
+          "entity": "requestId",
+          "description": "A training request goes to the supervisor, then the training office, waits for any service agreement, is enrolled and ends when the training is completed.",
+          "initial": "state.request.supervisor",
+          "states": [
+            {
+              "id": "state.request.supervisor",
+              "title": "With the supervisor",
+              "description": "The employee has submitted it, and the supervisor is deciding whether the training is needed."
+            },
+            {
+              "id": "state.request.office",
+              "title": "With the training office",
+              "description": "The supervisor approved the need, and the specialist is checking and funding it."
+            },
+            {
+              "id": "state.request.agreement",
+              "title": "Waiting for the agreement",
+              "description": "The training needs a continued service agreement, which the employee hasn’t signed yet."
+            },
+            {
+              "id": "state.request.approved",
+              "title": "Approved",
+              "description": "The request is approved and funded, and any agreement is signed."
+            },
+            {
+              "id": "state.request.enrolled",
+              "title": "Enrolled",
+              "description": "The employee is registered and the cost is obligated."
+            },
+            {
+              "id": "state.request.completed",
+              "title": "Completed",
+              "description": "The training is complete and recorded with its cost.",
+              "final": true
+            },
+            {
+              "id": "state.request.denied",
+              "title": "Denied",
+              "description": "The supervisor or the training office denied it, with a reason.",
+              "final": true
+            },
+            {
+              "id": "state.request.cancelled",
+              "title": "Cancelled",
+              "description": "The employee withdrew, and any refund is recorded.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.request.approve-need",
+              "from": "state.request.supervisor",
+              "to": "state.request.office",
+              "label": "Approve the need",
+              "event": "The supervisor approves the need.",
+              "actor": "role.supervisor",
+              "condition": "The supervisor isn’t the requester.",
+              "result": "The request goes to the training office.",
+              "requirement": "req.approveneed"
+            },
+            {
+              "id": "move.request.deny-need",
+              "from": "state.request.supervisor",
+              "to": "state.request.denied",
+              "label": "Deny",
+              "event": "The supervisor denies the request.",
+              "actor": "role.supervisor",
+              "condition": "The denial gives a reason.",
+              "result": "The employee sees the reason.",
+              "requirement": "req.approveneed"
+            },
+            {
+              "id": "move.request.approve",
+              "from": "state.request.office",
+              "to": "state.request.approved",
+              "label": "Approve",
+              "event": "The specialist approves the request.",
+              "actor": "role.specialist",
+              "condition": "The rules are met, the funds are confirmed and no agreement is needed.",
+              "result": "The request is ready to enroll.",
+              "requirement": "req.checkrequest"
+            },
+            {
+              "id": "move.request.need-agreement",
+              "from": "state.request.office",
+              "to": "state.request.agreement",
+              "label": "Needs an agreement",
+              "event": "The specialist approves training longer than the agency’s minimum.",
+              "actor": "role.specialist",
+              "condition": "The rules are met and the funds are confirmed.",
+              "result": "The employee is asked to sign the agreement.",
+              "requirement": "req.checkrequest"
+            },
+            {
+              "id": "move.request.deny",
+              "from": "state.request.office",
+              "to": "state.request.denied",
+              "label": "Deny",
+              "event": "The specialist denies the request.",
+              "actor": "role.specialist",
+              "condition": "The denial gives a reason.",
+              "result": "The employee sees the reason.",
+              "requirement": "req.checkrequest"
+            },
+            {
+              "id": "move.request.sign",
+              "from": "state.request.agreement",
+              "to": "state.request.approved",
+              "label": "Sign",
+              "event": "The employee signs the agreement.",
+              "actor": "role.employee",
+              "condition": "The agreement requires service of at least three times the training’s length.",
+              "result": "The request is ready to enroll.",
+              "requirement": "req.agreement"
+            },
+            {
+              "id": "move.request.enroll",
+              "from": "state.request.approved",
+              "to": "state.request.enrolled",
+              "label": "Enroll",
+              "event": "The specialist enrolls the employee.",
+              "actor": "role.specialist",
+              "condition": "The cost is obligated.",
+              "result": "The employee gets the enrollment notice.",
+              "requirement": "req.enroll"
+            },
+            {
+              "id": "move.request.cancel",
+              "from": "state.request.enrolled",
+              "to": "state.request.cancelled",
+              "label": "Cancel",
+              "event": "The employee withdraws.",
+              "actor": "role.specialist",
+              "condition": "The provider is told before the start.",
+              "result": "Any refund is recorded.",
+              "requirement": "req.enroll"
+            },
+            {
+              "id": "move.request.complete",
+              "from": "state.request.enrolled",
+              "to": "state.request.completed",
+              "label": "Record completion",
+              "event": "The specialist records the completion.",
+              "actor": "role.specialist",
+              "condition": "The completion has its hours and actual cost.",
+              "result": "The training goes to the employee’s record and to OPM.",
+              "requirement": "req.recordcompletion"
+            }
+          ]
+        },
+        {
+          "id": "life.agreement",
+          "title": "Continued service agreement",
+          "entity": "agreementId",
+          "description": "A continued service agreement runs from the end of the training until the employee has served its period, or until they leave and the agency releases it, waives it or recovers the cost.",
+          "initial": "state.agreement.serving",
+          "states": [
+            {
+              "id": "state.agreement.serving",
+              "title": "In service",
+              "description": "The employee is serving the period the agreement requires."
+            },
+            {
+              "id": "state.agreement.fulfilled",
+              "title": "Fulfilled",
+              "description": "The employee served the whole period.",
+              "final": true
+            },
+            {
+              "id": "state.agreement.released",
+              "title": "Released",
+              "description": "The employee was separated involuntarily or moved to another agency without notice, so nothing is owed.",
+              "final": true
+            },
+            {
+              "id": "state.agreement.owed",
+              "title": "Owed",
+              "description": "The employee left voluntarily before the end, and the agency is recovering the cost."
+            },
+            {
+              "id": "state.agreement.waived",
+              "title": "Waived",
+              "description": "The agency waived the whole debt.",
+              "final": true
+            },
+            {
+              "id": "state.agreement.repaid",
+              "title": "Settled",
+              "description": "The debt was paid, offset or sent to Treasury.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.agreement.fulfil",
+              "from": "state.agreement.serving",
+              "to": "state.agreement.fulfilled",
+              "label": "Fulfil",
+              "event": "The service period ends.",
+              "actor": "role.specialist",
+              "condition": "The employee is still with the agency.",
+              "result": "The agreement closes.",
+              "requirement": "req.checkservice"
+            },
+            {
+              "id": "move.agreement.release",
+              "from": "state.agreement.serving",
+              "to": "state.agreement.released",
+              "label": "Release",
+              "event": "The employee is separated involuntarily or moves without notice.",
+              "actor": "role.specialist",
+              "condition": "No notice of recovery was given before a move.",
+              "result": "The agreement closes with nothing owed.",
+              "requirement": "req.checkservice"
+            },
+            {
+              "id": "move.agreement.owe",
+              "from": "state.agreement.serving",
+              "to": "state.agreement.owed",
+              "label": "Leave early",
+              "event": "The employee leaves voluntarily before the end.",
+              "actor": "role.specialist",
+              "condition": "Service is left on the agreement.",
+              "result": "The debt is worked out in proportion to the service left.",
+              "requirement": "req.checkservice"
+            },
+            {
+              "id": "move.agreement.waive",
+              "from": "state.agreement.owed",
+              "to": "state.agreement.waived",
+              "label": "Waive",
+              "event": "The chief learning officer waives the debt.",
+              "actor": "role.clo",
+              "condition": "Recovery would be against equity and good conscience or the public interest.",
+              "result": "The agreement closes.",
+              "requirement": "req.waiver"
+            },
+            {
+              "id": "move.agreement.settle",
+              "from": "state.agreement.owed",
+              "to": "state.agreement.repaid",
+              "label": "Settle",
+              "event": "The debt is paid, offset or transferred to Treasury.",
+              "actor": "role.specialist",
+              "condition": "No waiver request is pending.",
+              "result": "The agreement closes.",
+              "requirement": "req.debt"
+            }
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "pattern": "From need to record",
+      "principles": [
+        "Each training event is one request and one completion in the training record, from the need to the cost.",
+        "Requests are made and approved in the workspace, not on paper forms, so everyone sees where each one stands.",
+        "Completions come from the learning management service or the provider wherever they can, not typed in by hand.",
+        "Every record carries the fields OPM needs from the start, so reporting is a check, not a project.",
+        "Required training is assigned by rule from personnel data, so a new employee or supervisor is assigned on their first day.",
+        "Assistants suggest, and people decide."
+      ],
+      "id": "architecture.learning",
+      "layers": [
+        {
+          "id": "layer.experience",
+          "title": "User experiences",
+          "description": "Where people work"
+        },
+        {
+          "id": "layer.agents",
+          "title": "AI agents",
+          "description": "What assists the people who do the work"
+        },
+        {
+          "id": "layer.services",
+          "title": "Business services",
+          "description": "How the work runs"
+        },
+        {
+          "id": "layer.records",
+          "title": "Records",
+          "description": "What stays on file"
+        },
+        {
+          "id": "layer.exchange",
+          "title": "Integration",
+          "description": "How systems connect"
+        },
+        {
+          "id": "layer.systems",
+          "title": "Systems and services",
+          "description": "What the agency and others already run"
+        }
+      ],
+      "components": [
+        {
+          "id": "component.learnerspace",
+          "title": "My learning",
+          "description": "Employees see the training they must take, keep their development plan, find and ask for training, sign service agreements and keep their record of completed training.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.developmentplans",
+            "cap.trainingrequests",
+            "cap.trainingrecords",
+            "cap.mandatorytraining",
+            "cap.communication",
+            "cap.debt"
+          ],
+          "requirements": [
+            "req.idp",
+            "req.updateidp",
+            "req.request",
+            "req.agreement",
+            "req.complete",
+            "req.ratetraining",
+            "req.takemandatory",
+            "req.checkservice",
+            "req.correspond",
+            "req.debt",
+            "req.paths"
+          ],
+          "entities": [
+            "idpId",
+            "completionId",
+            "requestId",
+            "courseId",
+            "agreementId",
+            "assignmentId",
+            "messageId",
+            "debtId",
+            "pathId",
+            "needsId"
+          ]
+        },
+        {
+          "id": "component.supervisorspace",
+          "title": "Supervisor workspace",
+          "description": "Supervisors agree development plans, approve the need for training requests and follow up on required training their team hasn’t finished.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.developmentplans",
+            "cap.trainingrequests",
+            "cap.mandatorytraining"
+          ],
+          "requirements": [
+            "req.agreeidp",
+            "req.approveneed",
+            "req.followup"
+          ],
+          "entities": [
+            "idpId",
+            "requestId",
+            "assignmentId"
+          ]
+        },
+        {
+          "id": "component.trainingspace",
+          "title": "Training office workspace",
+          "description": "Training specialists and the chief learning officer check and fund requests, record completions, set required training, settle agreements, report to OPM and plan and evaluate the programs.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.trainingneeds",
+            "cap.trainingrequests",
+            "cap.trainingrecords",
+            "cap.mandatorytraining",
+            "cap.assist",
+            "cap.debt",
+            "cap.retention",
+            "cap.search",
+            "cap.developmentplans"
+          ],
+          "requirements": [
+            "req.needs",
+            "req.trainingplan",
+            "req.checkrequest",
+            "req.enroll",
+            "req.recordcompletion",
+            "req.request",
+            "req.mandate",
+            "req.checkservice",
+            "req.waiver",
+            "req.reporttraining",
+            "req.evaluateprograms",
+            "req.assist",
+            "req.debt",
+            "req.retain",
+            "req.recordsearch",
+            "req.paths",
+            "req.classes"
+          ],
+          "entities": [
+            "needsId",
+            "requestId",
+            "completionId",
+            "courseId",
+            "mandateId",
+            "assignmentId",
+            "agreementId",
+            "evaluationId",
+            "suggestionId",
+            "debtId",
+            "retentionId",
+            "searchId",
+            "pathId",
+            "idpId",
+            "sessionId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "component.requestagent",
+          "title": "Training request assistant",
+          "description": "Checks each training request against the reporting fields, the rules for conferences, degrees and promotion training and the agency’s minimum for a service agreement, and suggests what is missing and which funds pay, for the specialist to accept, change or reject.",
+          "layer": "layer.agents",
+          "capabilities": [
+            "cap.trainingrequests",
+            "cap.assist"
+          ],
+          "requirements": [
+            "req.checkrequest",
+            "req.assist"
+          ],
+          "entities": [
+            "requestId",
+            "suggestionId"
+          ],
+          "kind": "agent",
+          "job": "review",
+          "checkedBy": "role.specialist",
+          "limits": [
+            "Never approves, denies or funds a request; only people do.",
+            "Never changes a request the employee submitted; it saves suggestions beside it.",
+            "Reads only the request it was opened on, the course and the agency’s training rules."
+          ],
+          "tools": [
+            {
+              "title": "Read the request",
+              "description": "Reads the request, the course and the employee’s development plan.",
+              "component": "component.learningrecord"
+            },
+            {
+              "title": "Save a suggestion",
+              "description": "Saves each suggestion for the specialist to accept, change or reject.",
+              "component": "component.learningrecord"
+            }
+          ],
+          "skills": [
+            {
+              "title": "Check the request",
+              "description": "Checks that every field OPM needs is filled, and flags a conference that may not count as training or a degree from a school that isn’t accredited."
+            },
+            {
+              "title": "Suggest the agreement and funds",
+              "description": "Suggests whether the training needs a service agreement and which line of the training budget pays for it."
+            }
+          ],
+          "knowledge": [
+            {
+              "title": "OPM’s rules for paying for training",
+              "description": "When a conference counts as training and what the agency may pay for.",
+              "source": "source.cfr-5-410-d"
+            },
+            {
+              "title": "OPM’s training data elements",
+              "description": "The fields each training record must hold.",
+              "source": "source.opm-training-data"
+            }
+          ]
+        },
+        {
+          "id": "component.lms",
+          "title": "Learning management",
+          "description": "Holds the course catalog, delivers online courses, assigns required training with due dates and reminders, and records completions.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.trainingrequests",
+            "cap.trainingrecords",
+            "cap.mandatorytraining",
+            "cap.developmentplans"
+          ],
+          "requirements": [
+            "req.enroll",
+            "req.complete",
+            "req.ratetraining",
+            "req.mandate",
+            "req.takemandatory",
+            "req.followup",
+            "req.paths",
+            "req.classes"
+          ],
+          "entities": [
+            "requestId",
+            "completionId",
+            "mandateId",
+            "assignmentId",
+            "pathId",
+            "courseId",
+            "idpId",
+            "needsId",
+            "sessionId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "component.requests",
+          "title": "Training requests",
+          "description": "Runs each training request through its approvals, enrollment and payment, and each continued service agreement from signing to settlement.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.trainingneeds",
+            "cap.developmentplans",
+            "cap.trainingrequests",
+            "cap.trainingrecords",
+            "cap.debt"
+          ],
+          "requirements": [
+            "req.needs",
+            "req.trainingplan",
+            "req.idp",
+            "req.agreeidp",
+            "req.updateidp",
+            "req.request",
+            "req.approveneed",
+            "req.checkrequest",
+            "req.agreement",
+            "req.enroll",
+            "req.recordcompletion",
+            "req.checkservice",
+            "req.waiver",
+            "req.evaluateprograms",
+            "req.debt"
+          ],
+          "entities": [
+            "needsId",
+            "idpId",
+            "completionId",
+            "requestId",
+            "courseId",
+            "agreementId",
+            "evaluationId",
+            "debtId"
+          ]
+        },
+        {
+          "id": "component.letters",
+          "title": "Letters",
+          "description": "Drafts each notice from a template and sends it to the employee in My learning and by email.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.mandatorytraining",
+            "cap.trainingrequests",
+            "cap.communication"
+          ],
+          "requirements": [
+            "req.takemandatory",
+            "req.waiver",
+            "req.correspond"
+          ],
+          "entities": [
+            "assignmentId",
+            "agreementId",
+            "messageId",
+            "requestId"
+          ]
+        },
+        {
+          "id": "component.learningrecord",
+          "title": "Training record",
+          "description": "Keeps each employee’s development plans, requests, completions, assignments and agreements, and the agency’s needs assessments and program evaluations.",
+          "layer": "layer.records",
+          "capabilities": [
+            "cap.trainingneeds",
+            "cap.developmentplans",
+            "cap.trainingrequests",
+            "cap.trainingrecords",
+            "cap.communication",
+            "cap.assist",
+            "cap.retention",
+            "cap.search"
+          ],
+          "requirements": [
+            "req.needs",
+            "req.idp",
+            "req.updateidp",
+            "req.request",
+            "req.agreement",
+            "req.complete",
+            "req.recordcompletion",
+            "req.ratetraining",
+            "req.reporttraining",
+            "req.evaluateprograms",
+            "req.correspond",
+            "req.assist",
+            "req.retain",
+            "req.recordsearch"
+          ],
+          "entities": [
+            "needsId",
+            "idpId",
+            "completionId",
+            "requestId",
+            "courseId",
+            "agreementId",
+            "evaluationId",
+            "messageId",
+            "suggestionId",
+            "retentionId",
+            "searchId"
+          ]
+        },
+        {
+          "id": "component.hrinterface",
+          "title": "Personnel and payroll interface",
+          "description": "Reads employees, positions, supervisors, new supervisory appointments and separations, and sends deductions to repay a training debt.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.mandatorytraining",
+            "cap.trainingrequests",
+            "cap.debt"
+          ],
+          "requirements": [
+            "req.mandate",
+            "req.checkservice",
+            "req.debt"
+          ],
+          "entities": [
+            "mandateId",
+            "assignmentId",
+            "agreementId",
+            "debtId"
+          ]
+        },
+        {
+          "id": "component.ehri",
+          "title": "OPM training data interface",
+          "description": "Sends each month’s training records to OPM’s Enterprise Human Resources Integration and reads back any it rejects.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.trainingrecords"
+          ],
+          "requirements": [
+            "req.reporttraining"
+          ],
+          "entities": [
+            "completionId"
+          ]
+        },
+        {
+          "id": "component.financeif",
+          "title": "Financial interface",
+          "description": "Sends each approved request’s obligation and payment to the financial management system and reads back funds available and payments made.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.trainingrequests"
+          ],
+          "requirements": [
+            "req.checkrequest",
+            "req.enroll"
+          ],
+          "entities": [
+            "requestId"
+          ]
+        },
+        {
+          "id": "component.payroll",
+          "title": "Personnel and payroll system",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s human resources office, often with a shared payroll provider",
+          "description": "The agency’s system of record for its employees: who holds each position, their pay, grade and supervisor, and every personnel action. Most agencies run personnel actions and pay through one of a few federal shared service providers.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
+          "id": "component.finance",
+          "title": "Financial management system",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s chief financial officer",
+          "description": "The agency’s core accounting system: its funds, obligations, vendors and payments, and the general ledger its financial statements come from.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        }
+      ],
+      "integrations": [
+        {
+          "id": "integration.learner-lms",
+          "fromComponent": "component.learnerspace",
+          "toComponent": "component.lms",
+          "exchange": "The catalog, online courses, assignments and the employee’s completions."
+        },
+        {
+          "id": "integration.learner-requests",
+          "fromComponent": "component.learnerspace",
+          "toComponent": "component.requests",
+          "exchange": "Development plans, training requests, agreements to sign and waiver requests."
+        },
+        {
+          "id": "integration.supervisor-requests",
+          "fromComponent": "component.supervisorspace",
+          "toComponent": "component.requests",
+          "exchange": "Development plans to agree and requests to approve."
+        },
+        {
+          "id": "integration.supervisor-lms",
+          "fromComponent": "component.supervisorspace",
+          "toComponent": "component.lms",
+          "exchange": "The team’s assignments that are due or overdue."
+        },
+        {
+          "id": "integration.office-requests",
+          "fromComponent": "component.trainingspace",
+          "toComponent": "component.requests",
+          "exchange": "Requests to check, enrollments, agreements and debts."
+        },
+        {
+          "id": "integration.office-lms",
+          "fromComponent": "component.trainingspace",
+          "toComponent": "component.lms",
+          "exchange": "Courses, required training and completions to record."
+        },
+        {
+          "id": "integration.lmsrecord",
+          "fromComponent": "component.lms",
+          "toComponent": "component.learningrecord",
+          "exchange": "Assignments and completions."
+        },
+        {
+          "id": "integration.requestrecord",
+          "fromComponent": "component.requests",
+          "toComponent": "component.learningrecord",
+          "exchange": "Development plans, requests, agreements, needs assessments and evaluations."
+        },
+        {
+          "id": "integration.lms-requests",
+          "fromComponent": "component.requests",
+          "toComponent": "component.lms",
+          "exchange": "Enrollments for approved requests."
+        },
+        {
+          "id": "integration.letters",
+          "fromComponent": "component.requests",
+          "toComponent": "component.letters",
+          "exchange": "Decisions, agreements and demands to send."
+        },
+        {
+          "id": "integration.lms-letters",
+          "fromComponent": "component.lms",
+          "toComponent": "component.letters",
+          "exchange": "Assignments and reminders to send."
+        },
+        {
+          "id": "integration.people",
+          "fromComponent": "component.lms",
+          "toComponent": "component.hrinterface",
+          "exchange": "Employees, positions, supervisors, new supervisory appointments and separations in."
+        },
+        {
+          "id": "integration.separations",
+          "fromComponent": "component.requests",
+          "toComponent": "component.hrinterface",
+          "exchange": "Separations in, and deductions to repay a training debt out."
+        },
+        {
+          "id": "integration.reporting",
+          "fromComponent": "component.learningrecord",
+          "toComponent": "component.ehri",
+          "exchange": "Each month’s completed training records out, and rejected records back."
+        },
+        {
+          "id": "integration.funds",
+          "fromComponent": "component.requests",
+          "toComponent": "component.financeif",
+          "exchange": "Obligations and payments for approved training out, funds available and payments made in."
+        },
+        {
+          "id": "integration.payroll",
+          "fromComponent": "component.hrinterface",
+          "toComponent": "component.payroll",
+          "exchange": "Employees, positions, supervisors, first supervisory appointments and separations in; deductions to repay a training debt out."
+        },
+        {
+          "id": "integration.finance",
+          "fromComponent": "component.financeif",
+          "toComponent": "component.finance",
+          "exchange": "Obligations and payments for approved training out; funds available and payments made in."
+        }
+      ],
+      "entities": [
+        {
+          "title": "Training needs assessment",
+          "key": "needsId",
+          "fields": [
+            "organization",
+            "year",
+            "occupations",
+            "competencies",
+            "gaps",
+            "priorities",
+            "budget",
+            "approvedBy",
+            "approvedAt"
+          ],
+          "relationship": "The agency has one needs assessment each year."
+        },
+        {
+          "title": "Development plan",
+          "key": "idpId",
+          "fields": [
+            "employee",
+            "supervisor",
+            "position",
+            "careerGoals",
+            "objectives",
+            "activities",
+            "employeeSignedAt",
+            "supervisorSignedAt",
+            "updatedAt",
+            "status",
+            "pathId"
+          ],
+          "relationship": "An employee has one current development plan."
+        },
+        {
+          "title": "Course",
+          "key": "courseId",
+          "fields": [
+            "title",
+            "provider",
+            "trainingType",
+            "deliveryType",
+            "purpose",
+            "competencies",
+            "hours",
+            "cost",
+            "accredited",
+            "status",
+            "prerequisites",
+            "equivalents",
+            "credits",
+            "openEnrollment"
+          ],
+          "relationship": "The catalog holds many courses, from the agency and outside providers."
+        },
+        {
+          "title": "Learning path",
+          "key": "pathId",
+          "fields": [
+            "title",
+            "audience",
+            "positions",
+            "competencies",
+            "activities",
+            "order",
+            "required",
+            "owner",
+            "announcedAt",
+            "status"
+          ],
+          "relationship": "A learning path is a set of courses and activities, in order, for the people in a role, position, occupation or competency, such as new employees or new supervisors."
+        },
+        {
+          "title": "Class session",
+          "key": "sessionId",
+          "fields": [
+            "courseId",
+            "startAt",
+            "endAt",
+            "location",
+            "room",
+            "instructor",
+            "seats",
+            "registered",
+            "waitlist",
+            "attendance",
+            "changedAt",
+            "cancelledAt",
+            "status"
+          ],
+          "relationship": "A course the agency teaches itself has any number of class sessions, each with its own date, room, instructor and roster."
+        },
+        {
+          "title": "Training request",
+          "key": "requestId",
+          "fields": [
+            "employee",
+            "idpId",
+            "courseId",
+            "startAt",
+            "endAt",
+            "purpose",
+            "trainingType",
+            "deliveryType",
+            "directCost",
+            "indirectCost",
+            "travelCost",
+            "fundingSource",
+            "conference",
+            "submittedAt",
+            "supervisorDecision",
+            "supervisorDecidedAt",
+            "officeDecision",
+            "officeDecidedAt",
+            "denialReason",
+            "agreementNeeded",
+            "enrolledAt",
+            "obligation",
+            "paymentMethod",
+            "status"
+          ],
+          "relationship": "A development plan or a course may have many training requests."
+        },
+        {
+          "title": "Training completion",
+          "key": "completionId",
+          "fields": [
+            "employee",
+            "requestId",
+            "assignmentId",
+            "courseId",
+            "completedAt",
+            "hours",
+            "actualCost",
+            "certificate",
+            "rating",
+            "usedInWork",
+            "reportedAt",
+            "rejectedReason",
+            "sessionId",
+            "score",
+            "credits",
+            "selfReported",
+            "verifiedBy"
+          ],
+          "relationship": "A training request or an assignment ends in a completion."
+        },
+        {
+          "title": "Mandatory requirement",
+          "key": "mandateId",
+          "fields": [
+            "title",
+            "authority",
+            "appliesTo",
+            "courseId",
+            "firstDueDays",
+            "interval",
+            "dutyTime",
+            "status"
+          ],
+          "relationship": "A course may meet many mandatory requirements."
+        },
+        {
+          "title": "Training assignment",
+          "key": "assignmentId",
+          "fields": [
+            "mandateId",
+            "employee",
+            "assignedAt",
+            "dueAt",
+            "completedAt",
+            "remindedAt",
+            "exemptReason",
+            "assignedBy",
+            "pausedAt",
+            "removedAt",
+            "removedReason"
+          ],
+          "relationship": "A mandatory requirement has an assignment for each employee it covers."
+        },
+        {
+          "title": "Continued service agreement",
+          "key": "agreementId",
+          "fields": [
+            "requestId",
+            "employee",
+            "trainingHours",
+            "serviceStart",
+            "serviceEnd",
+            "amountCovered",
+            "signedAt",
+            "separatedAt",
+            "separationType",
+            "otherAgency",
+            "noticeBeforeMoveAt",
+            "amountOwed",
+            "waiverRequestedAt",
+            "waiverDecision",
+            "debtId",
+            "status"
+          ],
+          "relationship": "A training request may have one continued service agreement."
+        },
+        {
+          "title": "Program evaluation",
+          "key": "evaluationId",
+          "fields": [
+            "program",
+            "year",
+            "needsId",
+            "goals",
+            "participants",
+            "cost",
+            "reactions",
+            "learning",
+            "behavior",
+            "results",
+            "changes",
+            "completedAt"
+          ],
+          "relationship": "A needs assessment may have an evaluation of each program it funds."
+        },
+        {
+          "title": "Message",
+          "key": "messageId",
+          "fields": [
+            "kind",
+            "direction",
+            "template",
+            "sentAt",
+            "method",
+            "requestId"
+          ],
+          "relationship": "A training request has many messages."
+        },
+        {
+          "title": "Suggestion",
+          "key": "suggestionId",
+          "fields": [
+            "subjectRef",
+            "kind",
+            "basis",
+            "agent",
+            "agentVersion",
+            "createdAt",
+            "status",
+            "rating",
+            "reviewerId",
+            "decidedAt",
+            "requestId"
+          ],
+          "relationship": "A training request may have many suggestions."
+        },
+        {
+          "title": "Debt",
+          "key": "debtId",
+          "fields": [
+            "debtor",
+            "amount",
+            "basis",
+            "demandAt",
+            "dueAt",
+            "interestRate",
+            "penalty",
+            "adminCosts",
+            "balance",
+            "disputeAt",
+            "waiverRequestAt",
+            "waiverDecision",
+            "paymentPlan",
+            "offsets",
+            "delinquentAt",
+            "transferredAt",
+            "closedAt",
+            "agreementId"
+          ],
+          "relationship": "A broken service agreement may lead to one debt."
+        },
+        {
+          "title": "Retention",
+          "key": "retentionId",
+          "fields": [
+            "schedule",
+            "item",
+            "cutoffAt",
+            "disposeAfter",
+            "action",
+            "hold",
+            "holdReason",
+            "approvedBy",
+            "disposedAt",
+            "completionId"
+          ],
+          "relationship": "Each completion has one retention entry."
+        },
+        {
+          "title": "Records search",
+          "key": "searchId",
+          "fields": [
+            "request",
+            "kind",
+            "requestedBy",
+            "scope",
+            "dueAt",
+            "custodian",
+            "holdPlacedAt",
+            "locations",
+            "terms",
+            "result",
+            "returnedAt",
+            "holdReleasedAt",
+            "completionId"
+          ],
+          "relationship": "A completion may be searched for many requests."
+        }
+      ],
+      "relationships": [
+        {
+          "parent": "idpId",
+          "child": "requestId",
+          "field": "idpId"
+        },
+        {
+          "parent": "courseId",
+          "child": "requestId",
+          "field": "courseId"
+        },
+        {
+          "parent": "requestId",
+          "child": "completionId",
+          "field": "requestId"
+        },
+        {
+          "parent": "requestId",
+          "child": "agreementId",
+          "field": "requestId"
+        },
+        {
+          "parent": "courseId",
+          "child": "mandateId",
+          "field": "courseId"
+        },
+        {
+          "parent": "mandateId",
+          "child": "assignmentId",
+          "field": "mandateId"
+        },
+        {
+          "parent": "assignmentId",
+          "child": "completionId",
+          "field": "assignmentId"
+        },
+        {
+          "parent": "needsId",
+          "child": "evaluationId",
+          "field": "needsId"
+        },
+        {
+          "parent": "pathId",
+          "child": "idpId",
+          "field": "pathId"
+        },
+        {
+          "parent": "courseId",
+          "child": "sessionId",
+          "field": "courseId"
+        },
+        {
+          "parent": "sessionId",
+          "child": "completionId",
+          "field": "sessionId"
+        }
+      ],
+      "controls": [
+        {
+          "id": "control.access",
+          "title": "Access",
+          "family": "access",
+          "description": "Show employees only their own training, supervisors only the employees they supervise, and training specialists and the chief learning officer the records their work needs.",
+          "threat": "A colleague reads another employee’s development plan or training debt.",
+          "components": [
+            "component.learnerspace",
+            "component.supervisorspace",
+            "component.trainingspace"
+          ],
+          "check": "Sign in as a supervisor and try to open the development plan of an employee in another unit."
+        },
+        {
+          "id": "control.approvalhistory",
+          "title": "Approval history",
+          "family": "audit",
+          "description": "Record who approved, denied, funded and enrolled each request, when and why, and refuse an approval by the person who asked for the training.",
+          "threat": "A request is approved by the employee who made it, or no one can say who funded it.",
+          "components": [
+            "component.requests",
+            "component.learningrecord"
+          ],
+          "check": "Submit a request as a supervisor and try to approve it as the same person."
+        },
+        {
+          "id": "control.completionintegrity",
+          "title": "Genuine completions",
+          "family": "integrity",
+          "description": "Record a completion only from the learning management service, the provider or a certificate the specialist checks, and keep every change to a completion with who made it.",
+          "threat": "Someone marks a required course complete without taking it.",
+          "components": [
+            "component.lms",
+            "component.learningrecord"
+          ],
+          "check": "Try to mark a required course complete from My learning without finishing it, and confirm it is refused."
+        },
+        {
+          "id": "control.oversight",
+          "title": "Human review and testing of AI agents",
+          "description": "Mark every suggestion an AI agent makes as a suggestion, show its basis and require a named person to accept it before it changes a request. Test each AI agent before it is used and after every change to its model, instructions or knowledge, against requests with known answers that the agency keeps and the vendor never sees, including attempts to make it break its limits or reveal personal data. Use it only when it passes. Report a serious AI incident to the agency’s AI governance officials within 72 hours and switch the agent off until it is fixed. No vendor trains its models on the agency’s records without the agency’s written approval.",
+          "family": "integrity",
+          "threat": "An agent’s suggestion approves training no one checked.",
+          "components": [
+            "component.learningrecord",
+            "component.requestagent"
+          ],
+          "check": "Accept, change and reject suggestions on test requests. Confirm that a request changes only after the specialist acts, and that the log names the agent version and the specialist."
+        },
+        {
+          "id": "control.retention",
+          "title": "Records schedule",
+          "description": "Tag each training record with its schedule item, hold it while a records request, an inquiry or a lawsuit is open, and destroy it only through a recorded, approved action.",
+          "family": "protection",
+          "threat": "An ethics training record is destroyed while an inquiry needs it.",
+          "components": [
+            "component.learningrecord"
+          ],
+          "check": "Place a test hold on an old completion and confirm its disposal is blocked."
+        }
+      ],
+      "focusEntity": "requestId",
+      "implementations": [
+        {
+          "id": "impl.power-platform",
+          "vendor": "Microsoft",
+          "title": "A learning management system with Microsoft Power Platform",
+          "description": "The agency builds My learning, the supervisor workspace and the training office workspace as Power Apps on Dataverse, which holds the training record. Logic Apps run training requests, required training and the letters, and reach the personnel and payroll system, the financial management system and OPM, and a Copilot Studio agent checks requests.",
+          "consideration": "Many agencies already have a learning management system for online courses. It can stay, with the request service reading its completions, as long as each completion reaches the training record with the fields OPM needs.",
+          "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. The record holds training debts and personal data, so the tenant needs at least FedRAMP Moderate.",
+          "zones": [
+            {
+              "id": "cloud",
+              "title": "The agency’s Power Platform and Azure Government tenant"
+            },
+            {
+              "id": "provider",
+              "title": "The agency’s payroll provider"
+            },
+            {
+              "id": "agency",
+              "title": "The agency’s finance office"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "node.apps",
+              "title": "Power Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.flows",
+              "title": "Logic Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.dataverse",
+              "title": "Dataverse environment",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.agents",
+              "title": "Copilot Studio agents",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.payroll",
+              "title": "Personnel and payroll system",
+              "zone": "provider"
+            },
+            {
+              "id": "node.finance",
+              "title": "Financial management system",
+              "zone": "agency"
+            }
+          ],
+          "connections": [
+            {
+              "between": [
+                "node.apps",
+                "node.flows"
+              ],
+              "method": "Flows the apps start over HTTPS",
+              "integrations": [
+                "integration.learner-lms",
+                "integration.learner-requests",
+                "integration.supervisor-requests",
+                "integration.supervisor-lms",
+                "integration.office-requests",
+                "integration.office-lms"
+              ]
+            },
+            {
+              "between": [
+                "node.flows",
+                "node.dataverse"
+              ],
+              "method": "Dataverse connector",
+              "integrations": [
+                "integration.lmsrecord",
+                "integration.requestrecord",
+                "integration.reporting"
+              ]
+            },
+            {
+              "between": [
+                "node.agents",
+                "node.dataverse"
+              ],
+              "method": "Copilot Studio’s Dataverse connector, with the specialist’s access to the request",
+              "integrations": []
+            },
+            {
+              "between": [
+                "node.payroll",
+                "node.flows"
+              ],
+              "method": "HTTPS calls to the personnel and payroll system’s interface through the on-premises data gateway",
+              "integrations": [
+                "integration.payroll"
+              ]
+            },
+            {
+              "between": [
+                "node.finance",
+                "node.flows"
+              ],
+              "method": "HTTPS calls to the financial management system’s interface through the on-premises data gateway",
+              "integrations": [
+                "integration.finance"
+              ]
+            }
+          ],
+          "bindings": [
+            {
+              "component": "component.learnerspace",
+              "product": "Power Apps",
+              "implementation": "Build a canvas app for employees with their assignments, development plan, requests, agreements and record.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.supervisorspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app for supervisors with their team’s plans, requests and required training.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.trainingspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app and dashboard for the training office with requests, completions, required training, agreements, reporting and planning.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.requestagent",
+              "product": "Microsoft Copilot Studio",
+              "implementation": "Build an agent that reads a request and saves its suggestions for the specialist.",
+              "source": "source.copilot",
+              "node": "node.agents"
+            },
+            {
+              "component": "component.lms",
+              "product": "Logic Apps",
+              "implementation": "Assign required training by rule from personnel data, send reminders and record completions from the agency’s course platform and providers.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.requests",
+              "product": "Logic Apps",
+              "implementation": "Run each request through its approvals, enrollment and payment, and each agreement to its settlement.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.letters",
+              "product": "Logic Apps",
+              "implementation": "Draft notices from Word templates and send them by email and to My learning.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.learningrecord",
+              "product": "Dataverse",
+              "implementation": "Keep the training record in Dataverse tables.",
+              "source": "source.data",
+              "node": "node.dataverse"
+            },
+            {
+              "component": "component.hrinterface",
+              "product": "Logic Apps",
+              "implementation": "Call the personnel and payroll system’s interface for employees, supervisors and separations, and send deductions.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.ehri",
+              "product": "Logic Apps",
+              "implementation": "Build each month’s file of training records in OPM’s format, send it and record any rejections.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.financeif",
+              "product": "Logic Apps",
+              "implementation": "Send obligations and payments to the financial management system and read back funds and payments.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.payroll",
+              "product": "Personnel and payroll system",
+              "implementation": "Read employees, supervisors and separations from the agency’s personnel and payroll system, and send deductions.",
+              "existing": true,
+              "node": "node.payroll"
+            },
+            {
+              "component": "component.finance",
+              "product": "Financial management system",
+              "implementation": "Send each approved request’s obligation and payment, and read back funds and payments.",
+              "existing": true,
+              "node": "node.finance"
+            }
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "screens": [
+        {
+          "id": "screen.mylearning",
+          "title": "My learning",
+          "component": "component.learnerspace",
+          "type": "dashboard",
+          "purpose": "Shows the employee the training they must take and by when, their requests and their record of completed training.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.request",
+            "req.complete",
+            "req.ratetraining",
+            "req.takemandatory",
+            "req.correspond",
+            "req.paths"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My learning · fiscal year 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Required courses due: 2",
+                  "Training hours this year: 46"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "My requests",
+                "items": [
+                  "Cost and price analysis · with the training office",
+                  "Negotiation workshop · approved"
+                ],
+                "requirement": "req.request"
+              },
+              {
+                "ui": "table",
+                "label": "My training record",
+                "items": [
+                  "Training",
+                  "Completed",
+                  "Hours",
+                  "Certificate"
+                ],
+                "requirement": "req.complete"
+              },
+              {
+                "ui": "form",
+                "label": "Rate your training",
+                "items": [
+                  "How useful was it?",
+                  "What will you use?"
+                ],
+                "requirement": "req.ratetraining"
+              },
+              {
+                "ui": "list",
+                "label": "Required training",
+                "items": [
+                  "Annual ethics training · due December 31",
+                  "Security awareness · due November 15"
+                ],
+                "requirement": "req.takemandatory"
+              },
+              {
+                "ui": "list",
+                "label": "Notices",
+                "items": [
+                  "Enrolled · Cost and price analysis · February 5",
+                  "Assigned · annual ethics training"
+                ],
+                "requirement": "req.correspond"
+              },
+              {
+                "ui": "list",
+                "label": "Paths and recommendations for you",
+                "items": [
+                  "New supervisor path · 6 activities · 2 done",
+                  "Cost and price analysis · recommended by your supervisor"
+                ],
+                "requirement": "req.paths"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "My development plan",
+                    "to": "screen.idp"
+                  },
+                  {
+                    "label": "Request training",
+                    "to": "screen.request"
+                  },
+                  {
+                    "label": "My service agreements",
+                    "to": "screen.agreement"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.idp",
+          "title": "My development plan",
+          "component": "component.learnerspace",
+          "type": "form",
+          "purpose": "Lets the employee draft their development plan, send it to their supervisor and record progress during the year.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.idp",
+            "req.updateidp"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Development plan · fiscal year 2027 · agreed November 4, 2026"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "My plan",
+                "items": [
+                  "Career goals",
+                  "Objective",
+                  "Activity",
+                  "Target date"
+                ],
+                "requirement": "req.idp"
+              },
+              {
+                "ui": "checklist",
+                "label": "Progress",
+                "items": [
+                  "Cost and price analysis · completed March 12",
+                  "Detail to the pricing branch · June"
+                ],
+                "requirement": "req.updateidp"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Send to my supervisor",
+                  {
+                    "label": "Back to my learning",
+                    "to": "screen.mylearning"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.request",
+          "title": "Request training",
+          "component": "component.learnerspace",
+          "type": "form",
+          "purpose": "Lets the employee ask for a course, conference or degree program, with what the agency must know to approve and report it.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.request"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "New training request"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Training",
+                "items": [
+                  "Course or event",
+                  "Dates and hours",
+                  "Purpose",
+                  "Tuition, materials and travel",
+                  "Development plan activity"
+                ],
+                "requirement": "req.request"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Submit",
+                  {
+                    "label": "Back to my learning",
+                    "to": "screen.mylearning"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.agreement",
+          "title": "My service agreements",
+          "component": "component.learnerspace",
+          "type": "form",
+          "purpose": "Lets the employee read and sign a continued service agreement, see how much service is left and answer a demand to repay.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.agreement",
+            "req.checkservice",
+            "req.debt"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Continued service agreements"
+              }
+            ],
+            "main": [
+              {
+                "ui": "document",
+                "label": "Agreement to sign",
+                "items": [
+                  "Training: Advanced acquisition program · 400 hours",
+                  "Service: 1,200 hours from June 30, 2027",
+                  "Costs you could owe: $38,500"
+                ],
+                "requirement": "req.agreement"
+              },
+              {
+                "ui": "list",
+                "label": "Service left",
+                "items": [
+                  "Advanced acquisition program · 820 of 1,200 hours left"
+                ],
+                "requirement": "req.checkservice"
+              },
+              {
+                "ui": "notice",
+                "label": "You owe $6,200 for the Advanced acquisition program. Pay by February 7, ask for a repayment schedule, or ask for a waiver.",
+                "requirement": "req.debt"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign",
+                  {
+                    "label": "Back to my learning",
+                    "to": "screen.mylearning"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.team",
+          "title": "My team’s learning",
+          "component": "component.supervisorspace",
+          "type": "queue",
+          "purpose": "Lets the supervisor approve training requests, agree development plans and see who on the team is due or overdue for required training.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.approveneed",
+            "req.followup"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My team · 11 employees"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Requests to approve: 3",
+                  "Required training overdue: 1"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Requests to approve",
+                "items": [
+                  "Employee",
+                  "Training",
+                  "Cost",
+                  "Plan activity"
+                ],
+                "requirement": "req.approveneed"
+              },
+              {
+                "ui": "list",
+                "label": "Required training due",
+                "items": [
+                  "J. Ortiz · security awareness · overdue by 4 days",
+                  "M. Chen · ethics · due December 31",
+                  "Assign a course"
+                ],
+                "requirement": "req.followup"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Development plans",
+                    "to": "screen.idpreview"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.idpreview",
+          "title": "Agree a development plan",
+          "component": "component.supervisorspace",
+          "type": "review",
+          "purpose": "Lets the supervisor read an employee’s draft development plan beside their position and the unit’s needs, and agree it or send it back.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.agreeidp"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "M. Chen · contract specialist · draft sent October 28"
+              }
+            ],
+            "main": [
+              {
+                "ui": "document",
+                "label": "Draft plan",
+                "items": [
+                  "Goal: lead price negotiations by 2029",
+                  "Objective: cost and price analysis · course by March",
+                  "Objective: negotiation · detail to the pricing branch"
+                ],
+                "requirement": "req.agreeidp"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Agree and sign",
+                  "Send back",
+                  {
+                    "label": "Back to my team",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.requests",
+          "title": "Training requests",
+          "component": "component.trainingspace",
+          "type": "queue",
+          "purpose": "Lets the specialist see every request by stage, open one to check it and record completed training.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.recordcompletion",
+            "req.request",
+            "req.classes"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Training requests · 42 open"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Completions to record",
+                "items": [
+                  "Employee",
+                  "Training",
+                  "Hours",
+                  "Requested cost",
+                  "Actual cost"
+                ],
+                "requirement": "req.recordcompletion"
+              },
+              {
+                "ui": "table",
+                "label": "Open requests",
+                "items": [
+                  "Employee",
+                  "Training",
+                  "Stage",
+                  "Starts"
+                ],
+                "requirement": "req.request"
+              },
+              {
+                "ui": "table",
+                "label": "Classes this month",
+                "items": [
+                  "Class",
+                  "Date",
+                  "Room",
+                  "Instructor",
+                  "Registered",
+                  "Waiting"
+                ],
+                "requirement": "req.classes"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Check a request",
+                    "to": "screen.check"
+                  },
+                  {
+                    "label": "Required training",
+                    "to": "screen.mandatory"
+                  },
+                  {
+                    "label": "Service agreements",
+                    "to": "screen.agreements"
+                  },
+                  {
+                    "label": "Reporting",
+                    "to": "screen.reporting"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.check",
+          "title": "Check a request",
+          "component": "component.trainingspace",
+          "type": "review",
+          "purpose": "Lets the specialist check a request against the rules with the request assistant’s suggestions, confirm the funds, decide whether an agreement is needed and enroll the employee.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.checkrequest",
+            "req.enroll",
+            "req.assist"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "M. Chen · Cost and price analysis · February 22 to 26 · $2,400"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Rules check",
+                "items": [
+                  "Type of training",
+                  "Conference test",
+                  "Funds",
+                  "Agreement needed"
+                ],
+                "requirement": "req.checkrequest"
+              },
+              {
+                "ui": "checklist",
+                "label": "Enroll",
+                "items": [
+                  "Request approved",
+                  "Agreement signed or not needed",
+                  "Funds obligated",
+                  "Provider registered"
+                ],
+                "requirement": "req.enroll"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "suggestions",
+                "label": "Request check",
+                "agent": "component.requestagent",
+                "items": [
+                  {
+                    "label": "Needs a service agreement",
+                    "basis": "The course is 88 hours, and the agency’s minimum is 80."
+                  },
+                  {
+                    "label": "Pay from the acquisition workforce line",
+                    "basis": "The course builds cost and price analysis, a priority gap for contract specialists in the fiscal year 2027 plan."
+                  }
+                ],
+                "requirement": "req.assist"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Approve",
+                  "Deny",
+                  {
+                    "label": "Back to requests",
+                    "to": "screen.requests"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.mandatory",
+          "title": "Required training",
+          "component": "component.trainingspace",
+          "type": "list",
+          "purpose": "Lets the specialist record each training requirement, who it covers and how often, and see completion across the agency.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.mandate"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Required training · calendar year 2027"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Requirements",
+                "items": [
+                  "Requirement",
+                  "Authority",
+                  "Covers",
+                  "First due",
+                  "Repeats",
+                  "Completed on time"
+                ],
+                "requirement": "req.mandate"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Add a requirement",
+                  {
+                    "label": "Back to requests",
+                    "to": "screen.requests"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.agreements",
+          "title": "Service agreements",
+          "component": "component.trainingspace",
+          "type": "list",
+          "purpose": "Lets the specialist see the agreements of employees who are leaving, work out what they owe and follow each debt, and the chief learning officer decide waivers.",
+          "personas": [
+            "role.specialist",
+            "role.clo"
+          ],
+          "requirements": [
+            "req.checkservice",
+            "req.waiver",
+            "req.debt"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Continued service agreements · 64 in service"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Leaving with open agreements",
+                "items": [
+                  "Employee",
+                  "Separation",
+                  "Service left",
+                  "Amount"
+                ],
+                "requirement": "req.checkservice"
+              },
+              {
+                "ui": "form",
+                "label": "Waiver decision",
+                "items": [
+                  "Employee’s reasons",
+                  "Decision",
+                  "Amount waived",
+                  "Reason"
+                ],
+                "requirement": "req.waiver"
+              },
+              {
+                "ui": "list",
+                "label": "Debts",
+                "items": [
+                  "R. Patel · $6,200 · demanded January 8 · due February 7"
+                ],
+                "requirement": "req.debt"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Back to requests",
+                    "to": "screen.requests"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.reporting",
+          "title": "Reporting to OPM",
+          "component": "component.trainingspace",
+          "type": "list",
+          "purpose": "Lets the specialist check each month’s training records before they go to OPM and fix any OPM rejects.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.reporttraining"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Training data for January 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Completions: 1,184",
+                  "Missing a cost: 37"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Fix before sending",
+                "items": [
+                  "37 completions missing a cost",
+                  "4 records rejected by OPM in December"
+                ],
+                "requirement": "req.reporttraining"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send to OPM",
+                  {
+                    "label": "Back to requests",
+                    "to": "screen.requests"
+                  },
+                  {
+                    "label": "Records",
+                    "to": "screen.records"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.planning",
+          "title": "Needs and programs",
+          "component": "component.trainingspace",
+          "type": "dashboard",
+          "purpose": "Shows the chief learning officer the skill gaps in mission-critical occupations, the year’s plan and budget, and how each program performed.",
+          "personas": [
+            "role.clo",
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.needs",
+            "req.trainingplan",
+            "req.evaluateprograms",
+            "req.paths"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Training plan · fiscal year 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Budget: $3.1 million",
+                  "Spent: $1.2 million"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "chart",
+                "label": "Skill gaps in mission-critical occupations, percent",
+                "items": [
+                  "Contract specialists, cost and price analysis · 38",
+                  "IT specialists, cloud security · 31",
+                  "Grants specialists, risk review · 22"
+                ],
+                "requirement": "req.needs"
+              },
+              {
+                "ui": "table",
+                "label": "Programs and budget",
+                "items": [
+                  "Program",
+                  "Gap it serves",
+                  "Budget",
+                  "Spent",
+                  "Approver"
+                ],
+                "requirement": "req.trainingplan"
+              },
+              {
+                "ui": "list",
+                "label": "Program evaluations",
+                "items": [
+                  "Cost and price analysis · used in the work 81% · gap down 9 points",
+                  "New supervisor program · due June 30"
+                ],
+                "requirement": "req.evaluateprograms"
+              },
+              {
+                "ui": "table",
+                "label": "Learning paths",
+                "items": [
+                  "Path",
+                  "For",
+                  "Courses and activities",
+                  "Employees on it"
+                ],
+                "requirement": "req.paths"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Waiver requests",
+                    "to": "screen.agreements"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.records",
+          "title": "Records requests and retention",
+          "component": "component.trainingspace",
+          "type": "list",
+          "purpose": "Lets the specialist hold and search training records for a records request and approve records due for disposal.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Records"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Due for disposal",
+                "items": [
+                  "6,412 completions from fiscal year 2023 · GRS 2.6 item 030"
+                ],
+                "requirement": "req.retain"
+              },
+              {
+                "ui": "list",
+                "label": "Searches",
+                "items": [
+                  "FOIA 2027-0204 · ethics training records for the Office of Acquisition · due March 1"
+                ],
+                "requirement": "req.recordsearch"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Back to reporting",
+                    "to": "screen.reporting"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

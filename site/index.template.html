@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public Sector Blueprints</title>
+<meta name="description" content="Domain reference models that explain how U.S. public sector agencies carry out their work, who takes part and how they measure results.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Public Sector Blueprints">
+<meta property="og:description" content="Domain reference models for U.S. public sector work: processes, personas, capabilities, value, requirements, architecture and experience.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fbf'/%3E%3Cpath d='M5 11 16 5.5 27 11 16 16.5Z M5 16.5 16 22 27 16.5 M5 22 16 27.5 27 22' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+// Apply a saved theme before the page paints. Without one, the page follows the reader's system setting.
+try{const t=localStorage.getItem('psb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}
+</script>
+<style>/* site styles */</style>
+<style>/* reference styles */</style>
+<a class="skip-link" href="#view">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="#domains"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 16 3.5 29 10 16 16.5Z" fill="currentColor" fill-opacity=".18"/><path d="M3 16 16 22.5 29 16 M3 22 16 28.5 29 22"/></svg>Public Sector Blueprints</a>
+<span id="domainName"></span>
+<nav class="site-nav" aria-label="Main"><a id="home" href="#domains">Library</a><a id="about" href="#about-library">About</a><a id="data" href="#downloads">Data downloads</a>
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button></nav>
+</div></header>
+<nav id="domainBar" aria-label="Domain navigation" hidden></nav>
+<div id="hero"></div>
+<div class="wrap"><main id="view" tabindex="-1"><!-- domain pages --></main></div>
+<div id="bands"></div>
+<footer class="site-footer"><div class="wrap">
+<div><p class="site-footer__title">Public Sector Blueprints</p><p>These reference models illustrate common practices. Each agency organizes its work differently. Examples, personas, measures and system designs are illustrative.</p></div>
+<ul><li><a href="#domains">Domains</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#processes">Processes</a></li><li><a href="#personas">Personas</a></li><li><a href="#downloads">Data downloads</a></li><li><a href="#about-library">About</a></li></ul>
+</div></footer>
+<script type="application/json" id="library"></script>
+<script>
+
+const $=id=>document.getElementById(id)
+const {models,catalog,patterns=[],sharedRecords=[]}=JSON.parse($('library').textContent)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const slug=m=>m.id.split('.').at(-1)
+const domains=['appeals','budget','grants','hiring','foia','positions','investigations','misconduct','claims','contact','acquisition','contracts','audits','civilrights','eeo','personnel','retirement','performance','learning','separations'].map(s=>models.find(m=>slug(m)===s))
+for(const m of models) if(!domains.includes(m)) domains.push(m)
+const badge=m=>`<span class="badge"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">${
+({appeals:'<path d="M20 4v29M9 34h22M6 10h28M10 10 4 23h12L10 10m20 0-6 13h12L30 10M4 23q6 9 12 0M24 23q6 9 12 0"/><circle cx="20" cy="10" r="2.4" fill="currentColor"/>',
+budget:'<path d="M5 34h30M8 29V16h5v13zm10 0V10h5v19zm10 0V5h5v24z"/>',
+grants:'<path d="M4 23h7l6-4h8a3 3 0 0 1 0 6h-6m8-1 6-4q5-2 3 3L23 33H11l-7-2zM10 23v9"/><circle cx="21" cy="10" r="6"/><path d="m18 10 2 2 4-4"/>',
+hiring:'<circle cx="15" cy="13" r="6"/><path d="M4 33v-3c0-11 22-11 22 0v3H4M26 8a6 6 0 1 1 0 11m2 4c6 0 8 4 8 8v2h-5"/>',
+foia:'<path d="M19 34H7V5h17l7 7v5m-8-12v8h8M12 17h10m-10 6h4"/><circle cx="26" cy="26" r="7"/><path d="m31 31 6 6"/>',
+positions:'<path d="M15 5h10v8H15zM5 27h10v8H5zm20 0h10v8H25zM20 13v7M10 27v-7h20v7"/>',investigations:'<circle cx="17" cy="17" r="9"/><path d="M24 24l10 10"/>',misconduct:'<path d="M6 8h28v18H17l-8 7v-7H6z"/><path d="M20 12v7M20 22v1"/>',claims:'<path d="M10 5h15l6 6v24H10z"/><path d="M25 5v6h6M15 23l4 4 7-8"/>',contact:'<path d="M8 22v-4a12 12 0 0 1 24 0v4"/><path d="M8 21h5v9H8zM27 21h5v9h-5zM32 30c0 3-3 5-8 5h-3"/>',acquisition:'<path d="M9 14h22l-2 21H11z"/><path d="M15 14v-3a5 5 0 0 1 10 0v3"/>',contracts:'<path d="M11 5h18v30H11z"/><path d="M15 12h10M15 17h10M15 28c2-3 3 2 5-1s2 1 5 0"/>',audits:'<path d="M7 33V23M13 33V17M19 33V25"/><circle cx="26" cy="13" r="6"/><path d="M30 17l5 5"/>',civilrights:'<path d="M20 5v29M12 34h16M8 10h24"/><path d="M8 10l-5 11h10zM32 10l-5 11h10z"/>',eeo:'<circle cx="17" cy="11" r="5"/><path d="M7 34c0-6 4-11 10-11 3 0 5 1 7 3"/><path d="M25 29l3 3 7-7"/>',personnel:'<rect x="8" y="7" width="24" height="29" rx="2"/><path d="M16 7V4h8v3"/><circle cx="20" cy="18" r="4"/><path d="M13 31c1-4 4-6 7-6s6 2 7 6"/>',retirement:'<path d="M4 30h32M9 35h22"/><path d="M11 30a9 9 0 0 1 18 0"/><path d="M20 7v5M8 14l3 3M32 14l-3 3"/>',performance:'<path d="M6 28a14 14 0 0 1 28 0"/><path d="M20 28l7-9"/><path d="M6 33h28"/>',learning:'<path d="M4 15l16-8 16 8-16 8z"/><path d="M11 19v8c0 2 4 4 9 4s9-2 9-4v-8M36 15v10"/>',separations:'<path d="M7 5h16v30H7z"/><path d="M18 20h1M23 20h13M31 15l5 5-5 5"/>',})[slug(m)]||'<rect x="6" y="6" width="28" height="28"/>'
+}</svg></span>`
+const arrow='<span class="arrow" aria-hidden="true">→</span>'
+const page=m=>'#'+slug(m)
+const capList=[...new Map(models.flatMap(m=>m.capabilities.map(c=>[c.id,c]))).values()].sort((x,y)=>x.title.localeCompare(y.title))
+const tabs={domains:'Domains',processes:'Processes',personas:'Personas',capabilities:'Capabilities'}
+const count=k=>k==='domains'?models.length:k==='capabilities'?capList.length:models.flatMap(m=>m[k]).length
+const crumb=(name)=>`<div class="crumb"><a href="#domains">Library</a> / ${esc(name)}</div>`
+const link=(href,title)=>`<a href="${href}">${esc(title)}</a>`
+const list=(title,body)=>`<div class="list">${title?`<h2>${esc(title)}</h2>`:''}${body}</div>`
+const item=(url,title,desc,meta='')=>`<a class="item" href="${url}"><div><strong>${esc(title)}</strong><small>${esc(meta)}</small></div><p>${esc(desc)}</p>${arrow}</a>`
+const card=m=>`<a href="${page(m)}" class="card ${slug(m)} ${m.referenceModels?"full":""}"><div class="line">${badge(m)}<span class="kicker">${esc(m.topic)}</span></div><h2>${esc(m.title)}</h2><p>${esc(m.summary)}</p><div class="foot">${m.referenceModels?'<strong>4 reference models</strong>':''}<span>${m.processes.length} processes</span><span>${m.personas.length} personas</span><span>${m.capabilities.length} capabilities</span>${arrow}</div></a>`
+// The library's index pages: the home page (domains) and the shared lists of
+// processes, personas and capabilities. Each opens on the hero, which holds the search.
+const heroArt=`<picture><source type="image/webp" srcset="assets/hero-960.webp 960w, assets/hero-1672.webp 1672w" sizes="100vw"><img class="hero__art" src="assets/hero-1280.jpg" alt="" fetchpriority="high"></picture>`
+const searchBox=`<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Search the library" placeholder="Search processes, roles, requirements and more"></label>`
+function homeBands(){
+ const full=domains.filter(m=>m.referenceModels)
+ return `<section class="section-band section-band--muted" aria-labelledby="modelsHeading"><div class="wrap">
+ <div class="section-intro"><h2 id="modelsHeading">Four views of the same work</h2><p>Each full domain explains its work through four connected reference models. They share the same people, processes and capabilities, so a requirement in one model links to its measure, its system component and the screens people use. How a team schedules, staffs and prices an implementation is left to the implementor.</p></div>
+ <ul class="model-list">${Object.entries(sections).map(([k,[title,description]])=>`<li>${medal(k)}<div><h3><a href="${page(full[0])}/${k}">${esc(title)}</a></h3><p>${esc(description)}</p></div></li>`).join('')}</ul></div></section>
+ <section class="section-band" aria-labelledby="dataHeading"><div class="wrap">
+ <div class="section-intro"><p class="kicker">For architects and tools</p><h2 id="dataHeading">Use the models in your own work</h2><p>Every page in the library comes from versioned JSON files that any application can read. An architect can start a private design from a domain and record how one agency differs, without changing the public library.</p></div>
+ <ol class="steps"><li><strong>Download a domain</strong> as a single JSON file with its processes, roles and measures.</li><li><strong>Validate it</strong> against the published JSON Schema, release ${esc(catalog.release)}.</li><li><strong>Bring it into a design tool</strong> such as Architect Studio, and keep agency decisions private.</li></ol>
+ <p class="hero__actions"><a class="button button--primary" href="#downloads">Browse the data downloads</a><a class="button" href="#about-library">How the library works</a></p></div></section>`
+}
+function index(key){
+ const home=key==='domains',full=domains.filter(m=>m.referenceModels)
+ const intro=home
+  ?`<p class="kicker">U.S. federal government · Release ${esc(catalog.release)}</p><h1 id="heroTitle">Reference models for public sector work</h1><p>Explore how agencies carry out their work, who takes part and how they measure results. ${full.length} domains include all four reference models, from the daily process to the screens people use.</p><p class="hero__actions"><a class="button button--primary" href="${page(full[0])}">Explore ${esc(full[0].title)}</a><a class="button" href="#capabilities">Browse capabilities</a></p>`
+  :`<p class="kicker">Library · ${esc(tabs[key])}</p><h1 id="heroTitle">${esc({processes:'Processes across the library',personas:'People who take part',capabilities:'Shared capabilities'}[key])}</h1>`
+ $('hero').innerHTML=`<section class="hero${home?'':' hero--compact'}" aria-labelledby="heroTitle">${heroArt}<div class="wrap hero__content">${intro}${searchBox}</div></section>`
+ $('bands').innerHTML=home?homeBands():''
+ $('view').innerHTML=`<nav class="tabs" aria-label="Browse by">${Object.keys(tabs).map(k=>`<a ${key===k?'class="active" aria-current="page"':''} href="#${k}">${tabs[k]} <span class="count">${count(k)}</span></a>`).join('')}</nav><div id="results"></div>`
+ const render=()=>{
+ const q=$('query').value.trim().toLowerCase()
+ const match=(...parts)=>q.split(/\s+/).every(w=>parts.join(' ').toLowerCase().includes(w))
+ const view=$('results')
+ const entries=(m,k)=>m[k].filter(r=>match(m.title,r.title,r.description||r.responsibility,r.example||'',r.need||'')).map(r=>item(`${page(m)}/${k}/${r.id}`,r.title,r.description||r.responsibility,q?m.title:'')).join('')
+ const caps=capList.filter(c=>match(c.title,c.description,...domains.filter(m=>m.capabilities.some(a=>a.id===c.id)).map(m=>m.title))).map(c=>item('#shared/'+c.id,c.title,c.description,domains.filter(m=>m.capabilities.some(a=>a.id===c.id)).map(m=>m.title).join(' · '))).join('')
+ let html=''
+ if(q||key==='domains'){
+ const hits=domains.filter(m=>match(m.title,m.topic,m.summary,m.overview,m.example,m.variation))
+ const featured=hits.filter(m=>m.referenceModels),other=hits.filter(m=>!m.referenceModels)
+ if(featured.length)html+='<div class="collection"><h2>Explore all four models</h2><span class="small">Each domain traces every requirement from its outcome to the screens people use.</span></div><div class="grid">'+featured.map(card).join('')+'</div>'
+ if(other.length)html+='<div class="collection secondary"><h2>Additional domain overviews</h2></div><div class="grid">'+other.map(card).join('')+'</div>'
+ }
+ if(q){
+  const specific=domains.filter(m=>m.referenceModels).flatMap(m=>{
+   const r=m.referenceModels
+   const actions=r.functional.requirements.filter(req=>match(req.title,req.problem,req.statement,req.story,req.rule,...req.acceptance))
+    .map(req=>item(page(m)+'/functional/'+req.id,req.title,req.statement,m.title+' · Requirement'))
+   const tech=r.technical
+   const components=tech.components.filter(c=>match(c.title,c.description)).map(c=>item(page(m)+'/technical/'+c.id,c.title,c.description,m.title+' · Logical architecture'))
+   return [...components,...actions]
+  })
+  if(specific.length)html+=list('Matching library entries',specific.join(''))
+  const results=domains.filter(m=>m.referenceModels).flatMap(m=>Object.keys(sections).filter(k=>match(m.title,sections[k][0],sections[k][1],JSON.stringify(m.referenceModels[k]))).map(k=>item(page(m)+'/'+k,sections[k][0]+' Reference Model',sections[k][1],m.title)))
+  if(results.length)html+=list('Reference models',results.join(''))
+ }
+ for(const k of ['processes','personas']){
+ if(q||key===k){
+ const groups=domains.map(m=>entries(m,k))
+ if(q&&groups.join(''))html+=list(tabs[k],groups.join(''))
+ if(!q)html+=groups.map((g,i)=>list(domains[i].title,g)).join('')
+ }}
+ if((q||key==='capabilities')&&caps)html+=list(q?'Capabilities':'',caps)
+ $('bands').hidden=Boolean(q)
+ view.innerHTML=(q?`<p>Search results across the library for <strong>${esc(q)}</strong></p>`:'')+(html||'<p>No matches found. Try a broader term such as “review” or “budget”.</p><button type="button" id="clear">Clear search</button>')
+ if($('clear'))$('clear').onclick=()=>{$('query').value='';render();$('query').focus()}
+ }
+ $('query').oninput=()=>{inspector.close(false);history.replaceState({query:$('query').value},'');render()}
+ $('query').value=history.state?.query||''
+ render()
+}
+const box=(heading,body,style='box')=>`<div class="${style}"><h3>${esc(heading)}</h3>${body}</div>`
+const para=s=>`<p>${esc(s)}</p>`
+const links=(label,items)=>`<div class="links"><span>${label}</span>${items.join('')}</div>`
+const aside=(title,items)=>box(title,items.map(([url,t])=>`<a class="asidelink" href="${url}">${esc(t)}</a>`).join(''))
+const split=(content,side)=>`<div class="content"><div>${content}</div><aside>${side}</aside></div>`
+function domain(m,tab,focus){
+ const root=page(m)
+ const groups=domainTopics
+ if(!Object.hasOwn(groups,tab))tab='overview'
+ // With reference models, the processes page is the overview.
+ if(tab==='overview'&&m.referenceModels)tab='processes'
+ const url=(key,id)=>`${root}/${key}${id?'/'+id:''}`
+ const people=aside('Who takes part',m.personas.map(x=>[url('personas',x.id),x.title]))
+ const more=aside('Explore this model',['outcomes','architecture','sources'].map(k=>[url(k),groups[k]]))
+ const example=box('An example',para(m.example),'block')
+ const variation=box('How agencies differ',para(m.variation))
+ const intro=tab==='overview'&&!m.referenceModels?`<div class="heading ${slug(m)}">${badge(m)}<div><div class="kicker">${esc(m.topic)}</div><h1>${esc(m.title)}</h1></div></div><p class="lead">${esc(m.summary)}</p>`:`<h1 class="topicHeading">${esc(groups[tab])}</h1>`
+ let body=''
+ const title={appeals:'How an appeal reaches the board',budget:'The annual budget cycle',grants:'The life of a grant',hiring:'From vacancy to start date',foia:'From request to response',positions:'From staffing plan to classified position',investigations:'From hotline complaint to closed case',misconduct:'From report to corrective action',claims:'From claim to decision',contact:'From contact to resolution',acquisition:'From request to award',contracts:'From award to closeout',audits:'From risk to recommendation closed',civilrights:'From complaint to remedy',eeo:'From request to remedy',personnel:'From request to record',retirement:'From counseling to the first annuity',performance:'From plan to rating of record',learning:'From training need to training record',separations:'From notice to last day'}[slug(m)]||'How the work unfolds'
+ // The overview of a brief domain lists its processes in order. With reference models, the Processes page does that with full cards.
+ if(tab==='overview')body=split(`<h2>${title}</h2>${para(m.overview)}<div style="margin:23px 0">${m.processes.map((x,i)=>`<article class="step"><span class="number">${i+1}</span><div>${x.optional?'<span class="kicker">Optional</span>':x.ongoing?'<span class="kicker">Ongoing</span>':''}<h3>${link(url('processes',x.id),x.title)}</h3><p>${esc(x.description)}</p></div></article>`).join('')}</div>`,people+example+variation)
+ // The numbers give the usual order. Steps inside a process follow one another, while agencies may repeat a process or run two at once.
+ if(tab==='processes')body=split(`<h2>${title}</h2>${para(m.overview)}${para('The numbers show the usual order of the work. Agencies may repeat a process or run two at the same time. Optional processes happen only in some cases, and ongoing work runs alongside the rest.')}`+m.processes.map((p,i)=>itemCard('process',{id:p.id,title:p.title,href:url('processes',p.id),number:i+1,description:p.description})).join(''),people+example+variation+more)
+ const kinds={party:'Parties to the work',staff:'Staff',partner:'Partners',public:'The public'}
+ // A persona card shows the role in a sentence. The rest waits for the inspector or the Show details switch.
+ const personaCard=p=>itemCard('persona',{id:p.id,title:p.title,href:url('personas',p.id),description:p.responsibility})
+ const personaGroups=m.personas.some(p=>p.kind)?Object.entries(kinds).map(([k,label])=>[label,m.personas.filter(p=>p.kind===k)]).filter(([,ps])=>ps.length):[['Who takes part',m.personas]]
+ const personaList=personaGroups.map(([label,ps])=>`<h2>${label}</h2>`+itemGrid(ps.map(personaCard).join(''))).join('')
+ if(tab==='personas')body=split(personaList,box('About these personas',para('Each persona describes a role in the work. One person may fill several roles, and job titles vary by agency.'),'block')+variation+more)
+ if(tab==='capabilities')body=split(`<h2>What the organization needs to do</h2>`+itemGrid(m.capabilities.map(c=>itemCard('capability',{id:c.id,title:c.title,href:url('capabilities',c.id),description:c.description})).join('')),people+more)
+ if(tab==='outcomes')body=split(`<h2>What the agency exists to deliver</h2>`+m.outcomes.map(o=>itemCard('outcome',{id:o.id,title:o.title,href:url('outcomes',o.id),description:o.description})).join(''),box('Choosing a measure',para('These measures are suggestions. A team can use a recent cycle to establish its starting point before deciding what improvement would be meaningful.'))+people)
+ if(tab==='architecture')body=split(`<h2>How systems can support the work</h2>`+m.architecture.map((x,i)=>`<article class="step"><span class="number">${i+1}</span><div><h3>${esc(x.title)}</h3>${para(x.description)}</div></article>`).join(''),box('About this design',para('This is one way to organize the systems that support the work. The design is an illustration of how information could move between teams.'))+aside('Information the systems share',m.processes.map(p=>[url('processes',p.id),p.record.title])))
+ if(tab==='sources')body=split(`<h2>Further reading</h2>`+m.sources.map(s=>`<article class="box" id="${s.id}"><span class="kicker">${esc({'agency-example':'Agency example',overview:'Process overview',vendor:'Product documentation',guidance:'Federal guidance',learning:'Learn more'}[s.kind])}</span><h3>${link(esc(s.url),s.title+' ↗')}</h3>${para(s.description)}<p class="small">Checked ${esc(s.checked)}</p></article>`).join(''),box('How to read the sources',para('The official sources describe the broader process or a particular feature. The personas, measures and system designs are illustrations written for this library.'),'block')+aside('Reference data',[[fileUrl(m),'Read this model as JSON'],['#downloads','View all downloads']]))
+ $('view').innerHTML=intro+body
+ document.title=m.title+' · '+groups[tab]+' | Public Sector Blueprints'
+ if(focus&&$(focus)&&$('view').contains($(focus))) {
+ const target=$(focus)
+ target.style.borderColor='var(--teal)'
+ if(target.querySelector('details'))target.querySelector('details').open=true
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start'})
+ }
+}
+
+
+function fileUrl(m){return 'data/'+catalog.domains.find(d=>d.id===m.id).href}
+</script>
+<script>/* reference viewer */</script>
+<script>
+// The viewer scripts above define prepareModel. It gives each requirement the process and persona of its step.
+models.forEach(prepareModel)
+function showPage(){
+ let [k,tab,focus,peer,fifth]=location.hash.slice(1).split('/')
+ // Older addresses move to where their page is now. The swimlanes moved onto each process's own page,
+ // and the driver trees onto each outcome's. Business Value joined Business in format 0.24.0.
+ const moved=tab==='visuals'&&focus==='swimlanes'?['processes',peer]:tab==='visuals'&&focus==='drivers'?['outcomes',peer]:
+  tab==='outcomemap'?['outcomes',focus]:tab==='businessValue'?['business',focus]:
+  // The user story map and traceability matrix became the Requirements page in format 0.27.0.
+  tab==='storymap'||tab==='traceability'?['requirements',focus]:
+  // The Architecture and Entity relationships pages became Components and Data records (now Data model) in format 0.28.0.
+  tab==='technical'&&['layers','interfaces','integrations'].includes(focus)?['components']:tab==='technical'&&focus==='entities'?['records']:
+  // Format 0.29.0 draws each record's relationships on its own page, and the whole model on the Data model page.
+  tab==='visuals'&&focus==='relationships'?(peer?['technical','data-'+peer]:['records']):tab==='records'&&focus&&!focus.startsWith('data-')?['technical','data-'+focus]:
+  // Information architecture became Workspaces in format 0.30.0, and the screen inventory the Screens page's site map.
+  // Workspaces became the experience components in format 0.32.0. The Workspaces page lists those components, and
+  // an old workspace's address opens it.
+  tab==='ia'||tab==='workspaces'&&focus?['workspaces']:
+  // Journeys folded into the processes in format 0.31.0: each persona's steps are their path, listed on their page.
+  tab==='journeys'?['personas',focus&&domains.find(x=>slug(x)===k)?.personas.some(p=>p.id==='role.'+focus.slice(8))?'role.'+focus.slice(8):undefined]:null
+ if(moved){
+  ;[tab,focus,peer]=moved
+  globalThis.history?.replaceState?.(history.state,'','#'+k+'/'+tab+(focus?'/'+focus:''))
+ }
+ for(const id of ['home','data','about'])$(id).classList.toggle('active',id===(k==='downloads'?'data':k==='about-library'?'about':'home'))
+ document.title='Public Sector Blueprints'
+ for(const id of ['hero','bands'])if($(id)){$(id).innerHTML='';$(id).hidden=false}
+ const m=domains.find(x=>slug(x)===k)
+ // An address that names an item opens the item's own page. A process's own page draws its swimlane,
+ // and an outcome's its driver tree, so those two open below.
+ // Use cases became requirements in format 0.23.0, with matching IDs. A use case's address moves to its
+ // requirement, and the use case catalog to the Requirements page.
+ if(m?.referenceModels&&(tab==='usecases'||focus?.startsWith('use.'))){
+  ;[tab,focus]=focus?.startsWith('use.')?['functional','req.'+focus.slice(4)]:['requirements']
+  globalThis.history?.replaceState?.(history.state,'','#'+k+'/'+tab+(focus?'/'+focus:''))
+ }
+ // A core domain's architecture overview is its Components page.
+ if(m?.referenceModels&&tab==='architecture'){
+  tab='components'
+  globalThis.history?.replaceState?.(history.state,'','#'+k+'/components')
+ }
+ // A lifecycle is drawn on the page of the record it tracks.
+ if(m?.referenceModels&&tab==='visuals'&&focus==='lifecycles'){
+  const lives=m.referenceModels.functional.lifecycles,life=lives.find(l=>l.id===peer)||lives[0]
+  ;[tab,focus]=['technical','data-'+life.entity]
+  globalThis.history?.replaceState?.(history.state,'','#'+k+'/'+tab+'/'+focus)
+ }
+ const named=m?.referenceModels&&focus&&tab!=='visuals'&&kindOf('#'+k+'/'+tab+'/'+focus)
+ // An outcome's own page is its driver tree, wherever its address points.
+ if(named?.kind==='outcome'&&tab!=='outcomes'){
+  tab='outcomes'
+  globalThis.history?.replaceState?.(history.state,'','#'+k+'/outcomes/'+focus)
+ }
+ if(named&&!['process','outcome'].includes(named.kind)&&itemPage(m,'#'+k+'/'+tab+'/'+focus))return
+ const c=capList.find(a=>a.id===tab)
+ const sameDomain=m&&$('domainBar')?.dataset.domain===m.id
+ const top=sameDomain?Math.min(window.scrollY,document.querySelector('header').offsetHeight):0
+ updateNavigation(m,tab,focus)
+ window.scrollTo(0,top)
+ if(m){
+  if(tab==='visuals'&&m.referenceModels&&focus==='capabilities')return capabilityList(m,fifth||null,peer)
+  // A process, or one of its steps, opens the process's own page with its swimlane.
+  if(tab==='processes'&&m.referenceModels&&focus&&stepsOf(m).some(s=>s.id===focus||s.process===focus))return processPage(m,focus)
+  // With reference models, the Functional pages list processes and personas, and a capability opens on the Capabilities page.
+  if((tab==='processes'||tab==='overview')&&m.referenceModels)return processList(m,focus)
+  if(tab==='personas'&&m.referenceModels)return personaList(m,focus)
+  if(tab==='capabilities'&&m.referenceModels)return capabilityList(m,focus)
+  if(tab==='domain'&&m.referenceModels?.business.domain)return domainOverview(m,focus)
+  if(tab==='challenges'&&m.referenceModels?.business.challenges)return challengeCatalog(m,focus)
+  if(tab==='outcomes'&&m.referenceModels&&m.outcomes.some(o=>o.id===focus))return outcomePage(m,focus)
+  if(tab==='outcomes'&&m.referenceModels)return outcomeList(m,focus)
+  if(tab==='kpis'&&m.referenceModels)return kpiCatalog(m,focus)
+  if(tab==='security'&&m.referenceModels?.technical.controls[0].id)return securityPrivacy(m,focus)
+  if(tab==='components'&&m.referenceModels)return componentList(m,focus)
+  if(tab==='records'&&m.referenceModels)return recordsPage(m,focus)
+  if(tab==='implementations'&&m.referenceModels?.technical.implementations)return implementationList(m,focus)
+  if(tab==='workspaces'&&m.referenceModels?.experience.screens)return workspaceList(m)
+  if(tab==='agents'&&m.referenceModels?.technical.components.some(c=>c.kind==='agent'))return agentList(m)
+  if(tab==='screens'&&m.referenceModels?.experience.screens)return screenList(m,focus)
+  if(tab==='requirements'&&m.referenceModels)return requirementList(m,focus)
+  if(m.referenceModels&&(!tab||tab==='models'||Object.hasOwn(sections,tab)))reference(m,tab,focus,peer)
+  else domain(m,tab,focus)
+  return
+ }
+ // A shared pattern's page names what every domain keeps the same and lists each domain's own requirement.
+ const pattern=k==='shared'&&patterns.find(p=>p.id===tab)
+ if(pattern){
+ // A pattern's home domain does its work for the whole agency, so it comes first.
+ const home=pattern.home&&domains.find(d=>slug(d)===pattern.home)
+ $('view').innerHTML=crumb('Shared patterns')+'<h1>'+esc(pattern.title)+'</h1><p class="lead" style="margin-top:12px">'+esc(pattern.description)+'</p>'+
+ box('What every domain keeps',para('Every domain that adopts this pattern has the requirement “'+pattern.requirement.title+'”'+(pattern.capability?', uses the '+(capList.find(x=>x.id===pattern.capability)?.title||pattern.capability)+' capability':'')+' and opens its business rule with this one: '+pattern.requirement.rule)+para(pattern.record?'Each keeps a '+pattern.record.title+' record with '+pattern.record.fields.join(', ')+', and links it to its own records.':'The pattern has no record of its own. Each domain’s requirement reads the records the domain already keeps.')+(home?para('The '+home.title+' domain is this pattern’s home: it does this work for the agency as a whole. Each other domain adopts the pattern for the part only its own staff can do, and links to the home domain’s requirement.'):'')+
+  (pattern.control?para('Each keeps the security control “'+pattern.control.title+'”, with its own threat and check'+(pattern.everyAgent?', and every AI agent except a public guide carries the requirement and is protected by the control.':'.')):''))+
+ [...(home?[home]:[]),...domains.filter(d=>d!==home)].map(d=>{
+ const q=d.referenceModels?.functional.requirements.find(x=>x.pattern===pattern.id)
+ const c=q&&pattern.control&&d.referenceModels.technical.controls.find(x=>x.id===pattern.control.id)
+  return q?'<h2>'+esc(d.title)+'</h2>'+itemGrid(itemCard('requirement',{id:q.id,title:q.title,href:page(d)+'/functional/'+q.id,description:q.statement})+(c?itemCard('control',{id:c.id,title:c.title,href:page(d)+'/security/'+c.id,description:c.description}):'')):''
+ }).join('')
+ return
+ }
+ // A shared record's page names the fields every domain keeps and shows each domain's own copy.
+ const shared=k==='shared'&&sharedRecords.find(x=>x.id===tab)
+ if(shared){
+ $('view').innerHTML=crumb('Shared records')+'<h1>'+esc(shared.title)+'</h1><p class="lead" style="margin-top:12px">'+esc(shared.description)+'</p>'+
+ box('What every domain keeps',para('Every domain that holds this record keeps it as “'+shared.title+'”, with the key '+shared.key+' and the fields '+shared.fields.join(', ')+'. Each adds the fields its own work needs.'))+
+ domains.map(d=>{
+ const e=d.referenceModels?.technical.entities.find(x=>x.key===shared.key)
+ return e?'<h2>'+esc(d.title)+'</h2>'+itemGrid(itemCard('record',{id:'data-'+e.key,title:e.title,href:page(d)+'/technical/data-'+e.key,description:e.relationship})):''
+ }).join('')
+ return
+ }
+ if(k==='shared'&&c){
+ $('view').innerHTML=crumb('Capabilities')+'<h1>'+esc(c.title)+'</h1><p class="lead" style="margin-top:12px">'+esc(c.description)+'</p>'+domains.map(d=>{
+ const hits=d.processes.filter(p=>p.capabilities.includes(c.id))
+ return hits.length?'<h2>'+esc(d.title)+'</h2>'+itemGrid(hits.map(p=>itemCard('process',{id:p.id,title:p.title,href:page(d)+'/processes/'+p.id,description:p.description})).join('')):''
+ }).join('')+'<p style="margin-top:22px">'+link('#capabilities','Browse all capabilities')+'</p>'
+ return
+ }
+ if(k==='downloads'){
+ $('view').innerHTML=crumb('Data downloads')+'<h1>Reference data</h1><p class="lead" style="margin-top:14px">Each domain’s download contains all four reference models. The shared file defines the requirements several domains adopt, such as letters, and the records several domains hold, such as a position. The catalog lists the files, and the schema describes the fields that an application such as Architect Studio can read.</p>'+links('Draft '+esc(catalog.release),[link('data/catalog.json','Catalog'),link('data/reference.schema.json','JSON Schema'),link('data/shared.json','Shared patterns and records')])+'<div style="margin-top:22px">'+list('',domains.map(d=>item(fileUrl(d),d.title,d.summary,'JSON')).join(''))+'</div>';return
+ }
+ if(k==='about-library'){
+ $('view').innerHTML=crumb('About')+split(`<h1>About the library</h1><p class="lead" style="margin:16px 0">A domain reference model explains how people work together to deliver a public service or run part of an agency.</p>`+
+ box('How to explore a model',para('Every domain offers the core of four connected reference models. Delivery plans and pricing are left to each implementor. Start with the Business Reference Model to see why the work exists, then Functional to follow the work itself, or choose Experience to follow a person through the service. Select a process to find the people involved, the information they produce and the capabilities they use. Each persona explains what a person does and what they need from colleagues.')+para('For example, a budget analyst and a grants specialist both review submissions. The capability index lets you compare what each person looks for and what they do with the result.'))+
+ box('How the kinds of item connect',para('Every domain uses the same kinds of item, and they link to each other so you can follow a need from the people involved to the system that meets it. Read the work at three levels: a process is a stage of the work, a process step is one person’s part in it, and a requirement says what the solution must do to help with that step. The other kinds answer questions about the work: who does it, what the agency is able to do, why it matters, what information it uses and where it happens. Components and screens carry out requirements. The diagram shows the main links. Select a box to see what it is and every link it has.')+kindDiagram())+
+ box('What each kind of item means',para('An icon before a link says what kind of item it opens. Its color says which reference model the item belongs to: green for Business, blue for Functional and Technical, and purple for Experience. For example, “Prepare and submit applications” is a process, a stage of the work, while “Check completeness” is a process step, one person’s part of that stage.')+kindGlossary())+
+ box('How we develop the models',para('We use published process guides and public agency examples to describe common practices. Each model includes links for further reading. The sample roles, measures and technical designs are starting points for discussion. They do not establish policy or describe a particular agency’s system.')),aside('Explore the domains',domains.map(d=>[page(d),d.title])));return
+ }
+ index(Object.hasOwn(tabs,k)?k:'domains')
+}
+function route(){
+ inspector.mount(null)
+ showPage()
+ if(!$('inspector')&&$('view').insertAdjacentHTML){
+  $('view').insertAdjacentHTML('beforeend',inspectorSlot)
+  inspector.mount(null)
+ }
+}
+// The theme button switches between light and dark and remembers the choice.
+// Until a reader chooses, the page follows their system setting.
+function wireTheme(){
+ const button=$('themeToggle'),root=document.documentElement
+ if(!button)return
+ const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches
+ const label=()=>button.setAttribute('aria-label',dark()?'Switch to light theme':'Switch to dark theme')
+ button.addEventListener('click',()=>{
+  root.dataset.theme=dark()?'light':'dark'
+  try{localStorage.setItem('psb-theme',root.dataset.theme)}catch{}
+  label()
+ })
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label)
+ label()
+}
+// The library routes on the address's hash, so the skip link moves focus itself.
+document.querySelector?.('.skip-link')?.addEventListener('click',e=>{e.preventDefault();$('view').focus()})
+wireTheme()
+wireNavigation()
+window.addEventListener('hashchange',route)
+route()
+
+</script>
+</html>

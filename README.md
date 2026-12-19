@@ -1,238 +1,133 @@
-# Enterprise Blueprints
+# Public Sector Blueprints
 
-An independent, open reference library of public-sector missions, the capabilities they depend on, and example
-patterns that might realize them. A mission seeks outcomes, each with measures for telling how it's going, and
-capabilities contribute to those outcomes. Seven mission packages describe U.S. federal Offices of Inspector
-General, federal agencies' Freedom of Information Act programs, federal grants management, federal
-acquisition, federal contact centers, federal civilian HR administration, and federal benefits and
-eligibility in general terms. Each builds on
-Common Capabilities, a package of the capabilities many missions rely on, such as identity and access, data
-protection, records, logging, and case management. A mission's patterns, by layer, are its logical
-architecture, and the mission lists the principles the library recommends that architecture follow.
+[Open the library](https://enterprise-blueprints.github.io/) · [Explore the catalog](https://enterprise-blueprints.github.io/data/catalog.json) · [Reference model design](docs/reference-model-design.md) · [Core models](docs/core-models.md) · [Editorial and publishing plan](docs/curation.md) · [Data guide for Architect Studio](docs/contract.md) · [Backlog](docs/backlog.md)
 
-## Develop
+A domain reference model explains how people work together to deliver a service or run part of an agency. A reader who is new to budgeting should be able to follow the annual cycle, understand what a budget analyst does and see how the agency uses the information that person prepares.
 
-Requires Node 22.12 or newer and pnpm.
+The library is a static site published with GitHub Pages at [enterprise-blueprints.github.io](https://enterprise-blueprints.github.io/). To run it locally, see [Build and run the site](#build-and-run-the-site). The four draft models describe common work in U.S. federal agencies. Their examples, personas, measures and system designs are illustrative. Each model links to further reading.
 
-```bash
-pnpm install
-pnpm dev            # http://localhost:4321
-pnpm editor         # the site with forms for editing source/, at http://127.0.0.1:4323
-pnpm content:build  # build content/ from source/, as the next release when anything changed
-pnpm content:check  # fail if content/ is behind source/
-pnpm check          # type-check
-pnpm test           # validator and source tests
-pnpm build          # validate every package and build the static site into dist/
-pnpm check:dist     # check every internal link and the published data in dist/
-pnpm verify         # content:check, check, test, build, and check:dist, in order
-```
+## Explore the four reference models
 
-To check a build under a project-site path, as CI does:
+[Board of Appeals](https://enterprise-blueprints.github.io/#appeals), [budget formulation and execution](https://enterprise-blueprints.github.io/#budget), [grants management](https://enterprise-blueprints.github.io/#grants), [federal hiring](https://enterprise-blueprints.github.io/#hiring), [public records requests](https://enterprise-blueprints.github.io/#foia), [federal position management and classification](https://enterprise-blueprints.github.io/#positions), [Inspector General investigations](https://enterprise-blueprints.github.io/#investigations), [workplace misconduct and discipline](https://enterprise-blueprints.github.io/#misconduct), [federal benefit claims](https://enterprise-blueprints.github.io/#claims), the [federal contact center](https://enterprise-blueprints.github.io/#contact), [federal acquisition](https://enterprise-blueprints.github.io/#acquisition), [federal contract administration](https://enterprise-blueprints.github.io/#contracts), [Inspector General audits, inspections and evaluations](https://enterprise-blueprints.github.io/#audits), [civil rights complaints and compliance](https://enterprise-blueprints.github.io/#civilrights), [federal EEO complaints](https://enterprise-blueprints.github.io/#eeo), [federal personnel administration](https://enterprise-blueprints.github.io/#personnel), [federal retirement](https://enterprise-blueprints.github.io/#retirement), [federal performance management](https://enterprise-blueprints.github.io/#performance), [federal learning and development](https://enterprise-blueprints.github.io/#learning) and [federal separations and reductions in force](https://enterprise-blueprints.github.io/#separations) each have the core of four connected reference models. How a team plans, staffs and prices an implementation is left to each implementor.
 
-```bash
-BASE_PATH=/baseurl-check OUT_DIR=dist-subpath pnpm build
-node scripts/check-dist.mjs dist-subpath /baseurl-check
-```
+The core is the smallest set of artifacts that still links every requirement back to the outcome it serves and forward to the system and screens that carry it out. [The core models proposal](docs/core-models.md) explains the choice. Everything else, such as value streams, workflows, data flows, vendor implementations, wireframes and interactive demos, can come later, when readers need it. Earlier drafts held that depth as enhancement packs, and the `packs-v1` git tag keeps them as a starting point. [The item types](docs/item-types.md) run from the agency's mission outcomes and their measures, through process steps and use cases, down to the screens. Format 0.18.0 adopts most of that proposal.
 
-## How it's organized
+The left sidebar groups the views under their reference models. Open **Business** for the domain overview, outcomes, the KPI catalog, capabilities, challenges and the benefit calculator, **Functional** for processes, personas and requirements, **Technical** for the components in the logical architecture, the data records with the lifecycle of the main one, and the security controls, and **Experience** for the workspaces where people do their work and the screens, with their site map. Use **Browse** for further reading. On smaller screens, open **Models** to find the same hierarchy.
 
-- `source/<package>/` is what people edit: YAML files that describe one package. `pnpm content:build`
-  turns them into the published files below.
-- `content/<package>/<version>/blueprint.json` holds each package version as published: its sources,
-  elements, relations, and discovery questions. The pages show the current release; every version stays
-  published. These files are built, not edited by hand.
-- `schemas/blueprint-package-<version>.schema.json` holds each version of the package format. 0.2.0 adds
-  `dependencies`. 0.3.0 checks the attributes of patterns and solutions and adds `coverage` to candidate
-  patterns. 0.4.0 gives every pattern its `ways` to source it, every outcome its `measures`, and every mission
-  its `principles`, and leaves solutions to the tools that use the library. 0.5.0 lets outcomes, capabilities,
-  and requirements name a group that holds across missions. 0.6.0 adds resources and what they help with, and
-  gives every package an `idPrefix` for its element IDs, so other publishers' packages can build on the
-  library's. 0.7.0 makes the ways to source a pattern solutions of their own, which `implement` it, so
-  organizations' products are solutions too. 0.8.0 lets a solution list its `components` and say who hosts it
-  (`hostedBy`). Every version stays, and Solution Studio keeps identical
-  copies.
-- `src/lib/vocabulary.ts` lists the element types and relationship predicates the site knows, with their
-  labels and URL sections.
-- `src/lib/compile.ts` builds a package from its source and decides its version; `scripts/content.ts` runs it.
-- `src/lib/package.ts` validates a package: the JSON Schema for its `schemaVersion` first, then unique IDs,
-  known types and predicates, and references that resolve, including into the packages it builds on. Any
-  problem stops the build.
-- `src/lib/publish.ts` defines the published data files, listed below.
-- `src/pages/` has the home page, one index and one detail template for every element type, the
-  discovery pages, and the sources, data, and about pages.
-
-## Published data
-
-Every build publishes these files next to the pages:
-
-| Path | What it is |
+| Reference model | What you can explore |
 | --- | --- |
-| `catalog.json` | Every published package version with its license and SHA-256 digest. `release` names the current release, and its packages are marked `latest: true`. Its `href` values are relative to the catalog. |
-| `vocabulary.json` | The element types and relationships, with labels, definitions, and each type's page address. |
-| `packages/<name>/<version>/blueprint.json` | A package, byte for byte as stored in `content/`. |
-| `packages/<name>/<version>/blueprint.json.sha256` | The package digest, in `sha256sum -c` format. |
-| `schemas/blueprint-package-<version>.schema.json` | Each version of the package JSON Schema. The catalog's `schema` names the current one and `schemas` lists them all. |
+| Business | See why the work exists: the outcomes the agency delivers, each with a driver tree, exactly how to calculate each measure of progress, the capabilities the agency needs, the challenges people face and how much staff time a change could free up. |
+| Functional | Follow the everyday work process by process and step by step, with the tasks in each step and the people who do them. Read what the solution must do for each step, with a user story, a business rule and acceptance criteria. Follow the main record through its lifecycle and trace each requirement from outcome to screen. |
+| Technical | Explore a vendor-neutral layer diagram of the components, the data records and the security controls, each highlighted for one process. |
+| Experience | Find the screens where each task happens, and the component each screen belongs to. |
 
-`pnpm check:dist` confirms each published package matches its source file and its digest.
-`pnpm check:published` confirms every version the live site already publishes is still in the build,
-byte for byte.
+## Browse the visual guide
 
-## Edit content
+Open any full domain and choose a diagram from the sidebar. Select a tile, role, step, state or transition to inspect it alongside the diagram. On a phone the inspector opens from the bottom. Follow related records in the inspector and use **Back** to retrace your steps. **Escape** or the close button returns focus to the selected item. Choose **Open full page** when you want to leave the current view.
 
-Run `pnpm editor` and work on the pages themselves, or edit the files under `source/<package>/` and run
-`pnpm content:build`. [EDITING.md](EDITING.md) is the guide to the editor and the ways of running the site.
-Either way, finish with `pnpm verify`. If a check fails, its message names each problem and the file it's in. `content:build` checks the release the way the site
-does, against the schema and every package it builds on, before it writes anything. A new element type or
-predicate needs an entry in `src/lib/vocabulary.ts` first.
+The same inspector opens from search results and links between records. The **Data model** page draws every record at once, and each record's own page draws it with the records it links to. The SVG download captures the diagram and its filters separately from the inspector.
 
-To look things up in the current release, for yourself or a coding agent:
-
-- `pnpm content:show <id or words>` shows an element with every link to and from it across the packages,
-  the resources that help with it, and the discovery answers that point at it. With words, it lists what
-  matches.
-- `pnpm content:report` counts what each package holds and lists gaps worth a look, such as requirements
-  without sources and sources not reviewed in a year.
-
-Add `--json` to either for the same answer as data.
-
-| File | What it holds |
+| Question | Example |
 | --- | --- |
-| `package.yaml` | The package's ID, its `idPrefix` (`eb` for the library's own), title, description, and other details, and `dependencies`: the folder names of the packages it builds on. |
-| `sources.yaml` | The references it cites, each with an `id` that elements and links use. |
-| `missions.yaml`, `outcomes.yaml`, `capabilities.yaml`, `requirements.yaml`, `patterns.yaml`, `solutions.yaml` | The elements of that type, in the order the pages show them. Each has an `id` (its key), `title`, `description`, and optionally `sources`, `applicabilityNotes`, and `attributes`. |
-| `measures` on an outcome | The outcome's measures, each with an `id`, `title`, `description`, and optionally `sources`. They're published in the outcome's `attributes`; before schema 0.4.0, measures were elements of their own, linked by `measured_by`. A measure's `id` is unique in its package, and a discovery answer points at one as `measure:<id>`, published with its package's prefix, as in `eb:measure:<id>`, the ID measures always had. |
-| `theme`, `stage`, `kind`, `approach` | The group an outcome, capability, requirement, or solution belongs to, across missions, published in its `attributes` since schema 0.5.0 (a solution's `approach` since 0.7.0). An outcome's `theme` is what the public gets from it, a capability's `stage` is the part of the work it belongs to, and a requirement's `kind` is the kind of obligation it is. The lists are in `src/lib/vocabulary.ts`, each group with a hint saying what belongs, and the index pages group by them. A new mission's items fit the groups there are; add a group only when none fits. |
-| `resources.yaml` | Resources, since schema 0.6.0: each with a `kind` (a video, course, guide, site, community, dataset, tool, template, demo, service, product, or case study), its `url`, `by` (who made it), `lastReviewedAt`, and `helps_with`, the missions, outcomes, capabilities, requirements, patterns, or solutions it helps with. Before schema 0.7.0, a link to a pattern could name one of its ways; since then, a resource about one way helps with that solution. Since 0.7.0 a product is a solution, not a resource. The library links only to free resources from government, standards bodies, nonprofits, and universities, so it doesn't use the `service` kind; services belong in their publishers' own packages. |
-| `links.yaml` | Links from the elements of packages this one builds on, such as a shared capability that satisfies one of its requirements. |
-| `discovery.yaml` | Discovery question sets. |
+| Which capabilities support this work? | [Highlight the capabilities used in a hearing](https://enterprise-blueprints.github.io/#appeals/visuals/capabilities/process.hearing). Open a tile to find other processes that use the same capability. |
+| Who hands work to whom? | [Follow the filing of an appeal](https://enterprise-blueprints.github.io/#appeals/processes/process.file). Each process page draws its swimlane, and each numbered step opens in the inspector with its handoff and use cases. |
+| How do records connect? | [Explore a grant review](https://enterprise-blueprints.github.io/#grants/technical/data-reviewId). Follow the application on the left or an assessment on the right. |
+| What does the person the service is for go through? | [Follow the appellant’s steps](https://enterprise-blueprints.github.io/#appeals/personas/role.appellant) from filing to a decision on each disputed cost. |
 
-A reference such as `capability:case-management` means the package's own element when it has one, and
-otherwise one from the packages it builds on. When those packages have different prefixes, the reference
-says which, as in `eb:capability:case-management`.
+## Explore the architecture diagrams
 
-A mission's `title` is its plain name, such as Federal Acquisition, the same as its package's short title, and
-`attributes.tagline` says what it is in a few words, such as "Acquiring goods and services for the government". Pages show
-the tagline under the name.
+Open [Appeals](https://enterprise-blueprints.github.io/#appeals/technical), [Budget](https://enterprise-blueprints.github.io/#budget/technical) or [Grants](https://enterprise-blueprints.github.io/#grants/technical). Each opens on a logical view of the workspaces, services, records and interfaces. Select a component to see its responsibilities, capabilities, requirements and data. The four layers organize responsibilities. A team can implement several components in one product. For example, the [appeals document repository](https://enterprise-blueprints.github.io/#appeals/technical/component.files) keeps the exact version of every filing a decision cites. Download the current view as an SVG or open the [generated diagrams](https://enterprise-blueprints.github.io/#downloads).
 
-**Links** sit on the element that holds them, named for the predicate, with the keys of their targets:
+## Follow one requirement across the models
 
-```yaml
-- id: investigation-management
-  title: Investigation Management
-  description: Ability to assess allegations within jurisdiction, …
-  contributes_to: [fraud-waste-abuse-prevented]
-  satisfies: [link-evidence, restrict-case-access]
-  candidate_pattern:
-    - oversight-intake-case-tracking
-    - to: shared-case-platform
-      note: For an OIG, the office needs to control who administers the platform …
-      sources: [cigie-silver-book]
+Start with [why a citation matters](https://enterprise-blueprints.github.io/#appeals/functional/req.cite) in the Board of Appeals. The requirement names the step it helps the case analyst with, the capability it uses and the measure it should move. Follow the measure and acceptance tests, open the [citation data record](https://enterprise-blueprints.github.io/#appeals/technical/data-citationId) and find the components that carry it out in the requirement's Details on the [Requirements page](https://enterprise-blueprints.github.io/#appeals/requirements). Search the library for “transcript” or “routing” to jump to individual requirements.
+
+The example follows a federal administrative appeal using written submissions. It draws on the [HHS practice manual](https://www.hhs.gov/about/agencies/dab/different-appeals-at-dab/appeals-to-board/practice-manual/index.html), [a public example of an appeal file index](https://www.cbca.gov/howto/rules/Rule4Appeal.html) and [VA’s description of board review options](https://www.va.gov/decision-reviews/board-appeal/). Each board has its own procedures.
+
+The example figures and rules are fictional. The browser keeps calculator values in memory until reload. The built `index.html` works offline on its own. Keep the `data` folder beside it to follow the raw JSON and schema links.
+
+## Explore the collection
+
+| Domain | What the model covers | An example readers can follow |
+| --- | --- | --- |
+| [Board of Appeals](data/federal-appeals.json) | The clerk registers an appeal and prepares a record. The panel reviews the case and issues a written decision. | A library disputes two grant expenses. The board resolves rental and asks the agency to verify the trip date. |
+| [Budget formulation and execution](data/federal-budget.json) | The agency sets priorities, prepares a request and monitors how it uses funding. | A regional office plans ten courses and tracks their cost. |
+| [Grants management](data/federal-grants.json) | The agency publishes a funding opportunity, selects projects and follows each award to closeout, deciding on any audit findings and collecting disallowed costs. | A library system applies for funding to teach evening literacy classes. |
+| [Federal hiring](data/federal-hiring.json) | The hiring team plans the assessment, announces the job, rates applicants, selects from a certificate and brings the new employee on board, from the PIV card and day-one readiness to the oath and E-Verify. | A field office hires a data analyst in eleven weeks. |
+| [Public records requests](data/federal-foia.json) | The agency receives a request, searches for records and prepares a response. | A reporter asks for the inspection reports on a local bridge. |
+| [Federal position management and classification](data/federal-positions.json) | Managers plan and request the positions they need, a board approves each one after its structure and funding are checked, a specialist classifies it, and employees can appeal the result. | An office adds a management analyst, and it is approved and classified at GS-12. |
+| [Federal Inspector General investigations](data/federal-investigations.json) | Anyone can report fraud, waste or misconduct to the hotline. The office decides to investigate, refer the complaint to the agency or close it, investigates with warnings and a chain of custody, and sends its report to prosecutors and the agency. | A contract specialist reports split purchases from a manager’s brother’s company, and the agency suspends the manager and recovers $12,000. |
+| [Federal workplace misconduct and discipline](data/federal-misconduct.json) | An employee reports harassment or misconduct, an impartial fact-finder looks into it, and a manager takes corrective action. Discipline is proposed on specific charges, answered and decided in writing, and can be appealed. | A program analyst reports comments about her religion, and the coworker who made them is suspended for 7 days after replying with his union steward. |
+| [Federal benefit claims](data/federal-claims.json) | A claimant files for a benefit, the agency gathers records and medical exams, decides each issue, pays any award and explains the decision and how to seek review. | A Marine Corps veteran claims hearing and knee conditions, is granted two at 30 percent from the date of her intent to file, and a higher-level review returns the third for an exam. |
+| [Federal contact center](data/federal-contact.json) | The agency answers the public for all its programs by phone, chat, email, mail and in person, resolves what it can the first time and passes the rest to the program office that can. | A veteran whose payment didn’t arrive takes a callback, and the agent passes the problem to the claims office with a date to expect an answer. |
+| [Federal acquisition](data/federal-acquisition.json) | The agency buys what a program needs, from the purchase request to the award: it researches the market, plans the buy, issues a solicitation, checks prices, evaluates proposals against its stated factors, awards to the best value, places orders and small purchases and answers protests. | A program needs a contractor for the first tier of its benefits line, and five firms compete for a small business set-aside. |
+| [Federal contract administration](data/federal-contracts.json) | The agency oversees a contract from award to closeout: a designated representative checks the work, accepted work is paid for on time, only the contracting officer changes the contract, and each contractor’s performance is evaluated. | A COR’s monthly sample finds too many calls handled wrongly, the contractor fixes it under a corrective action plan, and the next option year is exercised on the record. |
+| [Federal Inspector General audits, inspections and evaluations](data/federal-audits.json) | The Inspector General’s office plans its audits, inspections and evaluations by risk, documents the evidence for each finding, reports with the agency’s comments and follows each recommendation until the agency fixes the problem. | An audit of benefit claim payments finds $2.3 million paid twice, and its first recommendation closes when the auditors see the new duplicate check working. |
+| [Federal civil rights complaints and compliance](data/federal-civilrights.json) | The agency’s Office for Civil Rights evaluates complaints that a school, college or other recipient of its funds discriminated, mediates or investigates them, resolves what it finds by an agreement it monitors and enforces when a recipient won’t comply. It also reviews recipients on its own and decides complaints about the agency’s own programs. | A parent’s complaint that a district stopped her son’s Section 504 test accommodations ends in an agreement to restore them and offer make-up tests, closed when the district’s last report is accepted. |
+| [Federal EEO complaints](data/federal-eeo.json) | The agency’s EEO office handles discrimination complaints from its own employees and applicants under the EEOC’s rules: a request for resolution and ADR, the complaint, a sworn investigation within 180 days, the final agency decision on liability and relief, the appeal to the EEOC and carrying out the relief. | A program analyst passed over for promotion wins a retroactive promotion with back pay, paid through the payroll office, and the selecting official’s manager decides on discipline. |
+| [Federal personnel administration](data/federal-personnel.json) | The agency’s human resources office handles employees’ requests and the actions that change their jobs: reasonable accommodation, telework agreements, awards, recruitment, relocation and retention incentives, within-grade increases, details and temporary promotions, voluntary leave transfer, family and medical leave, and requesting, approving, recording and correcting personnel actions on the SF-52 and SF-50. | A program analyst whose migraines make the office lighting hard to work under is reassigned to a vacant position in a quieter office as an accommodation, and HR processes the reassignment before its effective date. |
+| [Federal retirement](data/federal-retirement.json) | The agency’s benefits office counsels employees about retiring and gives written estimates, collects deposits for military service, prepares and certifies each application in OPM’s Online Retirement Application, and payroll closes the retirement record and sends the package to OPM within 32 days. It also supports disability retirement and works through OPM’s monthly report of errors. | An employee with Army service pays her military deposit in June, the counselor finds her spouse’s consent unsigned before certifying the package, and payroll sends it to OPM 29 days after she signed. |
+| [Federal performance management](data/federal-performance.json) | Supervisors give each employee a written performance plan within 30 days of the period’s start, hold progress reviews and rate each element after the period ends, a reviewing official compares the unit’s ratings with OPM’s distribution, and the rating of record goes to the personnel system for within-grade increases and awards. When performance in a critical element is unacceptable, the supervisor gives notice and up to 30 days to improve, and proposes removal if it doesn’t, which a higher official decides. | A program analyst gets her plan on October 22, a progress review in April and a Level 4 rating on October 20, which the personnel system uses for her step increase and an award. |
+| [Federal learning and development](data/federal-learning.json) | The agency assesses its training needs each year, employees agree development plans with their supervisors and ask for training on the SF-182, the supervisor approves the need and the training office checks, funds and enrolls it, with a continued service agreement for longer training. The training office assigns required training such as ethics, No FEAR Act, security awareness and supervisor training, records each completion with its cost and reports it to OPM every month. | A contract specialist asks for a cost and price analysis course on February 2, is enrolled on February 5 and completes it on March 12, and the completion reaches OPM with the April report. |
+| [Federal separations and reductions in force](data/federal-separations.json) | Every departure from the agency, whether a resignation, retirement, transfer, end of appointment, removal or death, is one separation case: the employee returns equipment, cards and records, the supervisor plans the handover, the security officer ends the PIV card and accounts on the last day, payroll pays the final salary and unused leave, and the employee gets the SF-8 and SF-50. When positions must be abolished, the agency sets competitive areas and levels, ranks each level by tenure, performance credit with veterans’ preference and service date, releases from the bottom with offers of positions, gives 60 days’ notice, registers displaced employees for priority placement and pays severance, and employees may appeal to OPM. | A program analyst resigns on March 1 for March 26, her card is terminated and accounts disabled that evening, and her 142 hours of leave are paid on April 9. |
+
+Readers can browse the entire library by domain, process, persona or capability. For example, **Review and assessment** connects a budget analyst reviewing program estimates with a merit reviewer reading grant proposals. Both assess submissions against criteria. The information they use and the decisions they support differ.
+
+## How the domain overview works
+
+| Section | Question it should answer |
+| --- | --- |
+| Overview | What does the organization do, why does it matter and how does the work usually unfold? |
+| Processes | Who starts each stage, what do people do together and what do they produce? |
+| Personas | What is each person responsible for, what information do they need and where do they participate? |
+| Capabilities | What must the organization be able to do across several processes or domains? |
+| Outcomes | What does the agency exist to deliver, and which measures show whether it does? |
+| Architecture | How could systems support the work and share information? Where useful, how could a particular vendor’s products fit together? |
+| Further reading | Which public sources explain the subject, and what can readers learn from a named agency example? |
+
+The overview tells one coherent story. A short section on variations explains how agencies may organize the same work differently. An unusual deadline, a particular approval chain or a product limitation belongs in the relevant detail page if it helps readers understand the domain.
+
+## How the library grows
+
+A domain editor starts with public guides and descriptions of everyday work. A practitioner checks the sequence, responsibilities and handoffs. An editor might discover an overlooked topic while reading a request for information (RFI). The editor then checks independent sources and decides whether the topic belongs in a common process, a variation or a separate domain. The public library has no RFI intake or assessment screen.
+
+The same model supplies the human-readable pages and the machine-readable download. The proposed GitHub Actions workflow checks the public material, builds the site and publishes approved releases to GitHub Pages. [The editorial plan](docs/curation.md) describes the review process and its safeguards.
+
+## How Architect Studio could use the models
+
+An architect could start a private design by choosing a domain and a release. Studio would bring in the common processes, roles, capabilities, measures and example architectures. The architect could then describe how one organization works, compare options and record decisions. The public library never needs a copy of that engagement.
+
+Business value develops alongside the design. A reference outcome suggests an early value hypothesis. A team can then gather its own baseline, estimate likely benefits and agree on who will measure them. The business case combines those estimates with the implementor’s own costs and assumptions. The library leaves delivery plans, staffing, pricing and contracts to each implementor, because they depend on who does the work.
+
+## Proposed delivery sequence
+
+1. **Review the four models with practitioners.** Ask someone new to a domain to describe the normal cycle, identify who receives a particular record and follow a role into the next stage. Revise unclear passages and record any missing handoffs.
+2. **Prepare the first public edition.** Choose the publisher, URL, content license and domain reviewers. Give each domain and section a stable page address. Generate accessible HTML, the search index and JSON downloads from one approved revision. Test navigation and downloads under the GitHub Pages project path.
+3. **Introduce continuous curation.** Monitor a small set of sources, review proposed edits and publish a correction. Verify that the prior release remains available and that an unchanged source produces no duplicate work.
+4. **Test a private import.** Open the same model in two independent designs and give the agencies different processes and assumptions. Confirm that both designs reopen offline and that neither changes when the public library publishes a revision.
+5. **Expand the collection.** Choose the next domain from reader questions and practitioner feedback. Possible additions include benefits administration.
+
+The scheduled curation jobs and the Studio importer remain proposed work. The [data guide](docs/contract.md) explains how to validate and update the models.
+
+## Build and run the site
+
+The site has no framework. A Node.js script validates the domain models and writes a static site into `dist/`. You'll need Node.js 22 or later.
+
+```sh
+npm ci
+npm start
 ```
 
-A bare key names an element of the type the link reaches. Write `type:key`, such as `capability:case-management`,
-anywhere else an element is named. A link's `note` becomes the relation's `description`. Relation IDs are
-generated; an `id` on a link keeps an older one.
+`npm start` builds the site and serves it at http://localhost:4330/. You can also open `dist/index.html` directly from disk. The build also writes a static page for each domain, such as `dist/grants/index.html`, with `dist/sitemap.xml` and `dist/robots.txt`, so search engines can find each domain. Their full addresses use `SITE_URL`, which defaults to `https://enterprise-blueprints.github.io/`. `npm test` builds the site and runs every check: schema validation, cross-reference rules, the viewer's navigation and inspector links, and the built files.
 
-**One release, one version.** The library is released as a whole: every package in a release has the
-release's version and builds on the others at that version. A release is published once it's on `origin/main`,
-and it never changes after that. When any source no longer matches the published release, `pnpm content:build`
-writes the next minor version of every package. Until that release is pushed, building again rewrites it in
-place, and undoing the change removes it. Deleting a package's source folder retires it: it isn't in the next
-release, and its published versions stay. Tools that pinned an old digest keep working, and the deploy refuses
-a build that changes a live version.
+| Folder | What it holds |
+| --- | --- |
+| `data/` | The domain models (`federal-*.json`) and the JSON Schema. Edit these to change the content. |
+| `site/` | The page template, styles, viewer scripts, diagram generators and hero artwork. `site/kinds.mjs` lists the record kinds, such as process, step and requirement, and the icon each link to one of them shows. |
+| `scripts/` | `build.mjs` validates and builds, `verify-viewer.mjs` checks the viewer, `check-dist.mjs` checks the built files and `serve.mjs` serves `dist/` locally. |
+| `docs/` | Design notes, the data guide, the editorial plan, the [authoring guide](docs/authoring.md) for coding agents the [physical architecture design](docs/physical-architecture.md) and the proposed [AI agents design](docs/ai-agents.md). |
+| `dist/` | The generated site. Git ignores it. |
 
-**Discovery questions** live in `discovery.yaml`, as sets of questions. Options are written `value: label`. A
-choice or yes-or-no answer can point to elements through `points`, each group naming the answers (`when`), the
-elements (`to`), and why (`why`). Text and number answers are recorded as said and point nowhere. In the
-published package these become `assessments` and `candidateMappings`.
+### Publishing
 
-**Implementation patterns** are examples of the logical parts of a mission's architecture, which a vendor or the agency could
-supply. Each one describes itself in its `attributes` so patterns can be compared side by side and grouped:
-`layer` (the layer of the architecture it belongs to: `public-facing`, `ai-insights`, `business-applications`,
-`worker-productivity`, `connections`, `data-records`, or `security-identity`; packages before schema 0.4.0 call
-it `role`, and also use `processing` and `infrastructure`), `parts`, `strengths`, `fitsWhen`, and `watchFor`, each a list
-of short statements. `src/lib/vocabulary.ts` defines the fields, and `vocabulary.json` publishes their labels;
-the schema checks them too. A
-`candidate_pattern` link's `note` says what the pattern means for that capability, such as a mission's caveat
-on a shared pattern. A pattern that covers only part of a capability says `coverage: partial`, with a note on
-which part:
-
-```yaml
-  candidate_pattern:
-    - foia-request-processing
-    - to: national-portal-api
-      coverage: partial
-      note: Requests from FOIA.gov only. The agency’s own form, email, and mail come in another way.
-```
-
-**Solutions** are the ways to source a pattern, since schema 0.7.0, each an element of its own in
-`solutions.yaml` that `implements` one or more patterns: a product configured for the agency, a platform it
-already runs, a shared service another agency runs, tools combined, or something built. Each names its
-`approach` (`product`, `platform`, `shared`, `combine`, or `build`), which groups the solutions index, and has
-its own `strengths`, `fitsWhen`, and `watchFor` in its `attributes`, which add to its patterns'. The library's
-are examples, so they describe kinds of product; an organization's package publishes its products as
-solutions, with a `url`, and `by` when someone else makes it. Before 0.7.0, a pattern listed its `ways` in
-its attributes, and the library's solutions keep their IDs: the pattern's key and the way's, as in
-`eb:solution:grants-management-product`.
-
-Since schema 0.8.0, a solution can list its **components**, the parts that run separately, written under it
-as `components:` and published in its attributes, the way an outcome's measures are. Each has an `id`, a
-`title`, a `tier` (`front` for what people use, `service` for logic, workflows, APIs, and integration, `data`
-for what's stored), and if it helps, a `description`, a `technology` (what it's built with), an `exposure`
-(`public` or `internal`), `sendsTo` (other components of the same solution, by ID), and `needs` (which of the
-solution's own `depends_on` patterns this part makes the connection to). Tools name a component
-`<prefix>:component:<solution key>-<id>`, and its place on the solution's page is `#component-<id>`. A
-solution's `hostedBy` says who runs it: `vendor` (its maker, as a service), `agency`, or `provider` (another
-agency, as a shared service); left out, a shared service is taken to be run by another agency, and a
-platform or something built by the agency. Studio brings a chosen solution's components in, connected, and
-suggests the connections their needs make. Every solution has components except the five that are features of
-another product turned on, such as built-in audit trails.
-
-Patterns connect to each other too. `depends_on` (shown as **Needs**) is for a pattern that can't work
-without another, however it's sourced; on a solution, it's a need of that solution only, such as case
-management on the agency's platform needing the platform. `works_with` (**Works well with**) is for a natural
-pairing, written once on either pattern. A pattern that became one way of sourcing another keeps its ID, with
-`status: deprecated` and `replacedBy`.
-
-```yaml
-- id: oversight-intake-case-tracking-agency-platform
-  title: The agency’s shared case platform
-  approach: platform
-  description: The office’s own case types on the agency’s shared case platform, …
-  implements: [ oversight-intake-case-tracking ]
-  depends_on:
-    - to: shared-case-platform
-      note: The office's case types and steps are the shared platform, set up for oversight.
-```
-
-**A mission's architecture** is its own patterns, the ones its capabilities point to, laid out by layer on the
-mission's page. The mission lists the `principles` that architecture follows in its `attributes`, as short
-statements. Choosing a solution for each pattern is a decision for one agency, so it belongs to the tools that
-use the library, such as Solution Studio. The validator refuses a mission whose patterns need one that none of
-its capabilities points to; a solution's needs count only when that solution is chosen. Packages before schema
-0.4.0 have example solutions of another kind, several patterns together, which `include` patterns and
-`support` missions; from 0.4.0 to 0.6.0 a package has no solutions.
-
-To add a package, create `source/<name>/package.yaml` with its own `packageId`, add its files, and run
-`pnpm content:build`; it joins the next release. Element IDs are unique across all packages: each element is defined
-once.
-
-**Shared elements.** A package with `schemaVersion` 0.2.0 can list `dependencies`. Its links and discovery
-answers can then point at those packages' elements, so a mission package uses the common capabilities instead
-of repeating them. Every link still has at least one end in the package itself. A package builds on the others
-in its own release, and `pnpm content:build` writes the pins. An element's page lists the other packages that
-use it.
-
-## Deploy
-
-`.github/workflows/pages.yml` runs on every push and pull request. It type-checks, runs the tests, builds
-the site, and checks links and published data, both at the real base path and under a test project path.
-Pushes to `main` then deploy to GitHub Pages. The repository's Pages source must be set to
-**GitHub Actions** (Settings → Pages).
-
-[VISION.md](VISION.md), the same in both repos, says what Enterprise Blueprints and Solution Studio are for, how
-they fit, and where they're going.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs `npm test` on every pull request and push. On a push to `main`, it uploads `dist/` and deploys it to GitHub Pages. To turn it on, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**. The site's own links are relative, so it also works under a project path. To publish a copy at another address, set `SITE_URL` to it, because the sitemap, the canonical addresses and the 404 page's link home use the full address.

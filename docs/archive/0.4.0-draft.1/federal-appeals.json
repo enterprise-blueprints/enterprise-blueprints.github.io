@@ -1,0 +1,748 @@
+{
+  "$schema": "./reference.schema.json",
+  "formatVersion": "0.4.0",
+  "release": "0.4.0-draft.1",
+  "status": "illustrative",
+  "id": "us.federal.appeals",
+  "topic": "Administrative review",
+  "title": "Board of Appeals",
+  "summary": "A person or organization asks a board to review an agency decision. Staff organize the case, and the board considers the record and explains its decision.",
+  "overview": "An appeal begins when someone identifies an agency decision they want the board to review. The clerk gives the appeal a case number and tells the parties what happens next. In this example, the board considers written submissions. A case analyst organizes the material for the panel, whose members review the issues and issue a written decision.",
+  "example": "A regional library system used grant funds to rent classrooms for evening literacy courses. The agency questioned whether the rental costs fell within the grant period. The library asks the board to review the decision and provides an invoice. The agency explains which dates it used. The board can read both accounts alongside the original decision.",
+  "variation": "Each board sets its own procedures. Some cases go to a single decision maker, while others go to a panel. A board may review an existing record, accept additional material or hold a hearing. The steps here illustrate a written appeal. The board’s own instructions govern who can appeal, what the board can consider and when filings are due.",
+  "personas": [
+    {
+      "id": "role.appellant",
+      "title": "Appellant",
+      "responsibility": "The person or organization requesting review identifies the decision in dispute and explains what they would like the board to change.",
+      "need": "The appellant needs confirmation that the board received the appeal, a way to follow the case and an explanation of the result."
+    },
+    {
+      "id": "role.respondent",
+      "title": "Agency representative",
+      "responsibility": "The representative explains the basis for the agency’s original decision and provides the records the agency relied on.",
+      "need": "The representative needs to know which issues are in dispute and which materials the board has requested."
+    },
+    {
+      "id": "role.clerk",
+      "title": "Docket clerk",
+      "responsibility": "The clerk maintains the docket, the official list of events and documents in a case. The clerk records filings, checks the document index and sends notices.",
+      "need": "The clerk needs to connect each submission to the right case and distinguish the copy sent to the panel from later versions."
+    },
+    {
+      "id": "role.analyst",
+      "title": "Case analyst",
+      "responsibility": "The analyst identifies the questions the parties raise and points board members to the relevant parts of the record.",
+      "need": "The analyst needs stable document references so the panel can follow each argument back to its source."
+    },
+    {
+      "id": "role.member",
+      "title": "Board member",
+      "responsibility": "A board member reviews the parties’ positions, considers the applicable rules and explains the reasons for the panel’s decision.",
+      "need": "The member needs the record authorized for review and a separate place to work on the decision."
+    },
+    {
+      "id": "role.manager",
+      "title": "Board administrator",
+      "responsibility": "The administrator assigns work, monitors the age of open cases and coordinates staff across the board.",
+      "need": "The administrator needs to see which cases are waiting on a filing, staff preparation or board review."
+    }
+  ],
+  "processes": [
+    {
+      "id": "process.file",
+      "title": "File an appeal",
+      "summary": "The appellant identifies the original decision and explains what they want the board to review.",
+      "description": "The library submits the agency’s letter and a notice explaining why it believes the rental expense belongs to the grant. The clerk records when the materials arrived.",
+      "personas": [
+        "role.appellant",
+        "role.clerk"
+      ],
+      "capabilities": [
+        "cap.intake",
+        "cap.records"
+      ],
+      "record": {
+        "title": "Notice of appeal",
+        "description": "The notice identifies the decision, the party requesting review and the issue in dispute."
+      }
+    },
+    {
+      "id": "process.register",
+      "title": "Open the case and notify the parties",
+      "summary": "The clerk assigns a case number and sends the parties the board’s instructions.",
+      "description": "The clerk links the notice to the original decision and records the contacts for both parties. The administrator assigns the case to a staff team. The acknowledgment gives everyone the same reference number.",
+      "personas": [
+        "role.clerk",
+        "role.manager",
+        "role.appellant",
+        "role.respondent"
+      ],
+      "capabilities": [
+        "cap.docket",
+        "cap.communication"
+      ],
+      "record": {
+        "title": "Docket entry and acknowledgment",
+        "description": "The first entry records receipt. The acknowledgment tells the parties how to identify the case in later correspondence."
+      }
+    },
+    {
+      "id": "process.collect",
+      "title": "Collect the parties’ submissions",
+      "summary": "Each party explains its position and provides supporting documents under the board’s instructions.",
+      "description": "The library provides the rental invoice. The agency representative describes how the agency determined the expense dates. The clerk records the source and date of each filing.",
+      "personas": [
+        "role.appellant",
+        "role.respondent",
+        "role.clerk"
+      ],
+      "capabilities": [
+        "cap.intake",
+        "cap.docket",
+        "cap.records"
+      ],
+      "record": {
+        "title": "Filing history",
+        "description": "The history shows what each party provided and when the board received it."
+      }
+    },
+    {
+      "id": "process.prepare",
+      "title": "Prepare the record for review",
+      "summary": "The clerk checks the document list, and the analyst uses it to guide the panel to the issues in dispute.",
+      "description": "The clerk opens each listed file and compares it with the docket entry. The clerk then prepares a numbered index for the panel. The analyst links each issue to the relevant entries so the panel can locate both parties’ accounts.",
+      "personas": [
+        "role.clerk",
+        "role.analyst"
+      ],
+      "capabilities": [
+        "cap.index",
+        "cap.records"
+      ],
+      "record": {
+        "title": "Indexed case record",
+        "description": "The index identifies each document, its source and its page range in this copy of the record."
+      }
+    },
+    {
+      "id": "process.consider",
+      "title": "Review the case and explain the decision",
+      "summary": "Board members examine the record, discuss the issues and approve a written explanation.",
+      "description": "The panel reads the original decision, the notice, the invoice and the agency response. Members consider the parties’ arguments and explain how the applicable rules and facts support their conclusions.",
+      "personas": [
+        "role.member",
+        "role.analyst"
+      ],
+      "capabilities": [
+        "cap.adjudication",
+        "cap.approval"
+      ],
+      "record": {
+        "title": "Authorized decision",
+        "description": "The decision explains what the board decided, why it reached that conclusion and what action follows."
+      }
+    },
+    {
+      "id": "process.issue",
+      "title": "Issue the decision and track follow-up",
+      "summary": "The clerk sends the authorized decision to the parties and records what happens next.",
+      "description": "The clerk confirms the recipients and sends the approved copy. If the board returns an issue to the agency for further work, staff track that action separately. The administrator checks the case status before closing the file.",
+      "personas": [
+        "role.clerk",
+        "role.member",
+        "role.manager"
+      ],
+      "capabilities": [
+        "cap.communication",
+        "cap.docket",
+        "cap.records",
+        "cap.reporting"
+      ],
+      "record": {
+        "title": "Distribution and closure history",
+        "description": "The history identifies the decision version, recipients, delivery status and any remaining actions."
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap.communication",
+      "title": "Correspondence",
+      "description": "Staff send updates and keep a record of what each person received."
+    },
+    {
+      "id": "cap.intake",
+      "title": "Submission and intake",
+      "description": "The office receives information, checks that it has what it needs and gives the sender a way to track it."
+    },
+    {
+      "id": "cap.approval",
+      "title": "Decision tracking",
+      "description": "The office records who made a decision, why they made it and which information they considered."
+    },
+    {
+      "id": "cap.reporting",
+      "title": "Progress reporting",
+      "description": "Staff bring together information from several sources to explain progress over time."
+    },
+    {
+      "id": "cap.records",
+      "title": "Records management",
+      "description": "Staff organize related documents so that an authorized colleague can find the history of the work."
+    },
+    {
+      "id": "cap.docket",
+      "title": "Docket management",
+      "description": "Clerks use a case number to connect the parties, filings, assignments and notices in the history of an appeal."
+    },
+    {
+      "id": "cap.index",
+      "title": "Case record preparation",
+      "description": "Staff organize the materials available for review and give each document a stable reference within a particular version of the record."
+    },
+    {
+      "id": "cap.adjudication",
+      "title": "Adjudication",
+      "description": "Board members consider the issues, weigh the record under the applicable rules and document their reasoning."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome.receipt",
+      "title": "Parties know that the board received their appeal.",
+      "measure": "Time to acknowledgment",
+      "method": "The clerk measures the median time from receipt to acknowledgment and counts appeals that still lack confirmation.",
+      "process": "process.register",
+      "owner": "role.clerk"
+    },
+    {
+      "id": "outcome.ready",
+      "title": "Board members can find the material behind each argument.",
+      "measure": "Record preparation time and accuracy",
+      "method": "The administrator measures staff time per record. A second clerk samples page references and checks that each one opens the intended document.",
+      "process": "process.prepare",
+      "owner": "role.manager"
+    },
+    {
+      "id": "outcome.reasons",
+      "title": "The parties can understand how the board addressed the disputed issues.",
+      "measure": "Coverage of issues in written decisions",
+      "method": "The board reviews a sample of decisions and checks whether readers can find the reasoning for each issue the panel decided.",
+      "process": "process.consider",
+      "owner": "role.member"
+    },
+    {
+      "id": "outcome.delivery",
+      "title": "Both parties receive the authorized decision.",
+      "measure": "Confirmed delivery",
+      "method": "The clerk tracks the share of decisions with a recorded delivery result for every intended recipient. The clerk reviews unsuccessful deliveries separately.",
+      "process": "process.issue",
+      "owner": "role.clerk"
+    }
+  ],
+  "architecture": [
+    {
+      "title": "Filing and docket",
+      "description": "The intake service records the original submission and returns a receipt. The clerk connects the filing to a docket number and verifies the parties and their representatives."
+    },
+    {
+      "title": "Record and review",
+      "description": "A document repository retains the source files. The panel workspace opens an indexed copy of the authorized material. Members keep their deliberations and working drafts separate from the materials available to the parties."
+    },
+    {
+      "title": "Decision and correspondence",
+      "description": "The board authorizes a particular decision version. The correspondence service uses that version to prepare notices and returns a delivery result for each party."
+    }
+  ],
+  "vendorModels": [
+    {
+      "id": "model.microsoft-appeals",
+      "vendor": "Microsoft",
+      "title": "An appeals workspace with Microsoft Power Platform",
+      "status": "proposed",
+      "description": "Clerks use Power Apps to manage the docket. Dataverse links filings to cases and stores references to the documents. Power Automate routes the prepared index to staff for a check. Power BI shows administrators how long cases spend at each stage.",
+      "consideration": "The board would need to agree on which roles can view each document, how to keep internal drafts separate and how to preserve the record used for a decision. Board members retain responsibility for the decision.",
+      "processes": [
+        "process.register",
+        "process.prepare",
+        "process.issue"
+      ],
+      "sources": [
+        "source.apps",
+        "source.approval",
+        "source.reports"
+      ]
+    }
+  ],
+  "valueModels": [
+    {
+      "id": "value.capacity",
+      "outcome": "outcome.ready",
+      "title": "Time available for other casework",
+      "operation": "time_delta_times_volume_times_adoption",
+      "inputs": [
+        {
+          "key": "baseline",
+          "unit": "hours per record"
+        },
+        {
+          "key": "future",
+          "unit": "hours per record"
+        },
+        {
+          "key": "volume",
+          "unit": "records per year"
+        },
+        {
+          "key": "adoption",
+          "unit": "fraction from 0 to 1"
+        }
+      ],
+      "output": "staff hours per year",
+      "description": "A clerk who can generate an index from the filing history can spend more time checking documents and answering questions from the parties."
+    }
+  ],
+  "sources": [
+    {
+      "id": "source.hhs",
+      "title": "HHS Departmental Appeals Board · Appellate Division Practice Manual",
+      "url": "https://www.hhs.gov/about/agencies/dab/different-appeals-at-dab/appeals-to-board/practice-manual/index.html",
+      "description": "The sections on Part 16 describe how the board acknowledges an appeal and how parties submit written arguments and supporting files.",
+      "kind": "agency-example",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.docket",
+      "title": "HHS Departmental Appeals Board · Electronic filing",
+      "url": "https://dab.efile.hhs.gov/appeals/Board/Appellate_Div_instructions",
+      "description": "The instructions illustrate how parties file a new appeal and submit documents in an existing case.",
+      "kind": "agency-example",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.cbca",
+      "title": "Civilian Board of Contract Appeals · Appeal files",
+      "url": "https://www.cbca.gov/howto/rules/Rule4Appeal.html",
+      "description": "This board illustrates the use of an index and numbered exhibits. The combined page ranges in the prototype are a design example.",
+      "kind": "agency-example",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.va",
+      "title": "Department of Veterans Affairs · Board appeals",
+      "url": "https://www.va.gov/decision-reviews/board-appeal/",
+      "description": "The VA describes different ways a board can review a case, including a review of existing evidence and a hearing.",
+      "kind": "agency-example",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.apps",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Model-driven apps",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/app-building-steps",
+      "checked": "2026-12-12",
+      "description": "Microsoft explains how an app uses Dataverse tables to store related information."
+    },
+    {
+      "id": "source.approval",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Approvals",
+      "url": "https://learn.microsoft.com/en-us/power-automate/get-started-approvals",
+      "checked": "2026-12-12",
+      "description": "Microsoft describes how Power Automate routes requests for approval."
+    },
+    {
+      "id": "source.reports",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Power BI reports",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough",
+      "checked": "2026-12-12",
+      "description": "Microsoft explains how a reader can move from a summary to a report that shows the underlying details."
+    },
+    {
+      "id": "source.licensing",
+      "kind": "vendor",
+      "title": "Microsoft · Power Platform licensing resources",
+      "url": "https://www.microsoft.com/en-us/licensing/product-licensing/power-platform",
+      "checked": "2026-12-12",
+      "description": "The licensing team can use this guide to check the proposed services against the agency’s agreements."
+    }
+  ],
+  "referenceModels": {
+    "business": {
+      "useCases": [
+        {
+          "id": "use.receipt",
+          "process": "process.register",
+          "persona": "role.clerk",
+          "capability": "cap.docket",
+          "outcome": "outcome.receipt",
+          "title": "Acknowledge a new appeal",
+          "challenge": "The appellant and agency need a shared reference for future correspondence.",
+          "action": "The clerk links the library’s notice to the original agency decision and prepares an acknowledgment."
+        },
+        {
+          "id": "use.index",
+          "process": "process.prepare",
+          "persona": "role.clerk",
+          "capability": "cap.index",
+          "outcome": "outcome.ready",
+          "title": "Prepare an index for the panel",
+          "challenge": "Members need to find both parties’ documents quickly and cite the same pages during their discussion.",
+          "action": "The clerk checks four filings in a grant appeal and prepares a numbered index for the board."
+        },
+        {
+          "id": "use.decision",
+          "process": "process.consider",
+          "persona": "role.member",
+          "capability": "cap.adjudication",
+          "outcome": "outcome.reasons",
+          "title": "Connect the decision to the record",
+          "challenge": "Readers need to understand which facts and reasoning support the board’s conclusions.",
+          "action": "The board member connects each issue to the relevant material and records the panel’s explanation."
+        },
+        {
+          "id": "use.send",
+          "process": "process.issue",
+          "persona": "role.clerk",
+          "capability": "cap.communication",
+          "outcome": "outcome.delivery",
+          "title": "Track delivery to both parties",
+          "challenge": "A single sent date can hide whether the decision reached each intended recipient.",
+          "action": "The clerk checks the recipients and records the delivery result for the library and agency separately."
+        }
+      ]
+    },
+    "businessValue": {
+      "valueModel": "value.capacity",
+      "lever": "Reduce the time clerks spend retyping document titles and renumbering pages.",
+      "method": "The administrator compares the time required to prepare similar records with and without a generated index. The team also checks that members can locate each cited document.",
+      "defaults": {
+        "baseline": 1.5,
+        "future": 0.75,
+        "volume": 400,
+        "adoption": 0.8
+      },
+      "realization": [
+        "Before the pilot, the clerk samples records of different sizes, logs preparation time and notes corrections to the index.",
+        "During the pilot, a second clerk checks references against source documents. Panel members report which entries were difficult to find.",
+        "After one quarter, the administrator compares records of similar size, checks the correction rate and discusses how staff used the time they recovered."
+      ]
+    },
+    "functional": {
+      "requirements": [
+        {
+          "id": "req.receipt",
+          "useCase": "use.receipt",
+          "statement": "The docket assigns a case number and includes it on the acknowledgment for each party.",
+          "story": "As a clerk, I want to identify the original decision and both parties so that later filings reach the right case.",
+          "rule": "The acknowledgment uses the existing case number when a clerk sends another copy.",
+          "acceptance": [
+            "Both parties’ acknowledgments show the same case number and the date the board received the notice.",
+            "When a clerk resends an acknowledgment, the history records a second communication under the original case."
+          ]
+        },
+        {
+          "id": "req.index",
+          "useCase": "use.index",
+          "statement": "The workspace lists each filing, shows who submitted it and calculates the page range for the panel copy.",
+          "story": "As a docket clerk, I want to check the source of each filing so that members can follow an index entry back to the right document.",
+          "rule": "For this example, the clerk checks every listed document before preparing the index. Page numbers follow the filing order and exclude the index itself.",
+          "acceptance": [
+            "With only three of four filings checked, the workspace identifies the remaining filing and keeps the index in draft.",
+            "With all four checked, the panel copy lists eight pages. The invoice occupies pages 4–5 and the agency response occupies pages 6–8."
+          ]
+        },
+        {
+          "id": "req.decision",
+          "useCase": "use.decision",
+          "statement": "The decision workspace links each issue to the cited record version and separates internal drafts from the approved decision.",
+          "story": "As a board member, I want to open a cited document while drafting so I can check the basis for each statement.",
+          "rule": "Board members determine the outcome. Staff may distribute only the version the panel has authorized.",
+          "acceptance": [
+            "When a member follows a citation to the invoice, the workspace opens that item in the referenced record version.",
+            "The clerk sees the approved version in the distribution queue. An unapproved revision remains in the panel workspace."
+          ]
+        },
+        {
+          "id": "req.send",
+          "useCase": "use.send",
+          "statement": "The distribution log identifies the authorized decision version, each recipient and the delivery result.",
+          "story": "As a clerk, I want to see each recipient’s delivery status so I can follow up when a party has not received the decision.",
+          "rule": "A pending delivery stays open until the clerk records the result. A retry preserves the earlier attempt.",
+          "acceptance": [
+            "When only the library’s delivery is confirmed, the agency still appears as pending.",
+            "When the second delivery is confirmed, the clerk can see both results against the same decision version."
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "pattern": "A shared docket with a separate panel workspace",
+      "components": [
+        {
+          "capability": "cap.docket",
+          "product": "Power Apps",
+          "description": "Clerks open a case, check party details and view the sequence of filings.",
+          "source": "source.apps"
+        },
+        {
+          "capability": "cap.index",
+          "product": "Dataverse",
+          "description": "Each index entry links a record version to a filing ID and a page range. The original file stays in the document repository.",
+          "source": "source.apps"
+        },
+        {
+          "capability": "cap.communication",
+          "product": "Power Automate",
+          "description": "The workflow routes the index for a staff check and creates a delivery task when the board authorizes a decision.",
+          "source": "source.approval"
+        },
+        {
+          "capability": "cap.reporting",
+          "product": "Power BI",
+          "description": "Administrators can compare the age of cases waiting for staff preparation with those awaiting panel review.",
+          "source": "source.reports"
+        }
+      ],
+      "integrations": [
+        {
+          "from": "Filing service",
+          "to": "Case docket",
+          "exchange": "The service sends the receipt ID, submission time, party details and document references. The clerk checks the receipt ID before recording a new filing."
+        },
+        {
+          "from": "Document repository",
+          "to": "Panel workspace",
+          "exchange": "The repository supplies the selected file versions and page counts. The panel index keeps the source identifiers so every entry can open the original file."
+        },
+        {
+          "from": "Decision register",
+          "to": "Correspondence service",
+          "exchange": "The register provides the authorized decision ID and recipient list. The delivery service returns a result for each recipient."
+        }
+      ],
+      "entities": [
+        {
+          "title": "Appeal",
+          "key": "appealId",
+          "fields": [
+            "docketNumber",
+            "originalDecisionId",
+            "receivedAt",
+            "stage"
+          ],
+          "relationship": "One appeal has several parties and filings."
+        },
+        {
+          "title": "Party",
+          "key": "partyId",
+          "fields": [
+            "appealId",
+            "role",
+            "representativeId"
+          ],
+          "relationship": "A party can file material and receive correspondence."
+        },
+        {
+          "title": "Filing",
+          "key": "filingId",
+          "fields": [
+            "appealId",
+            "partyId",
+            "receivedAt",
+            "documentVersionId"
+          ],
+          "relationship": "A filing identifies the source version the clerk checked."
+        },
+        {
+          "title": "Record version",
+          "key": "recordId",
+          "fields": [
+            "appealId",
+            "revision",
+            "preparedBy",
+            "preparedAt"
+          ],
+          "relationship": "A record version groups the entries made available for one review."
+        },
+        {
+          "title": "Index entry",
+          "key": "entryId",
+          "fields": [
+            "recordId",
+            "filingId",
+            "firstPage",
+            "lastPage"
+          ],
+          "relationship": "Each entry points to one filing in the selected record version."
+        },
+        {
+          "title": "Decision",
+          "key": "decisionId",
+          "fields": [
+            "appealId",
+            "recordId",
+            "version",
+            "authorizedAt"
+          ],
+          "relationship": "The decision refers to the record reviewed by the board."
+        },
+        {
+          "title": "Delivery",
+          "key": "deliveryId",
+          "fields": [
+            "decisionId",
+            "partyId",
+            "sentAt",
+            "status"
+          ],
+          "relationship": "Each delivery attempt identifies a decision version and its intended recipient."
+        }
+      ]
+    },
+    "delivery": {
+      "phases": [
+        {
+          "id": "phase.design",
+          "title": "Map one appeal from start to finish",
+          "work": "A clerk, a case analyst and a board member walk through a fictional case. They agree on the roles, document types and stages.",
+          "exit": "The board administrator confirms the case history and who can see each document.",
+          "days": 4
+        },
+        {
+          "id": "phase.build",
+          "title": "Build the docket and panel index",
+          "work": "A developer and a clerk configure intake, document links, the index and a panel review workspace.",
+          "exit": "The clerk can prepare an eight-page record and an analyst can locate the invoice from the index.",
+          "days": 10
+        },
+        {
+          "id": "phase.connect",
+          "title": "Connect decisions and notices",
+          "work": "An integration engineer and a tester use sample files to check the handoff from the panel to the clerk and delivery service.",
+          "exit": "A draft stays with the panel, and both delivery results point to the authorized version.",
+          "days": 7
+        },
+        {
+          "id": "phase.pilot",
+          "title": "Run a practice review",
+          "work": "The team conducts a mock panel review, measures preparation time and updates the operating guide.",
+          "exit": "The board administrator accepts the walkthrough and records the changes needed before wider use.",
+          "days": 4
+        }
+      ],
+      "teams": [
+        {
+          "title": "One case type",
+          "description": "A docket lead and a business analyst work with a developer and a tester. A board member and records specialist review the design."
+        },
+        {
+          "title": "Several review teams",
+          "description": "A delivery lead coordinates the clerks and panel representatives. An integration engineer, access specialist and trainer support each rollout."
+        }
+      ],
+      "backlog": [
+        {
+          "priority": 1,
+          "phase": "phase.build",
+          "requirement": "req.receipt",
+          "task": "Link the notice and acknowledgment to one docket entry."
+        },
+        {
+          "priority": 2,
+          "phase": "phase.build",
+          "requirement": "req.index",
+          "task": "Build a document checklist and generate the panel index."
+        },
+        {
+          "priority": 3,
+          "phase": "phase.connect",
+          "requirement": "req.decision",
+          "task": "Connect citations to the reviewed record and separate drafts from approved decisions."
+        },
+        {
+          "priority": 4,
+          "phase": "phase.connect",
+          "requirement": "req.send",
+          "task": "Track each delivery attempt by party and decision version."
+        }
+      ],
+      "effort": {
+        "unit": "additional case types",
+        "daysPerUnit": 5,
+        "extraUnits": 1
+      }
+    },
+    "experience": {
+      "title": "The library’s classroom rental appeal",
+      "mode": "index",
+      "requirement": "req.index",
+      "journey": [
+        "The library asks the board to review a decision about the cost of renting classrooms for literacy courses.",
+        "The clerk checks each filing against its docket entry, then prepares an index for the panel.",
+        "The analyst uses the index to find the invoice and the agency response. Board members decide what those documents mean for the appeal."
+      ],
+      "demo": {
+        "docket": "BA-026",
+        "subject": "Classroom rental costs",
+        "filings": [
+          {
+            "id": "D01",
+            "title": "Original decision",
+            "source": "Agency",
+            "received": "May 4",
+            "pages": 2,
+            "excerpt": "The agency questions whether the classroom rental fell within the grant period. The decision identifies the dates the agency considered."
+          },
+          {
+            "id": "D02",
+            "title": "Notice of appeal",
+            "source": "Regional library",
+            "received": "May 12",
+            "pages": 1,
+            "excerpt": "The library asks the board to review the classroom rental expense and points to the dates the classes took place."
+          },
+          {
+            "id": "D03",
+            "title": "Rental invoice",
+            "source": "Regional library",
+            "received": "May 18",
+            "pages": 2,
+            "excerpt": "The invoice lists the classroom rental dates on the first page. The second page shows the billing date and total."
+          },
+          {
+            "id": "D04",
+            "title": "Agency response",
+            "source": "Agency",
+            "received": "May 26",
+            "pages": 3,
+            "excerpt": "The agency explains its reading of the grant period and identifies the dates it used to review the expense."
+          }
+        ]
+      }
+    },
+    "commercial": {
+      "objective": "The team will configure a pilot for one type of written appeal. Clerks will register a case, assemble an indexed record and track delivery of an authorized decision.",
+      "deliverables": [
+        "The team will provide a sample docket, a document checklist and a panel workspace that links each citation to the reviewed record.",
+        "The team will deliver a decision distribution log, a fictional practice case and an operating guide for board staff."
+      ],
+      "customer": "The board supplies approved sample forms, filing categories, access rules and a representative to verify the workflow. The pilot uses fictional documents.",
+      "exclusions": "The pilot excludes live filings, automated rulings, legal determinations, hearing technology and migration of existing cases.",
+      "licensing": [
+        "Which clerks, analysts and board members need workspace access, and how will external parties submit documents?",
+        "Which agreements cover document storage, reporting and workflow volume across the proposed case types?"
+      ],
+      "assumptions": "The example uses a blended daily labor rate and one year of recurring costs. Travel, taxes, ongoing support and any work outside the selected scope are excluded.",
+      "estimate": {
+        "currency": "USD",
+        "dailyRate": 950,
+        "monthlyAllowance": 400,
+        "oneTime": 1500,
+        "months": 12
+      }
+    }
+  }
+}

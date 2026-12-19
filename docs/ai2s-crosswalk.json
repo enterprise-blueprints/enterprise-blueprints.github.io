@@ -1,0 +1,507 @@
+{
+  "status": "editorial-review-only",
+  "source": {
+    "notice": "https://sam.gov/workspace/contract/opp/733942773e284c9b9efae3fe73b163f1/view",
+    "solicitation": "36C10B27Q0141",
+    "request": "VA-27-00017929",
+    "posted": "2026-11-24",
+    "reviewed": "2026-12-12",
+    "draftPwsVersion": "1.0",
+    "draftPwsDate": "2026-10-20",
+    "sheet": "Subsection Matrix",
+    "downloads": {
+      "rfi": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3dae3d411c4844ada3031eec7f41b8a9/download",
+      "draftPws": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4c919d2c98144d1680ce1da7e7c4d0cf/download",
+      "workbook": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9e81581c4098446d99abdb81991973dd/download"
+    },
+    "countColumn": "E",
+    "noticeStatus": "SAM.gov showed the November 24, 2026 notice as the latest published version at review."
+  },
+  "domain": "us.federal.appeals",
+  "release": "0.4.0-draft.1",
+  "scope": "One editorial judgment per workbook row. Counts come from column E and do not measure fit, effort, priority or tested product coverage. The workbook omits some parent-level requirements and work outside the matrix.",
+  "definitions": {
+    "partial": "A linked record or section offers a starting point. The proposed behavior still needs design.",
+    "new": "The model lacks a worked example of this behavior, even if it mentions the topic.",
+    "anchors": "IDs refer to current domain records. Dotted section paths beginning with technical or commercial are relative to referenceModels.",
+    "theme": "The theme groups related edits. The primary model is where the editor should start."
+  },
+  "entries": [
+    {
+      "id": "SM-01",
+      "workbookRow": 2,
+      "pws": "5.2.1",
+      "group": "General",
+      "listedCount": 9,
+      "topic": "Service continuity",
+      "model": "delivery",
+      "theme": "operations",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Define readiness, continuity of casework, recovery rehearsal and ownership of outages."
+    },
+    {
+      "id": "SM-02",
+      "workbookRow": 3,
+      "pws": "5.2.1.1",
+      "group": "General",
+      "listedCount": 8,
+      "topic": "Licensing",
+      "model": "commercial",
+      "theme": "operations",
+      "state": "partial",
+      "anchors": [
+        "commercial.licensing"
+      ],
+      "proposal": "Add user classes, test environments, license usage and volume growth."
+    },
+    {
+      "id": "SM-03",
+      "workbookRow": 4,
+      "pws": "5.2.1.2",
+      "group": "General",
+      "listedCount": 5,
+      "topic": "Access by role",
+      "model": "technical",
+      "theme": "trust",
+      "state": "partial",
+      "anchors": [
+        "req.decision"
+      ],
+      "proposal": "Model staff, delegated and temporary access by role, case and material. Test revocation."
+    },
+    {
+      "id": "SM-04",
+      "workbookRow": 5,
+      "pws": "5.2.1.3",
+      "group": "General",
+      "listedCount": 4,
+      "topic": "Audit and data definitions",
+      "model": "technical",
+      "theme": "trust",
+      "state": "partial",
+      "anchors": [
+        "cap.docket"
+      ],
+      "proposal": "Record who viewed or changed an item, why a recommendation was accepted and which field definition applied."
+    },
+    {
+      "id": "SM-05",
+      "workbookRow": 6,
+      "pws": "5.2.1.4",
+      "group": "General",
+      "listedCount": 4,
+      "topic": "Integration boundaries",
+      "model": "technical",
+      "theme": "operations",
+      "state": "partial",
+      "anchors": [
+        "technical.integrations"
+      ],
+      "proposal": "Name the system responsible for each field, how data moves and how staff handle a failed exchange."
+    },
+    {
+      "id": "SM-06",
+      "workbookRow": 7,
+      "pws": "5.2.1.5",
+      "group": "General",
+      "listedCount": 9,
+      "topic": "Authorization and support",
+      "model": "delivery",
+      "theme": "operations",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Plan approvals, evidence, operational ownership and the conditions for using live data."
+    },
+    {
+      "id": "SM-07",
+      "workbookRow": 8,
+      "pws": "5.2.1.6",
+      "group": "General",
+      "listedCount": 13,
+      "topic": "Service performance",
+      "model": "technical",
+      "theme": "operations",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Test screen response, load, recovery and service telemetry under a stated workload."
+    },
+    {
+      "id": "SM-08",
+      "workbookRow": 9,
+      "pws": "5.2.1.7",
+      "group": "General",
+      "listedCount": 5,
+      "topic": "Connectivity",
+      "model": "technical",
+      "theme": "operations",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Identify approved connection paths and dependencies between each service and the agency."
+    },
+    {
+      "id": "SM-09",
+      "workbookRow": 10,
+      "pws": "5.2.1.8",
+      "group": "General",
+      "listedCount": 3,
+      "topic": "AI oversight",
+      "model": "technical",
+      "theme": "trust",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Record the purpose, input, reviewer, accuracy checks and audit history for each proposed use of AI."
+    },
+    {
+      "id": "SM-10",
+      "workbookRow": 11,
+      "pws": "5.2.2.1",
+      "group": "Workflows",
+      "listedCount": 16,
+      "topic": "Intake before registration",
+      "model": "business",
+      "theme": "work",
+      "state": "partial",
+      "anchors": [
+        "process.file",
+        "req.receipt"
+      ],
+      "proposal": "Track a submission before it has a docket number. Some items need clarification or never become appeals."
+    },
+    {
+      "id": "SM-11",
+      "workbookRow": 12,
+      "pws": "5.2.2.2",
+      "group": "Workflows",
+      "listedCount": 9,
+      "topic": "Team queues",
+      "model": "business",
+      "theme": "work",
+      "state": "partial",
+      "anchors": [
+        "role.manager"
+      ],
+      "proposal": "Give supervisors and staff distinct views of assigned, held and waiting work, with aging reasons."
+    },
+    {
+      "id": "SM-12",
+      "workbookRow": 13,
+      "pws": "5.2.2.3",
+      "group": "Workflows",
+      "listedCount": 7,
+      "topic": "Assignment and priority",
+      "model": "functional",
+      "theme": "work",
+      "state": "partial",
+      "anchors": [
+        "process.register"
+      ],
+      "proposal": "Assign by eligibility, workload and priority. Keep a reason for any manual change."
+    },
+    {
+      "id": "SM-13",
+      "workbookRow": 14,
+      "pws": "5.2.2.4",
+      "group": "Workflows",
+      "listedCount": 21,
+      "topic": "Issues and tasks",
+      "model": "business",
+      "theme": "work",
+      "state": "partial",
+      "anchors": [
+        "process.consider",
+        "cap.docket"
+      ],
+      "proposal": "Keep distinct issues, tasks, clocks and outcomes when work splits, merges or returns."
+    },
+    {
+      "id": "SM-14",
+      "workbookRow": 15,
+      "pws": "5.2.2.5",
+      "group": "Workflows",
+      "listedCount": 9,
+      "topic": "Finding work",
+      "model": "experience",
+      "theme": "work",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Let users locate a case or issue by partial identifiers and save filters for repeat work."
+    },
+    {
+      "id": "SM-15",
+      "workbookRow": 16,
+      "pws": "5.2.2.6",
+      "group": "Workflows",
+      "listedCount": 8,
+      "topic": "Configurable procedures",
+      "model": "functional",
+      "theme": "trust",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Let an authorized administrator test, date, publish and reverse a routing rule."
+    },
+    {
+      "id": "SM-16",
+      "workbookRow": 17,
+      "pws": "5.2.2.7",
+      "group": "Workflows",
+      "listedCount": 11,
+      "topic": "Evidence within a case",
+      "model": "technical",
+      "theme": "evidence",
+      "state": "partial",
+      "anchors": [
+        "req.index",
+        "technical.integrations"
+      ],
+      "proposal": "Keep the original at its source. Link searchable text, notes and status to that source version."
+    },
+    {
+      "id": "SM-17",
+      "workbookRow": 18,
+      "pws": "5.2.3.1",
+      "group": "Document Review",
+      "listedCount": 11,
+      "topic": "External repositories",
+      "model": "technical",
+      "theme": "evidence",
+      "state": "partial",
+      "anchors": [
+        "technical.integrations"
+      ],
+      "proposal": "Describe large files, multiple repositories, transfer recovery and verification of file identity."
+    },
+    {
+      "id": "SM-18",
+      "workbookRow": 19,
+      "pws": "5.2.3.2",
+      "group": "Document Review",
+      "listedCount": 10,
+      "topic": "Reading and navigation",
+      "model": "experience",
+      "theme": "evidence",
+      "state": "partial",
+      "anchors": [
+        "req.index"
+      ],
+      "proposal": "Open a cited page, compare two documents and resume a review using the keyboard."
+    },
+    {
+      "id": "SM-19",
+      "workbookRow": 20,
+      "pws": "5.2.3.3",
+      "group": "Document Review",
+      "listedCount": 20,
+      "topic": "Search and text extraction",
+      "model": "functional",
+      "theme": "evidence",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Reuse reliable text, flag pages needing optical character recognition and expose search readiness."
+    },
+    {
+      "id": "SM-20",
+      "workbookRow": 21,
+      "pws": "5.2.3.4",
+      "group": "Document Review",
+      "listedCount": 21,
+      "topic": "Annotations and chronology",
+      "model": "functional",
+      "theme": "evidence",
+      "state": "partial",
+      "anchors": [
+        "req.decision"
+      ],
+      "proposal": "Link a finding to an issue and page, distinguish event dates from filing dates and protect private notes."
+    },
+    {
+      "id": "SM-21",
+      "workbookRow": 22,
+      "pws": "5.2.3.5",
+      "group": "Document Review",
+      "listedCount": 8,
+      "topic": "Assisted review",
+      "model": "experience",
+      "theme": "evidence",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Show the basis of a suggested tag and let the reviewer correct or dismiss it. Keep the decision with the board."
+    },
+    {
+      "id": "SM-22",
+      "workbookRow": 23,
+      "pws": "5.2.4",
+      "group": "Hearings",
+      "listedCount": 14,
+      "topic": "Hearing operations",
+      "model": "business",
+      "theme": "hearing",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Model scheduling, people, modes, changes, notices, attendance and the transcript handoff as an optional path."
+    },
+    {
+      "id": "SM-23",
+      "workbookRow": 24,
+      "pws": "5.2.5.1",
+      "group": "DCD",
+      "listedCount": 9,
+      "topic": "Reusable decision content",
+      "model": "functional",
+      "theme": "decision",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Maintain approved, versioned clauses and templates with owners and effective dates."
+    },
+    {
+      "id": "SM-24",
+      "workbookRow": 25,
+      "pws": "5.2.5.2",
+      "group": "DCD",
+      "listedCount": 10,
+      "topic": "Letters and notices",
+      "model": "functional",
+      "theme": "decision",
+      "state": "partial",
+      "anchors": [
+        "req.receipt",
+        "req.send"
+      ],
+      "proposal": "Generate a preview from verified party details. Retain the exact letter sent to each recipient."
+    },
+    {
+      "id": "SM-25",
+      "workbookRow": 26,
+      "pws": "5.2.5.3",
+      "group": "DCD",
+      "listedCount": 8,
+      "topic": "Document lifecycle",
+      "model": "technical",
+      "theme": "decision",
+      "state": "partial",
+      "anchors": [
+        "req.decision",
+        "req.send"
+      ],
+      "proposal": "Track each draft, case association, release, version and later correction."
+    },
+    {
+      "id": "SM-26",
+      "workbookRow": 27,
+      "pws": "5.2.5.4",
+      "group": "DCD",
+      "listedCount": 8,
+      "topic": "Review through dispatch",
+      "model": "functional",
+      "theme": "decision",
+      "state": "partial",
+      "anchors": [
+        "req.decision",
+        "req.send"
+      ],
+      "proposal": "Route drafts for revision, collect required signatures and reconcile recipients before release."
+    },
+    {
+      "id": "SM-27",
+      "workbookRow": 28,
+      "pws": "5.2.5.5",
+      "group": "DCD",
+      "listedCount": 2,
+      "topic": "Source data for letters",
+      "model": "technical",
+      "theme": "decision",
+      "state": "partial",
+      "anchors": [
+        "technical.integrations"
+      ],
+      "proposal": "Record the source of each populated field and resolve disagreements with a local edit."
+    },
+    {
+      "id": "SM-28",
+      "workbookRow": 29,
+      "pws": "5.2.5.6",
+      "group": "DCD",
+      "listedCount": 4,
+      "topic": "Correspondence administration",
+      "model": "delivery",
+      "theme": "decision",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Assign ownership of templates, permissions, release history and operational reporting."
+    },
+    {
+      "id": "SM-29",
+      "workbookRow": 30,
+      "pws": "5.2.6.1",
+      "group": "BIR",
+      "listedCount": 7,
+      "topic": "Metric definitions and quality",
+      "model": "businessValue",
+      "theme": "metrics",
+      "state": "partial",
+      "anchors": [
+        "outcome.delivery"
+      ],
+      "proposal": "Specify unit, event source, exclusions and reconciliation checks for every measure."
+    },
+    {
+      "id": "SM-30",
+      "workbookRow": 31,
+      "pws": "5.2.6.2",
+      "group": "BIR",
+      "listedCount": 4,
+      "topic": "Reporting sources",
+      "model": "technical",
+      "theme": "metrics",
+      "state": "partial",
+      "anchors": [
+        "cap.reporting"
+      ],
+      "proposal": "Link source events across the docket, document and correspondence services with freshness checks."
+    },
+    {
+      "id": "SM-31",
+      "workbookRow": 32,
+      "pws": "5.2.6.3",
+      "group": "BIR",
+      "listedCount": 8,
+      "topic": "Supervisor analytics",
+      "model": "experience",
+      "theme": "metrics",
+      "state": "partial",
+      "anchors": [
+        "role.manager",
+        "cap.reporting"
+      ],
+      "proposal": "Let supervisors trace an aging count to authorized work items and see why work is waiting."
+    },
+    {
+      "id": "SM-32",
+      "workbookRow": 33,
+      "pws": "5.2.6.4",
+      "group": "BIR",
+      "listedCount": 3,
+      "topic": "Reports and alerts",
+      "model": "functional",
+      "theme": "metrics",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Define who receives an alert, what starts it and which action clears it."
+    },
+    {
+      "id": "SM-33",
+      "workbookRow": 34,
+      "pws": "5.2.6.5",
+      "group": "BIR",
+      "listedCount": 2,
+      "topic": "Reporting transition",
+      "model": "delivery",
+      "theme": "operations",
+      "state": "new",
+      "anchors": [],
+      "proposal": "Compare old and new reports on the same cohort and obtain sign-off before retiring a report."
+    }
+  ],
+  "modelPath": "archive/0.4.0-draft.1/federal-appeals.json",
+  "sourceRows": "A2:E34"
+}

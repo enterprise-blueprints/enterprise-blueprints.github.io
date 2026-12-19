@@ -1,0 +1,41 @@
+# Public sources for the Board of Appeals model
+
+Research notes · December 12, 2026 · [Current example](https://enterprise-blueprints.github.io/#appeals) · [Domain data](../data/federal-appeals.json)
+
+The sources below complement the existing grant, contract and veterans’ appeals examples. Each row separates what a source illustrates from a proposed exercise for our library. The exercises use fictional cases. A board’s powers, deadlines and procedures belong with its own profile.
+
+The agency profiles connect these organizations to related practice exercises and checks, and the group appeal exercise implements the scenario below. Both belonged to enhancement packs, which format 0.22.0 removed. The Appeals pack file in the `packs-v1` git tag still has them.
+
+## Where to start
+
+| Official material | What to study | A question for our prototype |
+| --- | --- | --- |
+| Interior Board of Land Appeals · [Staff manual, November 2021](https://www.doi.gov/sites/default/files/ibla-procedures-and-practices-manual-nov.-2021.pdf) and [public FAQ](https://www.doi.gov/oha/organization/ibla/faqs) | Search the manual for “Docket Attorney,” “recusal” and “redact.” It shows how staff screen incoming appeals, assign procedural requests and prepare a public copy. The FAQ explains requests to pause the effect of an agency decision. Use the older manual for workflow ideas. | Can the clerk route a request for a temporary pause to a different official while the main appeal proceeds? Can the supervisor see who made each assignment? [Explore assignments](https://enterprise-blueprints.github.io/#appeals/business/use.route). |
+| HHS Office of Medicare Hearings and Appeals · [Case Processing Manual](https://www.hhs.gov/about/agencies/omha/the-appeals-process/case-processing-manual/index.html) | This hearing office publishes extensive staff guidance. Start with chapters 5, 7, 9, 12 and 14 for representatives, priorities, intake, exhibits and hearing notices. Chapter 9 discusses assignment and administrative grouping. | Can a team work on several related appeals together while preserving each receipt and outcome? [Explore intake](https://enterprise-blueprints.github.io/#appeals/functional/req.match). |
+| CMS Provider Reimbursement Review Board · [Rules and orders](https://www.cms.gov/medicare/regulations-guidance/provider-reimbursement-review-board/prrb-rules-and-board-orders) and [electronic filing manuals](https://www.cms.gov/medicare/regulations-guidance/provider-reimbursement-review-board/prrb-electronic-filing) | Read the group appeal and transfer sections of rules 12 and 16, then compare the filing guides for individual and group cases. A provider can request a transfer of an issue from an existing appeal into a group proceeding. | Can one issue move to a group while an unrelated issue stays in the original case? Can the group receive a document without exposing unrelated material? [Explore issue history](https://enterprise-blueprints.github.io/#appeals/functional/req.scope). |
+| Merit Systems Protection Board · [Appeal process](https://www.mspb.gov/appeals/appeals.htm) and [appellant questions 20–24](https://www.mspb.gov/appeals/appellantqanda.htm) | An administrative judge issues an initial decision. A petition may bring it before the Board. The examples also cover settlement and dismissal. | Can a party challenge just one finding? Can a reader distinguish a later review from a correction to the original document? [Explore follow-up](https://enterprise-blueprints.github.io/#appeals/business/use.return). |
+
+## How other boards challenge our assumptions
+
+| Official material | What to study | A question for our prototype |
+| --- | --- | --- |
+| Labor Department Employees’ Compensation Appeals Board · [Frequently asked questions](https://www.dol.gov/agencies/ecab/faqs) | Oral argument addresses the existing record. The FAQ distinguishes it from taking witness testimony and describes a proceeding without a transcript. Compare [VA’s hearing guide](https://www.va.gov/decision-reviews/board-appeal/veterans-law-judge-hearing/). | Can staff finish an oral argument when no transcript is expected? The exercise should distinguish an unnecessary transcript from a missing one. [Explore transcript verification](https://enterprise-blueprints.github.io/#appeals/functional/req.transcript). |
+| New York State Unemployment Insurance Appeal Board · [Virtual hearing guides](https://uiappeals.ny.gov/virtual-hearings) | The participant instructions show check-in, the virtual waiting room, preparation for mobile devices and materials in multiple languages. This is a state example. | Can a participant check in, recover from a dropped connection and find help? Can a coordinator distinguish “waiting” from “attended”? The hearing exercise is part of the Demonstration pack. |
+| EPA Environmental Appeals Board · [Dockets and decisions](https://www.epa.gov/environmental-appeals-board/eab-dockets-decisions) | Browse active and closed matters, filings, orders and decisions. EPA notes gaps in electronic coverage. | Can a member of the public follow a case through a procedural order and a final decision while internal drafts stay private? The access control guide is part of the Demonstration pack. |
+| Patent Trial and Appeal Board · [Decision search](https://www.uspto.gov/patents/ptab/decisions) and [designated decisions](https://www.uspto.gov/patents/ptab/precedential-informative-decisions) | Compare the decision date with the date a decision received a precedential or informative designation. Some entries identify particular sections. | Can researchers find the relevant passage and tell when its designation changed? Preserve the signed document and record later classifications separately. [Explore citations](https://enterprise-blueprints.github.io/#appeals/technical/data-citationId). |
+| Social Security Administration Appeals Council · [Workload reports](https://www.ssa.gov/appeals/publicusefiles.html) and [requests for review](https://www.ssa.gov/appeals/DataSets/07_AC_Requests_For_Review.html) | The Council defines receipts, dispositions and pending requests. Its dispositions include remands. The report links to an XML download. The download could not be verified during this review. | Can a request count as completed for the Council while another office still has work? Show the reporting unit and cutoff on the dashboard. [Explore task aging](https://enterprise-blueprints.github.io/#appeals/businessValue/outcome.age). |
+
+## A worked exercise for group appeals
+
+Imagine three libraries dispute how the same grant clause treats March services billed in April. One also disputes a travel charge with a missing trip date. In this fictional exercise the board permits a joint review of the grant clause.
+
+1. Each clerk opens a separate appeal. A coordinator proposes grouping the three rental issues. Keep travel with the first library.
+2. An official confirms which issues belong together. Record the authority, date, membership and source issue IDs. The joint record contains the shared clause and only the materials cleared for joint use.
+3. The panel answers the common question once. Each case handler applies that answer to the library’s own service dates and sends a separate notice. A shared interpretation can produce different individual results.
+4. Reconcile three originating appeals, four disputed issues and one group proceeding. A supervisor counting originating appeals should still see three. The first library’s travel task remains open after the group finishes.
+
+For the business and experience models, show what each library can see. For the functional and technical models, test a transfer, a refusal and a later withdrawal. For business value, compare repeated analysis time with coordination time and check for disclosure errors. For delivery and commercial planning, size work by group, participating case and notice separately.
+
+## Editorial use
+
+Keep a stable link to the agency’s index, the edition or chapter reviewed, and the date checked. Compare operating manuals with public instructions before proposing a shared pattern. When practices differ, document the choice and its consequences. Public decisions can guide synthetic examples without copying identifying details into the library.

@@ -1,0 +1,4058 @@
+{
+  "$schema": "./reference.schema.json",
+  "formatVersion": "0.47.0",
+  "release": "0.19.0-draft.1",
+  "status": "illustrative",
+  "level": "core",
+  "id": "us.federal.retirement",
+  "topic": "Human resources",
+  "title": "Federal retirement",
+  "summary": "An agency’s benefits office counsels employees about retiring, collects deposits for military service, prepares and certifies each retirement application in OPM’s Online Retirement Application, and sends it with payroll’s closed records to OPM, which pays the annuity.",
+  "overview": "An employee asks for counseling, and a retirement counselor checks their service and insurance and gives a written estimate. The employee chooses a date, and the counselor starts the application in OPM’s Online Retirement Application. The employee completes it with their elections and documents while the counselor certifies the summary of service, then the counselor certifies the package to payroll. Payroll closes the Individual Retirement Record and sends the package to OPM, which starts an interim annuity and asks the agency for anything missing.",
+  "example": "A program manager who turns 62 in September, with 22 years of civilian service and 4 in the Army, asks in March about retiring at the end of that month. The counselor finds the Army deposit unpaid and her health insurance in place since 2019, and sends estimates with and without the deposit. She pays the deposit through payroll in June. The counselor starts her application in August, finds her spouse’s consent unsigned and sends it back. She signs the finished application on September 15, the counselor certifies the package on September 24, and payroll sends it to OPM on October 14, 29 days after she signed. OPM pays her first interim annuity in November.",
+  "variation": "An agency whose payroll is run by a shared service provider certifies the package to that provider, which closes the record and sends it to OPM. Employees under CSRS, in special categories such as law enforcement or with service at several agencies follow other rules for eligibility and computation, and take longer at OPM.",
+  "personas": [
+    {
+      "id": "role.employee",
+      "title": "Retiring employee",
+      "kind": "party",
+      "responsibility": "The employee decides when to retire, asks for counseling and an estimate, pays any deposit for military service, completes and signs the application and makes their elections, with their spouse’s consent where the law asks for it.",
+      "need": "The employee needs a written estimate they can trust, one place to see what is still missing and where their application is, and an annuity that starts on time.",
+      "goals": [
+        "Know what they will receive, and what they keep, before they choose a date.",
+        "Get their first payment without a gap after their last paycheck."
+      ],
+      "painPoints": [
+        "They learn after retiring that their health insurance or military service doesn’t count.",
+        "Their application sits for weeks between HR, payroll and OPM, and no one can say where."
+      ]
+    },
+    {
+      "id": "role.counselor",
+      "title": "Retirement counselor",
+      "kind": "staff",
+      "responsibility": "An HR specialist the agency designates as a retirement counselor checks each employee’s service and coverage, gives written estimates, starts and reviews the application in OPM’s Online Retirement Application, certifies the summary of service and the package, and answers OPM’s questions.",
+      "need": "The counselor needs the service history, deposits and insurance in one place, a checklist of what each package needs and a list of what is due.",
+      "goals": [
+        "Send OPM packages it accepts the first time.",
+        "Give estimates that match what OPM pays."
+      ],
+      "painPoints": [
+        "Service records from earlier agencies and the military are missing or disagree.",
+        "OPM’s request for a missing document arrives months later, after the employee has gone."
+      ]
+    },
+    {
+      "id": "role.payroll",
+      "title": "Payroll specialist",
+      "kind": "staff",
+      "responsibility": "A payroll specialist, often at the agency’s shared payroll provider, collects deposits for military service, pays the final salary and leave, closes the Individual Retirement Record and sends the certified package to OPM.",
+      "need": "The payroll specialist needs each certified package as soon as HR finishes it, with the separation date and final pay, so they can close the record and send it within the time OPM sets.",
+      "goals": [
+        "Send every package within the agency’s 32 days.",
+        "Collect each military deposit before the employee leaves."
+      ],
+      "painPoints": [
+        "A package arrives from HR with a separation date that doesn’t match the personnel action.",
+        "An employee asks to pay a deposit two weeks before retiring, too late to deduct it from pay."
+      ]
+    },
+    {
+      "id": "role.supervisor",
+      "title": "Supervisor",
+      "kind": "staff",
+      "responsibility": "When an employee applies for disability retirement, the supervisor describes the employee’s duties, performance, conduct and attendance, and what the agency did to accommodate or reassign them.",
+      "need": "The supervisor needs a short form that asks only for what OPM needs, and to know when it is due.",
+      "goals": [
+        "Give OPM an accurate account quickly.",
+        "Keep the employee’s medical details private."
+      ],
+      "painPoints": [
+        "They don’t know what OPM needs, so the statement goes back and forth.",
+        "They hear about the application only when the statement is already late."
+      ]
+    },
+    {
+      "id": "role.officer",
+      "title": "Agency benefits officer",
+      "kind": "staff",
+      "responsibility": "The agency benefits officer runs the retirement program: they watch every open case against the 32 days, work through OPM’s monthly report of errors in the agency’s packages, and see that each retirement counselor takes OPM’s training each year.",
+      "need": "The benefits officer needs every open case by stage and age, OPM’s errors matched to the cases and offices they came from, and each counselor’s training date.",
+      "goals": [
+        "Cut the share of packages OPM can’t process as received.",
+        "Keep every case within the agency’s time."
+      ],
+      "painPoints": [
+        "OPM’s error report doesn’t say which case or office an error came from.",
+        "No one can see a case once it leaves HR for payroll."
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "process.counsel",
+      "title": "Counsel an employee about retiring",
+      "capabilities": [
+        "cap.retirementcounseling",
+        "cap.servicecredit",
+        "cap.communication"
+      ],
+      "description": "An employee who is thinking about retiring asks for counseling. The retirement counselor checks their service and insurance, gives a written estimate for the dates they ask about and explains the choices, and the employee chooses a date.",
+      "steps": [
+        {
+          "id": "step.ask-counseling",
+          "persona": "role.employee",
+          "title": "Ask for retirement counseling",
+          "handoff": "The employee asks for counseling in self-service and names the dates they are thinking about."
+        },
+        {
+          "id": "step.check-service",
+          "persona": "role.counselor",
+          "title": "Check service and coverage",
+          "handoff": "The counselor checks the service history against the personnel actions and the military record, notes any deposit owed and checks that health and life insurance can continue."
+        },
+        {
+          "id": "step.estimate",
+          "persona": "role.counselor",
+          "title": "Give a written estimate",
+          "handoff": "The counselor gives the employee a written estimate for each date, with when they may retire, the annuity, the survivor reduction and the insurance they keep."
+        },
+        {
+          "id": "step.choose-date",
+          "persona": "role.employee",
+          "title": "Choose a date",
+          "handoff": "The employee chooses a retirement date and tells the counselor, who starts the application."
+        }
+      ]
+    },
+    {
+      "id": "process.deposit",
+      "title": "Pay a deposit for military service",
+      "optional": true,
+      "capabilities": [
+        "cap.servicecredit"
+      ],
+      "description": "An employee with military service after 1956 that isn’t the basis of retired pay pays a deposit, so the service counts toward the annuity. The deposit must be paid before they separate.",
+      "steps": [
+        {
+          "id": "step.ask-deposit",
+          "persona": "role.employee",
+          "title": "Ask to pay a military deposit",
+          "handoff": "The employee applies to pay the deposit and gives their DD 214 and the military pay estimate from their service branch."
+        },
+        {
+          "id": "step.collect-deposit",
+          "persona": "role.payroll",
+          "title": "Collect and confirm the deposit",
+          "handoff": "The payroll specialist works out the deposit with its interest, collects it in one payment or by payroll deduction, and confirms in writing when it is paid."
+        }
+      ]
+    },
+    {
+      "id": "process.apply",
+      "title": "Prepare the retirement application",
+      "capabilities": [
+        "cap.retirementapplication",
+        "cap.assist"
+      ],
+      "description": "The counselor starts the application in OPM’s Online Retirement Application. The employee completes it, with their elections and documents, while the counselor prepares the certified summary of service. The counselor reviews both and certifies the package to payroll.",
+      "steps": [
+        {
+          "id": "step.start-application",
+          "persona": "role.counselor",
+          "title": "Start the application",
+          "handoff": "The counselor starts the application in OPM’s Online Retirement Application, which invites the employee by email."
+        },
+        {
+          "id": "step.complete-application",
+          "persona": "role.employee",
+          "title": "Complete the application",
+          "handoff": "The employee completes and signs the application, makes their elections, with their spouse’s notarized consent when they elect less than the full survivor annuity, and uploads their documents."
+        },
+        {
+          "id": "step.review-application",
+          "persona": "role.counselor",
+          "title": "Review the application",
+          "handoff": "The counselor checks the application and each document against what OPM needs, and approves it or sends it back with the reason."
+        },
+        {
+          "id": "step.certify-service",
+          "persona": "role.counselor",
+          "title": "Certify the summary of service",
+          "handoff": "The counselor certifies the employee’s summary of service, built from the personnel actions and the deposits paid."
+        },
+        {
+          "id": "step.approve-service",
+          "persona": "role.employee",
+          "title": "Approve the summary of service",
+          "handoff": "The employee checks the summary of service and approves it, or tells the counselor what is wrong."
+        },
+        {
+          "id": "step.certify-package",
+          "persona": "role.counselor",
+          "title": "Certify the package to payroll",
+          "handoff": "The counselor completes the HR checklist with its documents, such as the agency’s estimate, and certifies the whole package to payroll.",
+          "leadsTo": [
+            {
+              "domain": "personnel",
+              "step": "step.prepare-action"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process.submit",
+      "title": "Send the package to OPM",
+      "capabilities": [
+        "cap.retirementsubmission",
+        "cap.retention"
+      ],
+      "description": "Payroll pays the final salary, closes the employee’s Individual Retirement Record and sends the package to OPM. OPM starts an interim annuity, and asks the agency for anything missing. The counselor answers and closes the case when OPM is paying.",
+      "steps": [
+        {
+          "id": "step.close-record",
+          "persona": "role.payroll",
+          "title": "Close the retirement record",
+          "handoff": "The payroll specialist pays the final salary and leave, closes the Individual Retirement Record and certifies it."
+        },
+        {
+          "id": "step.submit-opm",
+          "persona": "role.payroll",
+          "title": "Send the package to OPM",
+          "handoff": "The payroll specialist sends the certified package and the closed record to OPM, which starts an interim annuity."
+        },
+        {
+          "id": "step.answer-opm",
+          "persona": "role.counselor",
+          "title": "Answer OPM’s questions",
+          "handoff": "The counselor answers each request OPM sends for a missing document or a correction, with the employee’s help when only they have it."
+        },
+        {
+          "id": "step.close-case",
+          "persona": "role.counselor",
+          "title": "Close the case",
+          "handoff": "The counselor closes the case once OPM is paying the annuity, and files what the agency keeps."
+        }
+      ]
+    },
+    {
+      "id": "process.disability",
+      "title": "Support a disability retirement",
+      "optional": true,
+      "capabilities": [
+        "cap.disabilityretirement"
+      ],
+      "description": "An employee who can’t do their job because of a medical condition applies for disability retirement through the agency, which adds the supervisor’s statement and what it did to accommodate or reassign them. When the agency removes an employee for a reason a medical condition seems to cause, it tells them they may be eligible, and in some cases applies for them.",
+      "steps": [
+        {
+          "id": "step.advise-disability",
+          "persona": "role.counselor",
+          "title": "Explain disability retirement",
+          "handoff": "When a removal seems to have a medical cause, the counselor tells the employee in writing about disability retirement and its one-year limit."
+        },
+        {
+          "id": "step.apply-disability",
+          "persona": "role.employee",
+          "title": "Apply for disability retirement",
+          "handoff": "The employee applies through the agency before separating, or within a year after, with their medical evidence."
+        },
+        {
+          "id": "step.supervisor-statement",
+          "persona": "role.supervisor",
+          "title": "Give the supervisor’s statement",
+          "handoff": "The supervisor describes the employee’s duties, performance, conduct and attendance, and the accommodation and reassignment the agency considered."
+        },
+        {
+          "id": "step.send-disability",
+          "persona": "role.counselor",
+          "title": "Send the application to OPM",
+          "handoff": "The counselor adds the agency’s statements and sends the application to OPM, which decides and tells the employee and the agency."
+        }
+      ]
+    },
+    {
+      "id": "process.oversee",
+      "title": "Keep retirements moving",
+      "ongoing": true,
+      "capabilities": [
+        "cap.retirementoversight",
+        "cap.servicecredit"
+      ],
+      "description": "The agency benefits officer watches every open case against the agency’s 32 days, works through OPM’s monthly report of errors in the agency’s packages and sees that each counselor completes OPM’s training each year.",
+      "steps": [
+        {
+          "id": "step.watch-caseload",
+          "persona": "role.officer",
+          "title": "Watch the open cases",
+          "handoff": "The benefits officer sees every open case by stage and age and acts on those close to the 32 days."
+        },
+        {
+          "id": "step.review-errors",
+          "persona": "role.officer",
+          "title": "Work through OPM’s error report",
+          "handoff": "The benefits officer matches each error in OPM’s monthly report to its case and office, finds the cause and tells the counselors and payroll what to change."
+        },
+        {
+          "id": "step.check-coverage",
+          "persona": "role.counselor",
+          "title": "Check retirement coverage",
+          "handoff": "The counselor checks new and changed employees’ retirement plans against their service, and tells each employee in the wrong plan in writing, with their choices.",
+          "leadsTo": [
+            {
+              "domain": "personnel",
+              "step": "step.correct"
+            }
+          ]
+        },
+        {
+          "id": "step.train-counselors",
+          "persona": "role.officer",
+          "title": "Keep counselors trained",
+          "handoff": "The benefits officer designates each retirement counselor and records the OPM training each completes every year."
+        }
+      ]
+    },
+    {
+      "id": "process.seminars",
+      "title": "Hold retirement planning seminars",
+      "ongoing": true,
+      "capabilities": [
+        "cap.retirementcounseling"
+      ],
+      "description": "The benefits officer holds seminars that prepare employees for retirement at each stage of their career, and invites those nearing eligibility. Employees attend with their spouses and rate each seminar.",
+      "steps": [
+        {
+          "id": "step.plan-seminars",
+          "persona": "role.officer",
+          "title": "Plan the seminars",
+          "handoff": "The benefits officer schedules seminars for early, middle and late careers, and invites employees nearing eligibility."
+        },
+        {
+          "id": "step.attend-seminar",
+          "persona": "role.employee",
+          "title": "Attend a seminar",
+          "handoff": "The employee attends in person or remotely, with their spouse if they wish, and rates the seminar."
+        }
+      ]
+    },
+    {
+      "id": "process.questions",
+      "title": "Answer retirement questions",
+      "capabilities": [
+        "cap.retirementcounseling",
+        "cap.contact"
+      ],
+      "description": "An employee asks about retiring, their estimate or where their application is, by email or phone or through the agency’s contact center, which passes on what only the benefits office can answer. A retirement counselor answers.",
+      "steps": [
+        {
+          "id": "step.ask-question",
+          "persona": "role.employee",
+          "title": "Ask a question",
+          "handoff": "The employee asks the benefits office or the agency’s contact center, which passes on what only the benefits office can answer."
+        },
+        {
+          "id": "step.answer",
+          "persona": "role.counselor",
+          "title": "Answer the question",
+          "handoff": "The retirement counselor answers from the employee’s case and records how the contact ended."
+        }
+      ]
+    },
+    {
+      "id": "process.records",
+      "title": "Answer a records request",
+      "capabilities": [
+        "cap.retirementsubmission",
+        "cap.search"
+      ],
+      "description": "The retirement counselor searches the retirement case files for a records request, holds what it names and returns what they find.",
+      "steps": [
+        {
+          "id": "step.search-records",
+          "persona": "role.counselor",
+          "title": "Search and hold the records",
+          "handoff": "The counselor holds the records the request names, searches for them and returns what they find, with where they looked."
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap.retirementcounseling",
+      "title": "Retirement counseling",
+      "description": "Designated retirement counselors explain each employee’s retirement benefits and choices, and give a written estimate of the annuity and the insurance they keep for the dates the employee asks about.",
+      "scope": "Every agency designates retirement counselors, whom OPM trains each year. FERS and CSRS compute annuities differently, and employees in special categories, such as law enforcement officers and firefighters, have their own ages and service.",
+      "sources": [
+        "source.usc-5-8350",
+        "source.usc-5-8412",
+        "source.usc-5-8415"
+      ]
+    },
+    {
+      "id": "cap.servicecredit",
+      "title": "Service credit and deposits",
+      "description": "Staff confirm each period of an employee’s civilian and military service, and collect the deposits that make a period count toward the annuity before the employee separates.",
+      "scope": "A deposit for military service must be paid to the agency before separation. Deposits and redeposits for civilian service are paid to OPM, and CSRS has its own rules for both.",
+      "sources": [
+        "source.usc-5-8411",
+        "source.cfr-5-842-307"
+      ]
+    },
+    {
+      "id": "cap.retirementapplication",
+      "title": "Retirement application",
+      "description": "The human resources office starts each retirement application in OPM’s Online Retirement Application, reviews the employee’s application and documents, and certifies the summary of service and the package.",
+      "scope": "Most agencies now prepare applications in OPM’s Online Retirement Application. An agency or payroll provider not yet using it sends the same forms and certifications on paper.",
+      "sources": [
+        "source.ora",
+        "source.ora-guide"
+      ]
+    },
+    {
+      "id": "cap.retirementsubmission",
+      "title": "Retirement records and submission",
+      "description": "Payroll closes each employee’s Individual Retirement Record and sends the certified package to OPM, and the agency answers OPM’s requests until the annuity is paid.",
+      "scope": "Many agencies’ payroll is run by a shared service provider, which closes the record and sends the package for them. The agency has 32 days from the employee’s application.",
+      "sources": [
+        "source.cfr-5-841-504",
+        "source.oig-2023"
+      ]
+    },
+    {
+      "id": "cap.disabilityretirement",
+      "title": "Disability retirement support",
+      "description": "The agency gives OPM its statements for each disability retirement application, tells employees removed for a medical cause that they may be eligible, and files for them when they can’t.",
+      "scope": "Applies to employees with at least 18 months of civilian service. OPM decides each application, and the agency must consider reassigning the employee first.",
+      "sources": [
+        "source.usc-5-8451",
+        "source.usc-5-8453",
+        "source.cfr-5-844-202",
+        "source.cfr-5-844-203"
+      ]
+    },
+    {
+      "id": "cap.retirementoversight",
+      "title": "Retirement program oversight",
+      "description": "The agency benefits officer keeps every retirement case moving, reduces the errors OPM finds in the agency’s packages and keeps its retirement counselors trained.",
+      "scope": "OPM reports each agency’s errors monthly. Agencies served by a shared payroll provider work through payroll errors with that provider.",
+      "sources": [
+        "source.oig-2023",
+        "source.gao-19-217",
+        "source.usc-5-8350"
+      ]
+    },
+    {
+      "id": "cap.communication",
+      "title": "Correspondence",
+      "description": "Staff send updates and keep a record of what each person received.",
+      "scope": "The employee gets the written estimate, word that the package went to OPM, any application sent back with its reason and, when a removal for a medical cause is proposed, notice that they may be eligible for disability retirement.",
+      "sources": [
+        "source.cfr-5-844-202"
+      ]
+    },
+    {
+      "id": "cap.assist",
+      "title": "Assisted work",
+      "description": "AI agents sort, compare, draft and summarize material and suggest next steps. A person checks each suggestion before it changes the record or the work.",
+      "scope": "An assistant checks applications for missing forms and mistakes, and only the counselor sends an application back or certifies it."
+    },
+    {
+      "id": "cap.contact",
+      "title": "Public contact",
+      "description": "Staff and assistants answer questions, take requests and resolve problems by phone, chat, email, mail or in person, and record each contact.",
+      "scope": "Employees ask about their estimate, what their application still needs and where it stands with OPM, and the counselor answers from the case and OPM’s published processing times.",
+      "sources": [
+        "source.processing"
+      ]
+    },
+    {
+      "id": "cap.retention",
+      "title": "Records retention",
+      "description": "Staff keep each file for the period its approved records schedule sets, hold it while litigation, an audit or a request needs it, and destroy or transfer it only by an approved, recorded action.",
+      "scope": "A retirement case file is destroyed 1 year after the separation, copies in the personnel folder follow its rules, and the application itself stays in OPM’s system.",
+      "sources": [
+        "source.grs-2-5",
+        "source.learn-nara-training",
+        "source.learn-erm"
+      ]
+    },
+    {
+      "id": "cap.search",
+      "title": "Records search",
+      "description": "Staff identify where records are held, search those locations and document the results.",
+      "scope": "A search covers the retirement cases, letters and counselors’ email a records request, an audit or litigation names, and medical evidence only when the request names it."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "outcome.paid",
+      "title": "Retirees are paid without a gap",
+      "category": "service",
+      "description": "The agency sends OPM a complete package promptly, so OPM can start the annuity soon after the last paycheck without asking for more.",
+      "sources": [
+        "source.oig-2023",
+        "source.unhealthy",
+        "source.annuity"
+      ]
+    },
+    {
+      "id": "outcome.informed",
+      "title": "Employees retire knowing what they will receive",
+      "category": "service",
+      "description": "Each employee knows, before they choose a date, when they may retire, what their annuity will be, what their spouse will receive and which insurance they keep.",
+      "sources": [
+        "source.usc-5-8350",
+        "source.usc-5-8905",
+        "source.usc-5-8706"
+      ]
+    },
+    {
+      "id": "outcome.kept",
+      "title": "Keep each retirement file complete and available",
+      "category": "stewardship",
+      "description": "Each retirement case is kept with its estimates, elections and certifications for as long as its schedule sets, and found when it is asked for.",
+      "sources": [
+        "source.grs-2-5"
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.complete",
+      "outcome": "outcome.paid",
+      "kind": "result",
+      "title": "OPM can process packages as they arrive.",
+      "measure": "Retirement packages OPM accepts without asking for more",
+      "method": "The benefits office matches OPM’s monthly report of errors to the cases sent that month. A package counts as complete when OPM reports no error and sends no request for it.",
+      "process": "process.apply",
+      "owner": "role.officer",
+      "formula": "Packages sent in the month with no error or request from OPM, divided by packages sent in the month.",
+      "records": [
+        "retirementId",
+        "errorId",
+        "opmRequestId"
+      ],
+      "sources": [
+        "source.unhealthy",
+        "source.oig-2023"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.ontime",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "Packages reach OPM within the agency’s time.",
+      "measure": "Packages sent to OPM within 32 days of the employee’s application",
+      "method": "The case file compares the date payroll sent each package with the date the employee signed the application.",
+      "process": "process.submit",
+      "owner": "role.officer",
+      "formula": "Packages sent within 32 days of the application, divided by packages sent.",
+      "records": [
+        "retirementId"
+      ],
+      "sources": [
+        "source.oig-2023"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.beforedate",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "Packages reach payroll before the retirement date.",
+      "measure": "Packages certified to payroll by the retirement date",
+      "method": "The case file compares the date each package was certified to payroll with the retirement date.",
+      "process": "process.apply",
+      "owner": "role.officer",
+      "formula": "Packages certified to payroll on or before the retirement date, divided by packages certified.",
+      "frequency": "Monthly",
+      "records": [
+        "retirementId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.answered",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "OPM’s questions are answered quickly.",
+      "measure": "OPM requests answered within 10 working days",
+      "method": "The case file compares the date each OPM request was answered with the date it arrived. Ten working days is the agency’s own target.",
+      "process": "process.submit",
+      "owner": "role.officer",
+      "formula": "Requests answered within 10 working days, divided by requests answered.",
+      "records": [
+        "opmRequestId"
+      ],
+      "sources": [
+        "source.unhealthy"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.planchecked",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "New employees’ retirement plans are checked.",
+      "measure": "New employees whose retirement plan was checked within 90 days of appointment",
+      "method": "The case file compares the date each new employee’s coverage review ended with their appointment date. Ninety days is the agency’s own target.",
+      "process": "process.oversee",
+      "owner": "role.officer",
+      "formula": "New employees checked within 90 days, divided by new employees appointed in the quarter.",
+      "frequency": "Quarterly",
+      "records": [
+        "coverageId"
+      ],
+      "sources": [
+        "source.cfr-5-839"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "lower",
+      "frequency": "Monthly",
+      "id": "measure.reviewed",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "Applications are checked before they leave HR.",
+      "measure": "Applications sent back to the employee before certification, with a reason",
+      "method": "The case file counts the applications the counselor sent back to the employee before certifying them. A falling share, with fewer errors from OPM, shows employees get what they need up front.",
+      "process": "process.apply",
+      "owner": "role.officer",
+      "formula": "Applications sent back at least once, divided by applications certified.",
+      "records": [
+        "retirementId",
+        "documentId"
+      ],
+      "sources": [
+        "source.ora-guide"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.estimated",
+      "outcome": "outcome.informed",
+      "kind": "result",
+      "title": "Retirees had a written estimate.",
+      "measure": "Retirees who received a written estimate before their retirement date",
+      "method": "The case file checks that each case closed in the quarter has an estimate sent before the retirement date.",
+      "process": "process.counsel",
+      "owner": "role.officer",
+      "formula": "Closed cases with an estimate sent before the retirement date, divided by closed cases.",
+      "records": [
+        "retirementId",
+        "estimateId"
+      ],
+      "sources": [
+        "source.usc-5-8350"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.satisfied",
+      "outcome": "outcome.informed",
+      "kind": "result",
+      "title": "Retirees found the help useful.",
+      "measure": "Retirees who rate the help they got as good or very good",
+      "method": "The letter closing each case asks the retiree to rate the counseling, the estimate and the help with the application, and the dashboard counts the answers each quarter.",
+      "process": "process.submit",
+      "owner": "role.officer",
+      "formula": "Retirees who answer good or very good, divided by retirees who answer.",
+      "frequency": "Quarterly",
+      "records": [
+        "retirementId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.coverage",
+      "outcome": "outcome.informed",
+      "kind": "driver",
+      "title": "Insurance problems are found before the date is set.",
+      "measure": "Estimates that confirm health and life insurance can continue, or explain why not",
+      "method": "The case file checks that each estimate records whether health benefits and life insurance can continue into retirement under the five-year rules.",
+      "process": "process.counsel",
+      "owner": "role.officer",
+      "formula": "Estimates that record insurance continuation, divided by estimates sent.",
+      "records": [
+        "estimateId"
+      ],
+      "sources": [
+        "source.usc-5-8905",
+        "source.usc-5-8706"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.trained",
+      "outcome": "outcome.informed",
+      "kind": "driver",
+      "title": "Counselors are trained each year.",
+      "measure": "Retirement counselors who completed OPM’s training in the past year",
+      "method": "The benefits officer compares each designated counselor’s last training date with the date a year ago.",
+      "process": "process.oversee",
+      "owner": "role.officer",
+      "formula": "Counselors trained in the past 12 months, divided by designated counselors.",
+      "records": [
+        "counselorId"
+      ],
+      "sources": [
+        "source.usc-5-8350"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.seminar",
+      "outcome": "outcome.informed",
+      "kind": "driver",
+      "title": "Employees nearing retirement attend a seminar.",
+      "measure": "Employees eligible to retire within five years who attended a late-career seminar",
+      "method": "Each year the dashboard lists employees eligible to retire within five years and counts those who attended a late-career seminar in the past three years.",
+      "process": "process.seminars",
+      "owner": "role.officer",
+      "formula": "Employees eligible within five years who attended, divided by employees eligible within five years.",
+      "frequency": "Annually",
+      "records": [
+        "seminarId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.advised",
+      "outcome": "outcome.informed",
+      "kind": "driver",
+      "title": "Employees removed for a medical cause hear about disability retirement.",
+      "measure": "Removals for a medical cause with written notice of disability retirement",
+      "method": "The case file checks that each removal decision with an apparent medical cause has a notice of disability retirement eligibility and its time limit.",
+      "process": "process.disability",
+      "owner": "role.officer",
+      "formula": "Medical-cause removals with the notice, divided by medical-cause removals.",
+      "records": [
+        "disabilityId"
+      ],
+      "sources": [
+        "source.cfr-5-844-202"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.assist",
+      "outcome": "outcome.paid",
+      "kind": "driver",
+      "title": "Reviewers can see why each AI suggestion was made.",
+      "measure": "Checked suggestions",
+      "method": "The benefits officer samples suggestions accepted each month. Each one should name its basis, the agent version and the person who accepted it.",
+      "process": "process.apply",
+      "owner": "role.officer",
+      "formula": "Sampled accepted suggestions that name a basis, an agent version and a reviewer, divided by accepted suggestions sampled.",
+      "records": [
+        "suggestionId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "id": "measure.firstcontact",
+      "outcome": "outcome.informed",
+      "kind": "driver",
+      "title": "Employees’ questions are resolved the first time.",
+      "measure": "Contacts resolved the first time",
+      "method": "The counselor workspace records how each contact ended, and counts a contact as resolved the first time when no contact from the same employee on the same topic follows within 30 days.",
+      "process": "process.questions",
+      "owner": "role.officer",
+      "formula": "Contacts with no repeat contact on the same topic within 30 days, divided by contacts.",
+      "records": [
+        "contactId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Annually",
+      "id": "measure.retention",
+      "outcome": "outcome.kept",
+      "kind": "result",
+      "title": "Files are disposed of on schedule.",
+      "measure": "Files disposed of or transferred within 90 days after their retention period ends",
+      "method": "Each year the records officer lists the files whose retention period ended and compares each one’s disposal date with the end of its period. A file disposed of while a hold was open is reported on its own.",
+      "process": "process.submit",
+      "owner": "role.officer",
+      "formula": "Files disposed of or transferred within 90 days after their period ended, divided by files whose period ended.",
+      "records": [
+        "retirementId",
+        "retentionId"
+      ],
+      "sources": [
+        "source.grs-2-5"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "id": "measure.search",
+      "outcome": "outcome.kept",
+      "kind": "driver",
+      "title": "Records searches are returned on time.",
+      "measure": "Records searches returned by their due date",
+      "method": "Each quarter the search log compares each search’s return date with its due date.",
+      "process": "process.records",
+      "owner": "role.officer",
+      "formula": "Searches returned by their due date, divided by searches due in the quarter.",
+      "records": [
+        "searchId"
+      ]
+    }
+  ],
+  "valueModels": [
+    {
+      "id": "value.checkagent",
+      "measure": "measure.complete",
+      "agent": "component.checkagent",
+      "title": "Time saved checking retirement packages",
+      "description": "Counselors check each application, its documents and the summary of service against what OPM needs, and find a missing signature or a service gap by reading every page.",
+      "lever": "Check each package against OPM’s checklist and the personnel actions, and list what is missing or disagrees, with where it found it.",
+      "method": "The benefits office times the review of a sample of packages with and without the assistant, including checking each suggestion, and tracks OPM’s errors for both.",
+      "operation": "time_saved",
+      "inputs": [
+        {
+          "key": "baseline",
+          "label": "Hours to review a package today",
+          "unit": "hours per package",
+          "example": 3
+        },
+        {
+          "key": "future",
+          "label": "Hours with the assistant, including checking it",
+          "unit": "hours per package",
+          "example": 2
+        },
+        {
+          "key": "volume",
+          "label": "Retirements per year",
+          "unit": "packages per year",
+          "example": 600
+        },
+        {
+          "key": "adoption",
+          "label": "Share of packages using the assistant",
+          "unit": "fraction from 0 to 1",
+          "example": 0.8
+        }
+      ],
+      "output": "staff hours per year"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source.usc-5-8350",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8350 · Retirement counseling",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8350",
+      "checked": "2026-12-18",
+      "description": "Each agency head designates retirement counselors, employees who give other employees information and counseling about their retirement benefits. OPM trains them, holding a session at least once every three months, and each counselor completes a session each year."
+    },
+    {
+      "id": "source.usc-5-8412",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8412 · FERS immediate retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8412",
+      "checked": "2026-12-18",
+      "description": "An employee may retire on an immediate annuity at the minimum retirement age with 30 years of service, at 60 with 20 years or at 62 with 5 years, or at the minimum retirement age with 10 years on a reduced annuity, which they may postpone. The minimum retirement age is 55 to 57, depending on the year of birth."
+    },
+    {
+      "id": "source.usc-5-8414",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8414 · FERS early retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8414",
+      "checked": "2026-12-18",
+      "description": "An employee separated involuntarily, except for cause, or who leaves during a voluntary early retirement offer OPM approved for an agency’s restructuring, may retire after 25 years of service, or at 50 with 20 years."
+    },
+    {
+      "id": "source.usc-5-8415",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8415 · FERS annuity computation",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8415",
+      "checked": "2026-12-18",
+      "description": "The annuity is a share of the average pay of the highest three years for each year of service, reduced for an employee who retires at the minimum retirement age with fewer than 30 years. For a separation after 2013, all of an employee’s unused sick leave is added to the service used to compute the annuity, but not to the service that decides whether they may retire."
+    },
+    {
+      "id": "source.usc-5-8416",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8416 · Survivor elections at retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8416",
+      "checked": "2026-12-18",
+      "description": "A married employee’s annuity is reduced to provide a survivor annuity for their spouse unless the employee and the spouse jointly waive it in writing. OPM may excuse the spouse’s consent only when the spouse can’t be found or exceptional circumstances make asking inappropriate."
+    },
+    {
+      "id": "source.usc-5-8419",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8419 · Reduction for a survivor annuity",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8419",
+      "checked": "2026-12-18",
+      "description": "An annuity that provides the full survivor annuity for a spouse is reduced by 10 percent."
+    },
+    {
+      "id": "source.usc-5-8411",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8411 · Creditable service",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8411",
+      "checked": "2026-12-18",
+      "description": "Military service after 1956 counts toward a FERS annuity only if the employee makes a deposit for it, and service that is the basis of military retired pay generally doesn’t count."
+    },
+    {
+      "id": "source.cfr-5-842-307",
+      "kind": "guidance",
+      "title": "5 CFR 842.307 · Deposits for military service",
+      "url": "https://www.ecfr.gov/current/title-5/section-842.307",
+      "checked": "2026-12-18",
+      "description": "An employee applies to make a deposit for military service to the employing agency. The deposit is 3 percent of the military basic pay, with interest after the first two years, and must be completed before the employee separates."
+    },
+    {
+      "id": "source.cfr-5-842-f",
+      "kind": "guidance",
+      "title": "5 CFR Part 842, Subpart F · FERS survivor elections",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-842/subpart-F",
+      "checked": "2026-12-18",
+      "description": "A married employee may elect less than the full survivor annuity, or none, only with the current spouse’s consent on OPM’s form, which a notary public or another official who administers oaths certifies the spouse signed freely in their presence. A waiver of the consent is asked for by letter."
+    },
+    {
+      "id": "source.cfr-5-841-504",
+      "kind": "guidance",
+      "title": "5 CFR 841.504 · Agency responsibilities for FERS",
+      "url": "https://www.ecfr.gov/current/title-5/section-841.504",
+      "checked": "2026-12-18",
+      "description": "Each agency withholds employees’ retirement deductions, records them on an Individual Retirement Record for each employee and, when an employee separates or transfers, closes the record and sends it to OPM within the time OPM sets."
+    },
+    {
+      "id": "source.usc-5-8451",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8451 · FERS disability retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8451",
+      "checked": "2026-12-18",
+      "description": "An employee with at least 18 months of civilian service who, because of disease or injury, can’t give useful and efficient service in their position may retire on disability. The employee or the agency may apply. An employee who turns down a reasonable offer of a vacant position at the same grade in the commuting area, which they could do, isn’t eligible."
+    },
+    {
+      "id": "source.usc-5-8453",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8453 · Applying for disability retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8453",
+      "checked": "2026-12-18",
+      "description": "An application for disability retirement must be filed before the employee separates or within one year after, unless OPM waives the limit for someone who wasn’t mentally competent."
+    },
+    {
+      "id": "source.cfr-5-844-202",
+      "kind": "guidance",
+      "title": "5 CFR 844.202 · Agency-filed disability retirement applications",
+      "url": "https://www.ecfr.gov/current/title-5/section-844.202",
+      "checked": "2026-12-18",
+      "description": "When an agency decides to remove an employee for reasons a medical condition seems to cause, it must tell the employee in writing that they may be eligible for disability retirement and of the time limit. The agency must file the application itself when the employee can’t decide and has no representative or family member to file."
+    },
+    {
+      "id": "source.cfr-5-844-203",
+      "kind": "guidance",
+      "title": "5 CFR 844.203 · Disability retirement documentation",
+      "url": "https://www.ecfr.gov/current/title-5/section-844.203",
+      "checked": "2026-12-18",
+      "description": "Whoever files a disability retirement application, the employee or the agency, gives OPM the evidence and documentation it requires, on OPM’s forms. OPM sends its decision to the employee and to the employing agency."
+    },
+    {
+      "id": "source.usc-5-8905",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8905 · Health benefits into retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8905",
+      "checked": "2026-12-18",
+      "description": "A retiree may keep health benefits only if they were enrolled for the five years of service immediately before retirement, or for all their service since they first could enroll, if that is shorter."
+    },
+    {
+      "id": "source.usc-5-8706",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8706 · Life insurance into retirement",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8706",
+      "checked": "2026-12-18",
+      "description": "A retiree may keep basic life insurance only if they were insured throughout the five years before retirement, or for all their service if it was shorter."
+    },
+    {
+      "id": "source.ora",
+      "kind": "guidance",
+      "title": "OPM · Online Retirement Application",
+      "url": "https://www.opm.gov/retirement-center/apply/online-retirement-application/",
+      "checked": "2026-12-18",
+      "description": "The human resources office starts each application in OPM’s Online Retirement Application, which fills in the service history, high-3 salary and sick leave from OPM’s records. The employee completes and signs it online, and the employee, HR and payroll see the same status."
+    },
+    {
+      "id": "source.ora-guide",
+      "kind": "guidance",
+      "title": "OPM · Online Retirement Application, Human Resources Specialist Guide (2025)",
+      "url": "https://www.opm.gov/retirement-center/retirement-quick-guide/ora-hr-specialist-guide.pdf",
+      "checked": "2026-12-18",
+      "description": "The HR specialist starts the pre-application, completes the certified summary of service while the employee completes the application, approves or rejects the application with a reason, and completes the HR checklist with its required documents, such as the agency’s annuity estimate. The specialist then certifies the package to payroll, which submits it to OPM."
+    },
+    {
+      "id": "source.quickguide",
+      "kind": "guidance",
+      "title": "OPM · Retirement quick guide",
+      "url": "https://www.opm.gov/retirement-center/apply/quick-guide/",
+      "checked": "2026-12-18",
+      "description": "OPM tells employees to meet their benefits office at least 60 days before they separate. The agency and payroll take 30 to 45 days to complete and send the package, and OPM 10 to 90 days more. Missing documents, court orders, special computations and service at several agencies slow a case."
+    },
+    {
+      "id": "source.processing",
+      "kind": "guidance",
+      "title": "OPM · Retirement processing times",
+      "url": "https://www.opm.gov/retirement-center/apply/retirement-processing-times/",
+      "checked": "2026-12-18",
+      "description": "OPM publishes the days it took each month to start interim payments and to finish immediate retirements: 7 days for interim pay and 59 days for an immediate retirement in November 2026."
+    },
+    {
+      "id": "source.unhealthy",
+      "kind": "guidance",
+      "title": "OPM · What happens if there’s a problem with my application?",
+      "url": "https://www.opm.gov/frequently-asked-questions/retire-faq/surge-in-retirements/what-happens-if-there-s-a-problem-with-my-application/",
+      "checked": "2026-12-18",
+      "description": "About 20 percent of the applications OPM receives are missing documents or signatures. OPM works with the agency’s HR office to fix them, which can delay the start of interim pay."
+    },
+    {
+      "id": "source.annuity",
+      "kind": "guidance",
+      "title": "OPM · Annuity payments",
+      "url": "https://www.opm.gov/retirement-center/my-annuity-and-benefits/annuity-payments/",
+      "checked": "2026-12-18",
+      "description": "As soon as OPM has all the retirement records, it usually pays an interim annuity, a part of the final amount, until it finishes computing the annuity."
+    },
+    {
+      "id": "source.oig-2023",
+      "kind": "guidance",
+      "title": "OPM Office of the Inspector General · Evaluation of OPM’s processing of initial retirement claim applications, 2023-OEI-001 (November 2023)",
+      "url": "https://www.oversight.gov/sites/default/files/oig-reports/OPM/2023-OEI-001.pdf",
+      "checked": "2026-12-18",
+      "description": "The agency has 32 days from the employee’s application to send OPM the whole package. In a sample, complete packages took 53 days to final payment and packages with errors more than 108. Benefits officers found OPM’s monthly report of their errors hard to act on, and the Inspector General recommended a working group with them and payroll providers to improve it."
+    },
+    {
+      "id": "source.gao-19-217",
+      "kind": "guidance",
+      "title": "GAO-19-217 · Federal retirement: OPM actions needed to improve application processing times (May 2019)",
+      "url": "https://www.gao.gov/products/gao-19-217",
+      "checked": "2026-12-18",
+      "description": "OPM named paper applications, too few staff at peak times and incomplete applications as the causes of delay, and missed its goal of processing most applications within 60 days from 2014 to 2017. Agencies said OPM’s monthly error report was hard to use."
+    },
+    {
+      "id": "source.grs-2-5",
+      "kind": "guidance",
+      "title": "NARA · General Records Schedule 2.5, Employee separation records, Transmittal 31, April 2020",
+      "url": "https://www.archives.gov/files/records-mgmt/grs/grs02-5.pdf",
+      "checked": "2026-12-18",
+      "description": "An individual employee’s separation case file, including a retirement, with its counseling records and annuity estimates, is destroyed 1 year after the separation, unless the agency needs it longer (item 020). Copies filed in the personnel folder follow its rules."
+    },
+    {
+      "id": "source.apps",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Model-driven apps",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/app-building-steps",
+      "checked": "2026-12-12",
+      "description": "Microsoft explains how an app uses Dataverse tables to store related information."
+    },
+    {
+      "id": "source.data",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Dataverse",
+      "description": "The overview describes related tables, business logic and integration with applications.",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.logic",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Azure Logic Apps",
+      "description": "Review the workflow and connector model before choosing integration boundaries.",
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "source.copilot",
+      "kind": "vendor",
+      "title": "Microsoft Learn · Copilot Studio US Government",
+      "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "checked": "2026-12-15",
+      "description": "Microsoft explains how agencies in GCC and GCC High build agents with Copilot Studio, and the authorizations the service holds."
+    },
+    {
+      "id": "source.learn-nara-training",
+      "kind": "learning",
+      "title": "National Archives · Records management training",
+      "url": "https://www.archives.gov/records-mgmt/training",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ free, self-paced training for records officers and staff, with lessons, videos and job aids on scheduling, keeping and disposing of federal records."
+    },
+    {
+      "id": "source.learn-erm",
+      "kind": "learning",
+      "title": "National Archives · Universal electronic records management requirements",
+      "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
+      "checked": "2026-12-18",
+      "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.cfr-5-839",
+      "kind": "guidance",
+      "title": "5 CFR Part 839 · Correction of retirement coverage errors under FERCCA",
+      "url": "https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-839",
+      "checked": "2026-12-18",
+      "description": "An employee who was in the wrong retirement plan for at least 3 years of service after 1986 may choose a plan. The employer must look for such errors, give each employee written notice of the error, their choices and the time limits, allow 6 months to elect, correct the records without delay, and give a written decision with appeal rights to the Merit Systems Protection Board when it finds the error doesn’t qualify."
+    },
+    {
+      "id": "source.cfr-5-842-305",
+      "kind": "guidance",
+      "title": "5 CFR 842.305 · Deposits for civilian service",
+      "url": "https://www.ecfr.gov/current/title-5/section-842.305",
+      "checked": "2026-12-18",
+      "description": "An employee applies to OPM to make a deposit for civilian service that had no retirement deductions, up to 30 days after the first regular monthly annuity payment."
+    },
+    {
+      "id": "source.usc-5-8422",
+      "kind": "guidance",
+      "title": "5 U.S.C. 8422 · Deductions, deposits and redeposits",
+      "url": "https://www.law.cornell.edu/uscode/text/5/8422",
+      "checked": "2026-12-18",
+      "description": "An employee who received a refund of retirement deductions may redeposit it with interest, and the service it covers doesn’t count until they do."
+    },
+    {
+      "id": "source.cfr-5-842-306",
+      "kind": "guidance",
+      "title": "5 CFR 842.306 · Military service",
+      "url": "https://www.ecfr.gov/current/title-5/section-842.306",
+      "checked": "2026-12-18",
+      "description": "Military service doesn’t count while the employee receives military retired pay for it, unless the retired pay was awarded for a disability incurred in combat or caused by an instrumentality of war, or for reserve service. OPM accepts the military’s determination of when retired pay was waived."
+    }
+  ],
+  "referenceModels": {
+    "business": {
+      "domain": {
+        "mission": "The benefits office helps each employee retire knowing what they will receive, and sends OPM a complete application promptly so the annuity starts without a gap.",
+        "background": [
+          {
+            "text": "Each agency designates retirement counselors to explain employees’ retirement benefits. OPM trains them, and each counselor completes a training session every year.",
+            "sources": [
+              "source.usc-5-8350"
+            ]
+          },
+          {
+            "text": "Under FERS, an employee may retire on an immediate annuity at the minimum retirement age with 30 years, at 60 with 20 or at 62 with 5, or at the minimum retirement age with 10 years on a reduced annuity. All unused sick leave counts toward the annuity, but not toward eligibility.",
+            "sources": [
+              "source.usc-5-8412",
+              "source.usc-5-8415"
+            ]
+          },
+          {
+            "text": "A retiree keeps health benefits only after five years of enrollment immediately before retiring, and life insurance only after five years of coverage, or all their service if it was shorter.",
+            "sources": [
+              "source.usc-5-8905",
+              "source.usc-5-8706"
+            ]
+          },
+          {
+            "text": "A married employee’s annuity is reduced 10 percent for a full survivor annuity unless the spouse consents, before a notary, to less.",
+            "sources": [
+              "source.usc-5-8416",
+              "source.usc-5-8419",
+              "source.cfr-5-842-f"
+            ]
+          },
+          {
+            "text": "Military service counts toward a FERS annuity only after a deposit of 3 percent of military basic pay, which must be paid to the agency before the employee separates.",
+            "sources": [
+              "source.usc-5-8411",
+              "source.cfr-5-842-307"
+            ]
+          },
+          {
+            "text": "The HR office starts each application in OPM’s Online Retirement Application, certifies the summary of service and the package, and payroll closes the Individual Retirement Record and sends it to OPM.",
+            "sources": [
+              "source.ora",
+              "source.ora-guide",
+              "source.cfr-5-841-504"
+            ]
+          },
+          {
+            "text": "The agency has 32 days from the employee’s application to send OPM the whole package. About one in five arrives missing documents or signatures, and those take about twice as long to pay.",
+            "sources": [
+              "source.oig-2023",
+              "source.unhealthy"
+            ]
+          },
+          {
+            "text": "An employee with 18 months of service who can’t do their job because of a medical condition may apply for disability retirement before separating or within a year after. An agency that removes an employee for an apparent medical cause must tell them so.",
+            "sources": [
+              "source.usc-5-8451",
+              "source.usc-5-8453",
+              "source.cfr-5-844-202"
+            ]
+          }
+        ],
+        "includes": "The model covers retirement counseling and written estimates, deposits for military service, preparing, reviewing and certifying the application and summary of service in OPM’s Online Retirement Application, closing the Individual Retirement Record and sending the package to OPM, answering OPM’s requests, the agency’s part in disability retirement, OPM’s monthly error report and counselors’ yearly training, checking employees’ retirement coverage and correcting errors under FERCCA, and retirement planning seminars.",
+        "excludes": "The model leaves out OPM’s own work of deciding eligibility, computing and paying the annuity, collecting deposits and redeposits for civilian service, which employees pay to OPM after the counselor explains them, the Thrift Savings Plan’s own withdrawals and payments, phased retirement, reemployed annuitants, voluntary early retirement offers and the separation personnel action itself, which Personnel administration processes, and clearing the departing employee and settling their final pay, which Separations and reductions in force describes.",
+        "environment": [
+          {
+            "title": "OPM decides and pays",
+            "description": "OPM decides eligibility and pays the annuity, so the agency’s work is to counsel the employee and send OPM a complete, certified package."
+          },
+          {
+            "title": "Shared payroll providers",
+            "description": "Most agencies’ payroll is run by a shared service provider, which closes the retirement record and sends the package, so a case crosses three organizations."
+          },
+          {
+            "title": "Peaks at year end",
+            "description": "Many employees retire at the end of December or January, so packages arrive at HR, payroll and OPM at once."
+          }
+        ],
+        "glossary": [
+          {
+            "id": "term.fers",
+            "term": "FERS",
+            "definition": "The Federal Employees Retirement System, which covers most employees hired since 1984, with a basic annuity, Social Security and the Thrift Savings Plan."
+          },
+          {
+            "id": "term.csrs",
+            "term": "CSRS",
+            "definition": "The Civil Service Retirement System, which covers employees hired before 1984 who didn’t move to FERS."
+          },
+          {
+            "id": "term.mra",
+            "term": "Minimum retirement age",
+            "definition": "The earliest age, from 55 to 57 depending on the year of birth, at which a FERS employee with enough service may retire on an immediate annuity."
+          },
+          {
+            "id": "term.ora",
+            "term": "Online Retirement Application",
+            "definition": "OPM’s system in which the HR office starts an application, the employee completes it and HR and payroll certify it.",
+            "record": "retirementId"
+          },
+          {
+            "id": "term.csos",
+            "term": "Certified summary of service",
+            "definition": "The agency’s certified list of an employee’s periods of service, which OPM uses to decide eligibility and compute the annuity.",
+            "record": "servicePeriodId"
+          },
+          {
+            "id": "term.irr",
+            "term": "Individual Retirement Record",
+            "definition": "Payroll’s record of an employee’s service, pay and retirement deductions, which it closes and sends to OPM when the employee separates.",
+            "record": "irrId"
+          },
+          {
+            "id": "term.deposit",
+            "term": "Military deposit",
+            "definition": "A payment of 3 percent of military basic pay, with any interest, that makes a period of military service count toward a FERS annuity.",
+            "record": "depositId"
+          },
+          {
+            "id": "term.interim",
+            "term": "Interim annuity",
+            "definition": "A partial annuity OPM pays as soon as it has the retirement records, until it finishes computing the final amount."
+          },
+          {
+            "id": "term.survivor",
+            "term": "Survivor annuity",
+            "definition": "An annuity paid to a retiree’s spouse after the retiree dies, which reduces the retiree’s own annuity.",
+            "record": "electionId"
+          }
+        ]
+      },
+      "capabilityGroups": [
+        {
+          "id": "group.prepare",
+          "title": "Preparing to retire",
+          "capabilities": [
+            "cap.retirementcounseling",
+            "cap.servicecredit",
+            "cap.communication",
+            "cap.contact"
+          ]
+        },
+        {
+          "id": "group.apply",
+          "title": "Applying",
+          "capabilities": [
+            "cap.retirementapplication",
+            "cap.disabilityretirement",
+            "cap.assist"
+          ]
+        },
+        {
+          "id": "group.handoff",
+          "title": "Handing off to OPM",
+          "capabilities": [
+            "cap.retirementsubmission",
+            "cap.retirementoversight",
+            "cap.retention",
+            "cap.search"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "id": "challenge.surprise",
+          "title": "Employees retire without knowing what they will get",
+          "description": "Employees choose a date without a written estimate, and learn afterward that their insurance doesn’t continue or that a period of service doesn’t count.",
+          "causes": [
+            "Counseling is given on request, by counselors who haven’t been trained.",
+            "No one checks the five-year insurance rules before the date is set."
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.continuation",
+            "req.counselortraining",
+            "req.correspond",
+            "req.contact",
+            "req.seminars"
+          ]
+        },
+        {
+          "id": "challenge.incomplete",
+          "title": "Packages reach OPM incomplete",
+          "description": "About one package in five reaches OPM missing a document, a signature or a deposit, and those packages take about twice as long to pay.",
+          "causes": [
+            "The application and the documents aren’t checked against what OPM needs.",
+            "Military deposits are left until after the employee separates."
+          ],
+          "requirements": [
+            "req.servicehistory",
+            "req.deposit",
+            "req.elections",
+            "req.reviewapplication",
+            "req.certifyservice",
+            "req.assist",
+            "req.coverage"
+          ]
+        },
+        {
+          "id": "challenge.stuck",
+          "title": "Packages sit between HR, payroll and OPM",
+          "description": "A package waits for weeks between offices, and when OPM asks for more, the request waits too, while the retiree has no income but an interim payment or nothing.",
+          "causes": [
+            "No one sees a case once it leaves HR.",
+            "OPM’s error report isn’t matched to cases or offices."
+          ],
+          "requirements": [
+            "req.initiate",
+            "req.certifypackage",
+            "req.closerecord",
+            "req.submit",
+            "req.opmrequests",
+            "req.errorreport",
+            "req.caseload"
+          ]
+        },
+        {
+          "id": "challenge.disability",
+          "title": "Employees who can’t work miss disability retirement",
+          "description": "Employees removed for a medical cause aren’t told they may be eligible, and applications go to OPM without the agency’s statements.",
+          "causes": [
+            "Removal and retirement are handled by different offices.",
+            "Supervisors don’t know what OPM needs."
+          ],
+          "requirements": [
+            "req.advisedisability",
+            "req.supervisorstatement",
+            "req.agencyfiled"
+          ]
+        },
+        {
+          "id": "challenge.records",
+          "title": "Retirement files are hard to find and keep",
+          "description": "Copies of estimates, elections and certifications are scattered across email and shared drives, and kept too long or not at all.",
+          "causes": [
+            "The file isn’t kept in one place.",
+            "The records schedule isn’t applied when the case closes."
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ]
+        }
+      ]
+    },
+    "functional": {
+      "requirements": [
+        {
+          "id": "req.counsel",
+          "title": "Give a written estimate before the employee chooses a date",
+          "step": "step.estimate",
+          "capability": "cap.retirementcounseling",
+          "measure": "measure.estimated",
+          "problem": "An employee retires at 57 with 12 years, expecting a full annuity, and learns from OPM that it is reduced by 15 percent.",
+          "statement": "The counselor writes an estimate for each date the employee asks about. Each one says when the employee may retire and under which rule, the creditable service with and without unused sick leave and any unpaid deposit, the high-3 pay, the annuity before and after the survivor reduction and any reduction for age, and the health and life insurance they keep. The employee reads it in self-service and can ask for another date. The employee books a counseling appointment in self-service. When a period of civilian service had no retirement deductions, or the deductions were refunded, the estimate shows the annuity with and without a deposit or redeposit, and the counselor gives the employee OPM’s application, since it is paid to OPM. The counselor also explains the Thrift Savings Plan’s choices at separation and refers the employee to the plan, which pays it.",
+          "story": "As an employee thinking about retiring, I want an estimate in writing for the dates I’m considering, so I can choose with my family before I commit.",
+          "rule": "An estimate is marked as an estimate, names the date and rule it assumes and is kept with the case, and only a designated retirement counselor sends one.",
+          "sources": [
+            "source.usc-5-8350",
+            "source.usc-5-8412",
+            "source.usc-5-8415",
+            "source.cfr-5-842-305",
+            "source.usc-5-8422"
+          ],
+          "acceptance": [
+            "An employee born in 1968 with 12 years of service asking about retiring at 57 gets an estimate under the minimum retirement age and 10 years rule, showing the reduction for age and the choice to postpone.",
+            "An estimate for a married employee shows the annuity with the full survivor annuity and without it.",
+            "An employee with a refunded period of service gets an estimate with and without the redeposit, and OPM’s application."
+          ],
+          "entities": [
+            "retirementId",
+            "estimateId",
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "req.continuation",
+          "title": "Check that health and life insurance can continue",
+          "step": "step.check-service",
+          "capability": "cap.retirementcounseling",
+          "measure": "measure.coverage",
+          "problem": "An employee who joined the health benefits program three years ago retires and loses their coverage the day they leave.",
+          "statement": "When the counselor checks the service, the workspace reads the employee’s health benefits and life insurance enrollment history from the personnel and payroll system and shows whether each has run for the five years before the date asked about, or all the service since the employee first could enroll. When one hasn’t, the estimate says so and gives the first date it would. The estimate also lists the dental and vision, long-term care and flexible spending coverage the employee has, and what happens to each at retirement.",
+          "story": "As an employee planning my retirement, I want to know before I choose a date whether my health insurance comes with me, so I’m not left without it.",
+          "rule": "The estimate never says insurance continues unless the enrollment history shows the five years, or all service since the first chance to enroll.",
+          "sources": [
+            "source.usc-5-8905",
+            "source.usc-5-8706"
+          ],
+          "acceptance": [
+            "An employee enrolled in health benefits since March 2022 asking about September 2026 is told coverage won’t continue, and that March 2027 is the first date it would.",
+            "An employee whose life insurance began with their first day of service 4 years ago is shown as able to keep it.",
+            "An employee with a flexible spending account is told it ends when they separate."
+          ],
+          "entities": [
+            "estimateId"
+          ]
+        },
+        {
+          "id": "req.servicehistory",
+          "title": "Build the service history from the personnel actions",
+          "step": "step.check-service",
+          "capability": "cap.servicecredit",
+          "measure": "measure.complete",
+          "problem": "The counselor retypes the service history from paper folders, misses a break in service and certifies a summary OPM sends back.",
+          "statement": "The workspace builds each employee’s service periods from the personnel actions and the military service record: each period’s employer, start and end dates, whether it counts and whether a deposit is owed. The counselor confirms each period against its evidence, such as a personnel action or a DD 214, and adds service at other agencies the history doesn’t show. The workspace also reads the SF-50s and service records in the employee’s eOPF, and checks the retirement plan code and the retirement service computation date against the service. When a period’s records are missing, the counselor asks the earlier agency or payroll office for them, with a due date, and records the answer.",
+          "story": "As a retirement counselor, I want the service history built for me from the record, so I check it instead of copying it.",
+          "rule": "A period counts only when its evidence is on file, and military service counts toward the annuity only when the deposit for it is paid or not required.",
+          "sources": [
+            "source.usc-5-8411",
+            "source.ora-guide"
+          ],
+          "acceptance": [
+            "An employee with a two-year break in service shows two periods with the gap between them.",
+            "Army service from 2001 to 2005 with no deposit shows as not counting toward the annuity, with the deposit owed.",
+            "A retirement service computation date that doesn’t match the service periods is flagged before the summary is certified.",
+            "A request to an earlier agency for a missing SF-50 shows on the case with its due date."
+          ],
+          "entities": [
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "req.deposit",
+          "title": "Collect the military deposit before the employee separates",
+          "step": "step.collect-deposit",
+          "capability": "cap.servicecredit",
+          "measure": "measure.complete",
+          "problem": "An employee retires without paying the deposit for four years in the Army, and the service is lost for good.",
+          "statement": "An employee asks to pay a deposit in self-service and uploads the DD 214 and their service branch’s statement of military earnings. The payroll specialist works out the deposit, 3 percent of the military basic pay with interest after the first two years, and collects it in one payment or by payroll deduction. When it is paid, the employee gets a letter confirming it, which goes in the application. The counselor sees any deposit still unpaid 60 days before the retirement date. When the employee receives military retired pay for the same service, the counselor explains that it counts only if they waive the retired pay, unless the pay was awarded for a disability incurred in combat or caused by an instrumentality of war, or for reserve service, and the case records the waiver.",
+          "story": "As an employee with military service, I want to know what my deposit costs and pay it in time, so my service counts.",
+          "rule": "A deposit is paid in full before the employee separates, and the service counts toward the annuity only once it is.",
+          "sources": [
+            "source.cfr-5-842-307",
+            "source.usc-5-8411",
+            "source.cfr-5-842-306"
+          ],
+          "acceptance": [
+            "An employee who asks in June with Army earnings of $60,000 is shown a deposit of $1,800 plus interest.",
+            "A deposit unpaid 60 days before the retirement date appears on the counselor’s case list.",
+            "An employee with Army retired pay awarded for 20 years’ service is told the service counts only if they waive the retired pay."
+          ],
+          "entities": [
+            "depositId",
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "req.initiate",
+          "title": "Start the application in OPM’s Online Retirement Application",
+          "step": "step.start-application",
+          "capability": "cap.retirementapplication",
+          "measure": "measure.ontime",
+          "problem": "The employee fills in a paper application, and the case waits for it to be mailed and retyped.",
+          "statement": "When the employee chooses a date, the counselor starts the application from the case, which sends the employee’s details and retirement date to OPM’s Online Retirement Application. OPM’s system fills in the service history, high-3 pay and sick leave from its records and invites the employee by email. The case shows the application’s status from then on.",
+          "story": "As a retirement counselor, I want to start the application in one step from the case, so I don’t key the employee’s details twice.",
+          "rule": "The case and OPM’s system show the same status, read from OPM’s system, and only a designated counselor starts an application.",
+          "sources": [
+            "source.ora",
+            "source.ora-guide"
+          ],
+          "acceptance": [
+            "Starting the application for a September 30 retirement shows it as started in OPM’s system the same day.",
+            "The employee’s invitation is recorded on the case with its date."
+          ],
+          "entities": [
+            "retirementId"
+          ]
+        },
+        {
+          "id": "req.elections",
+          "title": "Make elections with the spouse’s consent",
+          "step": "step.complete-application",
+          "capability": "cap.retirementapplication",
+          "measure": "measure.complete",
+          "problem": "An employee elects no survivor annuity, the spouse’s consent isn’t notarized, and OPM sends the application back two months later.",
+          "statement": "In self-service the employee sees what their application still needs: each election, with the survivor annuity, health benefits and life insurance, and the documents their answers call for, such as a marriage certificate, a divorce decree or a DD 214. When a married employee elects less than the full survivor annuity, the checklist asks for the spouse’s consent on OPM’s form, signed before a notary or another official who administers oaths, or for a request to OPM to excuse it. The checklist includes the designations of beneficiary on file, and self-service reminds the employee of what is still missing every 7 days until the application is complete.",
+          "story": "As a retiring employee, I want a list of exactly what my application still needs, so it goes in complete the first time.",
+          "rule": "A married employee’s election of less than the full survivor annuity goes to payroll only with the spouse’s certified consent or a request to excuse it.",
+          "sources": [
+            "source.usc-5-8416",
+            "source.usc-5-8419",
+            "source.cfr-5-842-f"
+          ],
+          "acceptance": [
+            "A married employee who elects no survivor annuity can’t mark the application complete until the spouse’s consent is uploaded.",
+            "An employee who reports a former spouse is asked for the divorce decree.",
+            "An employee whose checklist still lacks the marriage certificate after 7 days gets a reminder."
+          ],
+          "entities": [
+            "retirementId",
+            "electionId",
+            "documentId"
+          ]
+        },
+        {
+          "id": "req.reviewapplication",
+          "title": "Review the application against what OPM needs",
+          "step": "step.review-application",
+          "capability": "cap.retirementapplication",
+          "measure": "measure.reviewed",
+          "problem": "A package reaches OPM without a signature, and OPM asks for it after the employee has moved away.",
+          "statement": "The counselor reviews the employee’s application and each document against OPM’s checklist and the employee’s answers, with the check assistant’s findings beside them. They approve it, or send it back with a reason the employee reads in self-service, such as a consent that isn’t notarized.",
+          "story": "As a retirement counselor, I want to find a missing document before the employee leaves, so OPM doesn’t have to ask.",
+          "rule": "An application is sent back only with a reason, and each document’s review records who reviewed it and the result.",
+          "sources": [
+            "source.ora-guide",
+            "source.unhealthy"
+          ],
+          "acceptance": [
+            "An application with a survivor election and no marriage certificate shows the certificate as missing.",
+            "An application sent back shows the employee the reason the same day."
+          ],
+          "entities": [
+            "retirementId",
+            "documentId"
+          ]
+        },
+        {
+          "id": "req.certifyservice",
+          "title": "Certify the summary of service",
+          "step": "step.certify-service",
+          "capability": "cap.retirementapplication",
+          "measure": "measure.complete",
+          "problem": "The summary of service leaves out a paid deposit, and OPM computes the annuity without the military service.",
+          "statement": "The counselor certifies the employee’s summary of service, built from the confirmed service periods, the deposits paid and the unused sick leave. The employee then approves it in OPM’s system, or tells the counselor what is wrong. A summary reopened after it was certified must be certified and approved again.",
+          "story": "As a retiring employee, I want to see and approve the service the agency certifies, so a mistake is caught before OPM computes my annuity.",
+          "rule": "Only a confirmed period goes on the summary, and the package can’t go to payroll until the employee has approved the certified summary.",
+          "sources": [
+            "source.ora-guide"
+          ],
+          "acceptance": [
+            "A paid deposit for Army service shows the period as counting on the summary.",
+            "Reopening a certified summary sets it back to waiting for certification."
+          ],
+          "entities": [
+            "servicePeriodId",
+            "depositId"
+          ]
+        },
+        {
+          "id": "req.certifypackage",
+          "title": "Certify the package to payroll",
+          "step": "step.certify-package",
+          "capability": "cap.retirementapplication",
+          "measure": "measure.ontime",
+          "problem": "The package goes to payroll without the agency’s estimate, and payroll sends it back.",
+          "statement": "The counselor completes the HR checklist with its documents, such as the agency’s annuity estimate, the letter confirming a deposit was paid and the latest personnel action, then certifies the whole package to payroll. The case moves to payroll, and the employee sees where it is. Where the agency requires it, a second counselor who didn’t prepare the package reviews it first, and the case records both names. The dashboard counts packages certified to payroll after the retirement date.",
+          "story": "As a payroll specialist, I want each package certified with everything on the checklist, so I can send it the day I close the record.",
+          "rule": "A package goes to payroll only with the checklist complete and the summary of service approved, and recertifying it after a change records who changed what. A second review, where the agency requires one, is by someone who didn’t prepare the package.",
+          "sources": [
+            "source.ora-guide",
+            "source.quickguide"
+          ],
+          "acceptance": [
+            "A package missing the agency’s estimate can’t be certified.",
+            "A certified package shows the counselor’s name and the date on the case.",
+            "A package prepared by one counselor can’t be given its second review by the same counselor."
+          ],
+          "entities": [
+            "retirementId",
+            "documentId"
+          ]
+        },
+        {
+          "id": "req.closerecord",
+          "title": "Close the Individual Retirement Record",
+          "step": "step.close-record",
+          "capability": "cap.retirementsubmission",
+          "measure": "measure.ontime",
+          "problem": "The final pay is processed weeks after the separation, and the retirement record waits for it.",
+          "statement": "When the separation takes effect, the payroll workspace reads the final salary and leave payment from the personnel and payroll system, closes the employee’s Individual Retirement Record with their retirement deductions and certifies it. Retirement records from other payroll offices the employee worked under are asked for at the same time.",
+          "story": "As a payroll specialist, I want the record closed as soon as the final pay is done, so the package isn’t waiting on it.",
+          "rule": "A record is closed only after the final pay, and each closed record names who certified it.",
+          "sources": [
+            "source.cfr-5-841-504"
+          ],
+          "acceptance": [
+            "An employee who separated September 30 has their record closed with the final pay on October 10.",
+            "An employee with service at another agency shows that agency’s record as requested."
+          ],
+          "entities": [
+            "irrId"
+          ]
+        },
+        {
+          "id": "req.submit",
+          "title": "Send the package to OPM within 32 days",
+          "step": "step.submit-opm",
+          "capability": "cap.retirementsubmission",
+          "measure": "measure.ontime",
+          "problem": "A package sits in payroll for six weeks, and the retiree goes two months with no income.",
+          "statement": "The payroll specialist sends the certified package and the closed record to OPM, and the case records the date and the count of days since the employee signed the application. Packages past day 25 are listed first for payroll and for the benefits officer.",
+          "story": "As a retiree, I want my package sent to OPM promptly, so my interim payment starts soon after my last paycheck.",
+          "rule": "The 32 days count from the date the employee signed the application, and the send date comes from OPM’s system.",
+          "sources": [
+            "source.oig-2023",
+            "source.processing"
+          ],
+          "acceptance": [
+            "A package signed September 15 and sent October 14 counts as sent on day 29.",
+            "A package at day 26 is listed first on the payroll queue."
+          ],
+          "entities": [
+            "retirementId",
+            "irrId"
+          ]
+        },
+        {
+          "id": "req.opmrequests",
+          "title": "Answer OPM’s requests for more",
+          "step": "step.answer-opm",
+          "capability": "cap.retirementsubmission",
+          "measure": "measure.answered",
+          "problem": "OPM asks for a missing consent, the letter goes to a general mailbox, and the retiree’s final annuity waits three months.",
+          "statement": "Each request OPM sends for a missing document or a correction comes to the counselor who holds the case, with a due date. When only the employee has what OPM needs, the counselor asks them through self-service. The counselor sends the answer to OPM and records it on the case.",
+          "story": "As a retiree on interim pay, I want OPM’s questions answered quickly, so my full annuity starts.",
+          "rule": "Each OPM request has one owner and a due date, and is closed only when the answer is sent.",
+          "sources": [
+            "source.unhealthy",
+            "source.annuity"
+          ],
+          "acceptance": [
+            "A request for a spouse’s consent received November 3 is due November 17.",
+            "A request answered by the employee in self-service goes to the counselor before it goes to OPM."
+          ],
+          "entities": [
+            "retirementId",
+            "opmRequestId"
+          ]
+        },
+        {
+          "id": "req.advisedisability",
+          "title": "Tell an employee removed for a medical reason about disability retirement",
+          "step": "step.advise-disability",
+          "capability": "cap.disabilityretirement",
+          "measure": "measure.advised",
+          "problem": "An employee removed for not being able to do the job never hears of disability retirement, and the year to apply runs out.",
+          "statement": "When the agency proposes or decides to remove an employee for a reason a medical condition seems to cause, such as being unable to do the job or long absence, the counselor gets a task. They send the employee a letter saying they may be eligible for disability retirement and must apply within a year of separating, and offer counseling. When the employee can’t decide and has no representative or family to apply for them, the counselor prepares the agency’s own application.",
+          "story": "As an employee being removed because of my health, I want to be told about disability retirement in time, so I don’t lose it.",
+          "rule": "The notice is sent with the removal decision, and the agency files for the employee itself only when the conditions OPM sets all hold.",
+          "sources": [
+            "source.cfr-5-844-202",
+            "source.usc-5-8453"
+          ],
+          "acceptance": [
+            "A removal decision for inability to perform starts a task for the counselor the same day.",
+            "The notice states the one-year limit from the separation date."
+          ],
+          "entities": [
+            "disabilityId"
+          ]
+        },
+        {
+          "id": "req.supervisorstatement",
+          "title": "Get the supervisor’s statement",
+          "step": "step.supervisor-statement",
+          "capability": "cap.disabilityretirement",
+          "measure": "measure.complete",
+          "problem": "The supervisor’s statement goes back and forth for weeks, because no one told them what OPM needs.",
+          "statement": "When an employee applies for disability retirement, the supervisor gets a form asking only what OPM needs: the employee’s duties, how the condition affects their performance, conduct and attendance, and the accommodation and reassignment the agency considered. The supervisor signs it in the form, and never sees the medical evidence.",
+          "story": "As a supervisor, I want one short form that tells me what to say, so my statement is right the first time.",
+          "rule": "The statement reaches the counselor only when every question is answered and the supervisor has signed it.",
+          "sources": [
+            "source.usc-5-8451",
+            "source.cfr-5-844-203"
+          ],
+          "acceptance": [
+            "A statement without the reassignment question answered can’t be signed.",
+            "The supervisor’s form shows no medical documents."
+          ],
+          "entities": [
+            "disabilityId"
+          ]
+        },
+        {
+          "id": "req.agencyfiled",
+          "title": "Send the disability application with the agency’s certification",
+          "step": "step.send-disability",
+          "capability": "cap.disabilityretirement",
+          "measure": "measure.advised",
+          "problem": "OPM receives a disability application without the agency’s certification of what it tried, and asks for it months later.",
+          "statement": "The counselor sends OPM the employee’s application, or the agency’s own, with the supervisor’s statement, the agency’s certification of the accommodation and reassignment it considered, the removal decision if there is one, and the medical evidence. The case records the date and OPM’s decision when it arrives.",
+          "story": "As an employee applying for disability retirement, I want the agency’s part sent with my application, so OPM can decide without waiting.",
+          "rule": "A disability application goes to OPM only with the agency’s certification, and the medical evidence travels with it but stays apart from the rest of the case.",
+          "sources": [
+            "source.cfr-5-844-202",
+            "source.cfr-5-844-203"
+          ],
+          "acceptance": [
+            "An application missing the reassignment certification can’t be sent.",
+            "OPM’s decision is recorded on the case with its date."
+          ],
+          "entities": [
+            "disabilityId",
+            "documentId"
+          ]
+        },
+        {
+          "id": "req.errorreport",
+          "title": "Match OPM’s error report to cases",
+          "step": "step.review-errors",
+          "capability": "cap.retirementoversight",
+          "measure": "measure.complete",
+          "problem": "OPM’s monthly report shows the agency’s error rate climbing, but not which cases or offices the errors came from.",
+          "statement": "Each month the benefits officer loads OPM’s report of errors in the agency’s packages. The workspace matches each error to its case, counselor and payroll office, and the officer records its cause and the change made, or disputes it. The dashboard shows errors by kind, office and cause over time.",
+          "story": "As a benefits officer, I want each error tied to its case and office, so I can fix the cause and not just the case.",
+          "rule": "Every error is matched to a case, or listed as unmatched, and is closed only with a cause and a fix or a dispute.",
+          "sources": [
+            "source.oig-2023",
+            "source.gao-19-217"
+          ],
+          "acceptance": [
+            "An error for a missing spouse’s consent is matched to its case and the counselor who certified it.",
+            "The dashboard shows missing consents falling from 9 to 3 after the checklist changed."
+          ],
+          "entities": [
+            "errorId"
+          ]
+        },
+        {
+          "id": "req.counselortraining",
+          "title": "Keep each retirement counselor trained",
+          "step": "step.train-counselors",
+          "capability": "cap.retirementoversight",
+          "measure": "measure.trained",
+          "problem": "A counselor who hasn’t been trained in three years gives an estimate under a rule that has changed.",
+          "statement": "The benefits officer records each designated retirement counselor, who designated them and each OPM training session they complete. The dashboard lists counselors whose training is due within 60 days, and a counselor whose training lapses can’t send estimates until they complete it.",
+          "story": "As a benefits officer, I want to see whose training is due, so every counselor stays current.",
+          "rule": "Only a designated counselor trained in the past year sends an estimate.",
+          "sources": [
+            "source.usc-5-8350"
+          ],
+          "acceptance": [
+            "A counselor last trained 11 months ago shows as due.",
+            "A counselor last trained 13 months ago can’t send an estimate."
+          ],
+          "entities": [
+            "counselorId"
+          ]
+        },
+        {
+          "id": "req.coverage",
+          "title": "Find and correct retirement coverage errors",
+          "step": "step.check-coverage",
+          "capability": "cap.servicecredit",
+          "measure": "measure.planchecked",
+          "problem": "An employee learns at retirement that they spent 12 years in the wrong retirement plan, and no one told them they had a choice.",
+          "statement": "The counselor checks the retirement plan of each new employee, each employee whose appointment changes and each employee who asks, against their service and appointment, and finds errors when a retirement case checks the service. When an employee is or was in the wrong plan, the case records the error and how long it lasted. An error of at least 3 years of service after 1986 falls under FERCCA: the agency sends the employee a written notice of the error, their choices and the 6-month limit to elect, and corrects the records when they elect or the time ends. A shorter error is corrected under OPM’s other coverage rules. An employee told their error doesn’t qualify gets a written decision with their right to appeal to the Merit Systems Protection Board.",
+          "story": "As an employee in the wrong retirement plan, I want to be told as soon as the agency finds it, with my choices, so I can decide in time.",
+          "rule": "An employee in the wrong plan is told in writing, with their choices and time limit, and the records are corrected without delay.",
+          "sources": [
+            "source.cfr-5-839"
+          ],
+          "acceptance": [
+            "An employee placed in CSRS Offset in 2010 who should have been in FERS gets a notice with a 6-month limit to choose.",
+            "An employee whose error lasted 2 years has it corrected without a FERCCA election, and is told so in writing."
+          ],
+          "entities": [
+            "coverageId",
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "req.seminars",
+          "title": "Hold retirement planning seminars by career stage",
+          "step": "step.plan-seminars",
+          "capability": "cap.retirementcounseling",
+          "measure": "measure.seminar",
+          "problem": "Employees first think about retirement a few months before they leave, too late to pay a deposit or keep their health insurance.",
+          "statement": "The benefits officer schedules retirement planning seminars for employees early in their careers, in the middle and within about ten years of retiring. The late-career seminar covers both retirement systems, eligibility, the annuity and survivor elections, creditable service and deposits, insurance into retirement, the Thrift Savings Plan, Social Security and Medicare. The dashboard lists employees who become eligible to retire within five years, from their service and age, and invites them to the next late-career seminar. Each seminar records who attended, in person or remotely, and each attendee’s evaluation, which the officer reads before the next one. Spouses may attend.",
+          "story": "As an employee ten years from retiring, I want a seminar that explains my choices, so I can plan while there is still time.",
+          "rule": "Invitations come only from the service and age the agency holds, and the list of employees nearing retirement is used only to offer help, never in decisions about their work.",
+          "acceptance": [
+            "An employee who becomes eligible to retire in four years is invited to the next late-career seminar.",
+            "A seminar’s evaluations show on the dashboard after it ends."
+          ],
+          "entities": [
+            "seminarId"
+          ]
+        },
+        {
+          "id": "req.correspond",
+          "pattern": "pattern.letters",
+          "title": "Send letters from templates and keep each one",
+          "step": "step.estimate",
+          "capability": "cap.communication",
+          "measure": "measure.estimated",
+          "problem": "An employee says no one told them their application was sent back or why, and the retirement date passes.",
+          "statement": "The workspace drafts each letter from a template when its event happens: the estimate, a confirmation that a deposit is paid, an application sent back with its reason, a notice that the package went to OPM, a notice of possible eligibility for disability retirement and the case’s closing. Each goes to the employee in self-service and by email, and is kept with the case.",
+          "story": "As a retiring employee, I want every letter about my retirement in one place, so I know what is happening and what I must do.",
+          "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent.",
+          "acceptance": [
+            "A deposit confirmation records when it was sent and goes in the application.",
+            "A letter sending the application back names the reason."
+          ],
+          "entities": [
+            "messageId",
+            "retirementId"
+          ]
+        },
+        {
+          "id": "req.caseload",
+          "pattern": "pattern.caseload",
+          "title": "See every open case and act on the stuck ones",
+          "step": "step.watch-caseload",
+          "capability": "cap.retirementoversight",
+          "measure": "measure.ontime",
+          "problem": "A package waits in payroll for six weeks because no one sees it after HR certifies it.",
+          "statement": "The benefits officer sees every open case by stage and age, who has it and what it waits for, such as the employee’s documents, a deposit, payroll or an answer to OPM, with the days left of the 32. They move a case when its counselor is away or has too many, and press payroll or the provider for a package close to the limit. The same view counts cases sent each month, days to send and OPM’s requests.",
+          "story": "As a benefits officer, I want to see every case near its limit, wherever it is, so none is left waiting.",
+          "rule": "Every count comes from the case files, so the view and the cases agree. A case that moves to someone else takes its open tasks with it and keeps the reason. No count shared outside the office lets a reader identify a person.",
+          "acceptance": [
+            "A case at day 26 in payroll shows in the view with who holds it.",
+            "A case moved to another counselor keeps its open tasks and the reason."
+          ],
+          "entities": [
+            "retirementId",
+            "opmRequestId"
+          ]
+        },
+        {
+          "id": "req.assist",
+          "pattern": "pattern.assist",
+          "title": "Keep people in charge of AI suggestions",
+          "step": "step.review-application",
+          "capability": "cap.assist",
+          "measure": "measure.assist",
+          "problem": "The assistant flags a marriage certificate as missing when it is filed under another name, and the counselor sends the application back for nothing.",
+          "statement": "Store each suggestion an agent makes with the case it applies to, its basis, the agent and version that made it, and the person who accepted, changed or rejected it. A suggestion never sends an application back or certifies anything without a person’s action.",
+          "story": "As a retirement counselor, I want to see why the assistant flagged something, so I can check it before I act on it.",
+          "rule": "A suggestion stays marked as one until a named person accepts, changes or rejects it, and only that person’s action changes a record, a route or a deadline.",
+          "acceptance": [
+            "A finding of a missing document names the answer that calls for it.",
+            "A report lists suggestions by agent version, with how many were accepted, changed and rejected."
+          ],
+          "entities": [
+            "suggestionId",
+            "retirementId"
+          ]
+        },
+        {
+          "id": "req.contact",
+          "pattern": "pattern.contact",
+          "title": "Answer questions and take requests by any channel",
+          "step": "step.answer",
+          "capability": "cap.contact",
+          "measure": "measure.firstcontact",
+          "problem": "An employee calls the contact center three times to ask where their application is, and no one there can see it.",
+          "statement": "Questions employees send to the benefits office, and those the agency’s contact center passes on, come to the counselor workspace as contacts on the employee’s case. The counselor answers from the case, explaining the estimate, what the application still needs or where it is, and records how the contact ended. About a case, the counselor first checks the person is the employee, signed in to self-service or by a code sent to the phone on file.",
+          "story": "As a retiring employee, I want a straight answer about where my application is, so I can plan my last paycheck.",
+          "rule": "Every channel gives the same answer from the same rules and records, and nothing about a person’s case is shown or changed until their identity has been checked to the level that needs.",
+          "acceptance": [
+            "A question passed on by the contact center appears on the employee’s case with the transcript.",
+            "A caller who can’t be verified hears only general information."
+          ],
+          "entities": [
+            "contactId",
+            "retirementId"
+          ]
+        },
+        {
+          "id": "req.retain",
+          "pattern": "pattern.retention",
+          "title": "Keep each file for its records schedule",
+          "step": "step.close-case",
+          "capability": "cap.retention",
+          "measure": "measure.retention",
+          "problem": "Estimates, elections and medical evidence are kept on shared drives for years after the employee retired.",
+          "statement": "When a case closes, its file is kept for the period General Records Schedule 2.5 sets for an individual employee’s separation case file: destroyed 1 year after the separation, unless the agency needs it longer (item 020). Copies filed in the personnel folder follow its own rules, and the application itself stays in OPM’s system. A file with a hold open can’t be disposed of.",
+          "story": "As a retirement counselor, I want each closed case disposed of on schedule, so we don’t keep medical evidence longer than we may.",
+          "rule": "A file is destroyed or transferred only when its schedule allows, no hold is open and an authorized person approves, and each disposal is recorded with the schedule item it followed.",
+          "sources": [
+            "source.grs-2-5"
+          ],
+          "acceptance": [
+            "A case for an employee who separated September 30, 2026 is due for disposal on September 30, 2027.",
+            "A case with an open records request can’t be disposed of."
+          ],
+          "entities": [
+            "retentionId",
+            "retirementId"
+          ]
+        },
+        {
+          "id": "req.recordsearch",
+          "pattern": "pattern.search",
+          "title": "Search for and hold the records a request names",
+          "step": "step.search-records",
+          "capability": "cap.search",
+          "measure": "measure.search",
+          "problem": "A request for a retiree’s file is answered from OPM’s system alone, and the agency’s own estimates and letters are missed.",
+          "statement": "When the FOIA office, agency counsel or an auditor asks for retirement records, the counselor gets a search task with the request’s scope and due date. They place a hold on the cases it names at once, then search the case files, the letters and the office’s email, and the medical evidence only when the request names it. They return what they find with where they looked.",
+          "story": "As a retirement counselor, I want one task with what to look for and when it is due, so I hold and search the right files.",
+          "rule": "Each search records where the custodian looked, the terms used and what was found, even when nothing was found, and the records the request names stay on hold until the requester releases them.",
+          "acceptance": [
+            "A request from counsel for a disability case holds it and its medical evidence.",
+            "A search that found nothing can be returned only with the places searched and the terms used."
+          ],
+          "entities": [
+            "searchId",
+            "retirementId"
+          ]
+        }
+      ],
+      "lifecycles": [
+        {
+          "id": "life.retirement",
+          "title": "Retirement case",
+          "entity": "retirementId",
+          "description": "A case opens with counseling, becomes an application the employee completes and HR and payroll certify, goes to OPM, and closes when OPM is paying the annuity.",
+          "initial": "state.retirement.counseling",
+          "states": [
+            {
+              "id": "state.retirement.counseling",
+              "title": "Counseling",
+              "description": "The employee asked about retiring, and the counselor is checking their service and writing estimates."
+            },
+            {
+              "id": "state.retirement.applying",
+              "title": "Applying",
+              "description": "The counselor started the application, and the employee is completing it."
+            },
+            {
+              "id": "state.retirement.review",
+              "title": "HR review",
+              "description": "The employee signed the application, the 32 days are running and the counselor is reviewing and certifying it."
+            },
+            {
+              "id": "state.retirement.payroll",
+              "title": "In payroll",
+              "description": "The counselor certified the package to payroll, which is closing the retirement record."
+            },
+            {
+              "id": "state.retirement.opm",
+              "title": "At OPM",
+              "description": "Payroll sent the package to OPM, which is starting the interim annuity."
+            },
+            {
+              "id": "state.retirement.returned",
+              "title": "OPM asked for more",
+              "description": "OPM asked the agency for a missing document or a correction."
+            },
+            {
+              "id": "state.retirement.paid",
+              "title": "Paid",
+              "description": "OPM is paying the annuity, and the case is closed.",
+              "final": true
+            },
+            {
+              "id": "state.retirement.withdrawn",
+              "title": "Withdrawn",
+              "description": "The employee decided not to retire, or withdrew the application before OPM paid.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.retirement.start",
+              "from": "state.retirement.counseling",
+              "to": "state.retirement.applying",
+              "label": "Start the application",
+              "event": "The employee chooses a date.",
+              "actor": "role.counselor",
+              "condition": "The employee has an estimate for the date.",
+              "result": "OPM’s system invites the employee.",
+              "requirement": "req.initiate"
+            },
+            {
+              "id": "move.retirement.sign",
+              "from": "state.retirement.applying",
+              "to": "state.retirement.review",
+              "label": "Sign",
+              "event": "The employee signs the completed application.",
+              "actor": "role.employee",
+              "condition": "Each election has what it needs, such as the spouse’s consent.",
+              "result": "The 32 days start.",
+              "requirement": "req.elections"
+            },
+            {
+              "id": "move.retirement.sendback",
+              "from": "state.retirement.review",
+              "to": "state.retirement.applying",
+              "label": "Send back",
+              "event": "The counselor finds something missing.",
+              "actor": "role.counselor",
+              "condition": "The counselor records the reason.",
+              "result": "The employee sees the reason in self-service.",
+              "requirement": "req.reviewapplication"
+            },
+            {
+              "id": "move.retirement.certify",
+              "from": "state.retirement.review",
+              "to": "state.retirement.payroll",
+              "label": "Certify to payroll",
+              "event": "The counselor certifies the package.",
+              "actor": "role.counselor",
+              "condition": "The employee approved the certified summary of service and the checklist is complete.",
+              "result": "Payroll sees the package.",
+              "requirement": "req.certifypackage"
+            },
+            {
+              "id": "move.retirement.send",
+              "from": "state.retirement.payroll",
+              "to": "state.retirement.opm",
+              "label": "Send to OPM",
+              "event": "Payroll sends the package.",
+              "actor": "role.payroll",
+              "condition": "The retirement record is closed and certified.",
+              "result": "OPM starts the interim annuity.",
+              "requirement": "req.submit"
+            },
+            {
+              "id": "move.retirement.ask",
+              "from": "state.retirement.opm",
+              "to": "state.retirement.returned",
+              "label": "Ask for more",
+              "event": "OPM asks for a document or a correction.",
+              "actor": "role.counselor",
+              "condition": "The request is recorded with a due date.",
+              "result": "The counselor owns the request.",
+              "requirement": "req.opmrequests"
+            },
+            {
+              "id": "move.retirement.answer",
+              "from": "state.retirement.returned",
+              "to": "state.retirement.opm",
+              "label": "Answer",
+              "event": "The counselor sends OPM what it asked for.",
+              "actor": "role.counselor",
+              "condition": "Each item OPM asked for is answered.",
+              "result": "OPM finishes the annuity.",
+              "requirement": "req.opmrequests"
+            },
+            {
+              "id": "move.retirement.pay",
+              "from": "state.retirement.opm",
+              "to": "state.retirement.paid",
+              "label": "Close",
+              "event": "OPM is paying the annuity.",
+              "actor": "role.counselor",
+              "condition": "OPM has no open request.",
+              "result": "The case closes and its retention period starts.",
+              "requirement": "req.retain"
+            },
+            {
+              "id": "move.retirement.withdraw",
+              "from": "state.retirement.applying",
+              "to": "state.retirement.withdrawn",
+              "label": "Withdraw",
+              "event": "The employee withdraws the application.",
+              "actor": "role.counselor",
+              "condition": "OPM hasn’t paid an annuity.",
+              "result": "The case closes.",
+              "requirement": "req.initiate"
+            }
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "pattern": "From counseling to the annuity",
+      "principles": [
+        "Each retirement is one case in the retirement case file, from the first counseling request to OPM’s first payment.",
+        "The application, the summary of service and the package are prepared and certified in OPM’s Online Retirement Application, not on paper.",
+        "Service periods come from the personnel actions and payroll, so the estimate and the summary of service agree.",
+        "The 32 days run from the employee’s application, and the case shows who holds it now, in HR, payroll or OPM.",
+        "OPM’s error report is matched to the cases and offices it came from, so each error has a cause and a fix.",
+        "Medical evidence for a disability retirement stays apart from the rest of the case.",
+        "Assistants check packages, and counselors decide."
+      ],
+      "id": "architecture.retirement",
+      "layers": [
+        {
+          "id": "layer.experience",
+          "title": "User experiences",
+          "description": "Where people work"
+        },
+        {
+          "id": "layer.agents",
+          "title": "AI agents",
+          "description": "What assists the people who do the work"
+        },
+        {
+          "id": "layer.services",
+          "title": "Business services",
+          "description": "How the work runs"
+        },
+        {
+          "id": "layer.records",
+          "title": "Records",
+          "description": "What stays on file"
+        },
+        {
+          "id": "layer.exchange",
+          "title": "Integration",
+          "description": "How systems connect"
+        },
+        {
+          "id": "layer.systems",
+          "title": "Systems and services",
+          "description": "What the agency and others already run"
+        }
+      ],
+      "components": [
+        {
+          "id": "component.selfservice",
+          "title": "Retirement self-service",
+          "description": "Employees ask for counseling, read their estimates, ask to pay a military deposit, follow their application and read every letter.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.retirementcounseling",
+            "cap.retirementapplication",
+            "cap.retirementsubmission",
+            "cap.communication"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.elections",
+            "req.submit",
+            "req.correspond",
+            "req.seminars"
+          ],
+          "entities": [
+            "retirementId",
+            "estimateId",
+            "servicePeriodId",
+            "electionId",
+            "documentId",
+            "irrId",
+            "messageId",
+            "seminarId"
+          ]
+        },
+        {
+          "id": "component.counselorspace",
+          "title": "Counselor workspace",
+          "description": "Retirement counselors check service and coverage, write estimates, start and review applications, certify the summary of service and the package, and answer OPM’s requests.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.retirementcounseling",
+            "cap.servicecredit",
+            "cap.retirementapplication",
+            "cap.retirementsubmission",
+            "cap.disabilityretirement",
+            "cap.assist",
+            "cap.contact",
+            "cap.retention",
+            "cap.search"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.continuation",
+            "req.servicehistory",
+            "req.initiate",
+            "req.reviewapplication",
+            "req.certifyservice",
+            "req.certifypackage",
+            "req.opmrequests",
+            "req.advisedisability",
+            "req.agencyfiled",
+            "req.assist",
+            "req.contact",
+            "req.retain",
+            "req.recordsearch",
+            "req.coverage"
+          ],
+          "entities": [
+            "retirementId",
+            "estimateId",
+            "servicePeriodId",
+            "documentId",
+            "depositId",
+            "opmRequestId",
+            "disabilityId",
+            "suggestionId",
+            "contactId",
+            "retentionId",
+            "searchId",
+            "coverageId"
+          ]
+        },
+        {
+          "id": "component.payrollspace",
+          "title": "Payroll workspace",
+          "description": "Payroll specialists collect deposits, close each retirement record and send certified packages to OPM.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.servicecredit",
+            "cap.retirementsubmission"
+          ],
+          "requirements": [
+            "req.deposit",
+            "req.closerecord",
+            "req.submit"
+          ],
+          "entities": [
+            "depositId",
+            "servicePeriodId",
+            "irrId",
+            "retirementId"
+          ]
+        },
+        {
+          "id": "component.supervisorforms",
+          "title": "Supervisor statements",
+          "description": "Supervisors give the statement OPM needs for an employee’s disability retirement application.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.disabilityretirement"
+          ],
+          "requirements": [
+            "req.supervisorstatement"
+          ],
+          "entities": [
+            "disabilityId"
+          ]
+        },
+        {
+          "id": "component.officerspace",
+          "title": "Benefits officer dashboard",
+          "description": "The agency benefits officer watches open cases against the 32 days, works through OPM’s error report and keeps counselors’ training current.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.retirementoversight",
+            "cap.retirementcounseling"
+          ],
+          "requirements": [
+            "req.errorreport",
+            "req.counselortraining",
+            "req.caseload",
+            "req.seminars"
+          ],
+          "entities": [
+            "errorId",
+            "counselorId",
+            "retirementId",
+            "opmRequestId",
+            "seminarId"
+          ]
+        },
+        {
+          "id": "component.checkagent",
+          "title": "Package check assistant",
+          "description": "Checks each application, its documents and the summary of service against OPM’s checklist and the personnel actions, and lists what is missing or disagrees for the counselor to confirm.",
+          "layer": "layer.agents",
+          "capabilities": [
+            "cap.retirementapplication",
+            "cap.assist"
+          ],
+          "requirements": [
+            "req.reviewapplication",
+            "req.assist"
+          ],
+          "entities": [
+            "retirementId",
+            "documentId",
+            "suggestionId"
+          ],
+          "kind": "agent",
+          "job": "review",
+          "checkedBy": "role.counselor",
+          "limits": [
+            "Never approves, rejects or certifies an application; only the counselor does.",
+            "Never reads medical evidence for a disability retirement.",
+            "Reads only the case it was opened on."
+          ],
+          "tools": [
+            {
+              "title": "Read the case",
+              "description": "Reads the application status, the documents and the service periods.",
+              "component": "component.casefile"
+            },
+            {
+              "title": "Save a suggestion",
+              "description": "Saves each finding for the counselor to accept, change or reject.",
+              "component": "component.casefile"
+            }
+          ],
+          "skills": [
+            {
+              "title": "Check the package",
+              "description": "Compares the documents with what the application’s answers require, such as a marriage certificate for a survivor election."
+            },
+            {
+              "title": "Compare the service",
+              "description": "Compares the summary of service with the personnel actions and the military record."
+            }
+          ],
+          "knowledge": [
+            {
+              "title": "Online Retirement Application guide",
+              "description": "OPM’s steps and checklist for HR specialists.",
+              "source": "source.ora-guide"
+            }
+          ]
+        },
+        {
+          "id": "component.estimates",
+          "title": "Annuity estimates",
+          "description": "Computes eligibility dates and the annuity from the service, high-3 pay and sick leave, checks insurance continuation and writes the estimate.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.retirementcounseling"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.continuation"
+          ],
+          "entities": [
+            "retirementId",
+            "estimateId",
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "component.casework",
+          "title": "Retirement casework",
+          "description": "Tracks each case from counseling to closing against the 32 days, with its checklist, OPM’s requests and errors, and disability statements.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.retirementapplication",
+            "cap.retirementsubmission",
+            "cap.disabilityretirement",
+            "cap.retirementoversight",
+            "cap.contact",
+            "cap.servicecredit",
+            "cap.retirementcounseling"
+          ],
+          "requirements": [
+            "req.initiate",
+            "req.elections",
+            "req.reviewapplication",
+            "req.certifypackage",
+            "req.closerecord",
+            "req.submit",
+            "req.opmrequests",
+            "req.advisedisability",
+            "req.supervisorstatement",
+            "req.agencyfiled",
+            "req.errorreport",
+            "req.counselortraining",
+            "req.caseload",
+            "req.contact",
+            "req.coverage",
+            "req.seminars"
+          ],
+          "entities": [
+            "retirementId",
+            "electionId",
+            "documentId",
+            "irrId",
+            "opmRequestId",
+            "disabilityId",
+            "errorId",
+            "counselorId",
+            "contactId",
+            "coverageId",
+            "servicePeriodId",
+            "seminarId"
+          ]
+        },
+        {
+          "id": "component.deposits",
+          "title": "Service credit and deposits",
+          "description": "Keeps each period of service and works out, collects and confirms deposits for military service.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.servicecredit",
+            "cap.retirementapplication"
+          ],
+          "requirements": [
+            "req.servicehistory",
+            "req.deposit",
+            "req.certifyservice",
+            "req.coverage"
+          ],
+          "entities": [
+            "servicePeriodId",
+            "depositId",
+            "coverageId"
+          ]
+        },
+        {
+          "id": "component.letters",
+          "title": "Letters",
+          "description": "Drafts each letter from a template and sends it to the employee in self-service and by email.",
+          "layer": "layer.services",
+          "capabilities": [
+            "cap.disabilityretirement",
+            "cap.communication",
+            "cap.servicecredit"
+          ],
+          "requirements": [
+            "req.advisedisability",
+            "req.correspond",
+            "req.coverage"
+          ],
+          "entities": [
+            "disabilityId",
+            "messageId",
+            "retirementId",
+            "coverageId",
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "component.casefile",
+          "title": "Retirement case file",
+          "description": "Keeps each case with its estimates, service periods, deposits, elections, documents, OPM’s requests and errors, and the agency’s statements.",
+          "layer": "layer.records",
+          "capabilities": [
+            "cap.retirementcounseling",
+            "cap.retirementapplication",
+            "cap.retirementoversight",
+            "cap.communication",
+            "cap.assist",
+            "cap.retention",
+            "cap.search"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.elections",
+            "req.errorreport",
+            "req.correspond",
+            "req.assist",
+            "req.retain",
+            "req.recordsearch",
+            "req.seminars"
+          ],
+          "entities": [
+            "retirementId",
+            "estimateId",
+            "servicePeriodId",
+            "electionId",
+            "documentId",
+            "errorId",
+            "messageId",
+            "suggestionId",
+            "retentionId",
+            "searchId",
+            "seminarId"
+          ]
+        },
+        {
+          "id": "component.orainterface",
+          "title": "Online Retirement Application interface",
+          "description": "Starts each application in OPM’s Online Retirement Application, reads its status and documents, and sends the certified summary of service and checklist.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.retirementapplication",
+            "cap.retirementsubmission"
+          ],
+          "requirements": [
+            "req.initiate",
+            "req.reviewapplication",
+            "req.certifyservice",
+            "req.certifypackage",
+            "req.submit"
+          ],
+          "entities": [
+            "retirementId",
+            "documentId",
+            "servicePeriodId",
+            "depositId",
+            "irrId"
+          ]
+        },
+        {
+          "id": "component.payrollinterface",
+          "title": "Payroll interface",
+          "description": "Reads the personnel actions, pay and sick leave, and sends deposits, separations and closed retirement records to and from the personnel and payroll system.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.retirementcounseling",
+            "cap.servicecredit",
+            "cap.retirementsubmission"
+          ],
+          "requirements": [
+            "req.continuation",
+            "req.servicehistory",
+            "req.deposit",
+            "req.closerecord"
+          ],
+          "entities": [
+            "estimateId",
+            "servicePeriodId",
+            "depositId",
+            "irrId"
+          ]
+        },
+        {
+          "id": "component.eopf",
+          "title": "eOPF interface",
+          "description": "Reads SF-50s, service records and benefits forms, such as designations of beneficiary, from each employee’s electronic Official Personnel Folder.",
+          "layer": "layer.exchange",
+          "capabilities": [
+            "cap.servicecredit"
+          ],
+          "requirements": [
+            "req.servicehistory"
+          ],
+          "entities": [
+            "servicePeriodId"
+          ]
+        },
+        {
+          "id": "component.ora",
+          "title": "OPM Online Retirement Application",
+          "description": "OPM’s system in which the HR office starts each retirement application, the employee completes and signs it, and HR and payroll certify it and send it to OPM.",
+          "layer": "layer.systems",
+          "kind": "service",
+          "owner": "The Office of Personnel Management",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
+          "id": "component.payroll",
+          "title": "Personnel and payroll system",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s human resources office, often with a shared payroll provider",
+          "description": "The agency’s system of record for its employees: who holds each position, their pay, grade and supervisor, and every personnel action. Most agencies run personnel actions and pay through one of a few federal shared service providers.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
+          "id": "component.contactcenter",
+          "title": "Agency contact center",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s contact center",
+          "description": "The agency’s contact center, which answers the public for all its programs by phone, chat, email, mail and in person, checks each caller’s identity and passes on what only a program office can resolve. The Contact center domain describes it.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        }
+      ],
+      "integrations": [
+        {
+          "id": "integration.selfservice",
+          "fromComponent": "component.selfservice",
+          "toComponent": "component.casework",
+          "exchange": "Counseling requests, deposit applications and the employee’s view of the case."
+        },
+        {
+          "id": "integration.counselor",
+          "fromComponent": "component.counselorspace",
+          "toComponent": "component.casework",
+          "exchange": "Reviews, certifications, answers to OPM and disability statements."
+        },
+        {
+          "id": "integration.estimate",
+          "fromComponent": "component.counselorspace",
+          "toComponent": "component.estimates",
+          "exchange": "The dates to estimate and the finished estimate."
+        },
+        {
+          "id": "integration.payroll-space",
+          "fromComponent": "component.payrollspace",
+          "toComponent": "component.deposits",
+          "exchange": "Deposit amounts, payments and confirmations."
+        },
+        {
+          "id": "integration.payroll-case",
+          "fromComponent": "component.payrollspace",
+          "toComponent": "component.casework",
+          "exchange": "Closed retirement records and the date each package was sent."
+        },
+        {
+          "id": "integration.supervisor",
+          "fromComponent": "component.supervisorforms",
+          "toComponent": "component.casework",
+          "exchange": "The supervisor’s statement."
+        },
+        {
+          "id": "integration.officer",
+          "fromComponent": "component.officerspace",
+          "toComponent": "component.casework",
+          "exchange": "Open cases by stage and age, OPM’s errors and counselors’ training."
+        },
+        {
+          "id": "integration.casefile",
+          "fromComponent": "component.casework",
+          "toComponent": "component.casefile",
+          "exchange": "Cases, documents, requests, errors and statements."
+        },
+        {
+          "id": "integration.estimatefile",
+          "fromComponent": "component.estimates",
+          "toComponent": "component.casefile",
+          "exchange": "Estimates and the service they use."
+        },
+        {
+          "id": "integration.depositfile",
+          "fromComponent": "component.deposits",
+          "toComponent": "component.casefile",
+          "exchange": "Service periods and deposits."
+        },
+        {
+          "id": "integration.letters",
+          "fromComponent": "component.casework",
+          "toComponent": "component.letters",
+          "exchange": "Letters to draft and send."
+        },
+        {
+          "id": "integration.ora-out",
+          "fromComponent": "component.casework",
+          "toComponent": "component.orainterface",
+          "exchange": "Applications to start, certified summaries of service and checklists."
+        },
+        {
+          "id": "integration.ora",
+          "fromComponent": "component.orainterface",
+          "toComponent": "component.ora",
+          "exchange": "Applications, statuses, documents and certifications."
+        },
+        {
+          "id": "integration.history",
+          "fromComponent": "component.payrollinterface",
+          "toComponent": "component.deposits",
+          "exchange": "Personnel actions and military service periods."
+        },
+        {
+          "id": "integration.eopf",
+          "fromComponent": "component.deposits",
+          "toComponent": "component.eopf",
+          "exchange": "SF-50s, service records and designations of beneficiary read from the eOPF."
+        },
+        {
+          "id": "integration.payrollcase",
+          "fromComponent": "component.casework",
+          "toComponent": "component.payrollinterface",
+          "exchange": "Separation dates, deposits paid and closed retirement records."
+        },
+        {
+          "id": "integration.payroll",
+          "fromComponent": "component.payrollinterface",
+          "toComponent": "component.payroll",
+          "exchange": "Personnel actions, pay, sick leave and insurance enrollment for estimates and the service history, deposit deductions, the final pay and leave, and each closed Individual Retirement Record."
+        },
+        {
+          "id": "integration.contactcenter",
+          "fromComponent": "component.contactcenter",
+          "toComponent": "component.casework",
+          "exchange": "The agency’s contact center passes on questions only the benefits office can answer, with the transcript, reads a verified employee’s case status and gets each answer back."
+        }
+      ],
+      "entities": [
+        {
+          "title": "Retirement case",
+          "key": "retirementId",
+          "fields": [
+            "employee",
+            "retirementSystem",
+            "retirementType",
+            "plannedDate",
+            "separationDate",
+            "counselorId",
+            "status",
+            "oraApplication",
+            "signedAt",
+            "certifiedToPayrollAt",
+            "submittedAt",
+            "opmClaimNumber",
+            "interimPayAt",
+            "closedAt",
+            "retirementPlan",
+            "retirementScd",
+            "appointmentAt"
+          ],
+          "relationship": "An employee has one retirement case for each retirement they apply for."
+        },
+        {
+          "title": "Annuity estimate",
+          "key": "estimateId",
+          "fields": [
+            "retirementId",
+            "retirementDate",
+            "eligibility",
+            "minimumRetirementAge",
+            "creditableService",
+            "unusedSickLeave",
+            "high3",
+            "annuity",
+            "survivorReduction",
+            "healthContinues",
+            "lifeContinues",
+            "preparedBy",
+            "sentAt",
+            "civilianDeposit"
+          ],
+          "relationship": "A retirement case may have an estimate for each date the employee asks about."
+        },
+        {
+          "title": "Service period",
+          "key": "servicePeriodId",
+          "fields": [
+            "retirementId",
+            "kind",
+            "employer",
+            "startDate",
+            "endDate",
+            "creditable",
+            "depositOwed",
+            "evidence",
+            "certifiedAt",
+            "retirementCode",
+            "refunded",
+            "militaryRetiredPay",
+            "retiredPayWaived",
+            "requestedFrom",
+            "requestedAt",
+            "receivedAt"
+          ],
+          "relationship": "A retirement case has a period for each stretch of civilian and military service."
+        },
+        {
+          "title": "Service deposit",
+          "key": "depositId",
+          "fields": [
+            "retirementId",
+            "servicePeriodId",
+            "militaryEarnings",
+            "amount",
+            "interest",
+            "appliedAt",
+            "method",
+            "paidAt",
+            "confirmedAt"
+          ],
+          "relationship": "A period of military service may have one deposit."
+        },
+        {
+          "title": "Benefit election",
+          "key": "electionId",
+          "fields": [
+            "retirementId",
+            "kind",
+            "choice",
+            "spouseConsent",
+            "notarizedAt",
+            "waiverRequested"
+          ],
+          "relationship": "A retirement case has an election for the survivor annuity and each kind of insurance."
+        },
+        {
+          "title": "Application document",
+          "key": "documentId",
+          "fields": [
+            "retirementId",
+            "kind",
+            "uploadedBy",
+            "uploadedAt",
+            "reviewedBy",
+            "status",
+            "reason"
+          ],
+          "relationship": "A retirement case has the documents its application needs, such as a DD 214 or a marriage certificate."
+        },
+        {
+          "title": "Individual Retirement Record",
+          "key": "irrId",
+          "fields": [
+            "retirementId",
+            "payrollOffice",
+            "deductions",
+            "closedAt",
+            "certifiedBy",
+            "certifiedAt",
+            "sentAt"
+          ],
+          "relationship": "A retirement case has one closed retirement record from each payroll office that served the employee."
+        },
+        {
+          "title": "OPM request",
+          "key": "opmRequestId",
+          "fields": [
+            "retirementId",
+            "receivedAt",
+            "items",
+            "owner",
+            "dueAt",
+            "answeredAt"
+          ],
+          "relationship": "A retirement case may get several requests from OPM for something missing."
+        },
+        {
+          "title": "OPM error",
+          "key": "errorId",
+          "fields": [
+            "reportMonth",
+            "retirementId",
+            "office",
+            "kind",
+            "detail",
+            "cause",
+            "fixedAt",
+            "disputed"
+          ],
+          "relationship": "A retirement case may have errors in OPM’s monthly report."
+        },
+        {
+          "title": "Disability statement",
+          "key": "disabilityId",
+          "fields": [
+            "retirementId",
+            "removalDecision",
+            "medicalCause",
+            "advisedAt",
+            "supervisorStatement",
+            "accommodationTried",
+            "reassignmentConsidered",
+            "agencyFiled",
+            "sentAt"
+          ],
+          "relationship": "A disability retirement case has one set of agency statements."
+        },
+        {
+          "title": "Retirement counselor",
+          "key": "counselorId",
+          "fields": [
+            "employee",
+            "designatedAt",
+            "designatedBy",
+            "trainingSession",
+            "trainedAt",
+            "nextDueAt"
+          ],
+          "relationship": "A counselor handles many retirement cases."
+        },
+        {
+          "title": "Seminar",
+          "key": "seminarId",
+          "fields": [
+            "stage",
+            "title",
+            "heldAt",
+            "delivery",
+            "presenter",
+            "invited",
+            "attended",
+            "evaluations"
+          ],
+          "relationship": "A seminar has many invited employees and attendees."
+        },
+        {
+          "title": "Coverage review",
+          "key": "coverageId",
+          "fields": [
+            "employee",
+            "reason",
+            "planOnRecord",
+            "correctPlan",
+            "errorStart",
+            "errorYears",
+            "rule",
+            "noticeSentAt",
+            "electionDueAt",
+            "election",
+            "decision",
+            "correctedAt",
+            "retirementId"
+          ],
+          "relationship": "An employee may have several coverage reviews, and a retirement case may start one."
+        },
+        {
+          "title": "Message",
+          "key": "messageId",
+          "fields": [
+            "kind",
+            "direction",
+            "template",
+            "sentAt",
+            "method",
+            "retirementId"
+          ],
+          "relationship": "A retirement case has many messages."
+        },
+        {
+          "title": "Suggestion",
+          "key": "suggestionId",
+          "fields": [
+            "subjectRef",
+            "kind",
+            "basis",
+            "agent",
+            "agentVersion",
+            "createdAt",
+            "status",
+            "rating",
+            "reviewerId",
+            "decidedAt",
+            "retirementId"
+          ],
+          "relationship": "A retirement case may have many suggestions."
+        },
+        {
+          "title": "Contact",
+          "key": "contactId",
+          "fields": [
+            "channel",
+            "kind",
+            "topic",
+            "identityLevel",
+            "receivedAt",
+            "handledBy",
+            "assistant",
+            "resolution",
+            "resolvedAt",
+            "handedOffTo",
+            "retirementId"
+          ],
+          "relationship": "A retirement case may have many contacts."
+        },
+        {
+          "title": "Retention",
+          "key": "retentionId",
+          "fields": [
+            "schedule",
+            "item",
+            "cutoffAt",
+            "disposeAfter",
+            "action",
+            "hold",
+            "holdReason",
+            "approvedBy",
+            "disposedAt",
+            "retirementId"
+          ],
+          "relationship": "Each retirement case file has one retention entry."
+        },
+        {
+          "title": "Records search",
+          "key": "searchId",
+          "fields": [
+            "request",
+            "kind",
+            "requestedBy",
+            "scope",
+            "dueAt",
+            "custodian",
+            "holdPlacedAt",
+            "locations",
+            "terms",
+            "result",
+            "returnedAt",
+            "holdReleasedAt",
+            "retirementId"
+          ],
+          "relationship": "A retirement case may be searched for many requests."
+        }
+      ],
+      "relationships": [
+        {
+          "parent": "retirementId",
+          "child": "estimateId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "servicePeriodId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "depositId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "electionId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "documentId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "irrId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "opmRequestId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "errorId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "disabilityId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "servicePeriodId",
+          "child": "depositId",
+          "field": "servicePeriodId"
+        },
+        {
+          "parent": "counselorId",
+          "child": "retirementId",
+          "field": "counselorId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "coverageId",
+          "field": "retirementId"
+        }
+      ],
+      "controls": [
+        {
+          "id": "control.access",
+          "title": "Access",
+          "family": "access",
+          "description": "Show employees only their own case, counselors and payroll specialists only the cases they serve, supervisors only the statement asked of them, and the benefits officer counts and the cases behind them.",
+          "threat": "Staff read the service, pay or family details of employees they don’t serve.",
+          "components": [
+            "component.selfservice",
+            "component.counselorspace",
+            "component.payrollspace",
+            "component.supervisorforms",
+            "component.officerspace"
+          ],
+          "check": "Sign in as a supervisor and try to open a retirement case other than the statement asked of you."
+        },
+        {
+          "id": "control.medical",
+          "title": "Medical confidentiality",
+          "family": "privacy",
+          "description": "Keep medical evidence for a disability retirement apart from the rest of the case, open only to the counselor who sends it to OPM.",
+          "threat": "A supervisor or another counselor reads an employee’s medical evidence.",
+          "components": [
+            "component.casefile",
+            "component.casework"
+          ],
+          "check": "Sign in as the supervisor who gave the statement and try to open the medical evidence."
+        },
+        {
+          "id": "control.certification",
+          "title": "Certification history",
+          "family": "audit",
+          "description": "Record who certified each summary of service, package and retirement record, when, and what changed after.",
+          "threat": "A package goes to OPM with a certification no one can trace, or one changed after it was signed.",
+          "components": [
+            "component.casework",
+            "component.casefile",
+            "component.orainterface"
+          ],
+          "check": "Reopen a certified summary of service and confirm the case shows who reopened it and that it needs certifying again."
+        },
+        {
+          "id": "control.oversight",
+          "title": "Human review and testing of AI agents",
+          "description": "Mark every suggestion an AI agent makes as a suggestion, show its basis and require a named person to accept it before it changes a case. Test each AI agent before it is used and after every change to its model, instructions or knowledge, against cases with known answers that the agency keeps and the vendor never sees, including attempts to make it break its limits or reveal personal data. Use it only when it passes. Report a serious AI incident to the agency’s AI governance officials within 72 hours and switch the agent off until it is fixed. No vendor trains its models on the agency’s records without the agency’s written approval.",
+          "family": "integrity",
+          "threat": "An agent’s error sends an application back or reaches OPM, and no one can tell which findings a person checked.",
+          "components": [
+            "component.casefile",
+            "component.checkagent"
+          ],
+          "check": "Accept, change and reject suggestions on test cases. Confirm that a case changes only after a person acts, and that the log names the agent version and the reviewer."
+        },
+        {
+          "id": "control.retention",
+          "title": "Records schedule",
+          "description": "Tag each retirement case file with its schedule item, hold it while a records request, an appeal or a lawsuit is open, and destroy it only through a recorded, approved action.",
+          "family": "protection",
+          "threat": "Medical evidence is kept longer than allowed, or a file is destroyed while a request needs it.",
+          "components": [
+            "component.casefile"
+          ],
+          "check": "Place a test hold on a closed case and confirm its disposal is blocked."
+        }
+      ],
+      "focusEntity": "retirementId",
+      "implementations": [
+        {
+          "id": "impl.power-platform",
+          "vendor": "Microsoft",
+          "title": "A retirement casework system with Microsoft Power Platform",
+          "description": "The agency builds self-service, the counselor, payroll, supervisor and benefits officer workspaces as Power Apps on Dataverse, which holds the case file. Logic Apps run the services and reach OPM’s Online Retirement Application and the personnel and payroll system, and a Copilot Studio agent checks packages.",
+          "consideration": "OPM’s Online Retirement Application stays the place the application is signed and certified, so the case file keeps its status and copies, not a second application. Medical evidence sits in its own Dataverse table with a role only the counselor holds.",
+          "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. The case holds pay, family and medical information, so the tenant needs at least FedRAMP Moderate.",
+          "zones": [
+            {
+              "id": "cloud",
+              "title": "The agency’s Power Platform and Azure Government tenant"
+            },
+            {
+              "id": "provider",
+              "title": "OPM and the agency’s payroll provider"
+            },
+            {
+              "id": "agency",
+              "title": "The agency’s own network"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "node.apps",
+              "title": "Power Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.dataverse",
+              "title": "Dataverse environment",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.flows",
+              "title": "Logic Apps",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.agents",
+              "title": "Copilot Studio agents",
+              "zone": "cloud"
+            },
+            {
+              "id": "node.ora",
+              "title": "OPM Online Retirement Application",
+              "zone": "provider"
+            },
+            {
+              "id": "node.payroll",
+              "title": "Personnel and payroll system",
+              "zone": "provider"
+            },
+            {
+              "id": "node.contactcenter",
+              "title": "Agency contact center",
+              "zone": "agency"
+            }
+          ],
+          "connections": [
+            {
+              "between": [
+                "node.apps",
+                "node.flows"
+              ],
+              "method": "Flows the apps start over HTTPS",
+              "integrations": [
+                "integration.selfservice",
+                "integration.counselor",
+                "integration.estimate",
+                "integration.payroll-space",
+                "integration.payroll-case",
+                "integration.supervisor",
+                "integration.officer"
+              ]
+            },
+            {
+              "between": [
+                "node.flows",
+                "node.dataverse"
+              ],
+              "method": "Dataverse connector",
+              "integrations": [
+                "integration.casefile",
+                "integration.estimatefile",
+                "integration.depositfile"
+              ]
+            },
+            {
+              "between": [
+                "node.agents",
+                "node.dataverse"
+              ],
+              "method": "Copilot Studio’s Dataverse connector, with the counselor’s access and no access to medical evidence",
+              "integrations": []
+            },
+            {
+              "between": [
+                "node.flows",
+                "node.ora"
+              ],
+              "method": "HTTPS to the Online Retirement Application, with the agency’s HR and payroll roles",
+              "integrations": [
+                "integration.ora"
+              ]
+            },
+            {
+              "between": [
+                "node.payroll",
+                "node.flows"
+              ],
+              "method": "HTTPS calls to the personnel and payroll system’s interface through the on-premises data gateway",
+              "integrations": [
+                "integration.payroll"
+              ]
+            },
+            {
+              "between": [
+                "node.contactcenter",
+                "node.flows"
+              ],
+              "method": "Flows the contact center’s program office interface calls over HTTPS, limited to case status and contacts",
+              "integrations": [
+                "integration.contactcenter"
+              ]
+            }
+          ],
+          "bindings": [
+            {
+              "component": "component.selfservice",
+              "product": "Power Apps",
+              "implementation": "Build a canvas app for employees to ask for counseling, read estimates and letters, ask to pay a deposit and follow their application.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.counselorspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app for counselors over the case file, with the estimate, the checklist and OPM’s requests.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.payrollspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app for payroll specialists with deposits and the packages certified to them.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.supervisorforms",
+              "product": "Power Apps",
+              "implementation": "Build a canvas form for the supervisor’s statement.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.officerspace",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven dashboard of open cases, OPM’s errors and counselors’ training.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.checkagent",
+              "product": "Microsoft Copilot Studio",
+              "implementation": "Build an agent that reads a case and saves its findings as suggestions for the counselor.",
+              "source": "source.copilot",
+              "node": "node.agents"
+            },
+            {
+              "component": "component.estimates",
+              "product": "Logic Apps",
+              "implementation": "Compute eligibility and the annuity from the service periods and pay, and write the estimate.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.casework",
+              "product": "Logic Apps",
+              "implementation": "Run each case’s stages, its 32-day clock and OPM’s requests and errors.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.deposits",
+              "product": "Logic Apps",
+              "implementation": "Work out deposits with interest and record payments and confirmations.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.letters",
+              "product": "Logic Apps",
+              "implementation": "Draft letters from Word templates and send them by email and to self-service.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.casefile",
+              "product": "Dataverse",
+              "implementation": "Keep the case file in Dataverse tables, with medical evidence in its own table.",
+              "source": "source.data",
+              "node": "node.dataverse"
+            },
+            {
+              "component": "component.orainterface",
+              "product": "Logic Apps",
+              "implementation": "Call the Online Retirement Application to start applications, read statuses and documents and send certifications.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.payrollinterface",
+              "product": "Logic Apps",
+              "implementation": "Call the personnel and payroll system’s interface for actions, pay, sick leave and retirement records.",
+              "source": "source.logic",
+              "node": "node.flows"
+            },
+            {
+              "component": "component.ora",
+              "product": "OPM Online Retirement Application",
+              "implementation": "Use OPM’s Online Retirement Application, as every agency does, through the interface.",
+              "existing": true,
+              "node": "node.ora"
+            },
+            {
+              "component": "component.payroll",
+              "product": "Personnel and payroll system",
+              "implementation": "Read actions, pay, leave and enrollments from the agency’s personnel and payroll system, and send deposit deductions and closed retirement records.",
+              "existing": true,
+              "node": "node.payroll"
+            },
+            {
+              "component": "component.contactcenter",
+              "product": "Agency contact center",
+              "implementation": "Connect to the agency’s contact center, which the Contact center domain describes, so it can read case status and pass contacts on.",
+              "existing": true,
+              "node": "node.contactcenter"
+            },
+            {
+              "component": "component.eopf",
+              "product": "Logic Apps",
+              "implementation": "Read SF-50s and service records from the eOPF.",
+              "source": "source.logic",
+              "node": "node.flows"
+            }
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "screens": [
+        {
+          "id": "screen.myretirement",
+          "title": "My retirement",
+          "component": "component.selfservice",
+          "type": "detail",
+          "purpose": "Shows the employee their estimates, what their application still needs, where it is now and every letter, in one place.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.elections",
+            "req.submit",
+            "req.correspond",
+            "req.seminars"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My retirement · planned for September 30"
+              },
+              {
+                "ui": "steps",
+                "items": [
+                  "Counseling",
+                  "Application",
+                  "HR review",
+                  "Payroll",
+                  "OPM",
+                  "Paid"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "My estimates",
+                "items": [
+                  "September 30 · immediate at 62 with 26 years · $3,412 a month before survivor reduction",
+                  "December 31 · $3,451 a month"
+                ],
+                "requirement": "req.counsel"
+              },
+              {
+                "ui": "checklist",
+                "label": "What my application still needs",
+                "items": [
+                  "Survivor election",
+                  "Spouse’s notarized consent",
+                  "Marriage certificate",
+                  "DD 214"
+                ],
+                "requirement": "req.elections"
+              },
+              {
+                "ui": "timeline",
+                "label": "Where my application is",
+                "items": [
+                  "Signed September 15",
+                  "Certified to payroll September 24",
+                  "Sent to OPM October 14"
+                ],
+                "requirement": "req.submit"
+              },
+              {
+                "ui": "list",
+                "label": "Letters",
+                "items": [
+                  "Estimate · March 20",
+                  "Deposit confirmed · June 12"
+                ],
+                "requirement": "req.correspond"
+              },
+              {
+                "ui": "list",
+                "label": "Seminars",
+                "items": [
+                  "Late-career retirement planning · March 12 · in person or online · sign up"
+                ],
+                "requirement": "req.seminars"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Ask for counseling",
+                  "Ask to pay a military deposit"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.cases",
+          "title": "Retirement cases",
+          "component": "component.counselorspace",
+          "type": "queue",
+          "purpose": "Lets the retirement counselor see each case they hold, what it waits for and how many of its 32 days are left.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.initiate",
+            "req.opmrequests",
+            "req.counsel",
+            "req.coverage"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Retirement cases · 41 open"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Sent to OPM within 32 days: 88%"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "My cases",
+                "items": [
+                  "Employee",
+                  "Retirement date",
+                  "Stage",
+                  "Waiting for",
+                  "Day of 32"
+                ],
+                "requirement": "req.initiate"
+              },
+              {
+                "ui": "list",
+                "label": "OPM asked for more",
+                "items": [
+                  "J. Park · spouse’s consent not notarized · due November 17"
+                ],
+                "requirement": "req.opmrequests"
+              },
+              {
+                "ui": "calendar",
+                "label": "Counseling appointments",
+                "items": [
+                  "Tuesday 10:00 · M. Chen",
+                  "Thursday 14:00 · R. Ortiz"
+                ],
+                "requirement": "req.counsel"
+              },
+              {
+                "ui": "list",
+                "label": "Coverage reviews",
+                "items": [
+                  "T. Nguyen · CSRS Offset since 2010, should be FERS · notice sent November 4 · elect by May 4"
+                ],
+                "requirement": "req.coverage"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Questions",
+                    "to": "screen.questions"
+                  },
+                  {
+                    "label": "Disability retirements",
+                    "to": "screen.disabilitycase"
+                  },
+                  {
+                    "label": "Records requests",
+                    "to": "screen.records"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.counsel",
+          "title": "Counseling and estimate",
+          "component": "component.counselorspace",
+          "type": "form",
+          "purpose": "Lets the counselor check an employee’s service and insurance and write the estimate for each date they asked about.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.counsel",
+            "req.continuation",
+            "req.servicehistory"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "M. Chen · counseling for September 30 or December 31"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Estimate",
+                "items": [
+                  "Retirement date",
+                  "Rule",
+                  "Service with sick leave",
+                  "High-3 pay",
+                  "Annuity",
+                  "With survivor annuity"
+                ],
+                "requirement": "req.counsel"
+              },
+              {
+                "ui": "checklist",
+                "label": "Coverage into retirement",
+                "items": [
+                  "Health benefits for 5 years before the date",
+                  "Basic life insurance for 5 years before the date"
+                ],
+                "requirement": "req.continuation"
+              },
+              {
+                "ui": "table",
+                "label": "Service",
+                "items": [
+                  "Employer",
+                  "From",
+                  "To",
+                  "Counts",
+                  "Deposit"
+                ],
+                "requirement": "req.servicehistory"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Send the estimate",
+                  {
+                    "label": "Back to cases",
+                    "to": "screen.cases"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.package",
+          "title": "Review the package",
+          "component": "component.counselorspace",
+          "type": "review",
+          "purpose": "Lets the counselor review the application and documents with the check assistant’s findings, certify the summary of service and certify the package to payroll.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.reviewapplication",
+            "req.certifyservice",
+            "req.certifypackage",
+            "req.assist"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "M. Chen · application signed September 15 · day 9 of 32"
+              }
+            ],
+            "main": [
+              {
+                "ui": "document",
+                "label": "Application and documents",
+                "items": [
+                  "SF 3107 · signed September 15",
+                  "Spouse’s consent · notarized",
+                  "Marriage certificate",
+                  "DD 214"
+                ],
+                "requirement": "req.reviewapplication"
+              },
+              {
+                "ui": "table",
+                "label": "Summary of service",
+                "items": [
+                  "Period",
+                  "Agency",
+                  "Counts",
+                  "Deposit paid"
+                ],
+                "requirement": "req.certifyservice"
+              },
+              {
+                "ui": "checklist",
+                "label": "HR checklist",
+                "items": [
+                  "Agency annuity estimate",
+                  "Deposit confirmation letter",
+                  "Latest personnel action",
+                  "Health benefits enrollment"
+                ],
+                "requirement": "req.certifypackage"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "suggestions",
+                "label": "Package check",
+                "agent": "component.checkagent",
+                "items": [
+                  {
+                    "label": "Spouse’s consent is signed but not notarized",
+                    "basis": "The survivor election is “none”, so OPM’s form needs a notary’s or oath officer’s certification, and the uploaded form has none."
+                  },
+                  {
+                    "label": "Army service 2001–2005 shows a deposit paid; add the confirmation letter",
+                    "basis": "The summary of service counts the period, and the HR checklist has no deposit letter."
+                  }
+                ],
+                "requirement": "req.assist"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send back with a reason",
+                  "Certify",
+                  {
+                    "label": "Back to cases",
+                    "to": "screen.cases"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.disabilitycase",
+          "title": "Disability retirement",
+          "component": "component.counselorspace",
+          "type": "detail",
+          "purpose": "Lets the counselor tell an employee they may be eligible, gather the agency’s statements and send the application to OPM.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.advisedisability",
+            "req.agencyfiled"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "R. Ortiz · disability retirement · removal proposed May 2"
+              }
+            ],
+            "main": [
+              {
+                "ui": "notice",
+                "label": "Removal decision May 2 cites inability to perform. Notice of possible eligibility sent May 3; the employee has until May 31 of next year.",
+                "requirement": "req.advisedisability"
+              },
+              {
+                "ui": "checklist",
+                "label": "To send to OPM",
+                "items": [
+                  "Employee’s application",
+                  "Supervisor’s statement",
+                  "Agency certification of reassignment and accommodation",
+                  "Removal decision",
+                  "Medical evidence"
+                ],
+                "requirement": "req.agencyfiled"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send to OPM",
+                  {
+                    "label": "Back to cases",
+                    "to": "screen.cases"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.questions",
+          "title": "Questions",
+          "component": "component.counselorspace",
+          "type": "queue",
+          "purpose": "Lets the counselor answer the questions employees send and those the contact center passes on.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.contact"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Questions · 6 open"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "To answer",
+                "items": [
+                  "M. Chen · where is my application? · passed on by the contact center"
+                ],
+                "requirement": "req.contact"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Answer",
+                  {
+                    "label": "Back to cases",
+                    "to": "screen.cases"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.records",
+          "title": "Records requests and retention",
+          "component": "component.counselorspace",
+          "type": "list",
+          "purpose": "Lets the counselor hold and search retirement files for a records request and approve files due for disposal.",
+          "personas": [
+            "role.counselor"
+          ],
+          "requirements": [
+            "req.retain",
+            "req.recordsearch"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Records"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Due for disposal",
+                "items": [
+                  "14 cases separated in September 2025 · GRS 2.5 item 020"
+                ],
+                "requirement": "req.retain"
+              },
+              {
+                "ui": "list",
+                "label": "Searches",
+                "items": [
+                  "FOIA 2026-0412 · retirement letters for J. Park · due December 22"
+                ],
+                "requirement": "req.recordsearch"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  {
+                    "label": "Back to cases",
+                    "to": "screen.cases"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.payroll",
+          "title": "Retirement packages",
+          "component": "component.payrollspace",
+          "type": "queue",
+          "purpose": "Lets the payroll specialist collect deposits, close each retirement record and send each certified package to OPM within the 32 days.",
+          "personas": [
+            "role.payroll"
+          ],
+          "requirements": [
+            "req.deposit",
+            "req.closerecord",
+            "req.submit"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Retirement packages · 12 certified to payroll"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "Deposits",
+                "items": [
+                  "M. Chen · Army 2001–2005 · $2,134 with interest · paid June 12 · confirm"
+                ],
+                "requirement": "req.deposit"
+              },
+              {
+                "ui": "table",
+                "label": "Packages to send",
+                "items": [
+                  "Employee",
+                  "Separated",
+                  "Record closed",
+                  "Day of 32"
+                ],
+                "requirement": "req.closerecord"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Past day 25: 2"
+                ],
+                "requirement": "req.submit"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Close the record",
+                  "Send to OPM"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.statement",
+          "title": "Supervisor’s statement",
+          "component": "component.supervisorforms",
+          "type": "form",
+          "purpose": "Lets a supervisor describe an employee’s work and what the agency tried, for their disability retirement application.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.supervisorstatement"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Statement for R. Ortiz · due June 14"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Statement",
+                "items": [
+                  "Duties",
+                  "Performance, conduct and attendance",
+                  "Accommodation tried",
+                  "Vacant positions considered"
+                ],
+                "requirement": "req.supervisorstatement"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Sign and send"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.dashboard",
+          "title": "Retirement program",
+          "component": "component.officerspace",
+          "type": "dashboard",
+          "purpose": "Shows the benefits officer every open case by stage and age, OPM’s errors by cause and office, and each counselor’s training.",
+          "personas": [
+            "role.officer"
+          ],
+          "requirements": [
+            "req.errorreport",
+            "req.counselortraining",
+            "req.caseload",
+            "req.seminars"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Retirement program · December"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "Accepted by OPM as complete: 83%",
+                  "Sent within 32 days: 88%",
+                  "Counselors trained: 9 of 10"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "OPM’s errors this month",
+                "items": [
+                  "Case",
+                  "Office",
+                  "Error",
+                  "Cause",
+                  "Fixed"
+                ],
+                "requirement": "req.errorreport"
+              },
+              {
+                "ui": "list",
+                "label": "Training due",
+                "items": [
+                  "A. Brooks · last trained January 14 · due January 14"
+                ],
+                "requirement": "req.counselortraining"
+              },
+              {
+                "ui": "list",
+                "label": "Close to 32 days",
+                "items": [
+                  "M. Chen · in payroll · day 26",
+                  "J. Park · waiting for the spouse’s consent · day 22"
+                ],
+                "requirement": "req.caseload"
+              },
+              {
+                "ui": "list",
+                "label": "Seminars",
+                "items": [
+                  "Late-career · March 12 · 48 invited, 39 attended · rated 4.6 of 5"
+                ],
+                "requirement": "req.seminars"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
