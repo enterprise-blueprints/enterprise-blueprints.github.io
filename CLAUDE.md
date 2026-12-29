@@ -4,6 +4,8 @@ A static GitHub Pages site of domain reference models. Plain HTML, CSS and JavaS
 
 Before adding or changing a domain, or testing one against procurements, read `docs/authoring.md`. It gives the order of work, the registration checklist and the build failures that are easy to cause. Change the data with the helpers in `scripts/lib/model.mjs` (`docs/editing.md`). The `new-domain` and `rfi-test` skills in `.claude/skills/` walk through building a domain and testing it.
 
+Read `docs/handoff.md` for where the work stood on December 28, 2026, including what the private repository has that this one doesn't.
+
 ## Commands
 
 - `npm test` validates every model, builds `dist/`, checks the editing helpers, checks the viewer and checks the built files. Run it after any change.
