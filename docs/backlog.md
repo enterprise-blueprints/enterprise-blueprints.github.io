@@ -36,10 +36,6 @@ Apps for Dataverse builds working apps from these domains. Comparing the two sho
 
 | Domain | Change | Why |
 | --- | --- | --- |
-| Position management and classification | Let a position request cover several positions, with an item for each. | `req.request` says one request can cover several positions, and a reorganization moves a group. The record has one `positionId`, and its relationship says it covers one position. |
-| Position management and classification | Add who has held a position, a job class for state and local agencies, and a frozen status. | The employee record names only the current position. New York grades job titles, not positions, and Alameda County freezes a position until its deletion takes effect. |
-| Hiring | Add a record for each candidate on a certificate: the order, the category, the preference and what the manager did. | `req.certify` says the certificate keeps who was referred, in what order and why, and `req.select` records an action for every candidate. No record holds either one, and an application names only one certificate. |
-| Hiring | Separate a vacancy from each place it’s announced, and add an offer’s expiry date and the reason it was declined. | A vacancy can be open to employees and to the public with different dates. A declined offer sends the manager back to the certificate. |
 | Hiring | Test a state or local civil service procurement, then design eligible lists, exams and pass points. | An eligible list outlasts one vacancy and can supply many certificates. In New Jersey [most last three years](https://nj.gov/csc/authorities/faq/seekers/certifications.html). |
 | Personnel administration | Add the probationary period, with its meeting, its certification and its deadline. | No domain covers it, and Hiring and Performance both say they leave it out. Under [5 CFR 11.5](https://www.law.cornell.edu/cfr/text/5/11.5) a federal appointment ends unless the agency certifies it in time. |
 | Personnel administration | Give an award a record for each recipient. | `req.awardapprove` pays and reports each award in a batch as its own, but `nominees` shares one `amount`. |

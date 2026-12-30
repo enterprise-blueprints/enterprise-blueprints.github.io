@@ -10,7 +10,7 @@
   "summary": "An agency decides which positions it needs, funds and approves each one, and classifies it in its series and grade, so it fills only positions the mission needs at the pay the work deserves.",
   "overview": "Each year managers say which positions their organizations will fill, add or give up, and the agency builds a staffing plan that its budget office checks and its senior leaders approve. During the year a manager asks for a new or changed position, a position management specialist checks it against the agency’s rules for spans of control and layers, a budget analyst confirms the funding, and the position management board decides. The manager then describes the position’s duties from the agency’s library and certifies the description, and a classification specialist places it in its series, title and grade and designates its risk. When a position becomes vacant the manager decides whether it is still needed, and the board approves filling it. Managers confirm descriptions on a schedule, classifiers audit positions whose work has changed, employees may appeal their classification, and the register stays in step with the personnel system so the agency can count its positions and full-time equivalents.",
   "example": "The Office of Program Analysis wants a second management analyst to lead reviews across offices. The specialist’s review shows the branch chief would lead three people, below the agency’s minimum span of eight, and the budget analyst prices the position at $71,400 for the rest of the year. The board approves it on the manager’s reason, and the specialist establishes position PA-0431. The manager starts from a GS-12 management analyst description in the library and adds a duty for leading the reviews, and the classifier rates the nine factors under the 0343 standard, confirms GS-12 and designates the position moderate risk. Nine working days after the description was complete, the position reaches the staffing system and hiring starts.",
-  "variation": "Some agencies run a single position management board, and others give each bureau its own with a department board for senior positions. Some keep classifiers in each bureau, and others classify centrally from one shared library. Agencies with shops, depots and facilities also grade many wage-grade jobs. Military departments also manage military billets, which this model leaves out.",
+  "variation": "Some agencies run a single position management board, and others give each bureau its own with a department board for senior positions. Some keep classifiers in each bureau, and others classify centrally from one shared library. Agencies with shops, depots and facilities also grade many wage-grade jobs. Military departments also manage military billets, which this model leaves out. Many states and cities classify a position by its job class instead of a series and grade.",
   "personas": [
     {
       "id": "role.manager",
@@ -2243,7 +2243,7 @@
           "capability": "cap.structure",
           "measure": "measure.decided",
           "problem": "Managers ask for positions by email with a draft description, and the board meets without knowing why the position is needed or what it replaces.",
-          "statement": "The manager asks to establish, change, move or abolish a position, or to add or move the funded hours of one. One request can cover several positions with the same organization, series and grade, and a reorganization request moves a group of positions and organizations together. A request says what work the positions do, where they sit on the organization chart, whom they report to and why an existing position can’t do the work. It names the funding the manager expects, whether the staffing plan includes it and the pay period it should take effect. The manager follows the request through review and decision.",
+          "statement": "The manager asks to establish, change, move or abolish a position, or to add or move the funded hours of one. One request can cover several positions with the same organization, series and grade, and a reorganization request moves a group of positions and organizations together. A request says what work the positions do, where they sit on the organization chart, whom they report to and why an existing position can’t do the work. It names the funding the manager expects, whether the staffing plan includes it and the pay period it should take effect. The manager follows the request through review and decision. Each position in the request is an item of its own, showing what it is now and what it should become.",
           "story": "As a manager, I want one request that says everything the board needs, so it isn’t sent back for more.",
           "rule": "A request names the organization, the supervisor’s position, the work and the effective date, which starts a pay period. Its kind sets its route: new positions, moves between organizations and reorganizations get a structure review, a funding confirmation and the board; a change in funded hours goes only to the budget analyst; a change of title or location within the organization goes only to the specialist. The manager can change or withdraw a request until the first reviewer starts. A request to abolish a filled position goes to human resources, because removing an employee is outside this model.",
           "acceptance": [
@@ -2251,12 +2251,14 @@
             "A request for three identical GS-9 technicians is reviewed, funded and decided once, and establishes three positions.",
             "A reorganization that moves 40 positions into a new branch shows every position’s new supervisor and is decided as one request.",
             "A request to raise a half-time position to full time goes to the budget analyst and skips the board.",
-            "A request to abolish a filled position is stopped and sent to human resources."
+            "A request to abolish a filled position is stopped and sent to human resources.",
+            "A reorganization’s item for PA-0431 still shows its old branch and supervisor after the move takes effect."
           ],
           "entities": [
             "requestId",
             "positionId",
-            "organizationId"
+            "organizationId",
+            "requestItemId"
           ]
         },
         {
@@ -2282,7 +2284,8 @@
             "structureId",
             "requestId",
             "organizationId",
-            "positionId"
+            "positionId",
+            "requestItemId"
           ]
         },
         {
@@ -2316,7 +2319,7 @@
           "capability": "cap.positionapproval",
           "measure": "measure.decided",
           "problem": "The board decides from slides, and the decision and its reasons aren’t kept with the position, so no one can later say why it exists.",
-          "statement": "The board sees each request with its structure review, funding confirmation and place in the staffing plan, and a reorganization with its chart before and after, and approves, changes or declines it. The workspace records the decision, the reason and the members present, tells the manager and keeps the decision with the position. A change the board makes, such as a different grade or supervisor, is recorded before the position is established. The workspace also sends OPM written notice of each new position the board approves.",
+          "statement": "The board sees each request with its structure review, funding confirmation and place in the staffing plan, and a reorganization with its chart before and after, and approves, changes or declines it. The workspace records the decision, the reason and the members present, tells the manager and keeps the decision with the position. A change the board makes, such as a different grade or supervisor, is recorded before the position is established. The workspace also sends OPM written notice of each new position the board approves. It can approve some of a request’s positions and decline others.",
           "story": "As the board chair, I want each request in front of us with its review and funding, so we can decide it in one meeting.",
           "rule": "The board decides a request only with a finished structure review and confirmed funding. Every decision records its reason.",
           "sources": [
@@ -2326,13 +2329,15 @@
           ],
           "acceptance": [
             "A request without a funding confirmation doesn’t appear on the agenda.",
-            "Declining a request records the reason and tells the manager the same day."
+            "Declining a request records the reason and tells the manager the same day.",
+            "The board approves three of the five positions in a request, and only those three are established."
           ],
           "entities": [
             "requestId",
             "positionId",
             "structureId",
-            "fundingId"
+            "fundingId",
+            "requestItemId"
           ]
         },
         {
@@ -2342,7 +2347,7 @@
           "capability": "cap.register",
           "measure": "measure.decided",
           "problem": "Approved positions get their numbers in the personnel system weeks later, and classification starts without knowing the board approved them.",
-          "statement": "On the effective date the board set, the specialist establishes an approved position in the register with its number, organization, supervisor, expected series and grade, funding and the board decision that created it. The manager then describes it for classification, and the series, title and grade the classifier certifies come back to the register. The position is ready to fill when it is classified. The register also sends each program’s positions to the budget system, so the next budget request costs the new one. A change or abolishment takes effect on its effective date too: a position abolished from a later date stays in the register but can’t be released for filling before then.",
+          "statement": "On the effective date the board set, the specialist establishes an approved position in the register with its number, organization, supervisor, expected series and grade, funding and the board decision that created it. The manager then describes it for classification, and the series, title and grade the classifier certifies come back to the register. The position is ready to fill when it is classified. The register also sends each program’s positions to the budget system, so the next budget request costs the new one. A change or abolishment takes effect on its effective date too: a vacant position the board will abolish from a later date is frozen. It stays in the register, but can’t be released for filling before then.",
           "story": "As a specialist, I want an approved position to reach classification the day it is established, so hiring doesn’t wait on us.",
           "rule": "Every position in the register has a unique number, one organization and the decision that created it. Only classification sets its series, title and grade.",
           "sources": [
@@ -2356,7 +2361,8 @@
           "entities": [
             "positionId",
             "requestId",
-            "organizationId"
+            "organizationId",
+            "requestItemId"
           ]
         },
         {
@@ -2381,7 +2387,8 @@
           "entities": [
             "vacancyId",
             "positionId",
-            "requestId"
+            "requestId",
+            "assignmentId"
           ]
         },
         {
@@ -2417,17 +2424,19 @@
           "capability": "cap.register",
           "measure": "measure.matched",
           "problem": "The budget office, human resources and managers each keep their own list of positions, and they don’t agree on how many are filled.",
-          "statement": "After each pay period the register compares each position’s number, organization, grade, status and employee with the personnel system. It records each position whose employee started or left, and lists every other difference for the specialist, who settles it in whichever system is wrong. Some differences are expected for a time: an employee on a career ladder below the position’s grade, two employees overlapping in one position during a handover, or one employee holding two part-time positions. The specialist records each as an exception with a reason and an end date, and the register reminds the specialist when it ends.",
+          "statement": "After each pay period the register compares each position’s number, organization, grade, status and employee with the personnel system. It records each employee who started in a position or left one, with the date, so the register shows who has held it. It lists every other difference for the specialist, who settles it in whichever system is wrong. Some differences are expected for a time: an employee on a career ladder below the position’s grade, two employees overlapping in one position during a handover, or one employee holding two part-time positions. The specialist records each as an exception with a reason and an end date, and the register reminds the specialist when it ends.",
           "story": "As a specialist, I want the register to find the differences with the personnel system for me, so the count of positions is one everyone trusts.",
           "rule": "The register is the record of which positions exist and their funding. The personnel system is the record of who fills them.",
           "acceptance": [
             "An employee who leaves in the pay period makes their position vacant in the register.",
             "A position in the personnel system with no number in the register is listed as a difference.",
-            "A GS-12 employee in a GS-13 position recorded as a career ladder exception until March isn’t listed as a difference until March."
+            "A GS-12 employee in a GS-13 position recorded as a career ladder exception until March isn’t listed as a difference until March.",
+            "PA-0412 shows its last three employees, with the dates each one started and left."
           ],
           "entities": [
             "discrepancyId",
-            "positionId"
+            "positionId",
+            "assignmentId"
           ]
         },
         {
@@ -2531,7 +2540,7 @@
           "capability": "cap.classification",
           "measure": "measure.basis",
           "problem": "Classifiers grade from experience and record only the result, so similar positions end up at different grades and no one can show why.",
-          "statement": "The classifier first decides whether the General Schedule or the Federal Wage System covers the position, then chooses the occupational series and the standard that applies. Where no standard has criteria for the work, they use the standard for the most similar kind of work and record which. Under the Factor Evaluation System the classifier rates nine factors, whose points convert to a grade. A supervisory position is also graded under OPM’s supervisory guide, and a wage-grade job is graded against its job grading standard. The workspace suggests a title, series and grade from the duties and factor levels, and the classifier confirms or overrides each one. A duty that takes a smaller share of the time sets the grade only when the classifier records why it qualifies.",
+          "statement": "The classifier first decides whether the General Schedule or the Federal Wage System covers the position, then chooses the occupational series and the standard that applies. Where no standard has criteria for the work, they use the standard for the most similar kind of work and record which. Under the Factor Evaluation System the classifier rates nine factors, whose points convert to a grade. A supervisory position is also graded under OPM’s supervisory guide, and a wage-grade job is graded against its job grading standard. The workspace suggests a title, series and grade from the duties and factor levels, and the classifier confirms or overrides each one. A duty that takes a smaller share of the time sets the grade only when the classifier records why it qualifies. An agency that classifies by job class instead, as many states and cities do, records the class, which brings its title and pay range.",
           "story": "As a classifier, I want each grade to show the standard and factor levels it rests on, so I can defend it in an appeal.",
           "rule": "A position whose primary duty needs trade, craft or manual-labor knowledge is a wage-grade job, wherever it sits. The grade comes from the work that takes most of the time, or from higher-level work only if it takes at least 25 percent of the time, is regular and continuing, and would be required in recruiting for the position. Every classification names the standard it rests on.",
           "sources": [
@@ -2547,7 +2556,8 @@
             "An air conditioning mechanic position is graded as a wage-grade job under the 5306 job grading standard, not against a General Schedule standard.",
             "A supervisory analyst position is graded under both the 0343 standard and the supervisory guide, and takes the higher grade.",
             "Higher-level work that takes 15 percent of the time can’t set the grade.",
-            "A description missing the supervisory controls goes back to the manager with the question."
+            "A description missing the supervisory controls goes back to the manager with the question.",
+            "A city’s position is classified as an Administrative Analyst II, with no series, and takes that class’s pay range."
           ],
           "entities": [
             "evaluationId",
@@ -2863,7 +2873,7 @@
           "id": "life.position",
           "title": "Position",
           "entity": "positionId",
-          "description": "A position starts as a manager’s proposal, is approved and funded by the board, is classified, and then alternates between vacant and filled until the board abolishes it.",
+          "description": "A position starts as a manager’s proposal, is approved and funded by the board, is classified, and then alternates between vacant and filled until the board abolishes it. One the board will abolish later is frozen until that date.",
           "initial": "state.position.proposed",
           "states": [
             {
@@ -2885,6 +2895,11 @@
               "id": "state.position.filled",
               "title": "Filled",
               "description": "An employee fills the position."
+            },
+            {
+              "id": "state.position.frozen",
+              "title": "Frozen",
+              "description": "The board has set a later date to abolish the vacant position, and no one can be hired into it."
             },
             {
               "id": "state.position.declined",
@@ -2956,6 +2971,28 @@
               "requirement": "req.vacancy"
             },
             {
+              "id": "move.position.freeze",
+              "from": "state.position.vacant",
+              "to": "state.position.frozen",
+              "label": "Freeze",
+              "event": "The board decides to abolish the vacant position from a later date.",
+              "actor": "role.board",
+              "condition": "The position is vacant, and the board sets the date.",
+              "result": "The position stays in the register but can’t be released for filling.",
+              "requirement": "req.establish"
+            },
+            {
+              "id": "move.position.unfreeze",
+              "from": "state.position.frozen",
+              "to": "state.position.vacant",
+              "label": "Keep",
+              "event": "The board decides to keep the position after all.",
+              "actor": "role.board",
+              "condition": "The date to abolish it hasn’t come.",
+              "result": "The manager is asked to review the vacancy again.",
+              "requirement": "req.vacancy"
+            },
+            {
               "id": "move.position.abolish",
               "from": "state.position.vacant",
               "to": "state.position.abolished",
@@ -2965,6 +3002,17 @@
               "condition": "The position is vacant.",
               "result": "The position leaves the register’s active count and frees its funding.",
               "requirement": "req.vacancy"
+            },
+            {
+              "id": "move.position.end",
+              "from": "state.position.frozen",
+              "to": "state.position.abolished",
+              "label": "Abolish",
+              "event": "The date the board set arrives.",
+              "actor": "role.specialist",
+              "condition": "The board hasn’t changed its decision.",
+              "result": "The position leaves the register’s active count and frees its funding.",
+              "requirement": "req.establish"
             }
           ]
         },
@@ -3180,7 +3228,9 @@
             "vacancyId",
             "descriptionId",
             "dutyId",
-            "reviewId"
+            "reviewId",
+            "requestItemId",
+            "assignmentId"
           ]
         },
         {
@@ -3216,7 +3266,10 @@
             "lineId",
             "reportId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "requestId",
+            "requestItemId",
+            "assignmentId"
           ]
         },
         {
@@ -3261,7 +3314,8 @@
             "reportId",
             "vacancyId",
             "positionId",
-            "lineId"
+            "lineId",
+            "requestItemId"
           ]
         },
         {
@@ -3511,7 +3565,9 @@
             "structureId",
             "decisionAppealId",
             "actionId",
-            "descriptionId"
+            "descriptionId",
+            "requestId",
+            "requestItemId"
           ]
         },
         {
@@ -3598,7 +3654,11 @@
             "requestId",
             "vacancyId",
             "positionId",
-            "lineId"
+            "lineId",
+            "structureId",
+            "fundingId",
+            "requestItemId",
+            "assignmentId"
           ]
         },
         {
@@ -3665,7 +3725,10 @@
             "retentionId",
             "searchId",
             "vacancyId",
-            "lineId"
+            "lineId",
+            "requestId",
+            "requestItemId",
+            "assignmentId"
           ]
         },
         {
@@ -3748,7 +3811,10 @@
             "positionId",
             "lineId",
             "descriptionId",
-            "retentionId"
+            "retentionId",
+            "organizationId",
+            "requestItemId",
+            "assignmentId"
           ]
         },
         {
@@ -3796,7 +3862,12 @@
             "positionId",
             "designationId",
             "reviewId",
-            "discrepancyId"
+            "discrepancyId",
+            "requestId",
+            "organizationId",
+            "requestItemId",
+            "assignmentId",
+            "vacancyId"
           ]
         },
         {
@@ -3839,7 +3910,10 @@
           "entities": [
             "fundingId",
             "planId",
-            "positionId"
+            "positionId",
+            "requestId",
+            "organizationId",
+            "requestItemId"
           ]
         },
         {
@@ -4008,6 +4082,7 @@
             "series",
             "payPlan",
             "grade",
+            "jobClass",
             "status",
             "organizationId",
             "supervisorPositionId",
@@ -4030,7 +4105,6 @@
           "key": "requestId",
           "fields": [
             "kind",
-            "positionId",
             "organizationId",
             "work",
             "justification",
@@ -4045,7 +4119,30 @@
             "withdrawnAt",
             "opmNotifiedAt"
           ],
-          "relationship": "Each request asks to establish, change, move or abolish one position."
+          "relationship": "Each request asks to establish, change, move or abolish one or more positions, with an item for each."
+        },
+        {
+          "title": "Position request item",
+          "key": "requestItemId",
+          "fields": [
+            "requestId",
+            "positionId",
+            "action",
+            "currentOrganization",
+            "currentSupervisor",
+            "currentGrade",
+            "currentFte",
+            "newTitle",
+            "newOrganizationId",
+            "newSupervisorPositionId",
+            "newSeries",
+            "newJobClass",
+            "newGrade",
+            "newFte",
+            "effectiveAt",
+            "decision"
+          ],
+          "relationship": "Each item is one position in one request: what it is now, copied when the request is submitted, and what it should become. An item for a new position names it once it is established."
         },
         {
           "title": "Structure review",
@@ -4123,6 +4220,7 @@
           "key": "vacancyId",
           "fields": [
             "positionId",
+            "assignmentId",
             "vacatedAt",
             "decision",
             "requestId",
@@ -4220,6 +4318,7 @@
             "paySystem",
             "standard",
             "series",
+            "jobClass",
             "title",
             "grade",
             "factors",
@@ -4279,10 +4378,22 @@
           "key": "employeeId",
           "fields": [
             "name",
-            "positionId",
             "contact"
           ],
-          "relationship": "Each employee holds one position."
+          "relationship": "Each employee holds one or more positions over time, with an assignment for each."
+        },
+        {
+          "title": "Position assignment",
+          "key": "assignmentId",
+          "fields": [
+            "positionId",
+            "employeeId",
+            "startsAt",
+            "endsAt",
+            "fte",
+            "endReason"
+          ],
+          "relationship": "Each assignment is one employee in one position, from one date to another. Two can overlap during a handover, and an employee with two part-time positions has two."
         },
         {
           "title": "Decision appeal",
@@ -4412,11 +4523,6 @@
           "field": "organizationId"
         },
         {
-          "parent": "positionId",
-          "child": "requestId",
-          "field": "positionId"
-        },
-        {
           "parent": "requestId",
           "child": "structureId",
           "field": "requestId"
@@ -4493,11 +4599,6 @@
         },
         {
           "parent": "positionId",
-          "child": "employeeId",
-          "field": "positionId"
-        },
-        {
-          "parent": "positionId",
           "child": "decisionAppealId",
           "field": "positionId"
         },
@@ -4545,6 +4646,36 @@
           "parent": "decisionAppealId",
           "child": "retentionId",
           "field": "decisionAppealId"
+        },
+        {
+          "parent": "requestId",
+          "child": "requestItemId",
+          "field": "requestId"
+        },
+        {
+          "parent": "positionId",
+          "child": "requestItemId",
+          "field": "positionId"
+        },
+        {
+          "parent": "organizationId",
+          "child": "requestItemId",
+          "field": "newOrganizationId"
+        },
+        {
+          "parent": "positionId",
+          "child": "assignmentId",
+          "field": "positionId"
+        },
+        {
+          "parent": "employeeId",
+          "child": "assignmentId",
+          "field": "employeeId"
+        },
+        {
+          "parent": "assignmentId",
+          "child": "vacancyId",
+          "field": "assignmentId"
         }
       ],
       "controls": [
@@ -6286,6 +6417,18 @@
                     "to": "screen.tasks"
                   }
                 ]
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Who has held PA-0412",
+                "items": [
+                  "Employee 3 · June 2024 to May 2027",
+                  "Employee 2 · January 2019 to April 2024",
+                  "Employee 1 · March 2012 to December 2018"
+                ],
+                "requirement": "req.reconcile"
               }
             ]
           }

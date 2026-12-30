@@ -793,7 +793,8 @@
       "frequency": "Monthly",
       "records": [
         "certificateId",
-        "selectionId"
+        "selectionId",
+        "certificateCandidateId"
       ]
     },
     {
@@ -834,7 +835,8 @@
       "frequency": "Quarterly",
       "records": [
         "certificateId",
-        "applicationId"
+        "applicationId",
+        "certificateCandidateId"
       ],
       "sources": [
         "source.deo"
@@ -1771,6 +1773,14 @@
       "url": "https://www.law.cornell.edu/uscode/text/5/3331",
       "checked": "2026-12-18",
       "description": "A person appointed to an office in the civil service takes the oath to support and defend the Constitution, which the appointment affidavits on the SF-61 record."
+    },
+    {
+      "id": "source.lacounty-rules",
+      "kind": "guidance",
+      "title": "Los Angeles County · Civil Service Rules 6, 7, 8, 10 and 11",
+      "url": "https://hr.lacounty.gov/wp-content/uploads/2026/05/CSRs-6-7-8-10-11-Full-Text-Plain-Language-Guide.pdf",
+      "checked": "2026-12-30",
+      "description": "The county’s rules on examinations, eligible lists and certification say when a name can be withheld and restored, and when a certificate can be limited to people with an extra skill."
     }
   ],
   "referenceModels": {
@@ -1878,7 +1888,7 @@
             "id": "term.preference",
             "term": "Veterans’ preference",
             "definition": "The advantage the law gives eligible veterans in federal hiring. Under category rating, veterans with preference are listed ahead of others in their category.",
-            "record": "applicantId"
+            "record": "applicationId"
           },
           {
             "id": "term.priority-candidate",
@@ -2113,7 +2123,7 @@
           "capability": "cap.hireplanning",
           "measure": "measure.posted",
           "problem": "Requests arrive by email without the position’s current description, risk level or confirmed funding, and the clock starts only when someone notices.",
-          "statement": "The manager starts a hiring request from an official position that the position register has released for filling, which brings its description, series, grade and risk level with it. The budget office confirms the funding in the request. Its approval date starts the time-to-hire clock, and the request shows each later step’s date. Before asking for a new announcement, the manager sees any shared certificate open for the same series, grade and location and can hire from it instead.",
+          "statement": "The manager starts a hiring request from an official position that the position register has released for filling, which brings its description, series, grade and risk level with it. The budget office confirms the funding in the request. Its approval date starts the time-to-hire clock, and the request shows each later step’s date. Before asking for a new announcement, the manager sees any shared certificate open for the same series, grade and location and can hire from it instead. Requests for the same job in the same place can share one vacancy, and each keeps its own approval date.",
           "story": "As a hiring manager, I want to request the hire from the official position and see each step’s date, so I can plan the team’s work around the vacancy.",
           "rule": "A request starts only from an official position released for filling: a new position once it is classified, or a vacancy the position board approved filling. It carries the position’s risk level to the background checks. It needs confirmed funding before human resources can approve it. Time to hire counts from the approval date.",
           "sources": [
@@ -2126,7 +2136,8 @@
             "A description still waiting for classification can’t be chosen for a request, and the official one brings its moderate risk level with it.",
             "A position that became vacant last week can’t be chosen until the position board approves filling it.",
             "The request shows the dates it was approved, the announcement opened and the certificate was issued.",
-            "A request for a GS-12 data analyst in Denver shows a certificate another agency shared last month, and the manager records why it doesn’t fit before asking for an announcement."
+            "A request for a GS-12 data analyst in Denver shows a certificate another agency shared last month, and the manager records why it doesn’t fit before asking for an announcement.",
+            "Five requests for the same GS-7 claims assistant job lead to one announcement, and each request shows its own time to hire."
           ],
           "entities": [
             "positionId",
@@ -2193,7 +2204,7 @@
           "capability": "cap.publication",
           "measure": "measure.posted",
           "problem": "Announcements are long and full of jargon, and a change after opening, such as a later closing date, reaches applicants late or not at all.",
-          "statement": "The specialist builds the announcement from the approved request and assessment plan, in plain language, with the duties, qualifications, how applicants will be assessed and ranked, the two-page limit for résumés and the documents to send. It is published on USAJOBS for its open period. An amendment, such as a later closing date or a second location, becomes a new edition that applicants who started an application are told about. It says how displaced federal employees claim priority and what “well qualified” means for this job.",
+          "statement": "The specialist builds the announcement from the approved request and assessment plan, in plain language, with the duties, qualifications, how applicants will be assessed and ranked, the two-page limit for résumés and the documents to send. It is published on USAJOBS for its open period. An amendment, such as a later closing date or a second location, becomes a new edition that applicants who started an application are told about. It says how displaced federal employees claim priority and what “well qualified” means for this job. A vacancy can be announced in more than one place, such as to the agency’s own employees and to the public, each with its own dates.",
           "story": "As a human resources specialist, I want the announcement built from what the manager and I agreed, so applicants read the same job we will assess.",
           "rule": "Only a copy approved for release is published, and a correction becomes a new edition that says what changed and which edition it replaces. An announcement opens for at least the period the agency’s policy sets, and an amendment that changes who may apply extends it.",
           "sources": [
@@ -2207,7 +2218,8 @@
           "acceptance": [
             "The announcement lists the four competencies from the approved assessment plan.",
             "Extending the closing date publishes a second edition, and applicants with an application in progress receive a notice.",
-            "An announcement at GS-12 can’t be published without the two-page limit, the four essay questions and how applicants will be ranked."
+            "An announcement at GS-12 can’t be published without the two-page limit, the four essay questions and how applicants will be ranked.",
+            "The same vacancy is open to the agency’s employees from April 24 to May 8 and to the public from May 1 to May 15."
           ],
           "entities": [
             "releaseId",
@@ -2222,7 +2234,7 @@
           "capability": "cap.intake",
           "measure": "measure.complete",
           "problem": "Applicants leave out a document the announcement buried, such as proof of veterans’ preference, and are rated ineligible for it.",
-          "statement": "The applicant applies with the résumé and documents saved in their USAJOBS profile, answers the questionnaire and sees a checklist of the documents this announcement asks for before submitting. The portal checks that the résumé is no longer than two pages. It offers the four short essay questions OPM asks for at GS-5 and above, and says they can be left blank. The application can be updated until the announcement closes, and the applicant receives a receipt. A specialist can enter an application that arrives another way, such as on paper as an accommodation, with the date it arrived. The applicant signs in with Login.gov, the sign-in USAJOBS uses, so one account covers the job board and the agency’s own portal.",
+          "statement": "The applicant applies with the résumé and documents saved in their USAJOBS profile, answers the questionnaire and sees a checklist of the documents this announcement asks for before submitting. The portal checks that the résumé is no longer than two pages. It offers the four short essay questions OPM asks for at GS-5 and above, and says they can be left blank. The application can be updated until the announcement closes, and the applicant receives a receipt. A specialist can enter an application that arrives another way, such as on paper as an accommodation, with the date it arrived. The applicant signs in with Login.gov, the sign-in USAJOBS uses, so one account covers the job board and the agency’s own portal. The application keeps the name, email, phone and address the applicant gave with it, even if their profile changes later.",
           "story": "As an applicant, I want to see which documents this job needs before I submit, so I’m not turned away for a missing page.",
           "rule": "An application can be changed until the announcement closes. The latest version submitted before closing is the one rated. Only a résumé of two pages or less is accepted, and the announcement says so. The essay answers are never required, scored or used to screen anyone out.",
           "sources": [
@@ -2239,12 +2251,14 @@
             "An application mailed as an accommodation and entered by the specialist keeps the date it arrived, not the date it was entered.",
             "A three-page résumé is refused with the two-page limit explained, and the applicant can replace it before the announcement closes.",
             "An applicant who leaves all four essay questions blank submits the application as usual, and the experts who rate it never see whether anyone answered.",
-            "An applicant who signed in to USAJOBS with Login.gov opens the agency’s portal with the same account."
+            "An applicant who signed in to USAJOBS with Login.gov opens the agency’s portal with the same account.",
+            "An applicant who moves after applying updates their profile, and the application still shows the address they gave."
           ],
           "entities": [
             "applicationId",
             "applicantId",
-            "vacancyId"
+            "vacancyId",
+            "releaseId"
           ]
         },
         {
@@ -2332,7 +2346,7 @@
           "capability": "cap.examining",
           "measure": "measure.audit",
           "problem": "An applicant who is losing a federal job claims priority in a cover letter, no one notices, and the agency hires someone else and has to undo it.",
-          "statement": "An applicant who is losing, or has lost, a federal job through no fault of their own claims priority in the application and attaches proof, such as a layoff notice. The specialist checks that the job is in the same commuting area and no higher in grade or promotion potential than the one they are losing, and decides whether they are well qualified under the definition in the announcement. A second specialist reviews each decision that someone isn’t. Those who are well qualified go to the manager before anyone else, the agency’s own employees ahead of those from other agencies. Each person gets the result in writing.",
+          "statement": "An applicant who is losing, or has lost, a federal job through no fault of their own claims priority in the application and attaches proof, such as a layoff notice. The specialist checks that the job is in the same commuting area and no higher in grade or promotion potential than the one they are losing, and decides whether they are well qualified under the definition in the announcement. A second specialist reviews each decision that someone isn’t. Those who are well qualified go to the manager before anyone else, the agency’s own employees ahead of those from other agencies. Each person gets the result in writing. It says whether they were found well qualified, what the second review found, whether another priority candidate was hired, whether an exception was used and whether the vacancy was cancelled.",
           "story": "As a human resources specialist, I want to see every priority claim before I issue a certificate, so the agency never hires someone else by mistake.",
           "rule": "A certificate of other applicants can’t be issued, or a selection made, while a well-qualified priority candidate is available, unless the specialist records which exception applies. The announcement defines “well qualified”. A finding that a priority candidate isn’t well qualified needs job-related reasons and a second specialist’s review.",
           "sources": [
@@ -2346,7 +2360,8 @@
             "An applicant laid off from a GS-12 job in Denver who is well qualified goes to the manager alone, and the certificate of other applicants waits.",
             "The same claim for a job with a higher grade than the one the applicant is losing shows that priority doesn’t apply, with the reason.",
             "A finding that a priority candidate isn’t well qualified can’t be sent until a second specialist has reviewed it.",
-            "A priority candidate who wasn’t selected gets a notice saying whether another priority candidate was hired."
+            "A priority candidate who wasn’t selected gets a notice saying whether another priority candidate was hired.",
+            "A notice can’t be sent until the claim says whether an exception was used or the vacancy was cancelled."
           ],
           "entities": [
             "priorityId",
@@ -2361,7 +2376,7 @@
           "capability": "cap.examining",
           "measure": "measure.audit",
           "problem": "Certificates built by hand list applicants in the wrong order or leave out a veteran with preference, which an audit finds after the job is filled.",
-          "statement": "The workspace builds the certificate from the ratings: the applicants in the highest quality category, with veterans who have preference listed ahead of others in the category. When the plan ranks by score, it lists the applicants the announced cut-off reaches, in score order, with veterans’ preference points added. The specialist checks and issues it to the manager, and the certificate keeps who was referred, in what order and why.",
+          "statement": "The workspace builds the certificate from the ratings: the applicants in the highest quality category, with veterans who have preference listed ahead of others in the category. When the plan ranks by score, it lists the applicants the announced cut-off reaches, in score order, with veterans’ preference points added. The specialist checks and issues it to the manager, and the certificate keeps who was referred, in what order and why. A name can be withheld for a recorded reason, such as an applicant who doesn’t answer when asked if they are available, and restored later. Where the agency’s rules allow it, a selective certificate lists only the applicants with an extra skill the job needs, and says why.",
           "story": "As a human resources specialist, I want the certificate built from the ratings with preference applied, so it is right the first time.",
           "rule": "Within each category, and among equal scores, veterans with preference come first. Veterans with a compensable disability rated at 10 percent or more go in the highest category or at the top of the ranking, except in scientific and professional jobs at GS-9 and above. A ranked certificate uses the cut-off the announcement stated and includes everyone tied with the last person it reaches. Changing an issued certificate takes an amended certificate that keeps the original.",
           "sources": [
@@ -2369,18 +2384,22 @@
             "source.vets",
             "source.deo",
             "source.cfr-5-332-402",
-            "source.self-assessments"
+            "source.self-assessments",
+            "source.lacounty-rules"
           ],
           "acceptance": [
             "The certificate for the data analyst lists the nine best-qualified applicants, the three with preference first.",
             "Amending the certificate to add an overlooked applicant keeps the first version and records the reason.",
             "On a vacancy announced with a cut-off of 85, every applicant scoring 85 or more is listed in score order, and no one can move the cut-off after the announcement opens.",
-            "A certificate can’t be issued for a vacancy whose only completed assessment is the questionnaire."
+            "A certificate can’t be issued for a vacancy whose only completed assessment is the questionnaire.",
+            "An applicant withheld for not answering within three business days goes back on when the specialist accepts their reason, and the certificate shows both dates.",
+            "A county’s selective certificate for a Spanish-speaking caseworker records why the job needs the language."
           ],
           "entities": [
             "certificateId",
             "applicationId",
-            "ratingId"
+            "ratingId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -2481,7 +2500,7 @@
           "capability": "cap.hireselection",
           "measure": "measure.audit",
           "problem": "Managers return certificates by email with notes in the margin, and a selection that passes over a veteran with preference goes ahead without the approval it needs.",
-          "statement": "The manager selects from the certificate in the workspace, records an action for every candidate, such as selected, not selected or declined, and returns it. Selecting someone listed after a veteran with preference opens a request to pass over the veteran, with the manager’s reasons, and the selection waits until it is decided.",
+          "statement": "The manager selects from the certificate in the workspace, records an action for every candidate, such as selected, not selected or declined, and returns it. Selecting someone listed after a veteran with preference opens a request to pass over the veteran, with the manager’s reasons, and the selection waits until it is decided. When the vacancy fills several requests, each selection names the one it fills.",
           "story": "As a hiring manager, I want to record my selection on the certificate, so human resources can make the offer the same day.",
           "rule": "Every candidate on a returned certificate has an action. A selection that needs a pass-over stands only when the request is approved.",
           "sources": [
@@ -2491,12 +2510,15 @@
           ],
           "acceptance": [
             "Returning the certificate without an action for one candidate is refused.",
-            "Selecting a candidate listed after a veteran with preference opens a pass-over request, and the offer waits for its approval."
+            "Selecting a candidate listed after a veteran with preference opens a pass-over request, and the offer waits for its approval.",
+            "A manager filling three positions selects three people from one certificate, each for a different request."
           ],
           "entities": [
             "selectionId",
             "certificateId",
-            "applicationId"
+            "applicationId",
+            "certificateCandidateId",
+            "requestId"
           ]
         },
         {
@@ -2576,7 +2598,8 @@
           "entities": [
             "shareId",
             "certificateId",
-            "applicationId"
+            "applicationId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -2586,7 +2609,7 @@
           "capability": "cap.communication",
           "measure": "measure.staffing",
           "problem": "Offers are drafted by hand, pay is set without the rules written down, and no one can say when the checks will let the person start.",
-          "statement": "Once the hiring committee approves the selection, the specialist makes a tentative offer with the grade, step and pay, worked out from the pay rules and any approved request to set pay higher. It says which checks must clear. When the checks are clear, the final offer confirms the start date, usually at the start of a pay period, and the manager sees the date as soon as it is set.",
+          "statement": "Once the hiring committee approves the selection, the specialist makes a tentative offer with the grade, step and pay, worked out from the pay rules and any approved request to set pay higher. It says which checks must clear. When the checks are clear, the final offer confirms the start date, usually at the start of a pay period, and the manager sees the date as soon as it is set. Each offer says when it expires. When the person declines it or lets it expire, the offer keeps the reason, and the manager can go back to the certificate.",
           "story": "As a hiring manager, I want to see the offer’s status and the start date as soon as they are known, so I can plan the new employee’s first week.",
           "rule": "A final offer is made only when every required check is clear. Pay above the first step needs an approved reason.",
           "sources": [
@@ -2595,7 +2618,8 @@
           ],
           "acceptance": [
             "A tentative offer at step 1 lists fingerprints and a background investigation as the checks to clear.",
-            "Clearing the last check lets the specialist send the final offer with a start date two weeks later."
+            "Clearing the last check lets the specialist send the final offer with a start date two weeks later.",
+            "A tentative offer declined over pay records that reason, and the manager selects another candidate from the same certificate."
           ],
           "entities": [
             "offerId",
@@ -3406,7 +3430,9 @@
             "credentialId",
             "onboardingId",
             "verificationId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "ratingId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -3459,7 +3485,8 @@
             "reviewId",
             "applicationId",
             "interviewId",
-            "offerId"
+            "offerId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -3667,7 +3694,8 @@
             "ratingId",
             "certificateId",
             "applicationId",
-            "priorityId"
+            "priorityId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -3702,7 +3730,8 @@
             "adjudicationId",
             "checkId",
             "offerId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -3792,7 +3821,8 @@
             "checkId",
             "onboardingId",
             "verificationId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "certificateCandidateId"
           ]
         },
         {
@@ -3815,7 +3845,8 @@
             "applicationId",
             "retentionId",
             "vacancyId",
-            "searchId"
+            "searchId",
+            "releaseId"
           ]
         },
         {
@@ -3853,7 +3884,9 @@
             "releaseId",
             "applicationId",
             "surveyId",
-            "flowRequestId"
+            "flowRequestId",
+            "applicantId",
+            "vacancyId"
           ]
         },
         {
@@ -4114,15 +4147,15 @@
             "positionId",
             "fundingConfirmed",
             "requestedBy",
-            "approvedAt"
+            "approvedAt",
+            "vacancyId"
           ],
-          "relationship": "Each request asks to fill one funded position."
+          "relationship": "Each request asks to fill one funded position. Several requests for the same job can share one vacancy."
         },
         {
           "title": "Vacancy",
           "key": "vacancyId",
           "fields": [
-            "requestId",
             "announcementNumber",
             "hiringPath",
             "opensAt",
@@ -4130,7 +4163,7 @@
             "status",
             "historyException"
           ],
-          "relationship": "Each vacancy fills one hiring request."
+          "relationship": "Each vacancy fills one or more hiring requests for the same job. Its dates run from the first announcement’s opening to the last one’s closing."
         },
         {
           "title": "Task",
@@ -4174,9 +4207,11 @@
             "replacesId",
             "correction",
             "opensAt",
-            "closesAt"
+            "closesAt",
+            "postedTo",
+            "audience"
           ],
-          "relationship": "Each public release is one edition of a vacancy’s announcement. An amended edition names the one it replaces."
+          "relationship": "Each public release is one edition of a vacancy’s announcement in one place, with who may apply there and its own dates. An amended edition names the one it replaces."
         },
         {
           "title": "Applicant",
@@ -4184,11 +4219,9 @@
           "fields": [
             "name",
             "contact",
-            "loginRef",
-            "veteransPreference",
-            "preferenceProof"
+            "loginRef"
           ],
-          "relationship": "Each applicant can apply to many vacancies."
+          "relationship": "Each applicant can apply to many vacancies. Each application also keeps the name and address given with it."
         },
         {
           "title": "Application",
@@ -4196,20 +4229,27 @@
           "fields": [
             "vacancyId",
             "applicantId",
+            "releaseId",
+            "applicantName",
+            "applicantEmail",
+            "applicantPhone",
+            "applicantAddress",
             "submittedAt",
             "answers",
             "documents",
             "eligibility",
             "reason",
+            "preferenceClaimed",
+            "preferenceProof",
+            "preferenceDecision",
             "hurdleReached",
             "category",
-            "certificateId",
             "status",
             "essayAnswers",
             "shareConsent",
             "heardFrom"
           ],
-          "relationship": "Each application is one applicant’s for one vacancy, and lists the certificate it was referred on."
+          "relationship": "Each application is one applicant’s for one vacancy, with the details they gave and the announcement they answered. It can be referred on more than one certificate."
         },
         {
           "title": "Conflict declaration",
@@ -4249,6 +4289,9 @@
             "secondReviewer",
             "secondReviewedAt",
             "result",
+            "otherPriorityHire",
+            "exceptionReason",
+            "vacancyCancelled",
             "noticeSentAt"
           ],
           "relationship": "Each claim is one displaced federal employee’s, made with an application and settled before the certificate goes out."
@@ -4258,13 +4301,33 @@
           "key": "certificateId",
           "fields": [
             "vacancyId",
+            "kind",
+            "reason",
+            "selectionRule",
             "issuedAt",
             "issuedTo",
             "returnedAt",
             "amends",
             "auditResult"
           ],
-          "relationship": "Each certificate refers applicants for one vacancy."
+          "relationship": "Each certificate refers applicants for one vacancy, with a candidate record for each. An amended or selective one says why."
+        },
+        {
+          "title": "Certificate candidate",
+          "key": "certificateCandidateId",
+          "fields": [
+            "certificateId",
+            "applicationId",
+            "order",
+            "category",
+            "score",
+            "preference",
+            "action",
+            "actionReason",
+            "actionAt",
+            "restoredAt"
+          ],
+          "relationship": "Each one is one application on one certificate: its place in the order, the category and preference it was referred with, and what the manager did."
         },
         {
           "title": "Certificate share",
@@ -4331,13 +4394,13 @@
           "title": "Selection",
           "key": "selectionId",
           "fields": [
-            "certificateId",
-            "applicationId",
+            "certificateCandidateId",
+            "requestId",
             "decidedBy",
             "decidedAt",
             "passoverId"
           ],
-          "relationship": "Each selection chooses one applicant from one certificate."
+          "relationship": "Each selection chooses one candidate from one certificate, for one hiring request."
         },
         {
           "title": "Selection review",
@@ -4364,7 +4427,10 @@
             "salary",
             "startDate",
             "sentAt",
+            "expiresAt",
             "acceptedAt",
+            "declinedAt",
+            "declineReason",
             "backgroundFormsOpenedAt"
           ],
           "relationship": "Each offer goes to one selected applicant, first tentative and then final."
@@ -4600,11 +4666,6 @@
           "field": "positionId"
         },
         {
-          "parent": "requestId",
-          "child": "vacancyId",
-          "field": "requestId"
-        },
-        {
           "parent": "vacancyId",
           "child": "assessmentId",
           "field": "vacancyId"
@@ -4628,11 +4689,6 @@
           "parent": "applicantId",
           "child": "applicationId",
           "field": "applicantId"
-        },
-        {
-          "parent": "certificateId",
-          "child": "applicationId",
-          "field": "certificateId"
         },
         {
           "parent": "vacancyId",
@@ -4662,16 +4718,6 @@
         {
           "parent": "applicationId",
           "child": "interviewId",
-          "field": "applicationId"
-        },
-        {
-          "parent": "certificateId",
-          "child": "selectionId",
-          "field": "certificateId"
-        },
-        {
-          "parent": "applicationId",
-          "child": "selectionId",
           "field": "applicationId"
         },
         {
@@ -4783,6 +4829,36 @@
           "parent": "adjudicationId",
           "child": "decisionAppealId",
           "field": "adjudicationId"
+        },
+        {
+          "parent": "vacancyId",
+          "child": "requestId",
+          "field": "vacancyId"
+        },
+        {
+          "parent": "releaseId",
+          "child": "applicationId",
+          "field": "releaseId"
+        },
+        {
+          "parent": "certificateId",
+          "child": "certificateCandidateId",
+          "field": "certificateId"
+        },
+        {
+          "parent": "applicationId",
+          "child": "certificateCandidateId",
+          "field": "applicationId"
+        },
+        {
+          "parent": "certificateCandidateId",
+          "child": "selectionId",
+          "field": "certificateCandidateId"
+        },
+        {
+          "parent": "requestId",
+          "child": "selectionId",
+          "field": "requestId"
         }
       ],
       "controls": [
@@ -6628,7 +6704,8 @@
                   "Selected person",
                   "Job",
                   "Offer",
-                  "Start date"
+                  "Start date",
+                  "Expires"
                 ],
                 "requirement": "req.offer"
               },
@@ -7169,7 +7246,8 @@
                   "Order",
                   "Candidate",
                   "Interview score",
-                  "Action"
+                  "Action",
+                  "Reason"
                 ],
                 "requirement": "req.select"
               },
