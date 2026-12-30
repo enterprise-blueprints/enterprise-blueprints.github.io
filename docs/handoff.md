@@ -19,6 +19,6 @@ The library was built in a separate private repository, `public-sector-blueprint
 - **What it affects:** [Apps for Dataverse](https://github.com/enterprise-blueprints/apps-for-dataverse) compares its modules with the private copy and links to `#courts` on this site, which doesn't open that domain yet.
 - **What to do next:** bring those changes here, run `npm test`, and then work only in this repository. Until then, check both copies before changing a domain.
 
-## The old `data-models` branch
+## The old `data-models` work
 
-A local branch named `data-models` was never pushed. It holds three commits for the original site: a data model of entities, editing for them, and a plan for a domain reference library. The current site doesn't use them. The branch is the only known copy of that editor code and of the plan, `DOMAIN-REFERENCE-PLAN.md`, so keep it until the maintainer decides. Don't merge it into `main`, because it's built on the site that this library replaced.
+A local tag named `archive/data-models` holds work for the original site that was never pushed: a data model of entities, editing for them, and a plan for a domain reference library, `DOMAIN-REFERENCE-PLAN.md`. The current site doesn't use them. The tag is on the maintainer's computer only and is the only known copy, so don't delete it. Don't merge it into `main`, because it's built on the site that this library replaced.
