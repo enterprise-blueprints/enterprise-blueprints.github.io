@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.51.0",
+  "formatVersion": "0.52.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -281,7 +281,13 @@
           "id": "step.prepare-action",
           "persona": "role.specialist",
           "title": "Prepare the action",
-          "handoff": "The HR specialist checks the request and sets the nature of action, the legal authority, the remarks and the effective date."
+          "handoff": "The HR specialist checks the request and sets the nature of action, the legal authority, the remarks and the effective date.",
+          "leadsTo": [
+            {
+              "domain": "ethics",
+              "step": "step.notify-office"
+            }
+          ]
         },
         {
           "id": "step.approve-action",

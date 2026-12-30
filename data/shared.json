@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.51.0",
+  "formatVersion": "0.52.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -748,6 +748,19 @@
         "answeredAt"
       ],
       "description": "Something the audit side and the investigations side of an oversight office send each other: possible fraud, a weak control, or a question before starting work. The answer is only that the matter is accepted or not, or to go ahead, wait or talk first. It never says why or names a case, so the record can’t give away an investigation. A file opened because of it points back to it, and only that file’s own team can see the link."
+    },
+    {
+      "id": "record.recusal",
+      "key": "recusalId",
+      "title": "Recusal",
+      "fields": [
+        "recusedPerson",
+        "conflictsWith",
+        "subject",
+        "startsAt",
+        "endsAt"
+      ],
+      "description": "A person who must stay out of anything that involves someone, an organization or a subject, from one date until another. Whoever assigns the work can see it, so it never says why, and nothing on it leads to the reason. It covers every case. A conflict declaration, which a reviewer signs for one case, is a separate record."
     }
   ],
   "components": [
