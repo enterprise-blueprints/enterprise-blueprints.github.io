@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2001,7 +2001,8 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "feeId"
+        "feeId",
+        "waiverId"
       ],
       "sources": [
         "source.usc-31-9701"
@@ -4620,7 +4621,7 @@
           "problem": "The board charges a filing fee, and a public library may ask for it to be waived. One library’s check comes back unpaid, and another pays twice by mistake.",
           "statement": "Work out the fee from the case type’s fee schedule, take payment through the agency’s payment service and record any request to waive or reduce it, with its ruling. Keep each payment, returned payment and refund as a dated entry with the payment service’s reference and the person who receives any refund.",
           "story": "As an appellant, I want to see what I owe and ask for a waiver in the same filing so that the fee doesn’t hold up my appeal.",
-          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. An unpaid fee holds the appeal for a stated period.",
+          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own. An unpaid fee holds the appeal for a stated period.",
           "sources": [
             "source.usc-31-9701"
           ],
@@ -4630,8 +4631,9 @@
           ],
           "entities": [
             "feeId",
-            "feeEntryId",
-            "appealId"
+            "accountEntryId",
+            "appealId",
+            "waiverId"
           ]
         },
         {
@@ -4878,7 +4880,9 @@
             "motionId",
             "orderId",
             "assignmentId",
-            "personId"
+            "personId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -4957,10 +4961,11 @@
             "personId",
             "contactId",
             "feeId",
-            "feeEntryId",
+            "accountEntryId",
             "messageId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "waiverId"
           ]
         },
         {
@@ -5393,10 +5398,11 @@
             "personId",
             "contactId",
             "feeId",
-            "feeEntryId",
+            "accountEntryId",
             "messageId",
             "declarationId",
-            "filingId"
+            "filingId",
+            "waiverId"
           ]
         },
         {
@@ -5524,10 +5530,11 @@
             "noteId",
             "contactId",
             "feeId",
-            "feeEntryId",
+            "accountEntryId",
             "declarationId",
             "retentionId",
-            "messageId"
+            "messageId",
+            "waiverId"
           ]
         },
         {
@@ -5655,8 +5662,11 @@
             "releaseId",
             "publicationId",
             "handoffId",
-            "feeEntryId",
-            "messageId"
+            "accountEntryId",
+            "messageId",
+            "feeId",
+            "appealId",
+            "waiverId"
           ]
         },
         {
@@ -6536,17 +6546,13 @@
             "kind",
             "amount",
             "scheduleVersion",
-            "status",
-            "waiverRequestedAt",
-            "waiverRuling",
-            "ruledBy",
-            "ruledAt"
+            "status"
           ],
           "relationship": "An appeal can owe several fees, each with its own payments, returns and refunds."
         },
         {
-          "title": "Fee entry",
-          "key": "feeEntryId",
+          "title": "Account entry",
+          "key": "accountEntryId",
           "fields": [
             "feeId",
             "kind",
@@ -6554,10 +6560,25 @@
             "method",
             "serviceRef",
             "payer",
-            "refundTo",
-            "recordedAt"
+            "recordedAt",
+            "refundTo"
           ],
           "relationship": "Each payment, returned payment or refund is one entry on a fee."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "feeId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a fee may ask the agency to waive it."
         },
         {
           "title": "Retention",
@@ -7171,7 +7192,7 @@
         },
         {
           "parent": "feeId",
-          "child": "feeEntryId",
+          "child": "accountEntryId",
           "field": "feeId"
         },
         {
@@ -7198,6 +7219,11 @@
           "parent": "appealId",
           "child": "searchId",
           "field": "appealId"
+        },
+        {
+          "parent": "feeId",
+          "child": "waiverId",
+          "field": "feeId"
         }
       ],
       "implementations": [

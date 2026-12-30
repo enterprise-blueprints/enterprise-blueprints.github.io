@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2149,7 +2149,8 @@
           "entities": [
             "decisionId",
             "caseId",
-            "messageId"
+            "messageId",
+            "decisionAppealId"
           ]
         },
         {
@@ -2915,7 +2916,8 @@
             "justiceNoticeId",
             "recipientId",
             "findingId",
-            "decisionId"
+            "decisionId",
+            "decisionAppealId"
           ]
         },
         {
@@ -2938,7 +2940,8 @@
             "allegationId",
             "recipientId",
             "messageId",
-            "decisionId"
+            "decisionId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3114,7 +3117,8 @@
             "messageId",
             "contactId",
             "mediationId",
-            "decisionId"
+            "decisionId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3184,7 +3188,8 @@
             "releaseId",
             "messageId",
             "findingId",
-            "decisionId"
+            "decisionId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3284,7 +3289,8 @@
             "justiceNoticeId",
             "findingId",
             "recipientId",
-            "decisionId"
+            "decisionId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3707,13 +3713,29 @@
             "signedAt",
             "receivedAt",
             "remediesDoneAt",
-            "appealDueAt",
-            "appealReceivedAt",
-            "appealDecidedBy",
-            "appealDecidedAt",
-            "appealOutcome"
+            "appealDueAt"
           ],
-          "relationship": "A case about one of the agency’s own programs ends in one decision, with any appeal."
+          "relationship": "A case about one of the agency’s own programs ends in one decision, which can be appealed."
+        },
+        {
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
+          "fields": [
+            "decisionId",
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
+            "filedAt",
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
+            "decidedBy"
+          ],
+          "relationship": "A complainant may appeal one decision to the agency head."
         },
         {
           "title": "Justice Department notice",
@@ -4006,6 +4028,11 @@
           "parent": "caseId",
           "child": "decisionId",
           "field": "caseId"
+        },
+        {
+          "parent": "decisionId",
+          "child": "decisionAppealId",
+          "field": "decisionId"
         }
       ],
       "controls": [

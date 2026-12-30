@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -981,7 +981,8 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "feeId"
+        "feeId",
+        "waiverId"
       ],
       "sources": [
         "source.ca-feewaiver-rules"
@@ -2251,7 +2252,7 @@
           "problem": "A person who can’t pay the filing fee can’t wait weeks for a decision while a deadline runs, and may give up.",
           "statement": "The court accepts a fee waiver request with the first papers and files them at once without payment. It decides the request from the benefits, income or hardship the person shows, and tells them how to pay or ask for a hearing if it is denied. The fee for each document comes from the court’s fee schedule for the filer: a first paper or a later one, the amount demanded or the value of an estate, and any waiver, deferral or exemption that applies to the filer or the case type. The court records what each party paid, and the costs a waiver covered so they can be recovered if the rules allow.",
           "story": "As a litigant who can’t afford the fee, I want my papers filed today and the waiver decided quickly, so the fee doesn’t stop my case.",
-          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Every initial waiver request is accepted for filing, and a clerk may grant one but only a judicial officer may deny it. A fee the law exempts, such as for a government filer or a petition alleging violence, is never charged.",
+          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own. Every initial waiver request is accepted for filing, and a clerk may grant one but only a judicial officer may deny it. A fee the law exempts, such as for a government filer or a petition alleging violence, is never charged.",
           "sources": [
             "source.ca-gc-68634",
             "source.ca-feewaiver-rules"
@@ -2264,7 +2265,9 @@
           "entities": [
             "feeId",
             "filingId",
-            "partyId"
+            "partyId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -3478,7 +3481,9 @@
             "writId",
             "judgmentId",
             "awardId",
-            "reportId"
+            "reportId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -3854,7 +3859,9 @@
             "partyId",
             "representationId",
             "messageId",
-            "orderId"
+            "orderId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -4788,16 +4795,40 @@
           "fields": [
             "amount",
             "status",
-            "waiverRequestedAt",
-            "waiverRuling",
-            "ruledAt",
             "filingId",
-            "paymentRef",
             "scheduleItem",
-            "basis",
-            "amountPaid"
+            "basis"
           ],
-          "relationship": "A fee belongs to a filing, with any waiver request and the payment processor’s reference."
+          "relationship": "A fee belongs to a filing, with its payments and any waiver request."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "feeId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, refund or write-off is one entry on a fee."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "feeId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a fee may ask the agency to waive it."
         },
         {
           "title": "Retention",
@@ -5174,6 +5205,16 @@
           "parent": "eventId",
           "child": "qualityId",
           "field": "eventId"
+        },
+        {
+          "parent": "feeId",
+          "child": "accountEntryId",
+          "field": "feeId"
+        },
+        {
+          "parent": "feeId",
+          "child": "waiverId",
+          "field": "feeId"
         }
       ],
       "implementations": [

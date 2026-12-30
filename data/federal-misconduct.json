@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -633,7 +633,7 @@
       "direction": "higher",
       "frequency": "Annually",
       "records": [
-        "appealId",
+        "decisionAppealId",
         "actionId"
       ],
       "sources": [
@@ -2001,7 +2001,7 @@
             "A negotiated grievance over a 5-day suspension is flagged when no approval covers the employee’s bargaining unit."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "actionId"
           ]
         },
@@ -2026,7 +2026,7 @@
           "entities": [
             "settlementId",
             "actionId",
-            "appealId"
+            "decisionAppealId"
           ]
         },
         {
@@ -2050,7 +2050,8 @@
           "entities": [
             "notationId",
             "partyId",
-            "reportId"
+            "reportId",
+            "decisionAppealId"
           ]
         },
         {
@@ -2547,7 +2548,7 @@
             "actionId",
             "materialId",
             "replyId",
-            "appealId",
+            "decisionAppealId",
             "retentionId",
             "reportId",
             "searchId",
@@ -2658,7 +2659,7 @@
             "actionId",
             "materialId",
             "correctiveId",
-            "appealId",
+            "decisionAppealId",
             "suggestionId"
           ],
           "limits": [
@@ -2814,7 +2815,7 @@
             "reportId",
             "inquiryId",
             "correctiveId",
-            "appealId",
+            "decisionAppealId",
             "trainingId",
             "factFinderId"
           ]
@@ -2886,7 +2887,7 @@
             "actionId",
             "materialId",
             "replyId",
-            "appealId",
+            "decisionAppealId",
             "retentionId",
             "reportId",
             "searchId",
@@ -2914,7 +2915,8 @@
             "actionId",
             "partyId",
             "notationId",
-            "reportId"
+            "reportId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3255,17 +3257,25 @@
           "relationship": "Each reply answers one proposed action."
         },
         {
-          "title": "Appeal or grievance",
-          "key": "appealId",
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "actionId",
+            "notationId",
             "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
             "filedAt",
-            "result",
-            "reason",
-            "decidedAt"
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
+            "reason"
           ],
-          "relationship": "Each appeal or grievance challenges one action in one forum."
+          "relationship": "Each appeal or grievance challenges one action, or one resignation note, in one forum."
         },
         {
           "title": "Settlement",
@@ -3295,7 +3305,6 @@
             "decision",
             "decidedAt",
             "notedAt",
-            "appealFiledAt",
             "removedAt"
           ],
           "relationship": "A person who resigned before an adverse finding may have one note in their personnel file."
@@ -3465,7 +3474,7 @@
         },
         {
           "parent": "actionId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "actionId"
         },
         {
@@ -3527,6 +3536,11 @@
           "parent": "reportId",
           "child": "notationId",
           "field": "reportId"
+        },
+        {
+          "parent": "notationId",
+          "child": "decisionAppealId",
+          "field": "notationId"
         }
       ],
       "controls": [

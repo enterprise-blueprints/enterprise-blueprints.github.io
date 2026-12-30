@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -811,7 +811,7 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "appealId",
+        "decisionAppealId",
         "responseId"
       ],
       "sources": [
@@ -932,7 +932,7 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "appealId"
+        "decisionAppealId"
       ],
       "sources": [
         "source.statute"
@@ -1871,7 +1871,7 @@
           "problem": "A requester doesn’t know what a request will cost, and the search waits while the office works it out.",
           "statement": "The workspace records the requester’s fee category, applies the free search hours and pages that category allows, sends an estimate and records any decision on a fee waiver, with its reason.",
           "story": "As a FOIA coordinator, I want the estimate to follow the requester’s category, so I can send it before anyone starts searching.",
-          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Commercial requesters pay for search, review and copying, news media and educational requesters only for copying, and others for search and copying. The office asks for payment in advance only when the estimate is over $250 or the requester has not paid before.",
+          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own. Commercial requesters pay for search, review and copying, news media and educational requesters only for copying, and others for search and copying. The office asks for payment in advance only when the estimate is over $250 or the requester has not paid before.",
           "sources": [
             "source.statute"
           ],
@@ -1882,7 +1882,9 @@
           "entities": [
             "feeId",
             "requestId",
-            "requesterId"
+            "requesterId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -2156,7 +2158,8 @@
             "feeId",
             "requestId",
             "extensionId",
-            "responseId"
+            "responseId",
+            "accountEntryId"
           ]
         },
         {
@@ -2225,7 +2228,7 @@
             "An appeal of the withholdings and the search ends with a decision and a reason for each."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "requestId",
             "responseId",
             "redactionId",
@@ -2258,7 +2261,7 @@
             "requestId",
             "responseId",
             "feeId",
-            "appealId",
+            "decisionAppealId",
             "consultId",
             "reportId"
           ]
@@ -2573,9 +2576,11 @@
             "requestId",
             "feeId",
             "responseId",
-            "appealId",
+            "decisionAppealId",
             "documentId",
-            "messageId"
+            "messageId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -2619,7 +2624,7 @@
             "taskId",
             "responseId",
             "documentId",
-            "appealId",
+            "decisionAppealId",
             "consultId",
             "messageId",
             "releaseId",
@@ -2629,7 +2634,9 @@
             "reportId",
             "reviewId",
             "pauseId",
-            "searchId"
+            "searchId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -2673,7 +2680,7 @@
             "documentId",
             "redactionId",
             "consultId",
-            "appealId",
+            "decisionAppealId",
             "responseId",
             "taskId",
             "requestId",
@@ -2935,7 +2942,8 @@
             "feeId",
             "responseId",
             "requesterId",
-            "pauseId"
+            "pauseId",
+            "accountEntryId"
           ]
         },
         {
@@ -2972,7 +2980,7 @@
           "entities": [
             "requestId",
             "responseId",
-            "appealId",
+            "decisionAppealId",
             "feeId",
             "consultId",
             "reportId"
@@ -3020,7 +3028,7 @@
             "taskId",
             "consultId",
             "responseId",
-            "appealId",
+            "decisionAppealId",
             "messageId",
             "contactId",
             "retentionId",
@@ -3032,7 +3040,9 @@
             "reviewId",
             "pauseId",
             "redactionId",
-            "appealPointId"
+            "appealPointId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -3115,7 +3125,11 @@
             "req.fee"
           ],
           "entities": [
-            "feeId"
+            "feeId",
+            "requestId",
+            "requesterId",
+            "accountEntryId",
+            "waiverId"
           ]
         },
         {
@@ -3328,14 +3342,39 @@
             "estimate",
             "amount",
             "status",
-            "waiverRequestedAt",
-            "waiverRuling",
-            "ruledAt",
-            "paymentRef",
             "droppedAt",
             "dropReason"
           ],
           "relationship": "Each fee record belongs to one request."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "feeId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, refund or write-off is one entry on a fee."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "feeId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a fee may ask the agency to waive it."
         },
         {
           "title": "Extension",
@@ -3455,14 +3494,22 @@
           "relationship": "One response may be appealed."
         },
         {
-          "title": "Appeal",
-          "key": "appealId",
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "responseId",
-            "receivedAt",
-            "dueDate",
-            "decision",
-            "decidedAt"
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
+            "filedAt",
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
+            "dueDate"
           ],
           "relationship": "Each appeal concerns one response and has a point for each thing the requester challenges."
         },
@@ -3470,7 +3517,7 @@
           "title": "Appeal point",
           "key": "appealPointId",
           "fields": [
-            "appealId",
+            "decisionAppealId",
             "redactionId",
             "subject",
             "grounds",
@@ -3644,7 +3691,7 @@
         },
         {
           "parent": "responseId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "responseId"
         },
         {
@@ -3718,14 +3765,24 @@
           "field": "exemptions"
         },
         {
-          "parent": "appealId",
+          "parent": "decisionAppealId",
           "child": "appealPointId",
-          "field": "appealId"
+          "field": "decisionAppealId"
         },
         {
           "parent": "redactionId",
           "child": "appealPointId",
           "field": "redactionId"
+        },
+        {
+          "parent": "feeId",
+          "child": "accountEntryId",
+          "field": "feeId"
+        },
+        {
+          "parent": "feeId",
+          "child": "waiverId",
+          "field": "feeId"
         }
       ],
       "controls": [

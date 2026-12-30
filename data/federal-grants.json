@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1036,7 +1036,8 @@
       "formula": "Debts paid, on a plan, under review or transferred by 120 days delinquent, divided by debts that reached 120 days delinquent.",
       "frequency": "Quarterly",
       "records": [
-        "debtId"
+        "debtId",
+        "repaymentPlanId"
       ],
       "sources": [
         "source.cfr-31-285-12"
@@ -2490,7 +2491,7 @@
           "problem": "Disallowed costs are agreed but never repaid, and the debts sit on the books for years.",
           "statement": "When a management decision disallows costs the recipient has already drawn, the specialist sets up the debt and the award workspace sends the demand: the amount and the finding it comes from, the date to pay, generally 30 days, the interest that runs from then, which is waived on what is paid in time, the penalty after 90 days and the recipient’s rights to dispute the debt, to appeal the decision and to ask for a payment plan. The recipient repays with interest as 2 CFR 200.410 requires, or the agency offsets the debt against later payments under its awards. A debt still unpaid at 120 days delinquent is transferred through the financial management system to Treasury’s Cross-Servicing program, unless an appeal is still open, in which case it goes within 30 days of the decision.",
           "story": "As a grants management specialist, I want each debt demanded with its rights and followed to the day it must go to Treasury, so disallowed costs are collected.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
           "sources": [
             "source.cfr-200-346",
             "source.cfr-200-410",
@@ -2505,7 +2506,9 @@
           "entities": [
             "debtId",
             "auditFindingId",
-            "paymentId"
+            "paymentId",
+            "accountEntryId",
+            "repaymentPlanId"
           ]
         },
         {
@@ -2887,7 +2890,9 @@
             "retentionId",
             "debtId",
             "searchId",
-            "remedyId"
+            "remedyId",
+            "accountEntryId",
+            "repaymentPlanId"
           ]
         },
         {
@@ -3290,7 +3295,9 @@
             "debtId",
             "searchId",
             "remedyId",
-            "messageId"
+            "messageId",
+            "accountEntryId",
+            "repaymentPlanId"
           ]
         },
         {
@@ -3364,7 +3371,9 @@
             "amendmentId",
             "auditFindingId",
             "debtId",
-            "reportId"
+            "reportId",
+            "accountEntryId",
+            "repaymentPlanId"
           ]
         },
         {
@@ -3745,10 +3754,6 @@
             "adminCosts",
             "balance",
             "disputeAt",
-            "waiverRequestAt",
-            "waiverDecision",
-            "paymentPlan",
-            "offsets",
             "delinquentAt",
             "transferredAt",
             "closedAt",
@@ -3756,6 +3761,34 @@
             "auditFindingId"
           ],
           "relationship": "An award can have debts, such as disallowed costs already drawn, each owed by the recipient."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Repayment plan",
+          "key": "repaymentPlanId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "frequency",
+            "startsAt",
+            "agreedAt",
+            "status"
+          ],
+          "relationship": "A debt may be paid over time under one plan at a time."
         },
         {
           "title": "Records search",
@@ -4010,6 +4043,16 @@
           "parent": "awardId",
           "child": "searchId",
           "field": "awardId"
+        },
+        {
+          "parent": "debtId",
+          "child": "accountEntryId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "repaymentPlanId",
+          "field": "debtId"
         }
       ],
       "implementations": [

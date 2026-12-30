@@ -441,7 +441,7 @@ Exhibit 1 numbers each requirement by area, group and item. We scored every item
 | 2.1.29 | Flag juvenile cases with dual status | Nowhere | — | Out of scope: juvenile. |
 | 2.1.30 | Hide indicted felony cases until arraignment or service | Nowhere | — | Out of scope: criminal. |
 | 2.1.31 | Keep search warrant cases confidential for ten days or until a return | Nowhere | — | Out of scope: criminal. |
-| 2.1.32 | Accept a fee waiver request at filing as waived or pending a judge | Fits | req.fee, Fee.waiverRuling |  |
+| 2.1.32 | Accept a fee waiver request at filing as waived or pending a judge | Fits | req.fee, Waiver request.decision |  |
 | 2.1.33 | Add interested parties at any step and name them on notices | Fits | Party.role, req.correspond |  |
 | 2.1.34 | Enter case participants when opening a case | Fits | req.related, partyId, screen.newcase |  |
 | 2.1.35 | Search people by unique identifier before creating a new one | Fits | req.related, Person.identifiers, Representation.barNumber |  |

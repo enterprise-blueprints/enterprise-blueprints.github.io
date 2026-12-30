@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1695,7 +1695,9 @@
             "A partial waiver records the amount left."
           ],
           "entities": [
-            "agreementId"
+            "agreementId",
+            "waiverId",
+            "debtId"
           ]
         },
         {
@@ -1795,7 +1797,7 @@
           "problem": "A former employee is sent to Treasury for a training debt she was never told about.",
           "statement": "When an employee who left voluntarily owes for training, the specialist sets up the debt and sends the demand: the amount and how it was worked out from the agreement, the date to pay, the interest, penalty and costs that apply, and the employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A debt still owed at separation can be offset against the final pay. A former employee’s debt is collected like any other debt to the government and, if still unpaid, goes to Treasury.",
           "story": "As a training specialist, I want each debt demanded with the employee’s rights and then followed to the end, so the agency recovers what it is owed fairly.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
           "sources": [
             "source.usc-5-4108",
             "source.cfr-5-550-k"
@@ -1806,7 +1808,10 @@
           ],
           "entities": [
             "debtId",
-            "agreementId"
+            "agreementId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2189,7 +2194,10 @@
             "messageId",
             "debtId",
             "pathId",
-            "needsId"
+            "needsId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2264,7 +2272,10 @@
             "pathId",
             "idpId",
             "sessionId",
-            "messageId"
+            "messageId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2398,7 +2409,10 @@
             "courseId",
             "agreementId",
             "evaluationId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2420,7 +2434,9 @@
             "assignmentId",
             "agreementId",
             "messageId",
-            "requestId"
+            "requestId",
+            "waiverId",
+            "debtId"
           ]
         },
         {
@@ -2487,7 +2503,10 @@
             "mandateId",
             "assignmentId",
             "agreementId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2845,8 +2864,6 @@
             "otherAgency",
             "noticeBeforeMoveAt",
             "amountOwed",
-            "waiverRequestedAt",
-            "waiverDecision",
             "debtId",
             "status"
           ],
@@ -2916,16 +2933,55 @@
             "adminCosts",
             "balance",
             "disputeAt",
-            "waiverRequestAt",
-            "waiverDecision",
-            "paymentPlan",
-            "offsets",
             "delinquentAt",
             "transferredAt",
             "closedAt",
             "agreementId"
           ],
           "relationship": "A broken service agreement may lead to one debt."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Repayment plan",
+          "key": "repaymentPlanId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "frequency",
+            "startsAt",
+            "agreedAt",
+            "status"
+          ],
+          "relationship": "A debt may be paid over time under one plan at a time."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "debtId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a debt may ask the agency to waive all or part of it."
         },
         {
           "title": "Retention",
@@ -3020,6 +3076,26 @@
           "parent": "sessionId",
           "child": "completionId",
           "field": "sessionId"
+        },
+        {
+          "parent": "debtId",
+          "child": "accountEntryId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "waiverId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "repaymentPlanId",
+          "field": "debtId"
+        },
+        {
+          "parent": "agreementId",
+          "child": "debtId",
+          "field": "agreementId"
         }
       ],
       "controls": [

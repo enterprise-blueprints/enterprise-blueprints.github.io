@@ -556,7 +556,10 @@ for (const [i, corrupt] of [
   d => letters(d).capability = "cap.docket",
   d => letters(d).pattern = "pattern.missing",
   d => { const e = d.referenceModels.technical.entities.find(x => x.key === "messageId"); e.fields = e.fields.filter(f => f !== "template") },
-  d => { const e = d.referenceModels.technical.entities.find(x => x.key === "feeId"); e.fields = e.fields.filter(f => f !== "waiverRuling") },
+  d => { const e = d.referenceModels.technical.entities.find(x => x.key === "feeId"); e.fields = e.fields.filter(f => f !== "status") },
+  // A shared record keeps its title and fields in every domain.
+  d => { d.referenceModels.technical.entities.find(x => x.key === "accountEntryId").title = "Fee entry" },
+  d => { const e = d.referenceModels.technical.entities.find(x => x.key === "waiverId"); e.fields = e.fields.filter(f => f !== "amountWaived") },
   d => d.referenceModels.functional.requirements.find(q => q.id === "req.conflict").rule = "A replacement must pass the same checks.",
   d => d.referenceModels.functional.requirements.find(q => q.id === "req.release").capability = "cap.records",
   d => { const e = d.referenceModels.technical.entities.find(x => x.key === "taskId"); e.fields = e.fields.filter(f => f !== "remindedAt") },

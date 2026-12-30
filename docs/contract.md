@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.47.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.48.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,22 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### Appeals, payments and waivers are shared records, in 0.48.0
+
+Four more records are shared, beside the position.
+
+**The decision appeal** (`record.appeal`) follows a challenge to a decision, whether another body decides it or an official inside the agency who took no part. Eight domains had their own version: five as a record and three as fields on something else. The domain that made the decision keeps the record and links it to the decision. The body that hears the appeal keeps its own case, so the Board of Appeals domain's Appeal, keyed `appealId`, is a different record.
+
+**The account entry, the repayment plan and the waiver request** (`record.accountentry`, `record.repaymentplan` and `record.waiver`) are used by fees and debts alike. Fees and debts stay two patterns, because a fee is charged for a service and a debt is demanded, with rights and deadlines a fee doesn't have. But both are paid, refunded, waived and written off the same way. A domain leaves out a record it has no use for: Contract administration and Grants have no waiver request, and a fee has no repayment plan.
+
+To convert a 0.47.0 domain:
+
+- Rename an appeal record that follows a decision from `appealId` to `decisionAppealId`, title it Decision appeal and give it the shared fields. FOIA's `receivedAt` is `filedAt`, Position management's `filedWith` is `forum`, EEO's `orders` is `remedy`, Separations' `correctedAt` is `remedyDoneAt`, and `result` or `decision` is `outcome`.
+- Move appeal fields kept on another record into a decision appeal, as Civil rights, Performance management and Hiring did, and Workplace misconduct for its resignation note. The last day to appeal can stay on the decision too, as in Civil rights and FOIA, because it matters before anyone files.
+- Take `waiverRequestedAt`, `waiverRuling` and `ruledAt` off the fee, and `waiverRequestAt`, `waiverDecision`, `paymentPlan` and `offsets` off the debt. Add the shared records in their place. Appeals' `feeEntryId` is `accountEntryId`.
+- End the opening of `req.fee` and `req.debt` with the new sentence of each pattern's rule, about dated entries.
+- Set `formatVersion` to 0.48.0.
 
 ### Learning sources, in 0.47.0
 
@@ -183,6 +199,10 @@ Some records are held by several domains that do different work with them. A pos
 | Record | Key | Fields every domain keeps | Held by |
 | --- | --- | --- | --- |
 | `record.position` | `positionId` | positionNumber, organization, title, series, payPlan, grade, status | Budget, Hiring, Position management and classification |
+| `record.appeal` | `decisionAppealId` | forum, caseNumber, noticeAt, fileBy, filedAt, lateReason, meanwhile, outcome, decidedAt, remedy, remedyDoneAt | Civil rights, EEO complaints, FOIA, Hiring, Performance management, Position management and classification, Separations and reductions in force, Workplace misconduct |
+| `record.accountentry` | `accountEntryId` | kind, amount, method, serviceRef, payer, recordedAt | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
+| `record.repaymentplan` | `repaymentPlanId` | debtId, kind, amount, frequency, startsAt, agreedAt, status | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |
+| `record.waiver` | `waiverId` | requestedAt, reason, decision, amountWaived, decidedBy, decidedAt, decisionReason | Appeals, Benefit claims, FOIA, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 

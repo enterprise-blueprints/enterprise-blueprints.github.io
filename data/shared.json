@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -27,22 +27,19 @@
     {
       "id": "pattern.fees",
       "title": "Fees and waivers",
-      "description": "Some services charge a fee, and the person asking can request a waiver or a reduction. The agency works out the fee from its schedule, takes payment through its payment service and decides any waiver with a reason. A domain that uses the pattern names its own step, measure, fee schedule and the record the fee belongs to.",
+      "description": "Some services charge a fee, and the person asking can request a waiver or a reduction. The agency works out the fee from its schedule, takes payment through its payment service and decides any waiver with a reason. A domain that uses the pattern names its own step, measure, fee schedule and the record the fee belongs to. Payments and waiver requests are records of their own, the same ones a debt uses.",
       "capability": "cap.fees",
       "requirement": {
         "id": "req.fee",
         "title": "Set the fee and decide any waiver",
-        "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details."
+        "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own."
       },
       "record": {
         "key": "feeId",
         "title": "Fee",
         "fields": [
           "amount",
-          "status",
-          "waiverRequestedAt",
-          "waiverRuling",
-          "ruledAt"
+          "status"
         ]
       }
     },
@@ -234,12 +231,12 @@
     {
       "id": "pattern.debt",
       "title": "Debts owed to the agency",
-      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for.",
+      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. Payments, offsets and charges, a repayment plan and a request to waive the debt are records of their own. A fee uses the same entries and waiver request.",
       "capability": "cap.debt",
       "requirement": {
         "id": "req.debt",
         "title": "Demand and collect each debt",
-        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies."
+        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them."
       },
       "record": {
         "key": "debtId",
@@ -255,10 +252,6 @@
           "adminCosts",
           "balance",
           "disputeAt",
-          "waiverRequestAt",
-          "waiverDecision",
-          "paymentPlan",
-          "offsets",
           "delinquentAt",
           "transferredAt",
           "closedAt"
@@ -310,6 +303,69 @@
         "payPlan",
         "grade",
         "status"
+      ]
+    },
+    {
+      "id": "record.appeal",
+      "key": "decisionAppealId",
+      "title": "Decision appeal",
+      "description": "Someone challenges a decision the agency made, whether another body decides the challenge or an official inside the agency who took no part. The record says where the appeal was filed and its number there, when notice of the decision went out, the last day to file, whether the decision waits meanwhile, how the appeal ended and what the agency has to do about it. The domain that made the decision keeps it, links it to that decision and adds the fields its own process needs. The body that hears the appeal keeps its own case, as the Board of Appeals domain does.",
+      "fields": [
+        "forum",
+        "caseNumber",
+        "noticeAt",
+        "fileBy",
+        "filedAt",
+        "lateReason",
+        "meanwhile",
+        "outcome",
+        "decidedAt",
+        "remedy",
+        "remedyDoneAt"
+      ]
+    },
+    {
+      "id": "record.accountentry",
+      "key": "accountEntryId",
+      "title": "Account entry",
+      "description": "One thing that changed what someone owes: a payment, a returned payment, a refund, an amount offset, interest or another charge, or an amount written off. Each entry belongs to a fee or a debt, and the balance is worked out from them. It keeps the payment service’s reference, never card or bank details.",
+      "fields": [
+        "kind",
+        "amount",
+        "method",
+        "serviceRef",
+        "payer",
+        "recordedAt"
+      ]
+    },
+    {
+      "id": "record.repaymentplan",
+      "key": "repaymentPlanId",
+      "title": "Repayment plan",
+      "description": "How someone pays a debt over time: in installments, by an amount withheld from later payments or pay, or after an agreed delay. It keeps the amount, how often it is paid, when it starts and whether the person is keeping to it.",
+      "fields": [
+        "debtId",
+        "kind",
+        "amount",
+        "frequency",
+        "startsAt",
+        "agreedAt",
+        "status"
+      ]
+    },
+    {
+      "id": "record.waiver",
+      "key": "waiverId",
+      "title": "Waiver request",
+      "description": "Someone asks the agency not to charge a fee, or not to collect a debt where a law allows it. The record keeps their reason, who decided and why, and the amount waived, which can be only part.",
+      "fields": [
+        "requestedAt",
+        "reason",
+        "decision",
+        "amountWaived",
+        "decidedBy",
+        "decidedAt",
+        "decisionReason"
       ]
     }
   ],

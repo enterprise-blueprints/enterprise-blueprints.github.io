@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -786,7 +786,7 @@
       "owner": "role.hr",
       "formula": "Actions reversed or corrected after an appeal, divided by separations and demotions.",
       "records": [
-        "appealId"
+        "decisionAppealId"
       ],
       "sources": [
         "source.fr-2026-15666"
@@ -1957,7 +1957,7 @@
             "An error OPM finds in a register corrects every action it affected."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "noticeId"
           ]
         },
@@ -2123,7 +2123,7 @@
           "problem": "An employee leaves owing 40 hours of advanced leave, and the agency writes it off because no one set it against her last pay.",
           "statement": "When a departing employee owes the agency, such as for advanced annual or sick leave, a travel advance, property not returned or an overpayment, the specialist sets up the debt and sets it against the final pay and lump-sum leave where the employee agrees or the law allows. What is left is demanded in writing with the amount and how it was worked out, the date to pay, the interest, penalty and costs that apply, and the former employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A debt still unpaid goes to Treasury.",
           "story": "As an HR specialist, I want each debt settled from the final pay or demanded fairly, so the agency recovers what it is owed.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
           "sources": [
             "source.usc-5-5551"
           ],
@@ -2133,7 +2133,10 @@
           ],
           "entities": [
             "debtId",
-            "separationId"
+            "separationId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2508,7 +2511,7 @@
             "clearanceId",
             "surveyId",
             "noticeId",
-            "appealId",
+            "decisionAppealId",
             "placementId",
             "messageId"
           ]
@@ -2565,7 +2568,10 @@
             "debtId",
             "retentionId",
             "searchId",
-            "contactId"
+            "contactId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2598,7 +2604,7 @@
             "levelId",
             "registerId",
             "noticeId",
-            "appealId",
+            "decisionAppealId",
             "placementId",
             "severanceId",
             "suggestionId",
@@ -2710,7 +2716,10 @@
             "surveyId",
             "claimId",
             "debtId",
-            "contactId"
+            "contactId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -2743,7 +2752,7 @@
             "levelId",
             "registerId",
             "noticeId",
-            "appealId",
+            "decisionAppealId",
             "placementId",
             "severanceId",
             "serviceId"
@@ -2808,7 +2817,7 @@
             "clearanceId",
             "rifId",
             "registerId",
-            "appealId",
+            "decisionAppealId",
             "noticeId",
             "surveyId",
             "messageId",
@@ -2850,7 +2859,10 @@
             "placementId",
             "noticeId",
             "severanceId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -3271,18 +3283,25 @@
           "relationship": "An involuntary separation may have one severance."
         },
         {
-          "title": "Reduction in force appeal",
-          "key": "appealId",
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "noticeId",
-            "employee",
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
             "filedAt",
-            "agencyFileAt",
-            "decision",
+            "lateReason",
+            "meanwhile",
+            "outcome",
             "decidedAt",
-            "correctedAt"
+            "remedy",
+            "remedyDoneAt",
+            "employee",
+            "agencyFileAt"
           ],
-          "relationship": "A notice may be appealed once."
+          "relationship": "A reduction in force notice may be appealed once."
         },
         {
           "title": "Message",
@@ -3329,16 +3348,55 @@
             "adminCosts",
             "balance",
             "disputeAt",
-            "waiverRequestAt",
-            "waiverDecision",
-            "paymentPlan",
-            "offsets",
             "delinquentAt",
             "transferredAt",
             "closedAt",
             "separationId"
           ],
           "relationship": "A separation may lead to one or more debts."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Repayment plan",
+          "key": "repaymentPlanId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "frequency",
+            "startsAt",
+            "agreedAt",
+            "status"
+          ],
+          "relationship": "A debt may be paid over time under one plan at a time."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "debtId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a debt may ask the agency to waive all or part of it."
         },
         {
           "title": "Retention",
@@ -3436,13 +3494,33 @@
         },
         {
           "parent": "noticeId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "noticeId"
         },
         {
           "parent": "noticeId",
           "child": "serviceId",
           "field": "noticeId"
+        },
+        {
+          "parent": "debtId",
+          "child": "accountEntryId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "waiverId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "repaymentPlanId",
+          "field": "debtId"
+        },
+        {
+          "parent": "separationId",
+          "child": "debtId",
+          "field": "separationId"
         }
       ],
       "controls": [

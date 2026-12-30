@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -971,7 +971,8 @@
       "formula": "Debts paid, on a plan, under review or transferred by 120 days delinquent, divided by debts that reached 120 days delinquent.",
       "frequency": "Quarterly",
       "records": [
-        "debtId"
+        "debtId",
+        "repaymentPlanId"
       ],
       "sources": [
         "source.cfr-31-285-12"
@@ -1034,7 +1035,8 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "debtId"
+        "debtId",
+        "waiverId"
       ],
       "sources": [
         "source.cfr-38-1-963"
@@ -2727,7 +2729,7 @@
           "problem": "Claimants learn of an overpayment when their benefit stops, with no idea why or what they can do.",
           "statement": "When an award or a correction reduces benefits already paid, the claims processor records the overpayment as a debt with its amount and the months it covers. The claimant gets the notice of indebtedness with the decision: the exact amount, the reasons in plain language, the rights to dispute it, to ask for a waiver within one year with a hearing and to appeal the decision behind it, and that the debt can be collected from current or future benefits. The agency’s debt management center then collects it, usually by withholding part of each later payment, and transfers what stays unpaid to Treasury. A waiver granted refunds what was collected, up to the amount waived.",
           "story": "As a claimant, I want to know why I was overpaid and what I can ask for, so I can dispute it, ask for a waiver or plan to repay.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
           "sources": [
             "source.cfr-38-1-911",
             "source.cfr-38-1-963",
@@ -2741,7 +2743,10 @@
           ],
           "entities": [
             "debtId",
-            "claimId"
+            "claimId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -3565,7 +3570,10 @@
             "searchId",
             "substitutionId",
             "claimantId",
-            "fiduciaryId"
+            "fiduciaryId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -4030,7 +4038,10 @@
             "fiduciaryId",
             "claimantId",
             "issueId",
-            "messageId"
+            "messageId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -4210,7 +4221,10 @@
           "entities": [
             "awardId",
             "debtId",
-            "claimId"
+            "claimId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -4837,11 +4851,6 @@
             "adminCosts",
             "balance",
             "disputeAt",
-            "waiverRequestAt",
-            "waiverDecision",
-            "waiverDecidedAt",
-            "paymentPlan",
-            "offsets",
             "delinquentAt",
             "transferredAt",
             "closedAt",
@@ -4849,6 +4858,49 @@
             "months"
           ],
           "relationship": "A claim can have debts, each an overpayment of its benefits."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Repayment plan",
+          "key": "repaymentPlanId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "frequency",
+            "startsAt",
+            "agreedAt",
+            "status"
+          ],
+          "relationship": "A debt may be paid over time under one plan at a time."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "debtId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a debt may ask the agency to waive all or part of it."
         },
         {
           "title": "Records search",
@@ -5021,6 +5073,21 @@
           "parent": "fiduciaryId",
           "child": "awardId",
           "field": "fiduciaryId"
+        },
+        {
+          "parent": "debtId",
+          "child": "accountEntryId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "waiverId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "repaymentPlanId",
+          "field": "debtId"
         }
       ],
       "controls": [

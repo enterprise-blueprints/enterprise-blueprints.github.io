@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -857,7 +857,7 @@
       "direction": "higher",
       "frequency": "Yearly",
       "records": [
-        "appealId"
+        "decisionAppealId"
       ],
       "sources": [
         "source.cfr-5-511-612",
@@ -2737,7 +2737,7 @@
             "An appeal addressed to OPM that reaches the agency on March 1 is forwarded by April 30."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "positionId",
             "employeeId",
             "descriptionId"
@@ -2762,7 +2762,7 @@
             "Two positions that don’t match open two classification actions that name the appeal."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "positionId",
             "actionId",
             "descriptionId"
@@ -2786,7 +2786,7 @@
             "actionId",
             "taskId",
             "auditId",
-            "appealId"
+            "decisionAppealId"
           ]
         },
         {
@@ -3316,7 +3316,7 @@
           "entities": [
             "taskId",
             "evaluationId",
-            "appealId",
+            "decisionAppealId",
             "actionId",
             "auditId",
             "positionId",
@@ -3342,7 +3342,7 @@
             "employeeId",
             "descriptionId",
             "messageId",
-            "appealId",
+            "decisionAppealId",
             "auditId"
           ]
         },
@@ -3509,7 +3509,7 @@
             "organizationId",
             "positionId",
             "structureId",
-            "appealId",
+            "decisionAppealId",
             "actionId",
             "descriptionId"
           ]
@@ -3632,7 +3632,7 @@
             "actionId",
             "taskId",
             "auditId",
-            "appealId",
+            "decisionAppealId",
             "reportId",
             "planId",
             "positionId"
@@ -3737,7 +3737,7 @@
             "designationId",
             "reviewId",
             "auditId",
-            "appealId",
+            "decisionAppealId",
             "taskId",
             "messageId",
             "requestId",
@@ -4177,7 +4177,7 @@
             "receivedAt",
             "completeAt",
             "certifiedAt",
-            "appealId"
+            "decisionAppealId"
           ],
           "relationship": "Each action asks to classify one new or changed position."
         },
@@ -4282,17 +4282,24 @@
           "relationship": "Each employee holds one position."
         },
         {
-          "title": "Classification appeal",
-          "key": "appealId",
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "positionId",
             "employeeId",
             "descriptionId",
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
             "filedAt",
-            "filedWith",
-            "reason",
-            "decision",
+            "lateReason",
+            "meanwhile",
+            "outcome",
             "decidedAt",
+            "remedy",
+            "remedyDoneAt",
+            "reason",
             "certificate",
             "backPayProtected",
             "forwardedAt",
@@ -4365,7 +4372,7 @@
             "approvedBy",
             "disposedAt",
             "positionId",
-            "appealId"
+            "decisionAppealId"
           ],
           "relationship": "Each abolished position, superseded description and decided appeal has a retention entry."
         },
@@ -4488,12 +4495,12 @@
         },
         {
           "parent": "positionId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "positionId"
         },
         {
           "parent": "employeeId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "employeeId"
         },
         {
@@ -4527,14 +4534,14 @@
           "field": "positionId"
         },
         {
-          "parent": "appealId",
+          "parent": "decisionAppealId",
           "child": "actionId",
-          "field": "appealId"
+          "field": "decisionAppealId"
         },
         {
-          "parent": "appealId",
+          "parent": "decisionAppealId",
           "child": "retentionId",
-          "field": "appealId"
+          "field": "decisionAppealId"
         }
       ],
       "controls": [

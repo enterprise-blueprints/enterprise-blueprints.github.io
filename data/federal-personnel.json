@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2724,7 +2724,7 @@
           "problem": "An incentive is taken back from an employee’s next paycheck with no notice and no chance to question it.",
           "statement": "When an employee must repay part of an incentive, the HR specialist sets up the debt and sends the demand: the amount and how it was worked out, the date to pay, the interest, penalty and costs that apply, and the employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A current employee gets at least 30 days’ written notice before anything is taken from their pay, generally no more than 15 percent of disposable pay each pay period. A petition for a hearing filed on time stops the deductions until it is decided. A former employee’s debt is collected like any other debt to the government and, if still unpaid, goes to Treasury.",
           "story": "As an HR specialist, I want each repayment demanded with the employee’s rights and then followed to the end, so the agency recovers what it is owed fairly.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Nothing is deducted from a current employee’s pay until the notice period has passed and any hearing asked for in time is decided.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them. Nothing is deducted from a current employee’s pay until the notice period has passed and any hearing asked for in time is decided.",
           "sources": [
             "source.cfr-31-901-2",
             "source.cfr-31-901-9",
@@ -2737,7 +2737,10 @@
           ],
           "entities": [
             "debtId",
-            "incentiveId"
+            "incentiveId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         }
       ],
@@ -3215,7 +3218,10 @@
             "donationId",
             "fmlaId",
             "incentiveId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -3344,7 +3350,10 @@
             "awardId",
             "incentiveId",
             "actionId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -3492,7 +3501,10 @@
             "donationId",
             "fmlaId",
             "incentiveId",
-            "debtId"
+            "debtId",
+            "accountEntryId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -3854,18 +3866,57 @@
             "adminCosts",
             "balance",
             "disputeAt",
-            "waiverRequestAt",
-            "waiverDecision",
-            "paymentPlan",
-            "offsets",
             "delinquentAt",
             "transferredAt",
             "closedAt",
             "incentiveId",
-            "hearingRequestedAt",
-            "deductionPercent"
+            "hearingRequestedAt"
           ],
           "relationship": "An incentive that ends early can leave a debt the employee owes."
+        },
+        {
+          "title": "Account entry",
+          "key": "accountEntryId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "method",
+            "serviceRef",
+            "payer",
+            "recordedAt"
+          ],
+          "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Repayment plan",
+          "key": "repaymentPlanId",
+          "fields": [
+            "debtId",
+            "kind",
+            "amount",
+            "frequency",
+            "startsAt",
+            "agreedAt",
+            "status",
+            "payPercent"
+          ],
+          "relationship": "A debt may be paid over time under one plan at a time."
+        },
+        {
+          "title": "Waiver request",
+          "key": "waiverId",
+          "fields": [
+            "debtId",
+            "requestedAt",
+            "reason",
+            "decision",
+            "amountWaived",
+            "decidedBy",
+            "decidedAt",
+            "decisionReason"
+          ],
+          "relationship": "Someone who owes a debt may ask the agency to waive all or part of it."
         },
         {
           "title": "Personnel action",
@@ -4168,6 +4219,21 @@
           "parent": "incentiveId",
           "child": "retentionId",
           "field": "incentiveId"
+        },
+        {
+          "parent": "debtId",
+          "child": "accountEntryId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "waiverId",
+          "field": "debtId"
+        },
+        {
+          "parent": "debtId",
+          "child": "repaymentPlanId",
+          "field": "debtId"
         }
       ],
       "controls": [

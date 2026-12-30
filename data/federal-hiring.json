@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2706,7 +2706,8 @@
           "entities": [
             "adjudicationId",
             "checkId",
-            "offerId"
+            "offerId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3404,7 +3405,8 @@
             "shareId",
             "credentialId",
             "onboardingId",
-            "verificationId"
+            "verificationId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3699,7 +3701,8 @@
             "shareId",
             "adjudicationId",
             "checkId",
-            "offerId"
+            "offerId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3788,7 +3791,8 @@
             "shareId",
             "checkId",
             "onboardingId",
-            "verificationId"
+            "verificationId",
+            "decisionAppealId"
           ]
         },
         {
@@ -3868,7 +3872,8 @@
           "entities": [
             "checkId",
             "adjudicationId",
-            "offerId"
+            "offerId",
+            "decisionAppealId"
           ]
         },
         {
@@ -4392,12 +4397,29 @@
             "proposedBy",
             "decidedBy",
             "opmReferredAt",
-            "opmReferralReason",
-            "appealedAt",
-            "appealResponseDueAt",
-            "appealResult"
+            "opmReferralReason"
           ],
           "relationship": "Each decision rests on one person’s investigation and settles their offer."
+        },
+        {
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
+          "fields": [
+            "adjudicationId",
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
+            "filedAt",
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
+            "responseDueAt"
+          ],
+          "relationship": "A person may appeal an unfavorable suitability decision to OPM."
         },
         {
           "title": "Message",
@@ -4756,6 +4778,11 @@
           "parent": "onboardingId",
           "child": "credentialId",
           "field": "onboardingId"
+        },
+        {
+          "parent": "adjudicationId",
+          "child": "decisionAppealId",
+          "field": "adjudicationId"
         }
       ],
       "controls": [

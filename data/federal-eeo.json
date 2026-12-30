@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.47.0",
+  "formatVersion": "0.48.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -786,7 +786,7 @@
       "formula": "Appeals decided where the Commission affirmed, divided by appeals decided.",
       "frequency": "Annually",
       "records": [
-        "appealId",
+        "decisionAppealId",
         "decisionId"
       ],
       "sources": [
@@ -1523,7 +1523,7 @@
             "id": "term.remand",
             "term": "Remand",
             "definition": "An EEOC order that sends a complaint back to the agency for more evidence or a new decision.",
-            "record": "appealId"
+            "record": "decisionAppealId"
           },
           {
             "id": "term.finalfinding",
@@ -1968,7 +1968,7 @@
           "entities": [
             "complaintId",
             "decisionId",
-            "appealId"
+            "decisionAppealId"
           ]
         },
         {
@@ -2313,7 +2313,7 @@
             "A decision in a mixed case links to the Merit Systems Protection Board and not to the EEOC Public Portal."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "decisionId",
             "complaintId"
           ]
@@ -2338,7 +2338,7 @@
             "Notice of an appeal received September 2 sets the file due October 2 and the response due November 1, and a brief received September 20 moves the response to October 20."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "complaintId"
           ]
         },
@@ -2361,7 +2361,7 @@
             "An order to pay back pay creates a relief item."
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "complaintId",
             "investigationId",
             "decisionId",
@@ -2974,7 +2974,7 @@
             "reportId",
             "retentionId",
             "searchId",
-            "appealId",
+            "decisionAppealId",
             "findingId",
             "ageNoticeId",
             "practitionerId"
@@ -3002,7 +3002,7 @@
             "requestId",
             "complaintId",
             "claimId",
-            "appealId",
+            "decisionAppealId",
             "decisionId",
             "messageId",
             "investigationId",
@@ -3028,7 +3028,7 @@
           ],
           "entities": [
             "statementId",
-            "appealId",
+            "decisionAppealId",
             "complaintId",
             "offerId",
             "settlementId",
@@ -3187,7 +3187,7 @@
             "messageId",
             "taskId",
             "decisionId",
-            "appealId",
+            "decisionAppealId",
             "ageNoticeId",
             "investigationId",
             "retentionId"
@@ -3253,7 +3253,7 @@
             "messageId",
             "retentionId",
             "practitionerId",
-            "appealId",
+            "decisionAppealId",
             "decisionId"
           ]
         },
@@ -3282,7 +3282,7 @@
             "complaintId",
             "claimId",
             "reliefId",
-            "appealId",
+            "decisionAppealId",
             "requestId",
             "messageId",
             "taskId",
@@ -3314,7 +3314,7 @@
             "reportId",
             "findingId",
             "decisionId",
-            "appealId",
+            "decisionAppealId",
             "investigationId",
             "taskId",
             "requestId",
@@ -3389,7 +3389,7 @@
             "suggestionId",
             "retentionId",
             "searchId",
-            "appealId",
+            "decisionAppealId",
             "findingId",
             "ageNoticeId",
             "practitionerId",
@@ -3434,7 +3434,7 @@
             "req.finding"
           ],
           "entities": [
-            "appealId",
+            "decisionAppealId",
             "complaintId",
             "investigationId",
             "reportId",
@@ -3839,13 +3839,22 @@
           "relationship": "A complaint ends in one or more final agency decisions, on dismissal, liability or relief."
         },
         {
-          "title": "Appeal",
-          "key": "appealId",
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "complaintId",
             "decisionId",
             "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
             "filedAt",
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
             "noticeReceivedAt",
             "judgeRequested",
             "fileDueAt",
@@ -3853,9 +3862,6 @@
             "briefReceivedAt",
             "responseDueAt",
             "responseAt",
-            "outcome",
-            "decidedAt",
-            "orders",
             "reconsiderationDueAt"
           ],
           "relationship": "A final agency decision may be appealed to the EEOC, or to the Merit Systems Protection Board in a mixed case."
@@ -4066,7 +4072,7 @@
         },
         {
           "parent": "decisionId",
-          "child": "appealId",
+          "child": "decisionAppealId",
           "field": "decisionId"
         },
         {
