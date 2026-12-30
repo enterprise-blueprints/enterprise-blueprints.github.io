@@ -249,6 +249,23 @@ Personnel vetting became a core domain in December 2026, and we tested it agains
 | [Personnel Security Investigation Case Management System, RQ-43-16-000104](https://sam.gov/opp/aeb463c9eb21890e7306eca2334926a7/view) | Pension Benefit Guaranty Corporation, March 2016 | A matrix of 76 requirements. | Not scored: the scan is too poor to number safely. |
 | [Recruitment Management System for Police, Bid2026-486](https://www.governmentcontracts.us/government-contracts/opportunity-details/14691433096213143.htm) | City of Warwick, Rhode Island, May 2026 | Police recruiting, with a section on background investigations. | Not scored: the only copy found stops partway through. |
 
+## Ethics and financial disclosure
+
+Ethics and financial disclosure became a core domain in December 2026, and we tested it against the first eight documents below in [rfi-analysis-ethics.md](rfi-analysis-ethics.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Online OGE-450 filing system, OGE450](https://sam.gov/opp/9207d209953b472b97207d510344a9fd/view) | Department of Housing and Urban Development, March 2021 | A draft work statement for about 2,800 filers, with a list of prohibited holdings and a check of stocks and funds. | The most detailed federal system. Done. |
+| [Software to process OGE Form 450, 95332A22Q00006](https://sam.gov/opp/2ba898746f304ac2a4d7cbc9792d1b26/view) | AmeriCorps, July 2022 | A specification for about 380 filers, with the reports it needs for the yearly questionnaire. | Clear and complete. Done. |
+| [Confidential Financial Disclosure Report, 15JPSS24N00000060](https://sam.gov/opp/73b6036c4b314e069e881c8f1a1c1892/view) | Department of Justice, July 2024 | Twenty needs for a system that serves a whole department. | Short. Done. |
+| [Ethics Program Support, 13-233-SOL-00420](https://sam.gov/opp/d82f4c7037d10f108f4cb4c393f58bc4/view) | Office of the National Coordinator for Health IT, July 2013 | Ten tasks for an ethics specialist. | Old, but about the work and not a system. Done. |
+| [NLM Ethics Program Support, RFQ-NLM-2012-365-SRE](https://sam.gov/opp/7280a41cf984b9fab8157285438499f7/view) | National Library of Medicine, June 2012 | A review of the program, help with its work and data entry. | Old, but the only one about checking the program. Done. |
+| [Electronic Filing System, RFP 10089693-21-S](https://www.sandiego.gov/sites/default/files/57_10089693-21-s_electronic_filing_system.pdf) | City of San Diego, July 2020 | Online filing of Form 700, campaign and lobbyist reports, with public viewing. | The city test. Done: sections C and F of the scope. |
+| [Electronic Systems to Automate Tasks (Form 700), C25066006](https://media.governmentnavigator.com/media/bid/1775668078_Request_for_Quotation_%28RFQ%29_IT_Services_-_Form700.pdf) | California Department of Parks and Recreation, April 2026 | Form 700 filing for a state agency, with its conflict of interest code. | The state test. Done. |
+| [OGE 450 Filer Software, 47QACA-OGE-450-Filer](https://sam.gov/opp/4648634e99044937b6be489ea98f3e66/view) | General Services Administration, for HUD’s Inspector General, July 2026 | A one-page work statement. | Recent, but thin. Done. |
+| [Financial Disclosure Program Software](https://sam.gov/opp/3fc4724e3f3d4eddac5d9f8b786957c9/view) | Federal Bureau of Investigation, January 2025 | Yearly financial reports from about 29,000 employees with access to classified information. | Not scored for Ethics: it belongs to Personnel vetting, and would test that domain. |
+| [Security Financial Disclosure Program, RFISFDP](https://sam.gov/opp/c9ed6fbb7f0840cb8b5443b97c746926/view) | National Geospatial-Intelligence Agency, January 2020 | The same kind of program, with 25 years of history kept for analysis. | Not scored for Ethics, for the same reason. |
+
 ## Court case management
 
 Court case management became a core domain in December 2026, the library’s first state domain, and we tested it against the first two documents below in [rfi-analysis-courts.md](rfi-analysis-courts.md).
@@ -285,4 +302,5 @@ Court case management became a core domain in December 2026, the library’s fir
 19. HUD, Erie County and the Texas A&M University System against learning and development. Done: see [rfi-analysis-learning.md](rfi-analysis-learning.md).
 20. Tarrant County, the U.S. Embassy in San Salvador and the National Geospatial-Intelligence Agency against separations and reductions in force. Done: see [rfi-analysis-separations.md](rfi-analysis-separations.md).
 21. D.C. Superior Court and the Judicial Council of California against court case management, the first state domain. Done: see [rfi-analysis-courts.md](rfi-analysis-courts.md). Next, the Judicial Council’s case management, courtroom and public access areas, and Vermont’s e-courts tab against the party portal.
-22. DCSA, the Consumer Financial Protection Bureau, HUD and Tennessee against personnel vetting. Done: see [rfi-analysis-vetting.md](rfi-analysis-vetting.md).
+22. DCSA, the Consumer Financial Protection Bureau, HUD and Tennessee against personnel vetting. Done: see [rfi-analysis-vetting.md](rfi-analysis-vetting.md). Next, the FBI and the National Geospatial-Intelligence Agency on yearly financial reports from people with access to classified information.
+23. HUD, AmeriCorps, Justice, the Office of the National Coordinator for Health IT, the National Library of Medicine, San Diego, California State Parks and HUD’s Inspector General against ethics and financial disclosure. Done: see [rfi-analysis-ethics.md](rfi-analysis-ethics.md).

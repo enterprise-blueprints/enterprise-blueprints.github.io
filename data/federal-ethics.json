@@ -10,7 +10,7 @@
   "summary": "People in certain jobs report what they own and who pays them. The ethics office looks for conflicts with their work, helps them settle each one, and answers questions before anyone makes a mistake.",
   "overview": "Human resources tells the ethics office when someone takes a job that has to report. The ethics office sends the person the right report with its due date. They list their assets, outside jobs, debts and gifts. A reviewing official checks that the report is complete and compares it with the companies the agency deals with. When something could conflict with the person’s work, the two of them agree what to do, such as selling shares or staying out of a matter. The ethics official certifies the report once nothing is left to settle. The same office gives advice, decides on outside work and gifts, shows public reports to anyone who asks, and answers for the program each year.",
   "example": "Dana Ortiz starts as a contract specialist on January 11, 2027. Human resources had told the ethics office three days earlier, so Dana’s confidential report was ready on the first day, due February 10. Dana files on February 3 and lists shares in a software company that sells to the agency. The reviewing official asks what they are worth, and Dana answers on February 22: about $22,000, which is over the $15,000 the rules allow. On March 3 they agree that Dana will sell the shares and stay out of the company’s contracts until then. Dana’s supervisor sees only the company’s name and the date. Dana sells on March 24 and sends proof. On March 26 the ethics official certifies the report and the recusal ends.",
-  "variation": "Most reports at a federal agency are confidential, and senior officials file public ones. Every agency uses the Office of Government Ethics’ own system for at least some public reports, so an agency’s system may only track their dates. States set their own rules. In South Carolina, reports are public and due March 30. In Florida, they are due July 1, with a daily fine after September 1. Many states and cities have an ethics commission that collects reports from every office, instead of an official in each one.",
+  "variation": "Most reports at a federal agency are confidential, and senior officials file public ones. Every agency uses the Office of Government Ethics’ own system for at least some public reports, so an agency’s system may only track their dates. States set their own rules. In South Carolina, reports are public and due March 30. In Florida, they are due July 1, with a daily fine after September 1. In California, each agency adopts a list of the jobs that report and checks it every two years, and some reports are posted online. Many states and cities have an ethics commission that collects reports from every office, instead of an official in each one.",
   "personas": [
     {
       "id": "role.employee",
@@ -107,11 +107,17 @@
     {
       "id": "process.require",
       "title": "Find who has to report",
-      "description": "Human resources tells the ethics office about each person who enters or leaves a job that reports. The reviewing official records why they report, and sends each report out with its due date.",
+      "description": "The office keeps the list of jobs that report. Human resources tells it about each person who enters or leaves one. The reviewing official records why they report, and sends each report out with its due date.",
       "capabilities": [
         "cap.filers"
       ],
       "steps": [
+        {
+          "id": "step.list-positions",
+          "persona": "role.reviewer",
+          "title": "List the jobs that report",
+          "handoff": "The reviewing official keeps the list of jobs whose holders report, with the reason for each, and checks it with human resources every year."
+        },
         {
           "id": "step.notify-office",
           "persona": "role.hr",
@@ -373,6 +379,12 @@
           "persona": "role.official",
           "title": "Decide the request",
           "handoff": "The ethics official approves it with an end date and any conditions, or says no and why."
+        },
+        {
+          "id": "step.report-outside",
+          "persona": "role.employee",
+          "title": "Report on the year",
+          "handoff": "The person says what approved work they did that year, and the supervisor checks with the ethics official that the approval should stand."
         }
       ]
     },
@@ -402,10 +414,11 @@
     {
       "id": "process.oversee",
       "title": "Run the program",
-      "description": "The ethics official keeps the rules up to date, moves stuck work and reports on the program. The office searches for records others ask for and destroys old ones on time.",
+      "description": "The ethics official keeps the rules up to date, moves stuck work, has the office’s own work checked and reports on the program. The office searches for records others ask for and destroys old ones on time.",
       "capabilities": [
         "cap.filers",
         "cap.reporting",
+        "cap.assurance",
         "cap.assist",
         "cap.search",
         "cap.retention"
@@ -423,6 +436,18 @@
           "persona": "role.official",
           "title": "Keep the rules current",
           "handoff": "The ethics official changes a report’s dates, fee or questions when the rules change, from a set date."
+        },
+        {
+          "id": "step.sample-work",
+          "persona": "role.reviewer",
+          "title": "Check finished work",
+          "handoff": "A reviewing official who took no part in it checks a random sample of finished work, and sends back each error."
+        },
+        {
+          "id": "step.review-program",
+          "persona": "role.official",
+          "title": "Review the program",
+          "handoff": "The ethics official has the written procedures and the files checked against the rules, and sees that each problem is fixed."
         },
         {
           "id": "step.report-program",
@@ -454,7 +479,8 @@
       "sources": [
         "source.cfr-5-2634-201",
         "source.cfr-5-2634-904",
-        "source.cfr-5-2638-105"
+        "source.cfr-5-2638-105",
+        "source.fppc-codes"
       ]
     },
     {
@@ -574,6 +600,16 @@
       ]
     },
     {
+      "id": "cap.assurance",
+      "title": "Quality review",
+      "description": "Reviewers sample completed work, record confirmed errors and check whether a change prevents the same problem recurring.",
+      "scope": "The office checks a random sample of certified reports, answers and approvals each quarter, and reviews its procedures and files on a schedule.",
+      "sources": [
+        "source.cfr-5-2638-104",
+        "source.oge-dhs"
+      ]
+    },
+    {
       "id": "cap.assist",
       "title": "Assisted work",
       "description": "AI agents sort, compare, draft and summarize material and suggest next steps. A person checks each suggestion before it changes the record or the work.",
@@ -677,6 +713,49 @@
       ],
       "sources": [
         "source.cfr-5-2635-803",
+        "source.oge-dhs"
+      ]
+    },
+    {
+      "id": "measure.quality",
+      "outcome": "outcome.settled",
+      "kind": "driver",
+      "title": "Finished work holds up.",
+      "measure": "Sampled work with no error",
+      "method": "A reviewer who took no part in the work checks a random sample of finished reports, answers and approvals each quarter. Work with several errors counts once.",
+      "process": "process.oversee",
+      "owner": "role.official",
+      "formula": "Sampled pieces of work with no error, divided by pieces of work sampled.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "records": [
+        "qualityId",
+        "qualityErrorId"
+      ],
+      "sources": [
+        "source.cfr-5-2638-104",
+        "source.oge-dhs"
+      ]
+    },
+    {
+      "id": "measure.fixes",
+      "outcome": "outcome.timely",
+      "kind": "driver",
+      "title": "Problems in the program get fixed.",
+      "measure": "Program fixes done by their due date",
+      "method": "The ethics official compares each fix’s first due date with the date someone else checked it.",
+      "process": "process.oversee",
+      "owner": "role.official",
+      "formula": "Fixes checked by their first due date, divided by fixes due.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "records": [
+        "correctiveActionId",
+        "programReviewId"
+      ],
+      "sources": [
         "source.oge-dhs"
       ]
     },
@@ -1225,6 +1304,54 @@
       "description": "Disclosure reports are destroyed six years after the last action on them, and may be kept longer only for an investigation under way. Reports of nominees the Senate didn’t confirm are destroyed after one year. Advice, decisions on outside work and referrals are kept six years, or longer if the agency needs them. Ethics training records follow another schedule."
     },
     {
+      "id": "source.cfr-5-2635-403",
+      "kind": "guidance",
+      "title": "5 CFR 2635.403 · Interests an agency’s rules forbid",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec2635-403.xml",
+      "checked": "2026-12-30",
+      "description": "An agency’s own regulation can forbid its employees, and their spouses and minor children, to own certain interests. An agency can also forbid one person to own something that would keep them from doing the heart of their job. Someone told to sell gets a reasonable time, no more than 90 days except for unusual hardship."
+    },
+    {
+      "id": "source.cfr-5-7501-104",
+      "kind": "guidance",
+      "title": "5 CFR 7501.104 · What employees of Housing and Urban Development can’t own",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec7501-104.xml",
+      "checked": "2026-12-30",
+      "description": "One department’s rule forbids employees, spouses and minor children to own an interest in housing the department subsidizes, with exceptions. Someone who already owned one, or inherited it, reports it within 30 days and gives it up within 90 days of reporting it, unless the ethics official waives the rule."
+    },
+    {
+      "id": "source.cfr-5-2640-201",
+      "kind": "guidance",
+      "title": "5 CFR 2640.201 · Mutual funds that don’t count",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec2640-201.xml",
+      "checked": "2026-12-30",
+      "description": "An employee may work on a matter that affects companies held by a diversified mutual fund they own. A fund that concentrates on one sector is different: the holdings outside its sector don’t count, and the others don’t count when the person’s funds in that sector are worth no more than $50,000 together."
+    },
+    {
+      "id": "source.cfr-5-5502-102",
+      "kind": "guidance",
+      "title": "5 CFR 5502.102 · Yearly report on outside work at Health and Human Services",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec5502-102.xml",
+      "checked": "2026-12-30",
+      "description": "By February 28 each year, an employee with approved outside work reports what they did in the year before. The supervisor reviews the report with an ethics official and decides whether the approval should end."
+    },
+    {
+      "id": "source.fppc-codes",
+      "kind": "guidance",
+      "title": "California Fair Political Practices Commission · Conflict of interest codes for state agencies",
+      "url": "https://www.fppc.ca.gov/filing-officers/conflict-of-interest-code-rules/state-agencies",
+      "checked": "2026-12-30",
+      "description": "Each California agency adopts a code that lists the positions whose holders report, with what each one has to disclose. State agencies review their codes in odd-numbered years, because jobs change and are renamed."
+    },
+    {
+      "id": "source.fppc-posting",
+      "kind": "guidance",
+      "title": "California Fair Political Practices Commission · Memo on posting reports online, April 2025",
+      "url": "https://www.fppc.ca.gov/content/dam/fppc/NS-Documents/AgendaDocuments/General%20Items/2025/april/Memo%20-%20Adoption%20AB1170%20Regulations.pdf",
+      "checked": "2026-12-30",
+      "description": "California requires the filer’s signature, telephone number, email address and mailing address to be taken out of a report before it is posted on the internet."
+    },
+    {
       "id": "source.oge-dhs",
       "kind": "guidance",
       "title": "Office of Government Ethics · Ethics program review of Homeland Security, Report 25-77",
@@ -1379,8 +1506,8 @@
             ]
           }
         ],
-        "includes": "The model covers who has to report and why, new, yearly, departing and trade reports, extra time, late reports and their fees, the review and certification of each report, the supervisor’s view, questions and answers, conflicts and how they are settled, recusals, waivers, referrals, advice, gifts and paid travel, approval of outside work, public access to reports, and running the program. It covers employees, and members of boards and advisory committees.",
-        "excludes": "The model leaves out campaign finance and lobbying. It leaves out complaints against officials and how an ethics commission decides them. Ethics training is in Learning and development, investigations are in Investigations, and discipline is in Workplace misconduct. The model gives advice on political activity but doesn’t cover its enforcement. It also leaves out the conflict check a reviewer makes before one case, which each domain keeps, and running a blind trust.",
+        "includes": "The model covers who has to report and why, new, yearly, departing and trade reports, extra time, late reports and their fees, the review and certification of each report, the supervisor’s view, questions and answers, conflicts and how they are settled, recusals, waivers, referrals, advice, gifts and paid travel, the holdings an agency’s own rules forbid, approval of outside work and the yearly report on it, public access to reports, and running and checking the program. It covers employees, and members of boards and advisory committees.",
+        "excludes": "The model leaves out campaign finance and lobbying. It leaves out complaints against officials and how an ethics commission decides them. Ethics training is in Learning and development, investigations are in Investigations, and discipline is in Workplace misconduct. The model gives advice on political activity but doesn’t cover its enforcement. Reports made to keep a security clearance are in Personnel vetting. The model also leaves out the conflict check a reviewer makes before one case, which each domain keeps, and running a blind trust.",
         "environment": [
           {
             "title": "A criminal law behind every form",
@@ -1485,6 +1612,7 @@
             "Late fees are never charged."
           ],
           "requirements": [
+            "req.positions",
             "req.notice",
             "req.whoreports",
             "req.rules",
@@ -1520,9 +1648,11 @@
           ],
           "requirements": [
             "req.compare",
+            "req.prohibited",
             "req.view",
             "req.certify",
             "req.task",
+            "req.coverage",
             "req.caseload",
             "req.assist"
           ]
@@ -1556,7 +1686,8 @@
             "req.advice",
             "req.gift",
             "req.askoutside",
-            "req.decideoutside"
+            "req.decideoutside",
+            "req.outsidereport"
           ]
         },
         {
@@ -1569,6 +1700,8 @@
           ],
           "requirements": [
             "req.copy",
+            "req.sample",
+            "req.selfreview",
             "req.program",
             "req.recordsearch",
             "req.retain"
@@ -1609,6 +1742,7 @@
           "title": "Running the program",
           "capabilities": [
             "cap.reporting",
+            "cap.assurance",
             "cap.search",
             "cap.retention"
           ]
@@ -1617,6 +1751,31 @@
     },
     "functional": {
       "requirements": [
+        {
+          "id": "req.positions",
+          "title": "Keep one list of the jobs that report",
+          "step": "step.list-positions",
+          "capability": "cap.filers",
+          "measure": "measure.notified",
+          "problem": "The list of jobs that report is an old spreadsheet, and a third of its titles no longer exist.",
+          "statement": "The reviewing official keeps the list of jobs that report: the position number, title and office, which report the job calls for, why, and what its holder has to list. Seats on boards and committees are on it too. When someone takes a listed job, the notice and the requirement start from the list. Each year the office goes through it with human resources, adds new jobs and ends old ones. Someone hired into a job that isn’t listed yet can still be told to report.",
+          "story": "As a human resources specialist, I want to look up whether a job reports, so I can tell the ethics office before the person’s first day.",
+          "rule": "Each listed job names one kind of report, a reason and a start date. Taking a job off the list ends it from a date, and never changes reports already filed. A person’s own requirement can differ from the job’s, with the reason.",
+          "sources": [
+            "source.cfr-5-2634-904",
+            "source.fppc-codes"
+          ],
+          "acceptance": [
+            "The contract specialist job in the Office of Acquisition is listed for a confidential report, because its holder evaluates offers from vendors.",
+            "The notice about Dana finds the job by its position number, and fills in the report and the reason.",
+            "The yearly check lists 12 jobs that no one has held for two years."
+          ],
+          "entities": [
+            "filingPositionId",
+            "disclosureTypeId",
+            "disclosureRequirementId"
+          ]
+        },
         {
           "id": "req.notice",
           "title": "Hear about each new filer before they start",
@@ -1670,7 +1829,7 @@
           "capability": "cap.filers",
           "measure": "measure.filed",
           "problem": "The law moves a deadline, and the office waits months for a programmer to change it.",
-          "statement": "Each kind of report has its own settings: whether it is public, the yearly due date, the days a new or departing person has, the two limits for a trade, the longest extension, the days for review and for answering a question, and the late fee. The ethics official changes one from a set date, and reports already open keep the rules they started with. A state office sets its own dates and a daily fine in the same place.",
+          "statement": "Each kind of report has its own settings: whether it is public, the yearly due date, the days a new or departing person has, the two limits for a trade, the longest extension, the days for review and for answering a question, the late fee, the edition of the form and its questions, how many times a year it is due, and whether it is posted online. The ethics official changes one from a set date, and reports already open keep the rules they started with. A state office sets its own dates and a daily fine in the same place.",
           "story": "As the ethics official, I want to change a due date myself, so the office follows a new rule on the day it starts.",
           "rule": "Every date and amount comes from the kind of report, never from the program’s code. A change has a start date and names the law or rule behind it.",
           "sources": [
@@ -1683,7 +1842,9 @@
           "acceptance": [
             "A confidential report is due February 15 and a public one May 15, from the same screen.",
             "A new review period that starts July 1 doesn’t change the due date of a report filed in June.",
-            "A state office enters a fine of $25 a day with a limit of $1,500."
+            "A state office enters a fine of $25 a day with a limit of $1,500.",
+            "A new edition of the form is used for every report opened from January 1.",
+            "A city’s report on gifts is due twice a year."
           ],
           "entities": [
             "disclosureTypeId",
@@ -1723,7 +1884,7 @@
           "capability": "cap.financialdisclosure",
           "measure": "measure.complete",
           "problem": "An engineer types the same 14 funds every year, and leaves one out.",
-          "statement": "The person sees last year’s answers and changes what is different. Each asset, job, debt, agreement and gift is an entry of its own, with who holds it. The portal asks only what the kind of report needs, explains each question in plain words, and points out blanks before the person signs. They can say they have nothing to report. A page at the top says who can read the report.",
+          "statement": "The person sees last year’s answers and changes what is different. Each asset, job, debt, agreement and gift is an entry of its own, with who holds it. The portal asks only what the kind of report needs, explains each question in plain words, and points out blanks before the person signs. They can attach a document, such as a statement that lists an account’s holdings, or say they have nothing to report. A page at the top says who can read the report.",
           "story": "As an employee, I want last year’s answers filled in, so I only have to think about what changed.",
           "rule": "Only the person signs their report. A filed report isn’t changed: a correction is a new version that names the one it corrects. A report’s first page says whether the public can see it.",
           "sources": [
@@ -1847,20 +2008,22 @@
           "capability": "cap.conflictreview",
           "measure": "measure.complete",
           "problem": "A reviewer reads 40 pages to find that one job’s end date is missing.",
-          "statement": "The report opens beside last year’s, with new, changed and dropped entries marked. Blank and unlikely answers are listed. The reviewer accepts what the person wrote unless something is plainly missing or the office knows otherwise. The date the report arrived is recorded, and it starts the review clock.",
+          "statement": "The report opens beside last year’s, with new, changed and dropped entries marked. Blank and unlikely answers are listed. The reviewer accepts what the person wrote unless something is plainly missing or the office knows otherwise. The date the report arrived is recorded, and it starts the review clock. The reviewer can leave a note for whoever looks at the file next. When a report arrives on paper, the office scans it and enters it from the scan, which stays as the signed copy.",
           "story": "As a reviewing official, I want only the differences in front of me, so I can review a simple report in ten minutes.",
-          "rule": "The review clock starts on the day the report arrives. The reviewer never changes the person’s answers.",
+          "rule": "The review clock starts on the day the report arrives. The reviewer never changes the person’s answers. What the office enters from paper must match the scan. The person can read it, and can read every note on their report.",
           "sources": [
             "source.cfr-5-2634-605"
           ],
           "acceptance": [
             "Dana’s report, filed February 3, is due for review by April 4.",
             "An asset on last year’s report that is missing this year is listed, with no sale reported.",
-            "The reviewer can’t edit an entry."
+            "The reviewer can’t edit an entry.",
+            "A board member’s paper report shows the day it arrived, the scan and who entered it."
           ],
           "entities": [
             "disclosureReportId",
-            "disclosedInterestId"
+            "disclosedInterestId",
+            "reviewNoteId"
           ]
         },
         {
@@ -1870,24 +2033,51 @@
           "capability": "cap.conflictreview",
           "measure": "measure.certified",
           "problem": "A reviewer doesn’t know that a small company on a report belongs to a large contractor.",
-          "statement": "Each company, employer and lender on the report is compared with the companies the agency buys from, funds or regulates. The reviewer sees the match with the person’s duties and office, and decides whether it matters. The workspace shows which limits apply, such as the $15,000 for publicly traded shares. A match can be confirmed as the same company, or set aside so it doesn’t come back next year.",
+          "statement": "Each company, employer and lender on the report is compared with the companies the agency buys from, funds or regulates. The reviewer sees the match with the person’s duties and office, and decides whether it matters. The workspace looks up whether a company’s shares are publicly traded and whether a fund is diversified or keeps to one sector, and shows which limit applies, such as the $15,000 for publicly traded shares. A match can be confirmed as the same company, or set aside so it doesn’t come back next year.",
           "story": "As a reviewing official, I want to see which companies on a report do business with us, so I don’t rely on what I happen to know.",
           "rule": "A match is a reason to look. Only a reviewer decides that there is a conflict, and the record says which rule it falls under. The interests of a spouse and a minor child count as the person’s own.",
           "sources": [
             "source.usc-18-208",
             "source.cfr-5-2635-402",
             "source.cfr-5-2635-502",
-            "source.cfr-5-2640-202"
+            "source.cfr-5-2640-202",
+            "source.cfr-5-2640-201"
           ],
           "acceptance": [
             "The software company on Dana’s report matches a vendor with four open contracts.",
             "Shares worth $9,000 in one public company fall under the $15,000 limit, and the reviewer records that.",
-            "A match set aside last year stays set aside until the entry changes."
+            "A match set aside last year stays set aside until the entry changes.",
+            "A diversified fund isn’t compared. A $60,000 fund that holds only software companies is, because it is over the $50,000 limit."
           ],
           "entities": [
             "disclosedInterestId",
             "disclosureReportId",
             "disclosureTypeId"
+          ]
+        },
+        {
+          "id": "req.prohibited",
+          "title": "Flag what the agency’s own rules forbid",
+          "step": "step.find-conflicts",
+          "capability": "cap.conflictreview",
+          "measure": "measure.certified",
+          "problem": "A new employee owns a rental house whose tenant gets a subsidy from the agency. The agency’s rules don’t allow it, and no one notices for three years.",
+          "statement": "The office keeps a list of what a law or its own rules forbid people to own: the kind of interest, which employees it covers, whether it covers a spouse and minor child, the exceptions and the rule. An entry on a report that may match is marked for the reviewer. The portal shows the list to each new employee, who can report a forbidden interest without waiting for a report. The person sells it or gives it up by the date the rule sets, unless the ethics official waives the rule.",
+          "story": "As a new employee, I want to see what I can’t own here, so I can deal with it before it becomes a violation.",
+          "rule": "A forbidden interest is dealt with even when it touches nothing the person works on, so a recusal doesn’t settle it. Only a reviewer decides that an entry matches. The rule sets the days to report it and to give it up.",
+          "sources": [
+            "source.cfr-5-2635-403",
+            "source.cfr-5-7501-104"
+          ],
+          "acceptance": [
+            "An entry for shares in a company that the agency regulates shows the rule that forbids them.",
+            "Under a rule that gives 30 days to report and 90 to sell, a house inherited on June 1 is reported by July 1.",
+            "An investment fund that the rule allows isn’t marked."
+          ],
+          "entities": [
+            "prohibitedHoldingId",
+            "disclosedInterestId",
+            "conflictRemedyId"
           ]
         },
         {
@@ -1920,7 +2110,7 @@
           "capability": "cap.conflictreview",
           "measure": "measure.certified",
           "problem": "An answer sits in one reviewer’s email while another asks the same thing.",
-          "statement": "The reviewer asks about one entry or the whole report. The person sees the question in the portal and answers there, and the answer becomes part of the report. Each question has a due date, which the reviewer can extend in writing. A report with an open question can’t be certified.",
+          "statement": "The reviewer asks about one entry or the whole report. The person sees the question in the portal and answers there, and the answer becomes part of the report. Each question has a due date, which the reviewer can extend in writing. The reviewer can also ask for a corrected report, from one person or from everyone who made the same mistake. A report with an open question can’t be certified.",
           "story": "As a reviewing official, I want each question and answer kept with the report, so the next reviewer can see what was settled.",
           "rule": "The person has 30 days to answer, unless the reviewer gives more in writing. A question holds the certificate and never the 60-day clock.",
           "sources": [
@@ -2143,7 +2333,7 @@
           "capability": "cap.ethicsadvice",
           "measure": "measure.advice",
           "problem": "A fruit basket from a vendor sits in the break room while people wonder who may eat it.",
-          "statement": "The person records what they were offered, by whom, its value and why. The workspace shows what they accepted from the same source this year. The reviewer says whether it can be kept, and otherwise whether to return it, pay for it, share it or destroy it. The person records what they did. An offer to pay for official travel goes to the official who can accept it for the agency, and counts toward the report twice a year.",
+          "statement": "The person records what they were offered, by whom, its value and why. The workspace shows what they accepted from the same source this year. The reviewer says whether it can be kept, and otherwise whether to return it, pay for it, share it or destroy it. The person records what they did. An invitation to a large event, or an award, can need a written decision before the person accepts it, so the portal asks for the facts the rule turns on, such as who will be there and why going helps the agency. An offer to pay for official travel goes to the official who can accept it for the agency, and counts toward the report twice a year.",
           "story": "As an employee, I want to know in a day whether I can keep a gift, so I can send it back while that is still polite.",
           "rule": "A gift is judged with the others from the same source that year. A gift the rules don’t allow is dealt with promptly, and the record says how.",
           "sources": [
@@ -2154,6 +2344,7 @@
           "acceptance": [
             "A $45 fruit basket from a vendor is over the $20 limit, and the reviewer has it shared in the office.",
             "A third $20 gift from one source in a year is refused, because the total would pass $50.",
+            "An award worth $500 waits for the ethics official’s written decision, because it is over $200.",
             "A conference host’s offer of a $900 flight appears on the list due November 30."
           ],
           "entities": [
@@ -2210,24 +2401,50 @@
           ]
         },
         {
+          "id": "req.outsidereport",
+          "title": "Check approved outside work each year",
+          "step": "step.report-outside",
+          "capability": "cap.outsidework",
+          "measure": "measure.approved",
+          "problem": "A consulting job approved at five hours a week has grown to twenty, and no one has asked about it.",
+          "statement": "Where the agency asks for it, everyone who had approved outside work gets a short yearly report that starts from the approval. They say whether they did the work, for how many hours and what pay, and what changed. The supervisor reads it with the ethics official. They let the approval stand, change its conditions or end it.",
+          "story": "As a supervisor, I want to see what the outside work became, so I can raise a change before it is a problem.",
+          "rule": "The agency sets who files this report and when. An approval ends early when the work no longer meets the rule it was approved under, and the person is told why.",
+          "sources": [
+            "source.cfr-5-5502-102",
+            "source.cfr-5-5501-106"
+          ],
+          "acceptance": [
+            "Sam’s report on 2027 is due February 28, 2028, and starts from the night class approved in March.",
+            "Twelve hours a week against an approved three shows as a change to look at.",
+            "Ending the approval tells Sam the reason and the last day."
+          ],
+          "entities": [
+            "outsideReportId",
+            "outsideRequestId"
+          ]
+        },
+        {
           "id": "req.copy",
           "title": "Give the public its copy on time",
           "step": "step.give-copy",
           "capability": "cap.disclosureaccess",
           "measure": "measure.copies",
           "problem": "A reporter mails a form and hears nothing for two months.",
-          "statement": "Anyone can ask for a named official’s public report on the agency’s page. The page takes the facts the law asks for and says how a report may not be used. The reviewer sees when the copy is due and sends it. The filer can see who asked. A request for a confidential report is refused with the reason, and sent to the FOIA office if the person wants to ask that way.",
+          "statement": "Anyone can ask for a named official’s public report on the agency’s page. The page takes the facts the law asks for and says how a report may not be used. The reviewer sees when the copy is due and sends it. The filer can see who asked. Where the law puts reports online, the office posts each one with the person’s signature, address, phone number and email taken out. Anyone can search the posted reports by name, office or year, and someone who changed their name is found under both. A request for a confidential report is refused with the reason, and sent to the FOIA office if the person wants to ask that way.",
           "story": "As a reporter, I want to ask online and know when the report will come, so I can plan my story.",
-          "rule": "A public report is available 30 days after it arrives, whether or not it has been certified. A confidential report is never shown to the public. The application is itself open to the public.",
+          "rule": "A public report is available 30 days after it arrives, whether or not it has been certified. A confidential report is never shown to the public. A report is posted online only when its kind allows it. The application is itself open to the public.",
           "sources": [
             "source.usc-5-13107",
             "source.cfr-5-2634-603",
-            "source.cfr-5-2634-604"
+            "source.cfr-5-2634-604",
+            "source.fppc-posting"
           ],
           "acceptance": [
             "A report filed May 12 can be sent from June 11, or sooner if it is ready.",
             "A request for Dana’s confidential report is refused, and the answer gives the rule.",
-            "An application without the promise about use can’t be sent."
+            "An application without the promise about use can’t be sent.",
+            "A city official’s posted report shows their job and interests, and no signature or address."
           ],
           "entities": [
             "copyRequestId",
@@ -2241,7 +2458,7 @@
           "capability": "cap.reporting",
           "measure": "measure.certified",
           "problem": "In January, two people count a year of reports by hand and get different totals.",
-          "statement": "The yearly report on the program draws its counts from the records: reports due, filed, late and certified, fees and waivers, remedies, recusals, waivers and advice by topic. The ethics official checks each count, adds what the records can’t show and approves it. The two lists of travel paid by others are drafted from gift reports.",
+          "statement": "The yearly report on the program draws its counts from the records: reports due, filed, late and certified, fees and waivers, remedies, recusals, waivers and advice by topic. The ethics official checks each count, adds what the records can’t show and approves it. The number who finished their ethics training comes from Learning and development. The two lists of travel paid by others are drafted from gift reports.",
           "story": "As the ethics official, I want the figures ready in January, so I can use the month to explain them.",
           "rule": "Each count can be opened to the records behind it. The report keeps the figures as they stood on the day it was approved.",
           "sources": [
@@ -2259,6 +2476,82 @@
             "conflictRemedyId",
             "adviceRequestId",
             "giftReportId"
+          ]
+        },
+        {
+          "id": "req.coverage",
+          "title": "Give each office its reviewer and its helper",
+          "step": "step.balance",
+          "capability": "cap.reporting",
+          "measure": "measure.certified",
+          "problem": "A field office’s reports wait for a reviewer who retired in the spring.",
+          "statement": "The ethics official records who reviews, who certifies and who helps people file, for each office and kind of report, and from when to when. A signed report goes straight to its reviewer. A reviewer opens only the reports of the offices they cover. The helper is someone in the office, such as its administrative officer. They see who has a report due and whether it was filed, and can’t open one. When an office is split or renamed, its open reports follow the new assignment.",
+          "story": "As the ethics official, I want each office’s reviewer on record, so a report finds the right person and no one else.",
+          "rule": "Every office with someone who reports has a reviewer. Each assignment starts and ends on a date. A helper sees names, due dates and whether a report was filed, and nothing from the report.",
+          "sources": [
+            "source.cfr-5-2638-104"
+          ],
+          "acceptance": [
+            "Dana’s report goes to the reviewer for the Office of Acquisition as soon as Dana signs it.",
+            "The reviewer for one region can’t find a person from another by name.",
+            "An office whose reviewer’s assignment ends next month is on the ethics official’s list."
+          ],
+          "entities": [
+            "reviewerAssignmentId",
+            "disclosureReportId"
+          ]
+        },
+        {
+          "id": "req.sample",
+          "pattern": "pattern.quality",
+          "title": "Review a random sample of finished work",
+          "step": "step.sample-work",
+          "capability": "cap.assurance",
+          "measure": "measure.quality",
+          "problem": "An outside review finds certified reports with conflicts that no one had noticed.",
+          "statement": "Each quarter the system picks finished work at random: certified reports, answers, gift decisions and approvals of outside work. A reviewer who took no part in it checks each piece against a checklist, such as whether every match was decided and whether the decision names its rule. A small office can ask another agency’s ethics staff to do it. Each error is recorded, and one that affects a person goes back to be corrected.",
+          "story": "As the ethics official, I want someone else to check finished work, so we find our own mistakes first.",
+          "rule": "The system picks the sample at random from finished work, and no one reviews work they took part in. Every error that affects a person is sent to be corrected, not only counted. Work with several errors counts once in the error rate. A certified report is corrected by a new version.",
+          "sources": [
+            "source.cfr-5-2638-104",
+            "source.oge-dhs"
+          ],
+          "acceptance": [
+            "A sampled report lists an outside job with no approval. It goes back to its reviewer, who asks the person about it.",
+            "A reviewer is never sent a report they reviewed.",
+            "A report with two errors counts once."
+          ],
+          "entities": [
+            "qualityId",
+            "disclosureReportId",
+            "adviceRequestId",
+            "giftReportId",
+            "outsideRequestId",
+            "qualityErrorId"
+          ]
+        },
+        {
+          "id": "req.selfreview",
+          "title": "Review the program and fix what it finds",
+          "step": "step.review-program",
+          "capability": "cap.assurance",
+          "measure": "measure.fixes",
+          "problem": "The written procedures describe a form that was replaced two years ago, and the next outside review says so again.",
+          "statement": "On a schedule, and before an outside review, someone checks the written procedures, the files and the figures against the rules, and writes up what they found. The procedures show who keeps them and when they were last checked. Each problem becomes a fix with an owner and a date. What the Office of Government Ethics finds goes on the same list.",
+          "story": "As the ethics official, I want each problem to have an owner and a date, so the next review doesn’t find it again.",
+          "rule": "A review says who did it, what they looked at and what they found, even when they found nothing. Someone other than the owner checks that a fix worked before it is closed.",
+          "sources": [
+            "source.cfr-5-2638-104",
+            "source.oge-dhs"
+          ],
+          "acceptance": [
+            "The review of May 2027 finds that the procedures still describe paper forms, and the fix is due June 30.",
+            "The next review, due May 2028, is on the ethics official’s list from March.",
+            "An outside reviewer can be shown every fix since the last review, open and closed."
+          ],
+          "entities": [
+            "programReviewId",
+            "correctiveActionId"
           ]
         },
         {
@@ -2318,7 +2611,7 @@
           "capability": "cap.communication",
           "measure": "measure.late",
           "problem": "A letter about a late fee leaves out how to ask for a waiver, and the fee can’t stand.",
-          "statement": "The workspace drafts a letter for each event: a report due, a reminder, a question, a late fee, a conflict, a decision and a recusal. Each template holds what the rules require. Letters with financial details go only through the portal, and an email says only that something is waiting there.",
+          "statement": "The workspace drafts a letter for each event: a report due, a reminder, a question, a late fee, a conflict, a decision and a recusal. Each template holds what the rules require. The ethics official can change a template’s wording and when it goes out, but can’t take out a required part. Letters with financial details go only through the portal, and an email says only that something is waiting there.",
           "story": "As an employee, I want each letter to say what I need to do and by when, so I don’t have to look up the rule.",
           "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent. No ordinary email names an asset, a debt or a company from a report.",
           "sources": [
@@ -2328,7 +2621,8 @@
           ],
           "acceptance": [
             "The late fee letter names the amount, how to pay and how to ask for a waiver.",
-            "Dana’s email of March 1 says that a message is waiting, and doesn’t name the company."
+            "Dana’s email of March 1 says that a message is waiting, and doesn’t name the company.",
+            "The late fee letter can’t be saved without the part about waivers."
           ],
           "entities": [
             "messageId",
@@ -2706,7 +3000,8 @@
             "req.proof",
             "req.advice",
             "req.gift",
-            "req.askoutside"
+            "req.askoutside",
+            "req.outsidereport"
           ],
           "entities": [
             "messageId",
@@ -2723,7 +3018,8 @@
             "adviceRequestId",
             "giftReportId",
             "requiredReportId",
-            "outsideRequestId"
+            "outsideRequestId",
+            "outsideReportId"
           ]
         },
         {
@@ -2741,7 +3037,8 @@
             "req.notice",
             "req.view",
             "req.recusal",
-            "req.decideoutside"
+            "req.decideoutside",
+            "req.outsidereport"
           ],
           "entities": [
             "disclosureRequirementId",
@@ -2750,7 +3047,8 @@
             "recusalId",
             "conflictRemedyId",
             "outsideRequestId",
-            "disclosedInterestId"
+            "disclosedInterestId",
+            "outsideReportId"
           ]
         },
         {
@@ -2778,6 +3076,7 @@
             "cap.conflictreview",
             "cap.financialdisclosure",
             "cap.filers",
+            "cap.assurance",
             "cap.assist",
             "cap.conflictremedy",
             "cap.ethicsadvice",
@@ -2793,8 +3092,11 @@
             "req.chase",
             "req.whoreports",
             "req.open",
+            "req.positions",
+            "req.sample",
             "req.check",
             "req.compare",
+            "req.prohibited",
             "req.assist",
             "req.explain",
             "req.remedy",
@@ -2811,6 +3113,8 @@
             "req.waiver",
             "req.refer",
             "req.caseload",
+            "req.coverage",
+            "req.selfreview",
             "req.rules",
             "req.program"
           ],
@@ -2820,12 +3124,18 @@
             "messageId",
             "disclosureRequirementId",
             "disclosureTypeId",
-            "disclosedInterestId",
-            "suggestionId",
+            "filingPositionId",
+            "qualityId",
             "adviceRequestId",
-            "conflictRemedyId",
-            "recusalId",
             "giftReportId",
+            "outsideRequestId",
+            "qualityErrorId",
+            "disclosedInterestId",
+            "reviewNoteId",
+            "prohibitedHoldingId",
+            "conflictRemedyId",
+            "suggestionId",
+            "recusalId",
             "requiredReportId",
             "copyRequestId",
             "searchId",
@@ -2836,9 +3146,11 @@
             "balanceEntryId",
             "paymentReceivedId",
             "waiverId",
-            "outsideRequestId",
             "reviewRequestId",
-            "ethicsReferralId"
+            "ethicsReferralId",
+            "reviewerAssignmentId",
+            "programReviewId",
+            "correctiveActionId"
           ]
         },
         {
@@ -2904,6 +3216,7 @@
           "entities": [
             "disclosureReportId",
             "disclosedInterestId",
+            "reviewNoteId",
             "disclosureTypeId",
             "suggestionId",
             "adviceRequestId"
@@ -2994,7 +3307,9 @@
             "req.remedy",
             "req.task",
             "req.caseload",
-            "req.askoutside"
+            "req.coverage",
+            "req.askoutside",
+            "req.outsidereport"
           ],
           "entities": [
             "disclosureTypeId",
@@ -3011,7 +3326,9 @@
             "recusalId",
             "taskId",
             "outsideRequestId",
-            "adviceRequestId"
+            "adviceRequestId",
+            "reviewerAssignmentId",
+            "outsideReportId"
           ]
         },
         {
@@ -3045,11 +3362,13 @@
           "description": "The service counts reports, remedies, fees, advice and approvals from the files, for the caseload and the yearly report.",
           "layer": "layer.services",
           "capabilities": [
-            "cap.reporting"
+            "cap.reporting",
+            "cap.assurance"
           ],
           "requirements": [
             "req.program",
-            "req.caseload"
+            "req.caseload",
+            "req.sample"
           ],
           "entities": [
             "requiredReportId",
@@ -3057,7 +3376,9 @@
             "conflictRemedyId",
             "adviceRequestId",
             "giftReportId",
-            "outsideRequestId"
+            "outsideRequestId",
+            "qualityId",
+            "qualityErrorId"
           ]
         },
         {
@@ -3075,12 +3396,14 @@
             "cap.outsidework",
             "cap.disclosureaccess",
             "cap.reporting",
+            "cap.assurance",
             "cap.search",
             "cap.retention",
             "cap.assist",
             "cap.communication"
           ],
           "requirements": [
+            "req.positions",
             "req.whoreports",
             "req.rules",
             "req.open",
@@ -3090,6 +3413,7 @@
             "req.fee",
             "req.check",
             "req.compare",
+            "req.prohibited",
             "req.view",
             "req.question",
             "req.certify",
@@ -3102,7 +3426,11 @@
             "req.gift",
             "req.askoutside",
             "req.decideoutside",
+            "req.outsidereport",
             "req.copy",
+            "req.coverage",
+            "req.sample",
+            "req.selfreview",
             "req.program",
             "req.recordsearch",
             "req.retain",
@@ -3110,8 +3438,9 @@
             "req.correspond"
           ],
           "entities": [
-            "disclosureRequirementId",
+            "filingPositionId",
             "disclosureTypeId",
+            "disclosureRequirementId",
             "feeScheduleItemId",
             "disclosureReportId",
             "disclosedInterestId",
@@ -3119,9 +3448,11 @@
             "balanceEntryId",
             "paymentReceivedId",
             "waiverId",
+            "reviewNoteId",
+            "prohibitedHoldingId",
+            "conflictRemedyId",
             "reviewRequestId",
             "disclosureQuestionId",
-            "conflictRemedyId",
             "messageId",
             "recusalId",
             "ethicsReferralId",
@@ -3130,7 +3461,13 @@
             "giftReportId",
             "requiredReportId",
             "outsideRequestId",
+            "outsideReportId",
             "copyRequestId",
+            "reviewerAssignmentId",
+            "qualityId",
+            "qualityErrorId",
+            "programReviewId",
+            "correctiveActionId",
             "searchId",
             "suggestionId"
           ]
@@ -3165,13 +3502,15 @@
             "cap.conflictremedy"
           ],
           "requirements": [
+            "req.positions",
             "req.notice",
             "req.whoreports",
             "req.recusal"
           ],
           "entities": [
-            "disclosureRequirementId",
+            "filingPositionId",
             "disclosureTypeId",
+            "disclosureRequirementId",
             "recusalId",
             "conflictRemedyId"
           ]
@@ -3179,7 +3518,7 @@
         {
           "id": "component.matching",
           "title": "Company matching interface",
-          "description": "The interface compares the companies on reports with those the agency buys from, funds or regulates.",
+          "description": "The interface compares the companies on reports with those the agency buys from, funds or regulates, and looks up shares and funds.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.conflictreview"
@@ -3298,6 +3637,17 @@
           "entities": []
         },
         {
+          "id": "component.marketdata",
+          "title": "Market data service",
+          "description": "The service says whether a company’s shares are publicly traded, who owns the company, and whether a fund is diversified or keeps to one sector.",
+          "layer": "layer.systems",
+          "kind": "service",
+          "owner": "A commercial provider",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
           "id": "component.integrity",
           "title": "Government-wide disclosure system",
           "description": "The system, called Integrity, in which senior officials file public reports and agencies review and certify them.",
@@ -3401,6 +3751,12 @@
           "exchange": "The interface reads the companies and organizations that hold or seek contracts and grants."
         },
         {
+          "id": "integration.holdings",
+          "fromComponent": "component.matching",
+          "toComponent": "component.marketdata",
+          "exchange": "The interface asks about a company or a fund by name, without the person’s name, and gets back what kind of holding it is."
+        },
+        {
           "id": "integration.assignment",
           "fromComponent": "component.worksystems",
           "toComponent": "component.recusalcheck",
@@ -3426,9 +3782,12 @@
           "fields": [
             "code",
             "title",
+            "formEdition",
             "authority",
             "isPublic",
+            "postedOnline",
             "keptInOtherSystem",
+            "timesAYear",
             "yearlyDueMonth",
             "yearlyDueDay",
             "newFilerDays",
@@ -3446,10 +3805,28 @@
           "relationship": "Each kind of report has its own dates and rules, which change by date."
         },
         {
+          "title": "Filing position",
+          "key": "filingPositionId",
+          "fields": [
+            "disclosureTypeId",
+            "positionNumber",
+            "title",
+            "organization",
+            "reason",
+            "whatToReport",
+            "decidedBy",
+            "effectiveAt",
+            "endsAt",
+            "lastCheckedAt"
+          ],
+          "relationship": "Each entry is one job, or one seat on a board, whose holder reports. A position in the personnel system has a number, and a seat may not."
+        },
+        {
           "title": "Disclosure requirement",
           "key": "disclosureRequirementId",
           "fields": [
             "disclosureTypeId",
+            "filingPositionId",
             "filer",
             "organization",
             "positionTitle",
@@ -3479,7 +3856,10 @@
             "extendedDueAt",
             "extensionDecidedBy",
             "nothingToReport",
+            "attachments",
             "filedAt",
+            "arrivedBy",
+            "enteredBy",
             "reviewerId",
             "reviewedAt",
             "supervisorReviewedBy",
@@ -3490,6 +3870,9 @@
             "status",
             "lateNoticeAt",
             "correctsReportId",
+            "correctionAskedAt",
+            "correctionDueAt",
+            "postedAt",
             "outsideReference"
           ],
           "relationship": "A requirement leads to a report at the start, each year, after some trades and at the end."
@@ -3499,6 +3882,7 @@
           "key": "disclosedInterestId",
           "fields": [
             "disclosureReportId",
+            "prohibitedHoldingId",
             "kind",
             "heldBy",
             "sourceName",
@@ -3512,11 +3896,54 @@
             "tradedAt",
             "heardAt",
             "doesBusiness",
+            "publiclyTraded",
+            "fundSector",
             "matchedCompany",
             "matchResult",
             "matchedBy"
           ],
           "relationship": "Each asset, job, debt, agreement, gift or trade on a report is an entry of its own."
+        },
+        {
+          "title": "Prohibited holding",
+          "key": "prohibitedHoldingId",
+          "fields": [
+            "title",
+            "authority",
+            "coversWho",
+            "coversFamily",
+            "exceptions",
+            "daysToReport",
+            "daysToGiveUp",
+            "effectiveAt",
+            "endsAt"
+          ],
+          "relationship": "Each entry is one kind of interest that a law or the agency’s own rule forbids. Many reports can have an entry that matches it."
+        },
+        {
+          "title": "Reviewer assignment",
+          "key": "reviewerAssignmentId",
+          "fields": [
+            "disclosureTypeId",
+            "person",
+            "organization",
+            "part",
+            "assignedBy",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "Each assignment gives one person one part for one office: reviewing, certifying or helping people file."
+        },
+        {
+          "title": "Review note",
+          "key": "reviewNoteId",
+          "fields": [
+            "disclosureReportId",
+            "note",
+            "writtenBy",
+            "writtenAt"
+          ],
+          "relationship": "A reviewer can leave several notes on a report for whoever looks next."
         },
         {
           "title": "Disclosure question",
@@ -3625,7 +4052,10 @@
             "offeredAt",
             "reason",
             "doesBusiness",
+            "eventDetails",
+            "neededBy",
             "decision",
+            "decisionReason",
             "whatToDo",
             "decidedBy",
             "decidedAt",
@@ -3664,6 +4094,26 @@
             "renewsRequestId"
           ],
           "relationship": "Each request covers one kind of work for one organization, until a set date."
+        },
+        {
+          "title": "Outside work report",
+          "key": "outsideReportId",
+          "fields": [
+            "outsideRequestId",
+            "year",
+            "dueAt",
+            "filedAt",
+            "workDone",
+            "hours",
+            "paymentReceived",
+            "changes",
+            "supervisorReviewedBy",
+            "supervisorReviewedAt",
+            "decision",
+            "decidedBy",
+            "decidedAt"
+          ],
+          "relationship": "Each approval can have one report for each year."
         },
         {
           "title": "Copy request",
@@ -3722,6 +4172,71 @@
             "figures"
           ],
           "relationship": "The yearly report on the program and the two lists of paid travel each have one for each period."
+        },
+        {
+          "title": "Program review",
+          "key": "programReviewId",
+          "fields": [
+            "kind",
+            "reviewer",
+            "scope",
+            "proceduresCheckedAt",
+            "startedAt",
+            "finishedAt",
+            "result",
+            "nextDueAt"
+          ],
+          "relationship": "Each review of the program is the office’s own or one by the Office of Government Ethics."
+        },
+        {
+          "title": "Corrective action",
+          "key": "correctiveActionId",
+          "fields": [
+            "programReviewId",
+            "problem",
+            "cause",
+            "source",
+            "office",
+            "plan",
+            "ownerId",
+            "firstDueAt",
+            "dueAt",
+            "status",
+            "completedAt",
+            "completedBy",
+            "checkedBy",
+            "checkedAt",
+            "checkResult"
+          ],
+          "relationship": "A program review can lead to several fixes, each with its own owner and date."
+        },
+        {
+          "title": "Quality review",
+          "key": "qualityId",
+          "fields": [
+            "sampledAt",
+            "reviewerId",
+            "result",
+            "disclosureReportId",
+            "adviceRequestId",
+            "giftReportId",
+            "outsideRequestId"
+          ],
+          "relationship": "Each review checks one sampled report, answer, gift decision or approval."
+        },
+        {
+          "title": "Quality review error",
+          "key": "qualityErrorId",
+          "fields": [
+            "qualityId",
+            "kind",
+            "description",
+            "affectsPerson",
+            "sentTo",
+            "sentAt",
+            "correctedAt"
+          ],
+          "relationship": "Each error found in sampled work is recorded on its own."
         },
         {
           "title": "Fee",
@@ -3891,8 +4406,18 @@
       "relationships": [
         {
           "parent": "disclosureTypeId",
+          "child": "filingPositionId",
+          "field": "disclosureTypeId"
+        },
+        {
+          "parent": "disclosureTypeId",
           "child": "disclosureRequirementId",
           "field": "disclosureTypeId"
+        },
+        {
+          "parent": "filingPositionId",
+          "child": "disclosureRequirementId",
+          "field": "filingPositionId"
         },
         {
           "parent": "disclosureRequirementId",
@@ -3907,6 +4432,21 @@
         {
           "parent": "disclosureReportId",
           "child": "disclosedInterestId",
+          "field": "disclosureReportId"
+        },
+        {
+          "parent": "prohibitedHoldingId",
+          "child": "disclosedInterestId",
+          "field": "prohibitedHoldingId"
+        },
+        {
+          "parent": "disclosureTypeId",
+          "child": "reviewerAssignmentId",
+          "field": "disclosureTypeId"
+        },
+        {
+          "parent": "disclosureReportId",
+          "child": "reviewNoteId",
           "field": "disclosureReportId"
         },
         {
@@ -3950,6 +4490,11 @@
           "field": "requiredReportId"
         },
         {
+          "parent": "outsideRequestId",
+          "child": "outsideReportId",
+          "field": "outsideRequestId"
+        },
+        {
           "parent": "disclosureReportId",
           "child": "copyRequestId",
           "field": "disclosureReportId"
@@ -3963,6 +4508,36 @@
           "parent": "conflictRemedyId",
           "child": "reviewRequestId",
           "field": "conflictRemedyId"
+        },
+        {
+          "parent": "programReviewId",
+          "child": "correctiveActionId",
+          "field": "programReviewId"
+        },
+        {
+          "parent": "disclosureReportId",
+          "child": "qualityId",
+          "field": "disclosureReportId"
+        },
+        {
+          "parent": "adviceRequestId",
+          "child": "qualityId",
+          "field": "adviceRequestId"
+        },
+        {
+          "parent": "giftReportId",
+          "child": "qualityId",
+          "field": "giftReportId"
+        },
+        {
+          "parent": "outsideRequestId",
+          "child": "qualityId",
+          "field": "outsideRequestId"
+        },
+        {
+          "parent": "qualityId",
+          "child": "qualityErrorId",
+          "field": "qualityId"
         },
         {
           "parent": "disclosureReportId",
@@ -4044,7 +4619,7 @@
         {
           "id": "control.access",
           "title": "Access to a report",
-          "description": "Let only the person, the assigned reviewer and the ethics official open a report. Anyone else needs a grant with a reason and an end date, and no one in the office can open their own as a reviewer.",
+          "description": "Let only the person, the assigned reviewer and the ethics official open a report. A reviewer’s assignment covers named offices and ends on a date, and an office’s helper sees due dates and nothing from a report. Anyone else needs a grant with a reason and an end date, and no one in the office can open their own as a reviewer.",
           "family": "access",
           "threat": "Someone in the ethics office looks up what their own manager owns.",
           "components": [
@@ -4069,7 +4644,7 @@
         {
           "id": "control.public",
           "title": "Public and confidential kept apart",
-          "description": "Take whether a report is public from its kind, show it on every page, and refuse to send a copy of a confidential one. Ask for each public copy in writing, with the promise about its use.",
+          "description": "Take whether a report is public from its kind, show it on every page, and refuse to send or post a confidential one. Take out the signature, address, phone number and email before a report is posted online. Ask for each public copy in writing, with the promise about its use.",
           "family": "protection",
           "threat": "A confidential report goes to a reporter because someone attached the wrong file.",
           "components": [
@@ -4231,6 +4806,11 @@
               "zone": "provider"
             },
             {
+              "id": "node.market",
+              "title": "Market data service",
+              "zone": "provider"
+            },
+            {
               "id": "node.business",
               "title": "Finance, contract and grant systems",
               "zone": "agency"
@@ -4355,6 +4935,16 @@
               "method": "A nightly export of dates from the government-wide system, loaded by a flow",
               "integrations": [
                 "integration.integrity"
+              ]
+            },
+            {
+              "between": [
+                "node.flows",
+                "node.market"
+              ],
+              "method": "The provider’s API over HTTPS, called with the names of companies and funds only",
+              "integrations": [
+                "integration.holdings"
               ]
             },
             {
@@ -4510,6 +5100,13 @@
               "implementation": "Keep the systems the agency has. Read companies from them, and let them ask about recusals.",
               "existing": true,
               "node": "node.business"
+            },
+            {
+              "component": "component.marketdata",
+              "product": "A market data service the agency licenses",
+              "implementation": "Use any provider that lists traded companies, their owners and each fund’s sector, and send it only the names of companies and funds.",
+              "existing": true,
+              "node": "node.market"
             },
             {
               "component": "component.integrity",
@@ -5044,7 +5641,8 @@
                   "Who gave it",
                   "What it is worth",
                   "The day you got it",
-                  "Why they gave it"
+                  "Why they gave it",
+                  "For an event, who will be there"
                 ],
                 "requirement": "req.gift"
               },
@@ -5150,12 +5748,75 @@
                   "Send",
                   "Renew an approval",
                   {
+                    "label": "Report on the year",
+                    "to": "screen.outsideyear"
+                  },
+                  {
                     "label": "Ask for advice",
                     "to": "screen.ask"
                   },
                   {
                     "label": "My ethics page",
                     "to": "screen.home"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.outsideyear",
+          "title": "Your year of outside work",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Takes a short yearly report on approved outside work, starting from the approval.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.outsidereport"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Your outside work in 2027 · due February 28, 2028"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "What was approved",
+                "items": [
+                  "Night class at Riverbend Community College · three hours a week · until March 14, 2028"
+                ]
+              },
+              {
+                "ui": "form",
+                "label": "What you did",
+                "items": [
+                  "Did you do this work?",
+                  "Hours a week",
+                  "What you were paid",
+                  "What changed"
+                ],
+                "requirement": "req.outsidereport"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Your supervisor reads this with the ethics official. If the work has changed, they may ask you to send a new request."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  {
+                    "label": "Outside work",
+                    "to": "screen.outside"
                   }
                 ]
               }
@@ -5349,12 +6010,13 @@
           "title": "Outside work to review",
           "component": "component.agencypage",
           "type": "review",
-          "purpose": "Lets a supervisor say whether outside work overlaps with a person’s duties or hours.",
+          "purpose": "Lets a supervisor say whether outside work overlaps with a person’s duties or hours, and read the yearly reports on it.",
           "personas": [
             "role.supervisor"
           ],
           "requirements": [
-            "req.decideoutside"
+            "req.decideoutside",
+            "req.outsidereport"
           ],
           "layout": {
             "header": [
@@ -5387,6 +6049,14 @@
               {
                 "ui": "notice",
                 "label": "You give a view. The ethics official decides."
+              },
+              {
+                "ui": "list",
+                "label": "Yearly reports to read",
+                "items": [
+                  "None until February"
+                ],
+                "requirement": "req.outsidereport"
               }
             ],
             "footer": [
@@ -5547,6 +6217,10 @@
                     "to": "screen.copies"
                   },
                   {
+                    "label": "Check finished work",
+                    "to": "screen.sample"
+                  },
+                  {
                     "label": "Records",
                     "to": "screen.records"
                   }
@@ -5638,6 +6312,159 @@
                   "Save",
                   "Send the reports",
                   {
+                    "label": "Jobs that report",
+                    "to": "screen.positions"
+                  },
+                  {
+                    "label": "My work",
+                    "to": "screen.queue"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.positions",
+          "title": "Jobs that report",
+          "component": "component.workspace",
+          "type": "list",
+          "purpose": "Lists each job whose holder reports, with the reason, and helps the office check the list each year.",
+          "personas": [
+            "role.reviewer"
+          ],
+          "requirements": [
+            "req.positions"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Jobs that report"
+              },
+              {
+                "ui": "search",
+                "label": "Find a job",
+                "items": [
+                  "Position number",
+                  "Title",
+                  "Office"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Listed jobs",
+                "items": [
+                  "Position",
+                  "Office",
+                  "Report",
+                  "Why",
+                  "Last checked"
+                ],
+                "requirement": "req.positions"
+              },
+              {
+                "ui": "form",
+                "label": "Add or change a job",
+                "items": [
+                  "Position number, or the board or committee",
+                  "Which report",
+                  "Why this job reports",
+                  "What its holder has to list",
+                  "From"
+                ],
+                "requirement": "req.positions"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "To check this year",
+                "items": [
+                  "12 jobs no one has held for two years",
+                  "4 new jobs in the Office of Acquisition"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "End this entry",
+                  {
+                    "label": "Who reports",
+                    "to": "screen.filers"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.sample",
+          "title": "Check finished work",
+          "component": "component.workspace",
+          "type": "review",
+          "purpose": "Gives a reviewer a random piece of finished work they took no part in, with a checklist.",
+          "personas": [
+            "role.reviewer"
+          ],
+          "requirements": [
+            "req.sample"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Sample for this quarter"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "20 · In your sample",
+                  "12 · Checked",
+                  "1 · Sent back"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "checklist",
+                "label": "Yearly confidential report · certified April 2",
+                "items": [
+                  "Every match was decided",
+                  "Each outside job has an approval",
+                  "The decision names its rule"
+                ],
+                "current": 1,
+                "requirement": "req.sample"
+              },
+              {
+                "ui": "form",
+                "label": "Record an error",
+                "items": [
+                  "What is wrong",
+                  "Does it affect the person?",
+                  "Who should correct it"
+                ],
+                "requirement": "req.sample"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "You took no part in any of this work. If you did, tell the ethics official and you’ll get another piece."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save and go to the next",
+                  {
                     "label": "My work",
                     "to": "screen.queue"
                   }
@@ -5658,6 +6485,7 @@
           "requirements": [
             "req.check",
             "req.compare",
+            "req.prohibited",
             "req.assist"
           ],
           "layout": {
@@ -5729,6 +6557,14 @@
                 ]
               },
               {
+                "ui": "list",
+                "label": "Forbidden by our rules",
+                "items": [
+                  "Nothing on this report matches"
+                ],
+                "requirement": "req.prohibited"
+              },
+              {
                 "ui": "notice",
                 "label": "The person can read your notes."
               }
@@ -5738,6 +6574,7 @@
                 "ui": "buttons",
                 "items": [
                   "Ask a question",
+                  "Ask for a corrected report",
                   "Ask the supervisor",
                   {
                     "label": "Settle a conflict",
@@ -6435,6 +7272,10 @@
                 "items": [
                   "Move reports",
                   {
+                    "label": "Who covers each office",
+                    "to": "screen.coverage"
+                  },
+                  {
                     "label": "Certify reports",
                     "to": "screen.certify"
                   },
@@ -6456,6 +7297,146 @@
           }
         },
         {
+          "id": "screen.coverage",
+          "title": "Who covers each office",
+          "component": "component.workspace",
+          "type": "list",
+          "purpose": "Names the reviewer, the certifier and the helper for each office.",
+          "personas": [
+            "role.official"
+          ],
+          "requirements": [
+            "req.coverage"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Who covers each office"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Offices",
+                "items": [
+                  "Office",
+                  "Reviews",
+                  "Certifies",
+                  "Helps people file",
+                  "Until"
+                ],
+                "requirement": "req.coverage"
+              },
+              {
+                "ui": "form",
+                "label": "Change an assignment",
+                "items": [
+                  "Office and kind of report",
+                  "Person",
+                  "What they do",
+                  "From and until"
+                ],
+                "requirement": "req.coverage"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Needs attention",
+                "items": [
+                  "Western region · its reviewer’s assignment ends next month"
+                ]
+              },
+              {
+                "ui": "notice",
+                "label": "A helper sees who has filed. They can’t open a report."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  {
+                    "label": "Caseload",
+                    "to": "screen.caseload"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.programreview",
+          "title": "Review the program",
+          "component": "component.workspace",
+          "type": "detail",
+          "purpose": "Records each review of the program, with the fixes it led to.",
+          "personas": [
+            "role.official"
+          ],
+          "requirements": [
+            "req.selfreview"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Review of May 2027"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "The review",
+                "items": [
+                  "Who did it",
+                  "What they looked at",
+                  "What they found, even if nothing",
+                  "Next review"
+                ],
+                "requirement": "req.selfreview"
+              },
+              {
+                "ui": "table",
+                "label": "Fixes",
+                "items": [
+                  "Problem",
+                  "Owner",
+                  "Due",
+                  "Status",
+                  "Checked by"
+                ],
+                "requirement": "req.selfreview"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Written procedures",
+                "items": [
+                  "Last checked May 12, 2027",
+                  "Still describe paper forms · fix due June 30"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Add a fix",
+                  {
+                    "label": "Program report",
+                    "to": "screen.program"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.rules",
           "title": "Report rules",
           "component": "component.workspace",
@@ -6465,7 +7446,8 @@
             "role.official"
           ],
           "requirements": [
-            "req.rules"
+            "req.rules",
+            "req.prohibited"
           ],
           "layout": {
             "header": [
@@ -6494,10 +7476,23 @@
                 "items": [
                   "Report",
                   "Days for review",
+                  "Edition of the form",
                   "Starts on",
                   "Law or rule"
                 ],
                 "requirement": "req.rules"
+              },
+              {
+                "ui": "table",
+                "label": "What people here can’t own",
+                "items": [
+                  "Interest",
+                  "Who it covers",
+                  "Days to report",
+                  "Days to give it up",
+                  "Rule"
+                ],
+                "requirement": "req.prohibited"
               }
             ],
             "aside": [
@@ -6587,6 +7582,10 @@
                 "items": [
                   "Approve the report",
                   "Download",
+                  {
+                    "label": "Review the program",
+                    "to": "screen.programreview"
+                  },
                   {
                     "label": "Caseload",
                     "to": "screen.caseload"
