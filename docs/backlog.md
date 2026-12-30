@@ -2,13 +2,13 @@
 
 [Library overview](../README.md) · [Full model outline](full-model.md) · [Design proposal](reference-model-design.md) · [Core models](core-models.md) · [Data guide](contract.md)
 
-This list tracks open work on the library. The first section lists what to do next, in a suggested order. The second holds known gaps in existing content. The third covers the domains, and the last tracks the content areas in [the full model outline](full-model.md), in the order the outline lists the models. Delivery and Commercial were removed in 0.16.0 and are left to implementors.
+This list tracks open work on the library. The first section lists what to do next, in a suggested order. The second holds known gaps in existing content. The third lists what comparing the library with Apps for Dataverse has found, the fourth covers the domains, and the last tracks the content areas in [the full model outline](full-model.md), in the order the outline lists the models. Delivery and Commercial were removed in 0.16.0 and are left to implementors.
 
 ## Next
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
-Nothing is waiting here now. The open items below are the next candidates.
+The current work is analysis and design: bringing the library and [Apps for Dataverse](https://github.com/enterprise-blueprints/apps-for-dataverse) in line with each other, domain by domain. [Alignment with Apps for Dataverse](#alignment-with-apps-for-dataverse) lists what that has found so far. Change the domains once the patterns across all of them are clear.
 
 ## Open items
 
@@ -31,6 +31,32 @@ Nothing is waiting here now. The open items below are the next candidates.
 | Proactive leads, the seven-day letter and peer review came from Enterprise Blueprints, not from a procurement. Reprisal complaints were tested in December 2026 against the Defense Department Inspector General's manual, since no procurement covers them. | Investigations | Test the rest against a procurement for an Inspector General's data analytics or quality assurance work, and record the result in [rfi-analysis-investigations.md](rfi-analysis-investigations.md). |
 | The GitHub workflow’s check and build job passes, but every run on `main` ends in failure because the deploy job needs GitHub Pages, which isn’t turned on for this private repository. | `.github/workflows/pages.yml`, repository settings | The maintainer decides: turn on Pages when the site goes live, or skip the deploy job until then so a red run means a real problem. |
 | The README and docs assume the live address `enterprise-blueprints.github.io/public-sector-blueprints/`. | README, docs | Update the links when this site replaces Enterprise Blueprints. |
+
+## Alignment with Apps for Dataverse
+
+Apps for Dataverse builds working apps from these domains. Comparing the two shows where a domain is missing a record, or where a rule promises something no record holds. Nothing here is approved or changed yet.
+
+| Domain | Change | Why |
+| --- | --- | --- |
+| Position management and classification | Let a position request cover several positions, with an item for each. | `req.request` says one request can cover several positions, and a reorganization moves a group. The record has one `positionId`, and its relationship says it covers one position. |
+| Position management and classification | Add who has held a position, a job class for state and local agencies, and a frozen status. | The employee record names only the current position. New York grades job titles, not positions, and Alameda County freezes a position until its deletion takes effect. |
+| Hiring | Add a record for each candidate on a certificate: the order, the category, the preference and what the manager did. | `req.certify` says the certificate keeps who was referred, in what order and why, and `req.select` records an action for every candidate. No record holds either one, and an application names only one certificate. |
+| Hiring | Separate a vacancy from each place it’s announced, and add an offer’s expiry date and the reason it was declined. | A vacancy can be open to employees and to the public with different dates. A declined offer sends the manager back to the certificate. |
+| Hiring | Test a state or local civil service procurement, then design eligible lists, exams and pass points. | An eligible list outlasts one vacancy and can supply many certificates. In New Jersey [most last three years](https://nj.gov/csc/authorities/faq/seekers/certifications.html). |
+| Personnel administration | Add the end of a probationary period. | Missing it changes an employee’s rights. |
+| Learning and development | Add certificates, with their requirements, holders and renewals. | The app has them and the domain doesn’t. |
+| Contact center, and the public contact pattern | Add parent topics and response due dates. | The app has them and the pattern doesn’t. |
+| Workplace misconduct | Make a report’s allegations and an action’s charges records of their own, each with its finding or result. | One report can hold several allegations that end differently. |
+| EEO complaints | Lead a finding of discrimination into Workplace misconduct’s report step, not straight to choosing an action. | Discipline starts from a report, and a finding under EEO law has no report behind it yet. |
+| Investigations | Add evidence chain of custody, structured allegations and findings, recommendations and recoveries. | The app has them. Audits needs recommendations and recoveries too, so the two domains could share them. |
+| Board of Appeals | Rename it Appeals, with a forum type on the case. Add calendar sessions, numbered docket entries marked public or not, compliance with an order, and a representative’s bar details. | Hearing offices and appellate courts do the same work. Court case management, which hasn’t moved here yet, has calendar sessions and a register of entries. |
+| Retirement | Turn the OPM-only records into a general submission to a retirement system, with OPM as one example. | State and local employees retire through their own systems. |
+| Benefit claims | Cover applications and state and local eligibility programs, with a filing type on the claim. | Most state and local benefit work starts with an application, not a claim. |
+| Shared records | Share the personnel action and the program, as the position is shared. | Seven domains lead into the personnel action. Budget, Appeals, Grants and Benefit claims all need to name a program. |
+| Shared patterns | Give records holds and records schedule items records of their own, and add the withdrawal date and a summary to a public release. | One hold can cover many files, and one file can be under several holds. |
+| Every domain | Say which steps are federal rules and which serve any government. | Most of a domain’s records work for both, and Court case management, a state domain, is waiting to move here from the private repository ([handoff](handoff.md)). |
+
+Apps for Dataverse also has modules that no domain covers, such as property management, IT operations, personnel vetting and benefits enrollment. Each could suggest a new domain.
 
 ## Domains
 
