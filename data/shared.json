@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.50.0",
+  "formatVersion": "0.51.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -551,6 +551,203 @@
         "document"
       ],
       "description": "What one person may sign for the agency, such as a contracting officer’s warrant: the kind of decision, the most it can be worth, any other limits and the dates it holds. Each signature points to the authority it relied on, so a check made years later sees the limit that applied that day."
+    },
+    {
+      "id": "record.recommendation",
+      "key": "recommendationId",
+      "title": "Recommendation",
+      "fields": [
+        "number",
+        "text",
+        "addressee",
+        "issuedAt",
+        "decision",
+        "decidedAt",
+        "firstTargetDate",
+        "targetDate",
+        "questionedCosts",
+        "unsupportedCosts",
+        "betterUse",
+        "disallowed",
+        "betterUseAgreed",
+        "status",
+        "closureReason",
+        "closureEvidence",
+        "closedBy",
+        "closedAt"
+      ],
+      "description": "One change an oversight office asks the agency to make, and what became of it. It says who has to answer, what they decided, by when they’ll act and how it closed: done, done another way, not accepted, no longer needed, partly done and stopping, or repeated in a later report. The first target date stays on the record when the date moves. Any money is kept here and not on the finding, because the agency decides on each recommendation, so no amount is counted twice."
+    },
+    {
+      "id": "record.recommendationresponse",
+      "key": "recommendationResponseId",
+      "title": "Recommendation response",
+      "fields": [
+        "recommendationId",
+        "kind",
+        "decision",
+        "details",
+        "newTargetDate",
+        "document",
+        "respondedBy",
+        "sentAt",
+        "officeAnswer",
+        "officeComments",
+        "answeredBy",
+        "answeredAt"
+      ],
+      "description": "One thing the agency tells the oversight office about a recommendation, and the office’s answer. It can be a comment on the draft, a decision, a changed decision, a new date, a report of progress or a claim that the work is done. The office accepts it, asks for more or doesn’t accept it. Each response stays as it was sent, so the record shows how a decision or a date changed and why."
+    },
+    {
+      "id": "record.recovery",
+      "key": "recoveryId",
+      "title": "Recovery",
+      "fields": [
+        "debtor",
+        "kind",
+        "amount",
+        "agreedAt",
+        "receivableNumber",
+        "recordedAt",
+        "collected",
+        "offset",
+        "writtenOff",
+        "status",
+        "closedAt"
+      ],
+      "description": "Money or property that has to come back because of an audit or an investigation, such as a disallowed cost, restitution, a fine or a settlement. The record says who owes it, how much, and what has been collected, offset or written off. Another office collects it and keeps the accounts, so the record holds that office’s number for the debt. The amount owed is never reported as money received."
+    },
+    {
+      "id": "record.oversightrequest",
+      "key": "oversightRequestId",
+      "title": "Oversight records request",
+      "fields": [
+        "office",
+        "items",
+        "sentAt",
+        "dueAt",
+        "newDueAt",
+        "delayReason",
+        "receivedAt",
+        "status",
+        "escalatedAt",
+        "reportedToHeadAt"
+      ],
+      "description": "One request from an oversight office to the agency for records, data or help. It shows when each was due, when it came and why it was late. If the agency refuses, it also shows when the Inspector General told the agency head. A public records request is a different thing."
+    },
+    {
+      "id": "record.interference",
+      "key": "interferenceId",
+      "title": "Interference with the office",
+      "fields": [
+        "kind",
+        "description",
+        "agencyReason",
+        "oversightRequestId",
+        "startedAt",
+        "endedAt",
+        "recordedBy",
+        "officeReportId"
+      ],
+      "description": "One attempt by the agency to limit or delay the oversight office’s work, such as a budget cut meant to hold it back or access it resisted. The record keeps the agency’s reason, because the office’s report has to give it."
+    },
+    {
+      "id": "record.seriousproblem",
+      "key": "seriousId",
+      "title": "Serious problem report",
+      "fields": [
+        "problem",
+        "facts",
+        "draftedBy",
+        "sentToHeadAt",
+        "headComments",
+        "sendBy",
+        "sentToCongressAt",
+        "officeReportId"
+      ],
+      "description": "A report to the agency head, sent at once, of a particularly serious or flagrant problem. An audit can find one as well as an investigation. The agency head sends it to Congress within 7 calendar days, with any comments."
+    },
+    {
+      "id": "record.peerreview",
+      "key": "peerReviewId",
+      "title": "Peer review",
+      "fields": [
+        "direction",
+        "kind",
+        "otherOffice",
+        "periodStart",
+        "periodEnd",
+        "closedFiles",
+        "sampledFiles",
+        "exceptions",
+        "rating",
+        "openRecommendations",
+        "issuedAt"
+      ],
+      "description": "One oversight office’s review of another’s work. The direction says whether another office reviewed this one or this one did the review, because the office’s report lists both. Each recommendation to this office becomes a corrective action. For a review of another office, the record says which recommendations are still open there."
+    },
+    {
+      "id": "record.peerreviewcase",
+      "key": "peerReviewCaseId",
+      "title": "Peer review case",
+      "fields": [
+        "peerReviewId",
+        "exception",
+        "details"
+      ],
+      "description": "One file the peer reviewers sampled, whether a case or an engagement, and any exception they found in it. Reviewers can open only the files on this list."
+    },
+    {
+      "id": "record.officereport",
+      "key": "officeReportId",
+      "title": "Office report",
+      "fields": [
+        "requiredReportId",
+        "status",
+        "mainProblems",
+        "retaliationOutcomes",
+        "peerReviewId",
+        "signedBy",
+        "signedAt",
+        "dueToHeadAt",
+        "sentToHeadAt",
+        "headComments"
+      ],
+      "description": "The oversight office’s own report on its work, which covers its audits and its investigations together. A federal office reports every six months, and Florida’s agency inspectors general once a year, so its required report gives the period and the due date. The record keeps when it was signed and sent to the agency head, and what the head said."
+    },
+    {
+      "id": "record.officereportfigure",
+      "key": "officeReportFigureId",
+      "title": "Office report figure",
+      "fields": [
+        "officeReportId",
+        "code",
+        "section",
+        "count",
+        "amount",
+        "method",
+        "countedAt",
+        "checkedBy"
+      ],
+      "description": "One number in the office’s report, such as convictions or questioned costs, with how it was counted and who checked it. Its code stays the same from one report to the next, so two periods can be compared. When the law changes what to count, the office adds or stops a figure, and the older reports don’t change. Signing the report locks its figures."
+    },
+    {
+      "id": "record.oversightreferral",
+      "key": "oversightReferralId",
+      "title": "Oversight referral",
+      "fields": [
+        "kind",
+        "sentTo",
+        "details",
+        "sentBy",
+        "sentAt",
+        "neededBy",
+        "answer",
+        "checkAgainAt",
+        "answeredBy",
+        "answeredAt"
+      ],
+      "description": "Something the audit side and the investigations side of an oversight office send each other: possible fraud, a weak control, or a question before starting work. The answer is only that the matter is accepted or not, or to go ahead, wait or talk first. It never says why or names a case, so the record can’t give away an investigation. A file opened because of it points back to it, and only that file’s own team can see the link."
     }
   ],
   "components": [

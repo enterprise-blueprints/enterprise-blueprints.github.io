@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.50.0",
+  "formatVersion": "0.51.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -787,7 +787,8 @@
       "frequency": "Semiannually",
       "records": [
         "prosecutionId",
-        "actionId"
+        "actionId",
+        "recoveryId"
       ],
       "sources": [
         "source.ig-405"
@@ -941,7 +942,8 @@
       "frequency": "Each peer review",
       "records": [
         "peerReviewId",
-        "caseId"
+        "caseId",
+        "peerReviewCaseId"
       ],
       "sources": [
         "source.qar",
@@ -995,7 +997,7 @@
       "kind": "result",
       "title": "Results reach the agency head on time.",
       "measure": "Semiannual reports to the agency head by April 30 and October 31",
-      "method": "The semiannual report record compares the date each report went to the agency head with its due date, April 30 for the period ending March 31 and October 31 for the period ending September 30.",
+      "method": "The office report record compares the date each report went to the agency head with its due date, April 30 for the period ending March 31 and October 31 for the period ending September 30.",
       "process": "process.account",
       "owner": "role.supervisor",
       "formula": "Semiannual reports sent to the agency head by their due date, divided by semiannual reports due.",
@@ -1003,7 +1005,8 @@
       "direction": "higher",
       "frequency": "Semiannually",
       "records": [
-        "semiannualId"
+        "officeReportId",
+        "requiredReportId"
       ],
       "sources": [
         "source.ig-405"
@@ -1025,7 +1028,8 @@
       "frequency": "Semiannually",
       "records": [
         "complaintId",
-        "reportId"
+        "reportId",
+        "recommendationId"
       ],
       "sources": [
         "source.hotlines"
@@ -1419,8 +1423,8 @@
       "kind": "guidance",
       "title": "5 U.S.C. 405 · Semiannual reports",
       "url": "https://www.law.cornell.edu/uscode/text/5/405",
-      "checked": "2026-12-18",
-      "description": "Twice a year an Inspector General reports to Congress the investigative reports issued, people referred for prosecution, indictments, substantiated misconduct by senior government employees and whistleblower retaliation, closed investigations of senior employees that were never made public and interference with the office, without disclosing a whistleblower’s identity. The report is due to the agency head by April 30 and October 31, and to Congress within 30 days after that. The Inspector General reports particularly serious or flagrant problems to the agency head at once, and the head sends them to Congress within 7 calendar days. Each semiannual report includes the latest peer review of the office by another Office of Inspector General and its recommendations still open, and copies are available to the public on request within 60 days of going to Congress."
+      "checked": "2026-12-30",
+      "description": "Twice a year an Inspector General reports to Congress. Congress changed the list in December 2022, and this page shows the change only in its notes. The report covers significant investigations closed, total convictions, the investigative reports issued, people referred for prosecution, indictments, substantiated misconduct by senior government employees and whistleblower retaliation, closed investigations of senior employees that were never made public and interference with the office, without disclosing a whistleblower’s identity. The report is due to the agency head by April 30 and October 31, and to Congress within 30 days after that. The Inspector General reports particularly serious or flagrant problems to the agency head at once, and the head sends them to Congress within 7 calendar days. Each semiannual report summarizes each report of refused information. It includes the latest peer review of the office by another Office of Inspector General and the reviews this office did, with their recommendations still open, and copies are available to the public on request within 60 days of going to Congress."
     },
     {
       "id": "source.ig-420",
@@ -1924,7 +1928,8 @@
           ],
           "requirements": [
             "req.screen",
-            "req.disposition"
+            "req.disposition",
+            "req.auditreferral"
           ]
         },
         {
@@ -2006,7 +2011,9 @@
             "req.release",
             "req.semiannual",
             "req.serious",
-            "req.narratives"
+            "req.narratives",
+            "req.recovery",
+            "req.weakness"
           ]
         },
         {
@@ -2156,6 +2163,29 @@
             "complaintId",
             "caseId",
             "referralId"
+          ]
+        },
+        {
+          "id": "req.auditreferral",
+          "title": "Answer the auditors without giving a case away",
+          "step": "step.decide-the-complaint",
+          "capability": "cap.triage",
+          "measure": "measure.disposed",
+          "problem": "The audit side starts work in a program investigators are quietly looking into, because nobody asked, or an investigator explains too much when they do.",
+          "statement": "Before an audit starts, the audit side asks whether it could get in the way of a case. It also sends any possible fraud its tests find. The special agent in charge answers each one: accepted or not, and go ahead, wait or talk first, with a date to ask again. Possible fraud they accept becomes a complaint that points back to the referral, and only the people on that complaint or its case see the link. A weak control a case reveals goes to the audit side the same way, for its next risk assessment.",
+          "story": "As a special agent in charge, I want to answer the auditors in one place, so we stay out of each other’s way and no one learns of a case by accident.",
+          "rule": "An answer never says why or names a case, and the audit side sees only the answer.",
+          "sources": [
+            "source.qsi"
+          ],
+          "acceptance": [
+            "An answer to wait until June 1 shows the audit manager that date and no reason.",
+            "A complaint opened from an audit referral links to it, and the auditor who sent it can’t see the complaint."
+          ],
+          "entities": [
+            "oversightReferralId",
+            "complaintId",
+            "caseId"
           ]
         },
         {
@@ -2479,7 +2509,7 @@
           "capability": "cap.prosecution",
           "measure": "measure.accepted",
           "problem": "Cases are presented by phone, and when a prosecutor declines, no one records when or why.",
-          "statement": "Early in a criminal investigation, the agent consults a prosecutor about whether the case would be prosecuted if the allegations are proven and what it would need, and records the advice. When the agent has reasonable grounds to believe a federal crime was committed, the case is reported to the Department of Justice and presented to the U.S. Attorney’s Office in the district where it would be tried. The prosecutor sees the report, evidence list and any exculpatory evidence through the partner portal and records whether they accept or decline and why. For an accepted case the agent records each indictment, plea, conviction, sentence, restitution and fine as it happens. For discovery, the agent exports the whole case file or selected documents and exhibits, in their original formats and with an index. Exculpatory evidence found later goes to the prosecutor at once.",
+          "statement": "Early in a criminal investigation, the agent consults a prosecutor about whether the case would be prosecuted if the allegations are proven and what it would need, and records the advice. When the agent has reasonable grounds to believe a federal crime was committed, the case is reported to the Department of Justice and presented to the U.S. Attorney’s Office in the district where it would be tried. The prosecutor sees the report, evidence list and any exculpatory evidence through the partner portal and records whether they accept or decline and why. For an accepted case the agent records each indictment, plea, conviction, sentence, restitution and fine as it happens. For discovery, the agent exports the whole case file or selected documents and exhibits, in their original formats and with an index. Exculpatory evidence found later goes to the prosecutor at once. Each amount of restitution or fine is a recovery, followed until it is paid.",
           "story": "As an Assistant U.S. Attorney, I want the case’s evidence and anything that clears the subject in one place, so I can decide quickly and meet my disclosure duties.",
           "rule": "Reasonable grounds to believe a federal criminal law was violated are reported to the Attorney General expeditiously. A prosecutor is consulted early in every criminal investigation. Every referral records the date presented, the decision and its date, and a declined case returns for civil or administrative action.",
           "sources": [
@@ -2498,7 +2528,8 @@
           "entities": [
             "prosecutionId",
             "caseId",
-            "reportId"
+            "reportId",
+            "recoveryId"
           ]
         },
         {
@@ -2523,7 +2554,55 @@
             "actionId",
             "caseId",
             "reportId",
-            "referralId"
+            "referralId",
+            "recoveryId"
+          ]
+        },
+        {
+          "id": "req.recovery",
+          "title": "Follow money owed until it is paid",
+          "step": "step.decide-action",
+          "capability": "cap.prosecution",
+          "measure": "measure.recovered",
+          "problem": "The office reports $3 million in restitution ordered, and can’t say how much of it anyone has paid.",
+          "statement": "Each amount a court orders, a settlement sets or the agency decides to recover is recorded once: who owes it, what kind it is and how much. Whoever collects it, such as the agency’s finance office, reports what has been paid, offset or written off, and the workspace shows what is left beside the case. A case can close while money is still owed, and the recovery stays open until it is paid or written off.",
+          "story": "As a special agent in charge, I want what was ordered and what was paid side by side, so we report both honestly.",
+          "rule": "Each amount is counted once, under the prosecution or action that led to it. Money ordered is never reported as money received.",
+          "acceptance": [
+            "A sentence with $86,400 in restitution and a $5,000 fine creates two recoveries.",
+            "The period’s results show the amount ordered and the amount paid as two figures."
+          ],
+          "entities": [
+            "recoveryId",
+            "prosecutionId",
+            "actionId",
+            "caseId"
+          ]
+        },
+        {
+          "id": "req.weakness",
+          "title": "Follow each weakness until the agency fixes it",
+          "step": "step.decide-action",
+          "capability": "cap.findings",
+          "measure": "measure.repeat",
+          "problem": "A case shows that nobody checks small purchases for splitting. The office tells the agency once, and two years later the same thing happens in another office.",
+          "statement": "When a case reveals a weak control, the special agent in charge sends the agency a recommendation to fix it, addressed to the official who can. The official answers with what they’ll do and by when, or why not, and reports when it’s done. The special agent in charge accepts each answer or asks for more, and closes the recommendation with its reason. It is written so the official can act on it without learning anything about the case.",
+          "story": "As a special agent in charge, I want each weakness followed until it’s fixed, so the same scheme doesn’t work twice.",
+          "rule": "A recommendation closes as done only on evidence, and one still open appears in the semiannual report. It never reveals an open case or who complained.",
+          "sources": [
+            "source.qsi",
+            "source.ig-405"
+          ],
+          "acceptance": [
+            "A recommendation sent in March with no answer by its date appears on the special agent in charge’s list.",
+            "A new complaint about the same weakness shows the recommendation, its date and its status."
+          ],
+          "entities": [
+            "recommendationId",
+            "recommendationResponseId",
+            "caseId",
+            "reportId",
+            "complaintId"
           ]
         },
         {
@@ -2617,7 +2696,8 @@
             "complaintId",
             "evidenceId",
             "actionId",
-            "prosecutionId"
+            "prosecutionId",
+            "recoveryId"
           ]
         },
         {
@@ -2652,25 +2732,30 @@
           "capability": "cap.reporting",
           "measure": "measure.semiannual",
           "problem": "Results for the semiannual report are counted by hand from case files, and the counts change from one draft to the next.",
-          "statement": "For each six-month period ending March 31 and September 30 the workspace counts the investigative reports issued, people referred to the Department of Justice and to state and local prosecutors, indictments and informations, convictions, recoveries and administrative actions. It lists each report to the agency head of refused or delayed records, each serious problem report, and the latest peer review of the office and any of its recommendations still open. It also explains how each count was made. The special agent in charge checks the counts against the cases before the Inspector General signs the report and sends it to the agency head. The workspace records that date, the date the agency head sent the report to the congressional committees and any comments added, and reminds the office before each is due. The same counts, with the hours recorded and the cases opened by kind, can be drawn for any period and broken down by field office.",
+          "statement": "For each six-month period ending March 31 and September 30 the workspace counts the investigative reports issued, people referred to the Department of Justice and to state and local prosecutors, indictments and informations, convictions, recoveries and administrative actions. Each number is a figure with how it was counted and who checked it, and the audit side’s figures join them in the same report. It lists each report to the agency head of refused or delayed records, each serious problem report, the latest peer review of the office and each review it did of another, with any recommendations still open. The special agent in charge checks the counts against the cases before the Inspector General signs the report and sends it to the agency head. The workspace records that date, the date the agency head sent the report to the congressional committees and any comments added, and reminds the office before each is due. The same counts, with the hours recorded and the cases opened by kind, can be drawn for any period and broken down by field office.",
           "story": "As a special agent in charge, I want the semiannual counts drawn from the cases, so the report to Congress matches our records.",
-          "rule": "The report reaches the agency head by April 30 and October 31, and the agency head sends it to Congress within 30 days of receiving it. Each count in the report comes from closed or decided cases in the period and can be traced to them. The report never identifies a whistleblower.",
+          "rule": "The report reaches the agency head by April 30 and October 31, and the agency head sends it to Congress within 30 days of receiving it. Each count in the report comes from closed or decided cases in the period and can be traced to them. The report never identifies a whistleblower. Signing the report locks its figures.",
           "sources": [
             "source.ig-405"
           ],
           "acceptance": [
             "The report for the period ending March 31 counts only referrals made from October 1 to March 31.",
             "The report describes how it counted people referred to the Department of Justice.",
-            "The report for the period ending March 31 shows as due to the agency head April 30, and one sent April 28 shows as due to Congress May 28."
+            "The report for the period ending March 31 shows as due to the agency head April 30, and one sent April 28 shows as due to Congress May 28.",
+            "Convictions carry the same code in every report, so this period’s can be set beside the last one’s."
           ],
           "entities": [
-            "semiannualId",
+            "officeReportId",
             "caseId",
             "prosecutionId",
             "actionId",
             "seriousId",
-            "requestId",
-            "peerReviewId"
+            "oversightRequestId",
+            "peerReviewId",
+            "requiredReportId",
+            "officeReportFigureId",
+            "recoveryId",
+            "recommendationId"
           ]
         },
         {
@@ -2680,7 +2765,7 @@
           "capability": "cap.reporting",
           "measure": "measure.recovered",
           "problem": "The counts are ready on time, but staff search old files for the senior-official and retaliation cases the law says the report must describe, and miss one.",
-          "statement": "For each period the workspace lists the matters the semiannual report must describe, and drafts each description from its case. They include each investigation of a senior government employee with substantiated misconduct, with its facts, its outcome and the dates the Department of Justice received and declined it. They also include each closed investigation of a senior employee that was never made public, whatever it found. For each instance of whistleblower retaliation the report describes the official who retaliated and what the agency did to hold them accountable. It describes each attempt by the agency to interfere with the office, such as a budget limit meant to hold back its work, or access resisted, restricted or delayed, with the agency’s reason. The special agent in charge checks each description before the Inspector General signs the report.",
+          "statement": "For each period the workspace lists the matters the semiannual report must describe, and drafts each description from its case. They include a summary of each significant investigation closed in the period. Each investigation of a senior government employee with substantiated misconduct is described with its facts, its outcome and the dates the Department of Justice received and declined it. Where the agency has no such employees, the office decides which officials count as senior. The list also has each closed investigation of a senior employee that was never made public, whatever it found. For each instance of whistleblower retaliation the report describes the official who retaliated and what the agency did to hold them accountable. It describes each attempt by the agency to interfere with the office, such as a budget limit meant to hold back its work, or access resisted, restricted or delayed, with the agency’s reason. The special agent in charge checks each description before the Inspector General signs the report.",
           "story": "As a special agent in charge, I want every matter the report must describe found for me, so Congress gets the whole list and I can check each one.",
           "rule": "Every matter the law lists appears in the report or has a recorded reason for leaving it out. A senior official is named only if the office has already made the name public, and the report never identifies a whistleblower.",
           "sources": [
@@ -2693,7 +2778,7 @@
             "Each description links to its case."
           ],
           "entities": [
-            "semiannualId",
+            "officeReportId",
             "caseId",
             "reprisalId",
             "interferenceId",
@@ -2769,9 +2854,9 @@
             "Recording a refusal drafts the report to the agency head."
           ],
           "entities": [
-            "requestId",
+            "oversightRequestId",
             "caseId",
-            "semiannualId",
+            "officeReportId",
             "interferenceId"
           ]
         },
@@ -2804,7 +2889,7 @@
           "capability": "cap.quality",
           "measure": "measure.peerreview",
           "problem": "Each peer review means weeks of gathering case lists and files by hand, and its recommendations are tracked in a memo.",
-          "statement": "At least every three years another office reviews the investigations. The workspace produces the list of cases closed in the past 12 months, with their dates, type, disposition and actions taken, and gives the reviewers read access to the case files they sample and to the office’s policies and self-inspections. The special agent in charge records the rating, the exceptions found in each sampled file and each recommendation, with an owner and a due date, until it is carried out.",
+          "statement": "At least every three years another office reviews the investigations. The workspace produces the list of cases closed in the past 12 months, with their dates, type, disposition and actions taken, and gives the reviewers read access to the case files they sample and to the office’s policies and self-inspections. The special agent in charge records the rating and the exception, if any, in each sampled file. Each recommendation becomes a corrective action with an owner and a due date, and someone else checks that it was done. When this office reviews another, the workspace keeps that review too, with which of its recommendations are still open there.",
           "story": "As a special agent in charge, I want the closed case list and files ready for peer reviewers, so the review tests our work rather than our filing.",
           "rule": "Peer reviewers see only the case files they sample. Each recommendation stays open until it is carried out, and open ones go into the semiannual report.",
           "sources": [
@@ -2814,11 +2899,14 @@
           ],
           "acceptance": [
             "The closed case list covers exactly the 12 months before the review.",
-            "A reviewer can’t open a case file outside the sample."
+            "A reviewer can’t open a case file outside the sample.",
+            "An exception in one sampled case appears on that case’s line, and the other 29 show none."
           ],
           "entities": [
             "peerReviewId",
-            "caseId"
+            "caseId",
+            "peerReviewCaseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -3415,10 +3503,11 @@
             "documentId",
             "timeId",
             "reprisalId",
-            "requestId",
+            "oversightRequestId",
             "searchId",
             "customerNoticeId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "recoveryId"
           ]
         },
         {
@@ -3434,7 +3523,8 @@
             "cap.retention",
             "cap.triage",
             "cap.casemanagement",
-            "cap.findings"
+            "cap.findings",
+            "cap.prosecution"
           ],
           "requirements": [
             "req.disposition",
@@ -3450,7 +3540,9 @@
             "req.peerreview",
             "req.retain",
             "req.fbi",
-            "req.narratives"
+            "req.narratives",
+            "req.auditreferral",
+            "req.recovery"
           ],
           "entities": [
             "complaintId",
@@ -3458,7 +3550,7 @@
             "reviewId",
             "reportId",
             "releaseId",
-            "semiannualId",
+            "officeReportId",
             "timeId",
             "assignmentId",
             "seriousId",
@@ -3470,7 +3562,15 @@
             "interferenceId",
             "prosecutionId",
             "taskId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "oversightReferralId",
+            "recoveryId",
+            "actionId",
+            "requiredReportId",
+            "officeReportFigureId",
+            "recommendationId",
+            "peerReviewCaseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -3481,19 +3581,27 @@
           "capabilities": [
             "cap.whistleblower",
             "cap.agencyreferral",
-            "cap.prosecution"
+            "cap.prosecution",
+            "cap.findings"
           ],
           "requirements": [
             "req.inquiry",
             "req.action",
             "req.prosecution",
-            "req.relief"
+            "req.relief",
+            "req.weakness"
           ],
           "entities": [
             "referralId",
             "actionId",
             "prosecutionId",
-            "reprisalId"
+            "reprisalId",
+            "recoveryId",
+            "recommendationId",
+            "recommendationResponseId",
+            "caseId",
+            "reportId",
+            "complaintId"
           ]
         },
         {
@@ -3836,7 +3944,8 @@
             "cap.findings",
             "cap.agencyreferral",
             "cap.prosecution",
-            "cap.reporting"
+            "cap.reporting",
+            "cap.triage"
           ],
           "requirements": [
             "req.task",
@@ -3850,7 +3959,9 @@
             "req.reprisal",
             "req.relief",
             "req.serious",
-            "req.fbi"
+            "req.fbi",
+            "req.auditreferral",
+            "req.weakness"
           ],
           "entities": [
             "taskId",
@@ -3860,14 +3971,19 @@
             "referralId",
             "actionId",
             "assignmentId",
-            "requestId",
+            "oversightRequestId",
             "reprisalId",
             "seriousId",
             "fbiNoticeId",
             "caseId",
             "personId",
             "timeId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "oversightReferralId",
+            "complaintId",
+            "recoveryId",
+            "recommendationId",
+            "recommendationResponseId"
           ]
         },
         {
@@ -3890,7 +4006,8 @@
             "subpoenaId",
             "customerNoticeId",
             "caseId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "recoveryId"
           ]
         },
         {
@@ -3924,7 +4041,7 @@
           "id": "component.statistics",
           "layer": "layer.services",
           "title": "Investigative statistics",
-          "description": "The service counts reports, referrals, prosecutions, recoveries, administrative actions and hours by period, kind of case and field office.",
+          "description": "The service counts reports, referrals, prosecutions, recoveries, administrative actions and hours by period, kind of case and field office, and keeps each number in the semiannual report with how it was counted.",
           "capabilities": [
             "cap.reporting",
             "cap.quality",
@@ -3938,17 +4055,24 @@
             "req.close",
             "req.time",
             "req.caseload",
-            "req.peerreview"
+            "req.peerreview",
+            "req.recovery"
           ],
           "entities": [
-            "semiannualId",
+            "officeReportId",
             "prosecutionId",
             "actionId",
             "caseId",
             "timeId",
             "assignmentId",
             "peerReviewId",
-            "taskId"
+            "taskId",
+            "recoveryId",
+            "requiredReportId",
+            "officeReportFigureId",
+            "recommendationId",
+            "peerReviewCaseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -3969,7 +4093,8 @@
             "cap.reporting",
             "cap.casemanagement",
             "cap.agencyreferral",
-            "cap.prosecution"
+            "cap.prosecution",
+            "cap.triage"
           ],
           "requirements": [
             "req.open",
@@ -3994,7 +4119,10 @@
             "req.recordsearch",
             "req.banknotice",
             "req.fbi",
-            "req.narratives"
+            "req.narratives",
+            "req.auditreferral",
+            "req.recovery",
+            "req.weakness"
           ],
           "entities": [
             "complaintId",
@@ -4010,7 +4138,7 @@
             "messageId",
             "taskId",
             "reprisalId",
-            "requestId",
+            "oversightRequestId",
             "seriousId",
             "peerReviewId",
             "assignmentId",
@@ -4021,9 +4149,15 @@
             "customerNoticeId",
             "subpoenaId",
             "fbiNoticeId",
-            "semiannualId",
+            "officeReportId",
             "interferenceId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "oversightReferralId",
+            "recoveryId",
+            "recommendationId",
+            "recommendationResponseId",
+            "peerReviewCaseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -4126,12 +4260,16 @@
             "req.narratives"
           ],
           "entities": [
-            "semiannualId",
+            "officeReportId",
             "seriousId",
             "caseId",
             "reprisalId",
             "interferenceId",
-            "prosecutionId"
+            "prosecutionId",
+            "requiredReportId",
+            "officeReportFigureId",
+            "recoveryId",
+            "recommendationId"
           ]
         },
         {
@@ -4281,7 +4419,8 @@
             "decidedAt",
             "leadId",
             "reprisalAlleged",
-            "weaknessCaseId"
+            "weaknessCaseId",
+            "oversightReferralId"
           ],
           "relationship": "Each complaint comes from one complainant, or none if anonymous, and can become one case or referral."
         },
@@ -4346,6 +4485,23 @@
             "independenceSignedAt"
           ],
           "relationship": "Each referral sends one complaint to one agency office."
+        },
+        {
+          "title": "Oversight referral",
+          "key": "oversightReferralId",
+          "fields": [
+            "kind",
+            "sentTo",
+            "details",
+            "sentBy",
+            "sentAt",
+            "neededBy",
+            "answer",
+            "checkAgainAt",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "The audit side sends its questions and possible fraud here. A complaint can point back to a referral, and a referral never points to a case."
         },
         {
           "title": "Reprisal complaint",
@@ -4537,16 +4693,19 @@
           "relationship": "Each notice tells the FBI about one criminal case or a subject added to it, or records one the FBI sent."
         },
         {
-          "title": "Records request",
-          "key": "requestId",
+          "title": "Oversight records request",
+          "key": "oversightRequestId",
           "fields": [
             "caseId",
             "office",
-            "records",
+            "items",
             "sentAt",
             "dueAt",
+            "newDueAt",
+            "delayReason",
             "receivedAt",
-            "refused",
+            "status",
+            "escalatedAt",
             "reportedToHeadAt"
           ],
           "relationship": "Each request asks one agency office for records or help on one case."
@@ -4622,8 +4781,6 @@
             "reason",
             "indictments",
             "convictions",
-            "restitution",
-            "fines",
             "consultedAt",
             "advice"
           ],
@@ -4638,7 +4795,6 @@
             "referralId",
             "finding",
             "action",
-            "amountRecovered",
             "decidedBy",
             "dueAt",
             "reportedAt",
@@ -4647,6 +4803,73 @@
             "appealResult"
           ],
           "relationship": "Each action answers one finding of a report or a referral."
+        },
+        {
+          "title": "Recommendation",
+          "key": "recommendationId",
+          "fields": [
+            "caseId",
+            "reportId",
+            "number",
+            "text",
+            "addressee",
+            "issuedAt",
+            "decision",
+            "decidedAt",
+            "firstTargetDate",
+            "targetDate",
+            "questionedCosts",
+            "unsupportedCosts",
+            "betterUse",
+            "disallowed",
+            "betterUseAgreed",
+            "status",
+            "closureReason",
+            "closureEvidence",
+            "closedBy",
+            "closedAt"
+          ],
+          "relationship": "A case that reveals a weak control can lead to several recommendations."
+        },
+        {
+          "title": "Recommendation response",
+          "key": "recommendationResponseId",
+          "fields": [
+            "recommendationId",
+            "kind",
+            "decision",
+            "details",
+            "newTargetDate",
+            "document",
+            "respondedBy",
+            "sentAt",
+            "officeAnswer",
+            "officeComments",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Each response answers one recommendation, and a recommendation can have many."
+        },
+        {
+          "title": "Recovery",
+          "key": "recoveryId",
+          "fields": [
+            "caseId",
+            "prosecutionId",
+            "actionId",
+            "debtor",
+            "kind",
+            "amount",
+            "agreedAt",
+            "receivableNumber",
+            "recordedAt",
+            "collected",
+            "offset",
+            "writtenOff",
+            "status",
+            "closedAt"
+          ],
+          "relationship": "Each recovery follows money ordered or agreed in one prosecution, settlement or agency action."
         },
         {
           "title": "Task",
@@ -4712,69 +4935,134 @@
           "fields": [
             "caseId",
             "problem",
+            "facts",
             "draftedBy",
             "sentToHeadAt",
+            "headComments",
+            "sendBy",
             "sentToCongressAt",
-            "headComments"
+            "officeReportId"
           ],
           "relationship": "Each serious problem report describes a problem one case revealed."
         },
         {
-          "title": "Semiannual report",
-          "key": "semiannualId",
+          "title": "Office report",
+          "key": "officeReportId",
           "fields": [
-            "periodEnd",
-            "reportsIssued",
-            "dojReferrals",
-            "stateReferrals",
-            "indictments",
-            "convictions",
-            "recoveries",
-            "seniorCases",
-            "retaliationFindings",
+            "requiredReportId",
+            "status",
+            "mainProblems",
+            "retaliationOutcomes",
+            "peerReviewId",
+            "signedBy",
             "signedAt",
-            "accessReports",
-            "seriousReports",
-            "peerReview",
-            "metrics",
-            "undisclosedSeniorCases",
-            "retaliationConsequences",
+            "dueToHeadAt",
             "sentToHeadAt",
-            "sentToCongressAt",
             "headComments"
           ],
-          "relationship": "Each report counts one six-month period’s results."
+          "relationship": "Each office report covers one period’s results."
+        },
+        {
+          "title": "Office report figure",
+          "key": "officeReportFigureId",
+          "fields": [
+            "officeReportId",
+            "code",
+            "section",
+            "count",
+            "amount",
+            "method",
+            "countedAt",
+            "checkedBy"
+          ],
+          "relationship": "Each figure is one number in one office report."
+        },
+        {
+          "title": "Required report",
+          "key": "requiredReportId",
+          "fields": [
+            "authority",
+            "periodStart",
+            "periodEnd",
+            "frequency",
+            "recipient",
+            "dueAt",
+            "approvedBy",
+            "approvedAt",
+            "sentAt",
+            "lateReason",
+            "publishedAt",
+            "address",
+            "previousReportId"
+          ],
+          "relationship": "Each office report has one, with its period and due date."
         },
         {
           "title": "Interference with the office",
           "key": "interferenceId",
           "fields": [
-            "semiannualId",
+            "caseId",
             "kind",
             "description",
             "agencyReason",
-            "caseId",
+            "oversightRequestId",
             "startedAt",
             "endedAt",
-            "recordedBy"
+            "recordedBy",
+            "officeReportId"
           ],
-          "relationship": "Each entry describes one attempt by the agency to limit or delay the office’s work, for one semiannual report."
+          "relationship": "Each entry describes one attempt by the agency to limit or delay the office’s work, for one office report."
         },
         {
           "title": "Peer review",
           "key": "peerReviewId",
           "fields": [
-            "reviewingOffice",
+            "direction",
+            "kind",
+            "otherOffice",
             "periodStart",
             "periodEnd",
-            "sampledCases",
+            "closedFiles",
+            "sampledFiles",
             "exceptions",
             "rating",
-            "recommendations",
             "openRecommendations",
             "issuedAt"
           ],
-          "relationship": "Each peer review samples many closed cases."
+          "relationship": "Each peer review samples many closed cases, of this office’s or another’s."
+        },
+        {
+          "title": "Peer review case",
+          "key": "peerReviewCaseId",
+          "fields": [
+            "caseId",
+            "peerReviewId",
+            "exception",
+            "details"
+          ],
+          "relationship": "Each entry is one closed case the reviewers of this office sampled."
+        },
+        {
+          "title": "Corrective action",
+          "key": "correctiveActionId",
+          "fields": [
+            "peerReviewId",
+            "problem",
+            "cause",
+            "source",
+            "office",
+            "plan",
+            "ownerId",
+            "firstDueAt",
+            "dueAt",
+            "status",
+            "completedAt",
+            "completedBy",
+            "checkedBy",
+            "checkedAt",
+            "checkResult"
+          ],
+          "relationship": "Each peer review recommendation to this office is one corrective action."
         },
         {
           "title": "Suggestion",
@@ -4970,7 +5258,7 @@
         },
         {
           "parent": "caseId",
-          "child": "requestId",
+          "child": "oversightRequestId",
           "field": "caseId"
         },
         {
@@ -5004,9 +5292,9 @@
           "field": "caseId"
         },
         {
-          "parent": "semiannualId",
+          "parent": "officeReportId",
           "child": "interferenceId",
-          "field": "semiannualId"
+          "field": "officeReportId"
         },
         {
           "parent": "caseId",
@@ -5027,6 +5315,86 @@
           "parent": "reportId",
           "child": "reviewRequestId",
           "field": "reportId"
+        },
+        {
+          "parent": "oversightRequestId",
+          "child": "interferenceId",
+          "field": "oversightRequestId"
+        },
+        {
+          "parent": "officeReportId",
+          "child": "seriousId",
+          "field": "officeReportId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "peerReviewCaseId",
+          "field": "peerReviewId"
+        },
+        {
+          "parent": "caseId",
+          "child": "peerReviewCaseId",
+          "field": "caseId"
+        },
+        {
+          "parent": "requiredReportId",
+          "child": "officeReportId",
+          "field": "requiredReportId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "officeReportId",
+          "field": "peerReviewId"
+        },
+        {
+          "parent": "officeReportId",
+          "child": "officeReportFigureId",
+          "field": "officeReportId"
+        },
+        {
+          "parent": "caseId",
+          "child": "recommendationId",
+          "field": "caseId"
+        },
+        {
+          "parent": "reportId",
+          "child": "recommendationId",
+          "field": "reportId"
+        },
+        {
+          "parent": "recommendationId",
+          "child": "recommendationResponseId",
+          "field": "recommendationId"
+        },
+        {
+          "parent": "caseId",
+          "child": "recoveryId",
+          "field": "caseId"
+        },
+        {
+          "parent": "prosecutionId",
+          "child": "recoveryId",
+          "field": "prosecutionId"
+        },
+        {
+          "parent": "actionId",
+          "child": "recoveryId",
+          "field": "actionId"
+        },
+        {
+          "parent": "oversightReferralId",
+          "child": "complaintId",
+          "field": "oversightReferralId"
+        },
+        {
+          "parent": "requiredReportId",
+          "child": "requiredReportId",
+          "field": "previousReportId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "correctiveActionId",
+          "field": "peerReviewId"
         }
       ],
       "controls": [
@@ -5945,14 +6313,15 @@
           "title": "Complaint decisions",
           "component": "component.management",
           "type": "queue",
-          "purpose": "Shows each screened complaint with the analyst’s proposal, and opens a case for those chosen for investigation.",
+          "purpose": "Shows each screened complaint with the analyst’s proposal, opens a case for those chosen for investigation and answers the audit side’s questions.",
           "personas": [
             "role.supervisor"
           ],
           "requirements": [
             "req.disposition",
             "req.open",
-            "req.fbi"
+            "req.fbi",
+            "req.auditreferral"
           ],
           "layout": {
             "header": [
@@ -6011,6 +6380,15 @@
                   "OI-2027-118 · subject added · due June 4"
                 ],
                 "requirement": "req.fbi"
+              },
+              {
+                "ui": "list",
+                "label": "From the audit side",
+                "items": [
+                  "Check before starting: claim payments audit · go ahead · answered February 12",
+                  "Possible fraud: claim payments · answer due May 14"
+                ],
+                "requirement": "req.auditreferral"
               }
             ],
             "footer": [
@@ -6117,7 +6495,8 @@
           "requirements": [
             "req.approve",
             "req.close",
-            "req.retain"
+            "req.retain",
+            "req.recovery"
           ],
           "layout": {
             "header": [
@@ -6147,6 +6526,18 @@
                 ],
                 "current": 2,
                 "requirement": "req.close"
+              },
+              {
+                "ui": "table",
+                "label": "Money owed",
+                "items": [
+                  "Owed by",
+                  "Kind",
+                  "Ordered",
+                  "Paid",
+                  "Still owed"
+                ],
+                "requirement": "req.recovery"
               },
               {
                 "ui": "checklist",
@@ -6717,12 +7108,13 @@
           "title": "Report action taken",
           "component": "component.partners",
           "type": "form",
-          "purpose": "Lets an agency action official record the administrative action for each substantiated finding.",
+          "purpose": "Lets an agency action official record the administrative action for each substantiated finding and answer each recommendation to fix a weakness.",
           "personas": [
             "role.official"
           ],
           "requirements": [
-            "req.action"
+            "req.action",
+            "req.weakness"
           ],
           "layout": {
             "header": [
@@ -6742,6 +7134,16 @@
                   "Date"
                 ],
                 "requirement": "req.action"
+              },
+              {
+                "ui": "form",
+                "label": "Recommendation: check small purchases for splitting",
+                "items": [
+                  "What we’ll do, or why not",
+                  "By when",
+                  "Evidence when it’s done"
+                ],
+                "requirement": "req.weakness"
               }
             ],
             "aside": [
@@ -7234,6 +7636,17 @@
             "main": [
               {
                 "ui": "table",
+                "label": "Sampled cases",
+                "items": [
+                  "Case",
+                  "Closed",
+                  "Exception",
+                  "Details"
+                ],
+                "requirement": "req.peerreview"
+              },
+              {
+                "ui": "table",
                 "label": "Recommendations",
                 "items": [
                   "Recommendation",
@@ -7253,6 +7666,14 @@
                   "Policies and manuals",
                   "Self-inspection reports"
                 ]
+              },
+              {
+                "ui": "list",
+                "label": "Reviews we did of others",
+                "items": [
+                  "Department of Commerce OIG, 2026 · compliant · 1 recommendation open"
+                ],
+                "requirement": "req.peerreview"
               }
             ],
             "footer": [

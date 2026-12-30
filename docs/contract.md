@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.50.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.51.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,34 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### Eleven shared oversight records, in 0.51.0
+
+One Office of Inspector General does audits and investigations, and sends one report on both. Audits and Investigations each kept half of the records, or kept them differently.
+
+| Record | What changes |
+| --- | --- |
+| **Recommendation** (`record.recommendation`) | It now holds the money, which was on the finding, and why it closed. Investigations uses it for a weak control that a case reveals. |
+| **Recommendation response** (`record.recommendationresponse`) | Each decision, new date or finished fix the agency sends, with the office's answer. Before, a change wrote over the last one. |
+| **Recovery** (`record.recovery`) | Restitution, fines and money the agency recovers join disallowed costs. What was ordered is kept apart from what was paid. |
+| **Oversight records request** (`record.oversightrequest`) | It was "Records request" in both, which is also what Benefit claims calls something else. |
+| **Interference with the office** (`record.interference`) and **Serious problem report** (`record.seriousproblem`) | An audit can lead to either one. |
+| **Peer review** (`record.peerreview`) and **Peer review case** (`record.peerreviewcase`) | Each sampled file has its own record. The review can be of this office or by it, because the report lists both. |
+| **Office report** (`record.officereport`) and **Office report figure** (`record.officereportfigure`) | Each number is a record, with how it was counted. The report can cover any period, because Florida's agency inspectors general report once a year. |
+| **Oversight referral** (`record.oversightreferral`) | Possible fraud, a weak control or a question between the two sides. The answer never names a case. |
+
+**Both domains now follow the list Congress set in 2022.** The [public text of 5 U.S.C. 405](https://www.law.cornell.edu/uscode/text/5/405) shows that change only in its notes. The office no longer has to list reports the agency didn't comment on within 60 days, or important decisions that changed. It does list every earlier recommendation that isn't finished, not only the significant ones.
+
+**Audits also gains four records of its own:** the template step, the engagement team member, the review note and the report statement.
+
+To convert a 0.50.0 domain:
+
+- Rename `requestId` in Audits and Investigations to `oversightRequestId`, and `semiannualId` in Investigations to `officeReportId`.
+- Move `questionedCosts` and `betterUse` from the Audits finding to the recommendation.
+- Move the Investigations report's counts to figures, and its period and due date to a Required report.
+- Move `restitution` and `fines` from the prosecutive referral, and `amountRecovered` from the agency action, to recoveries.
+- Add a Peer review case for each sampled file, and a Corrective action for each peer review recommendation to the office.
+- Set `formatVersion` to 0.51.0.
 
 ### Eight more shared records, in 0.50.0
 
@@ -253,14 +281,25 @@ Some records are held by several domains that do different work with them. A pos
 | `record.repaymentplan` | `repaymentPlanId` | debtId, kind, amount, frequency, startsAt, agreedAt, status | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |
 | `record.waiver` | `waiverId` | requestedAt, reason, decision, amountWaived, decidedBy, decidedAt, decisionReason | Appeals, Benefit claims, FOIA, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 | `record.feescheduleitem` | `feeScheduleItemId` | schedule, charge, unit, unitAmount, freeQuantity, maximum, authority, appliesFrom, appliesUntil | Appeals, FOIA, State court case management |
-| `record.correctiveaction` | `correctiveActionId` | problem, cause, source, office, plan, ownerId, firstDueAt, dueAt, status, completedAt, completedBy, checkedBy, checkedAt, checkResult | Audits, Contact center, FOIA |
-| `record.requiredreport` | `requiredReportId` | authority, periodStart, periodEnd, frequency, recipient, dueAt, approvedBy, approvedAt, sentAt, lateReason, publishedAt, address, previousReportId | Audits, EEO complaints, FOIA |
+| `record.correctiveaction` | `correctiveActionId` | problem, cause, source, office, plan, ownerId, firstDueAt, dueAt, status, completedAt, completedBy, checkedBy, checkedAt, checkResult | Audits, Contact center, FOIA, Investigations |
+| `record.requiredreport` | `requiredReportId` | authority, periodStart, periodEnd, frequency, recipient, dueAt, approvedBy, approvedAt, sentAt, lateReason, publishedAt, address, previousReportId | Audits, EEO complaints, FOIA, Investigations |
 | `record.timeentry` | `timeId` | workedOn, hours, category, activity, approvedBy, approvedAt, correctsTimeId | Audits, Investigations |
 | `record.qualityerror` | `qualityErrorId` | qualityId, kind, description, affectsPerson, sentTo, sentAt, correctedAt | Appeals, Benefit claims, Contact center, State court case management |
 | `record.funding` | `fundingId` | program, fund, fiscalYear, amountThisYear, amountNextYear, result, availableFrom, confirmedBy, confirmedAt, declineReason | Acquisition, Contract administration, Personnel administration, Position management and classification |
-| `record.reviewrequest` | `reviewRequestId` | kind, office, requestedBy, requestedAt, dueAt, question, version, answer, comments, answeredBy, answeredAt | Acquisition, Investigations, Workplace misconduct |
+| `record.reviewrequest` | `reviewRequestId` | kind, office, requestedBy, requestedAt, dueAt, question, version, answer, comments, answeredBy, answeredAt | Acquisition, Audits, Investigations, Workplace misconduct |
 | `record.disbursement` | `disbursementId` | payee, payeeRef, amount, reason, fund, dueAt, approvedBy, approvedAt, status, sentAt, paidAt, serviceRef, returnedAt, returnReason, replacesId | Benefit claims, Contract administration, Grants |
 | `record.signingauthority` | `signingAuthorityId` | person, kind, limit, otherLimits, grantedBy, grantedAt, startsAt, endsAt, document | Acquisition, Contract administration, Personnel administration |
+| `record.recommendation` | `recommendationId` | number, text, addressee, issuedAt, decision, decidedAt, firstTargetDate, targetDate, questionedCosts, unsupportedCosts, betterUse, disallowed, betterUseAgreed, status, closureReason, closureEvidence, closedBy, closedAt | Audits, Investigations |
+| `record.recommendationresponse` | `recommendationResponseId` | recommendationId, kind, decision, details, newTargetDate, document, respondedBy, sentAt, officeAnswer, officeComments, answeredBy, answeredAt | Audits, Investigations |
+| `record.recovery` | `recoveryId` | debtor, kind, amount, agreedAt, receivableNumber, recordedAt, collected, offset, writtenOff, status, closedAt | Audits, Investigations |
+| `record.oversightrequest` | `oversightRequestId` | office, items, sentAt, dueAt, newDueAt, delayReason, receivedAt, status, escalatedAt, reportedToHeadAt | Audits, Investigations |
+| `record.interference` | `interferenceId` | kind, description, agencyReason, oversightRequestId, startedAt, endedAt, recordedBy, officeReportId | Audits, Investigations |
+| `record.seriousproblem` | `seriousId` | problem, facts, draftedBy, sentToHeadAt, headComments, sendBy, sentToCongressAt, officeReportId | Audits, Investigations |
+| `record.peerreview` | `peerReviewId` | direction, kind, otherOffice, periodStart, periodEnd, closedFiles, sampledFiles, exceptions, rating, openRecommendations, issuedAt | Audits, Investigations |
+| `record.peerreviewcase` | `peerReviewCaseId` | peerReviewId, exception, details | Audits, Investigations |
+| `record.officereport` | `officeReportId` | requiredReportId, status, mainProblems, retaliationOutcomes, peerReviewId, signedBy, signedAt, dueToHeadAt, sentToHeadAt, headComments | Audits, Investigations |
+| `record.officereportfigure` | `officeReportFigureId` | officeReportId, code, section, count, amount, method, countedAt, checkedBy | Audits, Investigations |
+| `record.oversightreferral` | `oversightReferralId` | kind, sentTo, details, sentBy, sentAt, neededBy, answer, checkAgainAt, answeredBy, answeredAt | Audits, Investigations |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 

@@ -30,7 +30,7 @@
       "minLength": 1
     },
     "formatVersion": {
-      "const": "0.50.0"
+      "const": "0.51.0"
     },
     "release": {
       "type": "string",

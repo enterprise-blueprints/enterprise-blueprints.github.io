@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.50.0",
+  "formatVersion": "0.51.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1022,7 +1022,7 @@
         "source.pl-103-355-6009",
         "source.a50"
       ],
-      "reported": "Each Inspector General’s semiannual report lists the earlier audit reports that still have no management decision, with the reasons."
+      "reported": "Each Inspector General’s semiannual report lists every earlier recommendation whose corrective action isn’t finished."
     },
     {
       "unit": "percent",

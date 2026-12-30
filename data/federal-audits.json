@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.50.0",
+  "formatVersion": "0.51.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -240,7 +240,7 @@
           "id": "step.develop-finding",
           "persona": "role.auditor",
           "title": "Develop the findings",
-          "handoff": "The auditor writes each finding’s criteria, condition, cause and effect, with any questioned costs or funds that could be put to better use."
+          "handoff": "The auditor writes each finding’s criteria, condition, cause and effect, and its recommendation, with any questioned costs or funds that could be put to better use."
         },
         {
           "id": "step.supervise",
@@ -337,7 +337,7 @@
           "id": "step.close",
           "persona": "role.auditor",
           "title": "Verify and close",
-          "handoff": "The auditor checks the evidence of final action and closes the recommendation, or returns it with what is missing."
+          "handoff": "The auditor checks the evidence of final action and closes the recommendation, or returns it with what is missing. Each closing records its reason."
         },
         {
           "id": "step.report-status",
@@ -355,7 +355,7 @@
           "id": "step.monitor",
           "persona": "role.aig",
           "title": "Monitor quality",
-          "handoff": "The Assistant Inspector General has finished engagements checked against the standards, has the whole quality system evaluated each year and prepares for the external peer review."
+          "handoff": "The Assistant Inspector General has finished engagements checked against the standards, has the whole quality system evaluated each year and prepares for the external peer review. Each fix has an owner and a date."
         }
       ]
     },
@@ -455,7 +455,7 @@
       "id": "cap.auditfindings",
       "title": "Audit findings",
       "description": "Auditors state each finding’s criteria, condition, cause and effect, and the money involved.",
-      "scope": "Each finding states its criteria, condition, cause and effect, and any questioned costs and funds that could be put to better use, as the Inspector General Act defines them.",
+      "scope": "Each finding states its criteria, condition, cause and effect. Its recommendation carries any questioned costs and funds that could be put to better use, as the Inspector General Act defines them.",
       "sources": [
         "source.gagas",
         "source.usc-5-405"
@@ -642,7 +642,7 @@
         "source.a50",
         "source.usc-5-405"
       ],
-      "reported": "Each semiannual report lists the reports with no management decision after six months, with the reasons and a timetable."
+      "reported": "Each semiannual report says whether each report issued in the period has a management decision, and lists the decisions made on earlier reports."
     },
     {
       "id": "measure.agreed",
@@ -659,14 +659,13 @@
       "frequency": "Semiannually",
       "records": [
         "recommendationId",
-        "findingId",
         "recoveryId"
       ],
       "sources": [
         "source.usc-5-405",
         "source.a50"
       ],
-      "reported": "Each semiannual report to Congress shows in its statistical tables the questioned costs management disallowed and the funds it agreed to put to better use."
+      "reported": "The agency head’s report, which goes to Congress with each semiannual report, shows the costs management disallowed and the funds it agreed to put to better use."
     },
     {
       "unit": "percent",
@@ -742,7 +741,7 @@
       "formula": "Requests answered by their due date, divided by requests due.",
       "frequency": "Quarterly",
       "records": [
-        "requestId"
+        "oversightRequestId"
       ],
       "sources": [
         "source.ig-406"
@@ -763,7 +762,9 @@
       "frequency": "Annually",
       "records": [
         "qualityCheckId",
-        "engagementId"
+        "engagementId",
+        "peerReviewId",
+        "peerReviewCaseId"
       ],
       "sources": [
         "source.gagas",
@@ -849,7 +850,8 @@
       "records": [
         "recommendationId",
         "reportId",
-        "requiredReportId"
+        "requiredReportId",
+        "officeReportId"
       ],
       "sources": [
         "source.usc-5-405"
@@ -1022,8 +1024,8 @@
       "kind": "guidance",
       "title": "5 U.S.C. 405 · Reports",
       "url": "https://www.law.cornell.edu/uscode/text/5/405",
-      "checked": "2026-12-18",
-      "description": "The Inspector General reports twice a year, by April 30 and October 31, on the six months ending March 31 and September 30, and the agency head sends the report to Congress within 30 days with comments. Each report lists significant recommendations from earlier reports without completed corrective action, reports with no management decision and the reasons, and outstanding recommendations with their potential cost savings. Its statistical tables show the questioned and unsupported costs in reports issued and decided, the costs management disallowed and the funds it agreed to put to better use. It also includes the latest peer review of the office by another Office of Inspector General and that review’s recommendations still open, and copies are available to the public on request within 60 days of going to Congress. The section defines a management decision, final action, a questioned cost and a recommendation that funds be put to better use. A company or nonprofit that an audit, inspection or evaluation report names must be notified. It has 30 days from publication to send a written response, which is attached to the report and its copy on the website."
+      "checked": "2026-12-30",
+      "description": "The Inspector General reports twice a year, by April 30 and October 31, on the six months ending March 31 and September 30, and the agency head sends the report to Congress within 30 days with comments. Congress shortened the list in December 2022, and this page shows the change only in its notes. Each report describes significant problems, and lists every earlier recommendation without completed corrective action, with its potential savings. It lists each audit, inspection and evaluation report issued, with its questioned and unsupported costs, funds that could be put to better use and whether management had decided, and each decision made on an earlier report. It also covers the peer reviews of the office and by it, interference and closed work never made public. The agency head’s own report gives the costs disallowed, recovered and written off, and explains why final action is late. The Inspector General reports particularly serious or flagrant problems to the agency head at once, and the head sends them to Congress within 7 calendar days. Copies of the semiannual report are available to the public on request within 60 days of going to Congress. The section defines a management decision, final action, a questioned cost and a recommendation that funds be put to better use. A company or nonprofit that an audit, inspection or evaluation report names must be notified. It has 30 days from publication to send a written response, which is attached to the report and its copy on the website."
     },
     {
       "id": "source.usc-5-420",
@@ -1258,7 +1260,7 @@
             ]
           },
           {
-            "text": "The Inspector General posts each final audit, inspection and evaluation report on its website within 3 days, with a summary. A company or nonprofit the report names has 30 days to send a response, which is attached to it. The Inspector General also reports twice a year to the agency head, who sends the report to Congress within 30 days. The semiannual report lists earlier recommendations still without corrective action, reports with no management decision, closed audits never made public and important management decisions that were changed. Oversight.gov, the Inspectors General’s shared site, listed 11,963 open recommendations in December 2026, about 2,000 of them open more than five years.",
+            "text": "The Inspector General posts each final audit, inspection and evaluation report on its website within 3 days, with a summary. A company or nonprofit the report names has 30 days to send a response, which is attached to it. The Inspector General also reports twice a year to the agency head, who sends the report to Congress within 30 days. The semiannual report lists earlier recommendations still without corrective action, the costs questioned in each new report, the decisions made on earlier ones and closed audits never made public. Oversight.gov, the Inspectors General’s shared site, listed 11,963 open recommendations in December 2026, about 2,000 of them open more than five years.",
             "sources": [
               "source.usc-5-420",
               "source.usc-5-405",
@@ -1267,7 +1269,7 @@
           }
         ],
         "includes": "The model covers the audit, inspection and evaluation work of an Office of Inspector General: the risk assessment and annual plan, the statement of management challenges, announcing and planning each engagement, independence, records requests, testing and work papers, findings, supervisory review, the draft report and its referencing, the agency’s comments, the final report and its posting, management decisions, disagreements, closing recommendations, the status of open recommendations and the office’s own quality monitoring.",
-        "excludes": "The model leaves out investigations of complaints and fraud, which the Inspector General investigations domain describes, and so the semiannual report itself, which that domain prepares. It also leaves out single audits of grantees by non-federal auditors, contract audits by the Defense Contract Audit Agency, GAO’s own audits and the detailed procedures of a financial statement audit, which the model treats as one more engagement.",
+        "excludes": "The model leaves out investigations of complaints and fraud, which the Inspector General investigations domain describes, and putting together the semiannual report, which that domain does. This one supplies the audit figures and matters. It also leaves out single audits of grantees by non-federal auditors, contract audits by the Defense Contract Audit Agency, GAO’s own audits and the detailed procedures of a financial statement audit, which the model treats as one more engagement.",
         "environment": [
           {
             "title": "Independence",
@@ -1317,19 +1319,25 @@
             "id": "term.questioned",
             "term": "Questioned cost",
             "definition": "A cost the auditors question because it broke a rule, lacks support or was unnecessary.",
-            "record": "findingId"
+            "record": "recommendationId"
+          },
+          {
+            "id": "term.unsupported",
+            "term": "Unsupported cost",
+            "definition": "A questioned cost that had no adequate paperwork behind it when the auditors looked.",
+            "record": "recommendationId"
           },
           {
             "id": "term.disallowed",
             "term": "Disallowed cost",
             "definition": "A questioned cost that management agrees, in its decision, shouldn’t be charged to the government.",
-            "record": "recoveryId"
+            "record": "recommendationId"
           },
           {
             "id": "term.betteruse",
             "term": "Funds put to better use",
             "definition": "Money a recommendation could save, such as by cutting outlays or deobligating funds.",
-            "record": "findingId"
+            "record": "recommendationId"
           },
           {
             "id": "term.referencing",
@@ -1475,7 +1483,9 @@
             "req.named",
             "req.withdraw",
             "req.background",
-            "req.qualitysystem"
+            "req.qualitysystem",
+            "req.fraudreferral",
+            "req.peerreview"
           ]
         },
         {
@@ -1531,7 +1541,7 @@
           "capability": "cap.oversightplan",
           "measure": "measure.mandatory",
           "problem": "The office starts an audit GAO began two months earlier, and the agency answers the same questions twice.",
-          "statement": "The Assistant Inspector General shares the proposed engagements with GAO, agency leaders and the other reviewers in the agency, and records what each said, including requests from Congress and OMB. An engagement that duplicates another’s work is dropped or narrowed, with the reason recorded.",
+          "statement": "The Assistant Inspector General shares the proposed engagements with GAO, agency leaders and the other reviewers in the agency, and records what each said, including requests from Congress and OMB. An engagement that duplicates another’s work is dropped or narrowed, with the reason recorded. Each request for comments on the plan shows who was asked, which version they saw and what they answered.",
           "story": "As an Assistant Inspector General, I want to see others’ planned work beside ours, so we don’t duplicate it.",
           "rule": "Each proposed engagement records whether it overlaps GAO’s or others’ work, and how the overlap was resolved.",
           "sources": [
@@ -1545,7 +1555,8 @@
           ],
           "entities": [
             "planId",
-            "areaId"
+            "areaId",
+            "reviewRequestId"
           ]
         },
         {
@@ -1622,7 +1633,7 @@
           "capability": "cap.staffing",
           "measure": "measure.training",
           "problem": "An information security evaluation starts with no IT auditor on the team, and the same three auditors carry half the plan.",
-          "statement": "The Assistant Inspector General assigns each engagement’s team from the staff profiles: each person’s skills, certifications, such as CPA or CISA, and continuing education. The workspace shows each person’s assignments and the hours they are committed to, so no one is overloaded, and the team must together have the skills the work needs. Staff charge their hours to engagements each week, and the engagement shows its hours against its budget. Each auditor’s continuing education is tracked against the Yellow Book’s 80 hours every 2 years, 24 of them on government subjects and at least 20 in each year, and each inspector’s against the Blue Book’s 40 hours, and anyone falling short is flagged before they are assigned. A supervisor approves the hours, and a mistake found later is fixed with a second entry that points to the first.",
+          "statement": "The Assistant Inspector General assigns each engagement’s team from the staff profiles: each person’s skills, certifications, such as CPA or CISA, and continuing education. The workspace shows each person’s assignments and the hours they are committed to, so no one is overloaded, and the team must together have the skills the work needs. Staff charge their hours to engagements each week, and the engagement shows its hours against its budget. Each auditor’s continuing education is tracked against the Yellow Book’s 80 hours every 2 years, 24 of them on government subjects and at least 20 in each year, and each inspector’s against the Blue Book’s 40 hours, and anyone falling short is flagged before they are assigned. A supervisor approves the hours, and a mistake found later is fixed with a second entry that points to the first. Each person’s place on a team has a role, planned hours and dates, and any plan to catch up on training.",
           "story": "As an Assistant Inspector General, I want each person’s skills, workload and training in front of me when I staff an engagement, so every team can do the work on time.",
           "rule": "An engagement’s team together has the skills its objectives need, and no one is assigned while short of their required training without a plan to catch up.",
           "sources": [
@@ -1632,12 +1643,14 @@
           "acceptance": [
             "Assigning an auditor with 60 hours and three months left in the period shows the shortfall.",
             "An engagement 20 percent over its hours budget appears on the Assistant Inspector General’s list.",
-            "An auditor with 50 hours in the first year and 8 so far in the second shows 12 more to reach this year’s 20."
+            "An auditor with 50 hours in the first year and 8 so far in the second shows 12 more to reach this year’s 20.",
+            "Adding an auditor who is short of training hours asks for their plan to catch up."
           ],
           "entities": [
             "staffId",
             "timeId",
-            "engagementId"
+            "engagementId",
+            "teamMemberId"
           ]
         },
         {
@@ -1647,7 +1660,7 @@
           "capability": "cap.engagement",
           "measure": "measure.ontime",
           "problem": "Fieldwork wanders past its scope, and the report can’t say which criteria the program was held to.",
-          "statement": "The audit manager writes the engagement plan: the objectives, scope and methodology, the criteria the program will be held to, the standard followed, Yellow Book or Blue Book, the team and the milestones for fieldwork, the draft and the final report. The plan is approved before fieldwork and changed only with a recorded reason. The plan starts from the office’s template for its kind of engagement, such as a performance audit, an inspection, an evaluation or the yearly information security evaluation. The template carries the standard milestones with their usual durations, an audit program of standard procedures, and the document templates the engagement uses, such as the engagement letter, the plan, the finding sheet and the report. The manager tailors the procedures to the objectives, and the engagement keeps the version of the template it started from. An engagement can be put on hold, such as when the agency’s records are delayed or staff are moved to urgent work, with the reason recorded, and its milestones move when it resumes.",
+          "statement": "The audit manager writes the engagement plan: the objectives, scope and methodology, the criteria the program will be held to, the standard followed, Yellow Book or Blue Book, the team and the milestones for fieldwork, the draft and the final report. The plan is approved before fieldwork and changed only with a recorded reason. The plan starts from the office’s template for its kind of engagement, such as a performance audit, an inspection, an evaluation or the yearly information security evaluation. The template carries the standard milestones with their usual durations, an audit program of standard procedures, and the document templates the engagement uses, such as the engagement letter, the plan, the finding sheet and the report. Each milestone becomes a task with its date, and each procedure becomes a work paper with the risk it tests. The manager tailors the procedures to the objectives, and the engagement keeps the version of the template it started from. An engagement can be put on hold, such as when the agency’s records are delayed or staff are moved to urgent work, with the reason recorded, and its milestones move when it resumes.",
           "story": "As an audit manager, I want the plan approved before fieldwork, so the team tests what the objectives need.",
           "rule": "Fieldwork starts only on an approved plan, and each change to its objectives or scope records why.",
           "sources": [
@@ -1658,11 +1671,15 @@
             "Saving a work paper on an engagement without an approved plan is refused.",
             "Narrowing the scope asks for a reason and shows it in the report’s methodology.",
             "A new inspection starts with the inspection template’s milestones and procedures, and records the template’s version.",
-            "Putting an engagement on hold asks for a reason."
+            "Putting an engagement on hold asks for a reason.",
+            "Choosing a template with 6 milestones and 30 procedures creates 6 tasks and 30 work papers."
           ],
           "entities": [
             "engagementId",
-            "templateId"
+            "templateId",
+            "templateStepId",
+            "workpaperId",
+            "taskId"
           ]
         },
         {
@@ -1672,7 +1689,7 @@
           "capability": "cap.engagement",
           "measure": "measure.compliant",
           "problem": "A team repeats a finding the agency says it fixed two years ago, or interviews a person investigators are quietly looking into.",
-          "statement": "While planning, the audit manager asks the program officials which earlier audits and studies bear on the objectives, and whether any investigation or lawsuit is under way. The workspace lists the office’s own earlier reports on the program with each recommendation’s status, and the team plans a test of whether each important fix was really made. The investigations office says whether the work could get in the way of a case, and the two offices agree what to change, put off or leave out. The team discusses how someone could commit fraud in the program, and records each risk with the procedure that tests for it.",
+          "statement": "While planning, the audit manager asks the program officials which earlier audits and studies bear on the objectives, and whether any investigation or lawsuit is under way. The workspace lists the office’s own earlier reports on the program with each recommendation’s status, and the team plans a test of whether each important fix was really made. The manager asks the investigations office whether the work could get in the way of a case. The recorded answer is to go ahead, wait or talk first, with a date to ask again, and it never says why or names a case. When they need to, the two offices agree what to change, put off or leave out. The team discusses how someone could commit fraud in the program, and records each risk with the procedure that tests for it.",
           "story": "As an audit manager, I want the program’s history, open cases and fraud risks in front of me before I finish the plan, so we test what matters and don’t harm an investigation.",
           "rule": "The plan isn’t approved until it records the earlier reviews, any investigation or lawsuit that matters to the objectives and the fraud risks, or says there are none. Details of an open investigation stay with the Assistant Inspector General and the audit manager, and never go to the agency.",
           "sources": [
@@ -1682,13 +1699,15 @@
           "acceptance": [
             "Planning the claim payments audit lists the 2021 report on the same program and its two closed recommendations.",
             "A plan with no fraud risks recorded can’t be approved until the manager says why there are none.",
-            "When investigators ask the team to wait, the engagement goes on hold, and the agency sees only that its milestones moved."
+            "When investigators ask the team to wait, the engagement goes on hold, and the agency sees only that its milestones moved.",
+            "An answer to wait shows the date to ask again, and no reason."
           ],
           "entities": [
             "engagementId",
             "recommendationId",
             "reportId",
-            "workpaperId"
+            "workpaperId",
+            "oversightReferralId"
           ]
         },
         {
@@ -1698,7 +1717,7 @@
           "capability": "cap.fieldwork",
           "measure": "measure.records",
           "problem": "Requests go by email from several auditors, and no one can show how long the agency took.",
-          "statement": "The auditor sends each records request through the agency portal to the liaison, naming the records or data needed and a due date. The engagement shows every request and its status, and a request past due goes to the audit manager and then to the Assistant Inspector General, who can raise it with the agency head. The liaison is reminded three working days before each due date and again the day it passes.",
+          "statement": "The auditor sends each records request through the agency portal to the liaison, naming the records or data needed and a due date. The engagement shows every request and its status, and a request past due goes to the audit manager and then to the Assistant Inspector General, who can raise it with the agency head. The liaison is reminded three working days before each due date and again the day it passes. When the agency refuses, or a delay is unreasonable, the Inspector General reports it to the agency head without delay. The office records any attempt to limit or delay its work, with the agency’s reason, for its semiannual report.",
           "story": "As an auditor, I want every request in one list with its due date, so delays are visible and can be raised.",
           "rule": "Every request has a due date, and a request late by 10 working days goes to the Assistant Inspector General.",
           "sources": [
@@ -1706,11 +1725,13 @@
           ],
           "acceptance": [
             "A request due March 3 and unanswered on March 17 appears in the Assistant Inspector General’s list.",
-            "Each request shows when the liaison received it."
+            "Each request shows when the liaison received it.",
+            "Recording a refusal drafts the report to the agency head."
           ],
           "entities": [
-            "requestId",
-            "engagementId"
+            "oversightRequestId",
+            "engagementId",
+            "interferenceId"
           ]
         },
         {
@@ -1731,7 +1752,7 @@
             "A delay without a reason can’t be saved."
           ],
           "entities": [
-            "requestId"
+            "oversightRequestId"
           ]
         },
         {
@@ -1758,15 +1779,39 @@
           ]
         },
         {
+          "id": "req.fraudreferral",
+          "title": "Send possible fraud to the investigators",
+          "step": "step.test",
+          "capability": "cap.fieldwork",
+          "measure": "measure.compliant",
+          "problem": "An auditor who finds signs of fraud mentions it to an investigator in the hallway, and keeps testing until the people involved notice.",
+          "statement": "When a test points to possible fraud, the auditor sends the investigations office what they found and which work papers show it. The investigators say whether they accept it, and whether the auditors should go ahead, wait or talk first. The audit manager changes the plan to match. The referral stays on the engagement, and only the investigators can see which case, if any, it led to.",
+          "story": "As an auditor, I want one place to send possible fraud and one clear answer, so I know whether to keep testing.",
+          "rule": "Possible fraud goes to the investigations office promptly, and the auditors don’t discuss it with the agency until the investigators have answered. The answer never says why or names a case.",
+          "sources": [
+            "source.gagas",
+            "source.bluebook"
+          ],
+          "acceptance": [
+            "A referral with no answer after its date appears on the Assistant Inspector General’s list.",
+            "An auditor who opens the referral sees “accepted” and no case number."
+          ],
+          "entities": [
+            "oversightReferralId",
+            "workpaperId",
+            "engagementId"
+          ]
+        },
+        {
           "id": "req.finding",
           "title": "State each finding’s criteria, condition, cause and effect",
           "step": "step.develop-finding",
           "capability": "cap.auditfindings",
           "measure": "measure.compliant",
           "problem": "A finding says what is wrong but not why, and the recommendation treats the symptom.",
-          "statement": "The auditor writes each finding with its criteria, the condition found, its cause and its effect or potential effect, and links the work papers that support each element. Any questioned costs or funds that could be put to better use are stated with how they were computed, and each finding gets a recommendation addressed to the official who can act on it.",
+          "statement": "The auditor writes each finding with its criteria, the condition found, its cause and its effect or potential effect, and links the work papers that support each element. Each finding gets a recommendation addressed to the official who can act on it. Any questioned costs, the part of them that lacks support, and funds that could be put to better use go on the recommendation, with the work paper that computes them.",
           "story": "As an auditor, I want each finding laid out the same way with its support, so the recommendation goes after the cause.",
-          "rule": "A finding names its criteria, condition, cause and effect, and each element links to a work paper.",
+          "rule": "A finding names its criteria, condition, cause and effect, and each element links to a work paper. An amount is recorded once, on one recommendation.",
           "sources": [
             "source.gagas",
             "source.bluebook",
@@ -1774,11 +1819,13 @@
           ],
           "acceptance": [
             "A finding without a cause can’t be sent for review.",
-            "Questioned costs show the work paper that computes them."
+            "Questioned costs show the work paper that computes them.",
+            "Two recommendations on one finding worth $2.3 million can’t both claim the $2.3 million."
           ],
           "entities": [
             "findingId",
-            "workpaperId"
+            "workpaperId",
+            "recommendationId"
           ]
         },
         {
@@ -1788,7 +1835,7 @@
           "capability": "cap.auditreview",
           "measure": "measure.compliant",
           "problem": "Supervisory review happens the night before the draft, and errors reach the agency.",
-          "statement": "The audit manager reviews each work paper and finding as the work goes on, leaves review notes the auditor must answer and signs off. A signed-off work paper is locked, and a later change makes a new version. The draft can’t be sent for referencing until every work paper behind a finding is signed off.",
+          "statement": "The audit manager reviews each work paper and finding as the work goes on, leaves review notes the auditor must answer and signs off. Each note keeps its own answer, and only the reviewer can settle it. A signed-off work paper is locked, and a later change makes a new version. The draft can’t be sent for referencing until every work paper behind a finding is signed off.",
           "story": "As an audit manager, I want review notes answered and work papers locked when I sign, so the evidence behind the report doesn’t change.",
           "rule": "Supervisory review of the evidence behind each finding is documented before the report is issued.",
           "sources": [
@@ -1797,12 +1844,14 @@
           ],
           "acceptance": [
             "Sending a draft for referencing with an unsigned work paper behind a finding is refused.",
-            "Editing a signed-off work paper creates a new version."
+            "Editing a signed-off work paper creates a new version.",
+            "Signing off a work paper with a note still open is refused."
           ],
           "entities": [
             "workpaperId",
             "findingId",
-            "engagementId"
+            "engagementId",
+            "reviewNoteId"
           ]
         },
         {
@@ -1826,7 +1875,8 @@
           ],
           "entities": [
             "reportId",
-            "findingId"
+            "findingId",
+            "reportStatementId"
           ]
         },
         {
@@ -1836,7 +1886,7 @@
           "capability": "cap.auditreview",
           "measure": "measure.referenced",
           "problem": "A wrong number in a draft reaches the agency, which spends its comments on the error.",
-          "statement": "An auditor who didn’t work on the engagement checks every fact, number and conclusion in the draft against the work papers. The referencer opens each statement’s index, marks it supported or not and signs off, and the auditor answers each open point. A change made after referencing is referenced again.",
+          "statement": "An auditor who didn’t work on the engagement checks every fact, number and conclusion in the draft against the work papers. The referencer opens each statement’s index, marks it supported or not and signs off, and the auditor answers each open point. A change made after referencing is referenced again. Each statement keeps who checked it, when and what was wrong.",
           "story": "As an independent referencer, I want each statement indexed to its work paper by its author, so I can check the support, not search for it.",
           "rule": "No draft goes to the agency until every statement is referenced, and a later change is referenced again.",
           "sources": [
@@ -1848,7 +1898,8 @@
           ],
           "entities": [
             "reportId",
-            "workpaperId"
+            "workpaperId",
+            "reportStatementId"
           ]
         },
         {
@@ -1858,7 +1909,7 @@
           "capability": "cap.auditreport",
           "measure": "measure.ontime",
           "problem": "The agency’s comments arrive after the report is issued, or say “concur” with no plan.",
-          "statement": "The draft goes to the agency portal with a due date for comments, commonly 30 days. For each recommendation, the program official agrees or disagrees in writing. An agreement gives the planned action and its date, and a disagreement explains why, with the legal basis where it rests on law. The auditors weigh the comments, change the report where the comments are supported, explain where they still disagree and include the comments in the final report.",
+          "statement": "The draft goes to the agency portal with a due date for comments, commonly 30 days. For each recommendation, the program official agrees or disagrees in writing. An agreement gives the planned action and its date, and a disagreement explains why, with the legal basis where it rests on law. The auditors weigh the comments, change the report where the comments are supported, explain where they still disagree and include the comments in the final report. Each answer stays with its recommendation as the agency sent it.",
           "story": "As an agency program official, I want each recommendation with its finding and a place to answer it, so our response is complete.",
           "rule": "The final report includes the agency’s comments, or says it gave none, and the office’s response to any it disagrees with.",
           "sources": [
@@ -1872,7 +1923,8 @@
           ],
           "entities": [
             "reportId",
-            "recommendationId"
+            "recommendationId",
+            "recommendationResponseId"
           ]
         },
         {
@@ -1882,24 +1934,27 @@
           "capability": "cap.auditreport",
           "measure": "measure.ontime",
           "problem": "The final report goes out, but its recommendations are typed again into a spreadsheet, with errors.",
-          "statement": "The Assistant Inspector General issues the final report to the agency head and the officials it names. Each recommendation becomes a record with its finding, its addressee, the agency’s planned action and target date, and any potential savings, and its six months for a management decision start that day. When the team finds a problem that can’t wait for the report, such as a risk to safety or money about to be lost, the Assistant Inspector General issues a management alert to the agency head, with its own recommendations, which are tracked the same way.",
+          "statement": "The Assistant Inspector General issues the final report to the agency head and the officials it names. Each recommendation becomes a record with its finding, its addressee, the agency’s planned action and target date, and any potential savings, and its six months for a management decision start that day. When the team finds a problem that can’t wait for the report, such as a risk to safety or money about to be lost, the Assistant Inspector General issues a management alert to the agency head, with its own recommendations, which are tracked the same way. If the problem is particularly serious or flagrant, the Inspector General reports it to the agency head at once, and the agency head sends that report to Congress within 7 calendar days.",
           "story": "As an Assistant Inspector General, I want every recommendation tracked from the day the report is issued, so nothing waits to be typed in.",
           "rule": "Each recommendation’s six months for a management decision start on the day the final report is issued.",
           "sources": [
             "source.pl-103-355-6009",
             "source.a50",
             "source.gagas",
-            "source.bluebook"
+            "source.bluebook",
+            "source.usc-5-405"
           ],
           "acceptance": [
             "Issuing a report with four recommendations creates four records, each due a decision six months later.",
             "Issuing a draft that hasn’t been referenced is refused.",
-            "A management alert with one recommendation creates one record, due a decision in six months."
+            "A management alert with one recommendation creates one record, due a decision in six months.",
+            "A serious problem report sent to the agency head on March 3 shows as due to Congress March 10."
           ],
           "entities": [
             "reportId",
             "recommendationId",
-            "engagementId"
+            "engagementId",
+            "seriousId"
           ]
         },
         {
@@ -1909,9 +1964,9 @@
           "capability": "cap.auditresolution",
           "measure": "measure.agreed",
           "problem": "A recommendation sits without a decision for a year, and the semiannual report has to say so.",
-          "statement": "The program official records the management decision on each recommendation in the agency portal: the corrective actions, who will take them and by when. Where the agency decides to take no action, it says why. The official and the audit followup official see each recommendation’s six months counting down. When a recommendation questions costs on a grant or a contract, the grants management specialist or the contracting officer decides on the costs, and that decision is the management decision.",
+          "statement": "The program official records the management decision on each recommendation in the agency portal: the corrective actions, who will take them and by when. Where the agency decides to take no action, it says why. The official and the audit followup official see each recommendation’s six months counting down. When a recommendation questions costs on a grant or a contract, the grants management specialist or the contracting officer decides on the costs, and that decision is the management decision. Each corrective action has its own owner and date. After that, a changed decision, a new date, a report of progress and the finished work each come in as a response, and the office accepts it, asks for more or doesn’t accept it. An accepted response updates the recommendation, and the earlier ones stay on file.",
           "story": "As an agency program official, I want each recommendation’s deadline and the decision it needs, so it never passes six months.",
-          "rule": "Every recommendation has a management decision within six months of the final report.",
+          "rule": "Every recommendation has a management decision within six months of the final report. A changed decision or a new date gives its reason, and the first target date is kept.",
           "sources": [
             "source.pl-103-355-6009",
             "source.a50",
@@ -1919,10 +1974,14 @@
           ],
           "acceptance": [
             "A recommendation 150 days old without a decision is flagged to the followup official.",
-            "A decision to take no action asks for the reason."
+            "A decision to take no action asks for the reason.",
+            "A decision with two corrective actions creates two, each with its own owner and date.",
+            "Moving a target date from June to October asks for the reason, and June stays on the record."
           ],
           "entities": [
-            "recommendationId"
+            "recommendationId",
+            "recommendationResponseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -1932,7 +1991,7 @@
           "capability": "cap.auditresolution",
           "measure": "measure.closed",
           "problem": "The agency agrees that a contractor was overpaid, but no one records the debt, and a year later the recommendation is closed with nothing collected.",
-          "statement": "When a management decision agrees that a cost should be repaid, the program official records who owes it and how much. The decision goes to the agency’s finance office, which promptly records the debt in the financial system. The workspace reads back its number and each collection, offset or write-off, and shows them beside the recommendation. The office that manages the grant, contract or payment demands and collects the debt, and its result comes back the same way.",
+          "statement": "When a management decision agrees that a cost should be repaid, the program official records who owes it and how much. The decision goes to the agency’s finance office, which promptly records the debt in the financial system. The workspace reads back the finance office’s number for the debt and each collection, offset or write-off, and shows them beside the recommendation. The office that manages the grant, contract or payment demands and collects the debt, and its result comes back the same way.",
           "story": "As an agency program official, I want each debt followed from my decision to collection, so agreeing to recover money means we actually recover it.",
           "rule": "Money the agency agrees is owed is recorded promptly as a debt. A recommendation to recover money closes only when the debt is collected, offset or written off under the agency’s debt rules.",
           "sources": [
@@ -1967,7 +2026,8 @@
             "A decision against the auditors asks for its justification."
           ],
           "entities": [
-            "recommendationId"
+            "recommendationId",
+            "recommendationResponseId"
           ]
         },
         {
@@ -1977,7 +2037,7 @@
           "capability": "cap.auditresolution",
           "measure": "measure.decided",
           "problem": "The agency head first hears that 40 recommendations are past six months from the Inspector General’s report to Congress.",
-          "statement": "Twice a year the workspace drafts the audit followup official’s report to the agency head. It lists every audit report still unresolved after six months, with the reason and a timetable for settling it, and updates those listed last time. It gives the number resolved in the period, the costs the agency agreed to disallow, and the money collected, offset and written off. It also shows patterns across recommendations, such as the same cause in several offices. The same figures feed the agency head’s own report, which goes to Congress with the Inspector General’s semiannual report.",
+          "statement": "Twice a year the workspace drafts the audit followup official’s report to the agency head. It lists every audit report still unresolved after six months, with the reason and a timetable for settling it, and updates those listed last time. It gives the number resolved in the period, the costs the agency agreed to disallow, and the money collected, offset and written off. It also shows patterns across recommendations, such as the same cause in several offices. The same figures feed the agency head’s own report, which goes to Congress with the Inspector General’s semiannual report. That report also explains why each audit report with a decision still has no final action. It may leave out the ones decided within the past year, under appeal or waiting for a change in the law, and then says how many there are of each.",
           "story": "As the audit followup official, I want the report drafted from the decisions on record, so the agency head hears about late ones from us first.",
           "rule": "The report reaches the agency head in time for each semiannual report to Congress. Every audit report unresolved after six months is on it, with its reason and a date.",
           "sources": [
@@ -1987,12 +2047,14 @@
           "acceptance": [
             "A recommendation 190 days old without a decision can’t be left out, and asks for a reason and a date.",
             "The total collected matches the debts recorded in the financial system.",
-            "Three recommendations with the same cause in different offices are shown as a pattern."
+            "Three recommendations with the same cause in different offices are shown as a pattern.",
+            "A report waiting for a change in the law is left out of the explanations and counted."
           ],
           "entities": [
             "requiredReportId",
             "recommendationId",
-            "recoveryId"
+            "recoveryId",
+            "recommendationResponseId"
           ]
         },
         {
@@ -2002,20 +2064,22 @@
           "capability": "cap.auditresolution",
           "measure": "measure.closed",
           "problem": "The agency says a recommendation is done, and the office closes it without checking, so the problem returns.",
-          "statement": "When the program official reports final action and uploads the evidence, such as a new policy, a system change or money recovered, the auditor checks it against the recommendation’s intent. The auditor closes the recommendation with the evidence, or returns it with what is still missing. A closed recommendation keeps its history.",
+          "statement": "When the program official reports final action and uploads the evidence, such as a new policy, a system change or money recovered, the auditor checks it against the recommendation’s intent. The auditor closes the recommendation with the evidence, or returns it with what is still missing. Each closed recommendation says why it closed: done, done another way, not accepted, no longer needed, partly done and stopping, or repeated in a later report. A closed recommendation keeps its history.",
           "story": "As an auditor, I want the evidence attached to each closure, so we can show the problem was fixed.",
-          "rule": "A recommendation closes only on evidence an auditor has checked against its intent.",
+          "rule": "A recommendation closes as done only on evidence an auditor has checked against its intent. One that closes for another reason gives it, and isn’t counted as done.",
           "sources": [
             "source.a50",
             "source.bluebook"
           ],
           "acceptance": [
-            "Closing a recommendation without evidence is refused.",
-            "A returned closure tells the program official what is missing."
+            "Closing a recommendation as done, or done another way, without evidence is refused.",
+            "A returned closure tells the program official what is missing.",
+            "A recommendation the agency never accepted closes as not accepted, and the share of recommendations done doesn’t rise."
           ],
           "entities": [
             "recommendationId",
-            "engagementId"
+            "engagementId",
+            "recommendationResponseId"
           ]
         },
         {
@@ -2025,20 +2089,24 @@
           "capability": "cap.reporting",
           "measure": "measure.closed",
           "problem": "The semiannual report’s list of open recommendations is compiled by hand from several spreadsheets.",
-          "statement": "For each six-month period ending March 31 and September 30, the workspace lists every recommendation from earlier reports without final action, every report with no management decision after six months, with the reason and a timetable for the decision, and the potential savings of outstanding recommendations. The Assistant Inspector General checks the list, and it goes into the semiannual report and to Oversight.gov.",
+          "statement": "For each period the workspace lists every recommendation from before it without final action, with its age and potential savings. It lists each audit, inspection and evaluation report issued in the period with its questioned costs, the part of them that lacks support, the funds that could be put to better use and whether the agency had decided by the end of the period. It also lists each management decision made in the period on an earlier report. Each total is a figure in the office’s report, with how it was counted. The Assistant Inspector General checks them, and the list also goes to Oversight.gov.",
           "story": "As an Assistant Inspector General, I want the open recommendations listed for each period, so the semiannual report is right the first time.",
-          "rule": "Every recommendation without final action appears in the semiannual report, with its age and potential savings.",
+          "rule": "Every recommendation from before the period without final action appears in the semiannual report, with its potential savings, and every report issued in the period appears with its costs and whether it has a decision.",
           "sources": [
             "source.usc-5-405"
           ],
           "acceptance": [
             "The list for the period ending March 31 includes a recommendation issued in 2022 and still open.",
-            "A report with no management decision after six months is listed with the reason."
+            "A report issued in February with $2.3 million questioned and no decision by March 31 is listed with both facts.",
+            "A decision made in January on a report from the July before is listed.",
+            "Signing the report locks its figures, and a recommendation closed the next day doesn’t change them."
           ],
           "entities": [
             "recommendationId",
             "reportId",
-            "requiredReportId"
+            "requiredReportId",
+            "officeReportId",
+            "officeReportFigureId"
           ]
         },
         {
@@ -2048,7 +2116,7 @@
           "capability": "cap.reporting",
           "measure": "measure.semiannual",
           "problem": "The semiannual report covers open recommendations but leaves out a closed audit the office never published, and Congress learns of it another way.",
-          "statement": "For each six-month period the workspace lists the other audit matters the semiannual report must include. It lists each earlier report the agency didn’t comment on within 60 days of receiving it. It lists each audit, inspection and evaluation that closed without being made public, with its circumstances. It also lists each important management decision the agency changed in the period and why, and each one the Inspector General disagrees with. The Assistant Inspector General checks the list, and it goes into the semiannual report with the open recommendations.",
+          "statement": "For each period the workspace lists the other audit matters the semiannual report must include. The list has the significant problems the office found, with the reports and recommendations about them. It has each audit, inspection and evaluation that closed without being made public, with its circumstances. It also has each attempt to interfere with the office’s work, with the agency’s reason, and the peer reviews of this office and by it, with any recommendation still open. The Assistant Inspector General checks the list, and it goes into the semiannual report with the open recommendations.",
           "story": "As the Assistant Inspector General, I want every audit matter the law names found for me, so the semiannual report leaves nothing out.",
           "rule": "Every matter on the list appears in the semiannual report, or the Assistant Inspector General records why it isn’t significant enough to report. A closed engagement that was never made public is always described.",
           "sources": [
@@ -2056,13 +2124,17 @@
           ],
           "acceptance": [
             "An inspection closed in February with no public report appears on the list for the period ending March 31.",
-            "A report issued in August with no agency comment by the end of October is listed.",
-            "Changing a management decision asks for the reason and adds it to the list to check."
+            "A records request the agency resisted for two months appears with the agency’s reason.",
+            "A review this office did of another in 2025 appears while one of its recommendations is still open."
           ],
           "entities": [
             "reportId",
             "recommendationId",
-            "engagementId"
+            "engagementId",
+            "officeReportId",
+            "interferenceId",
+            "peerReviewId",
+            "seriousId"
           ]
         },
         {
@@ -2116,6 +2188,33 @@
           ]
         },
         {
+          "id": "req.peerreview",
+          "title": "Prepare for peer review, and review other offices",
+          "step": "step.monitor",
+          "capability": "cap.quality",
+          "measure": "measure.compliant",
+          "problem": "The peer reviewers’ exceptions are in a letter, so no one can say which engagements had them or whether the fixes were made.",
+          "statement": "At least every three years another office reviews the audit organization. The Assistant Inspector General lists the finished engagements the reviewers sampled and gives them read access to those files only. The workspace keeps the rating and any exception found in each file, and each recommendation becomes a corrective action with an owner and a date. When this office reviews another, the workspace keeps that review too, with which of its recommendations are still open there.",
+          "story": "As an Assistant Inspector General, I want each exception tied to its engagement and its fix, so the next review doesn’t find it again.",
+          "rule": "Reviewers open only the files they sample. Open recommendations, from reviews of this office and by it, go into the semiannual report.",
+          "sources": [
+            "source.gagas",
+            "source.bluebook",
+            "source.usc-5-405"
+          ],
+          "acceptance": [
+            "A reviewer can’t open an engagement outside the sample.",
+            "An exception in 26-A-040 appears on that engagement and on the peer review.",
+            "A corrective action can’t be checked by the person who did it."
+          ],
+          "entities": [
+            "peerReviewId",
+            "peerReviewCaseId",
+            "correctiveActionId",
+            "engagementId"
+          ]
+        },
+        {
           "id": "req.correspond",
           "pattern": "pattern.letters",
           "title": "Send letters from templates and keep each one",
@@ -2158,7 +2257,7 @@
           "entities": [
             "taskId",
             "engagementId",
-            "requestId"
+            "oversightRequestId"
           ]
         },
         {
@@ -2437,7 +2536,7 @@
               "label": "Close",
               "event": "The auditor closes the last recommendation.",
               "actor": "role.auditor",
-              "condition": "Every recommendation has checked evidence of final action.",
+              "condition": "Every recommendation is closed with its reason.",
               "result": "The engagement leaves the open list.",
               "requirement": "req.close"
             },
@@ -2480,7 +2579,7 @@
           "id": "life.recommendation",
           "title": "Recommendation",
           "entity": "recommendationId",
-          "description": "A recommendation is issued, decided by management or by the followup official, and closed on evidence of final action.",
+          "description": "A recommendation is issued, decided by management or by the followup official, and closed with a reason, usually evidence of final action.",
           "initial": "state.recommendation.open",
           "states": [
             {
@@ -2501,7 +2600,7 @@
             {
               "id": "state.recommendation.closed",
               "title": "Closed",
-              "description": "An auditor checked the evidence of final action.",
+              "description": "An auditor checked the evidence of final action, or recorded why it won’t be done.",
               "final": true
             }
           ],
@@ -2544,9 +2643,9 @@
               "from": "state.recommendation.resolved",
               "to": "state.recommendation.closed",
               "label": "Close",
-              "event": "The auditor accepts the evidence of final action.",
+              "event": "The auditor accepts the evidence of final action, or records why there won’t be any.",
               "actor": "role.auditor",
-              "condition": "The evidence meets the recommendation’s intent.",
+              "condition": "The evidence meets the recommendation’s intent, or the reason is recorded.",
               "result": "The recommendation leaves the open list.",
               "requirement": "req.close"
             }
@@ -2650,12 +2749,14 @@
             "req.withdraw",
             "req.matters",
             "req.background",
-            "req.qualitysystem"
+            "req.qualitysystem",
+            "req.fraudreferral",
+            "req.peerreview"
           ],
           "entities": [
             "taskId",
             "engagementId",
-            "requestId",
+            "oversightRequestId",
             "areaId",
             "mgmtChallengeId",
             "planId",
@@ -2674,7 +2775,20 @@
             "searchId",
             "namedOrgId",
             "requiredReportId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "reviewRequestId",
+            "teamMemberId",
+            "templateStepId",
+            "oversightReferralId",
+            "interferenceId",
+            "reviewNoteId",
+            "reportStatementId",
+            "seriousId",
+            "recommendationResponseId",
+            "officeReportId",
+            "officeReportFigureId",
+            "peerReviewId",
+            "peerReviewCaseId"
           ]
         },
         {
@@ -2697,11 +2811,13 @@
             "req.followupreport"
           ],
           "entities": [
-            "requestId",
+            "oversightRequestId",
             "reportId",
             "recommendationId",
             "recoveryId",
-            "requiredReportId"
+            "requiredReportId",
+            "recommendationResponseId",
+            "correctiveActionId"
           ]
         },
         {
@@ -2789,7 +2905,8 @@
           "entities": [
             "reportId",
             "workpaperId",
-            "suggestionId"
+            "suggestionId",
+            "reportStatementId"
           ],
           "limits": [
             "Never marks a statement referenced; only the referencer does.",
@@ -2851,7 +2968,8 @@
             "areaId",
             "mgmtChallengeId",
             "planId",
-            "engagementId"
+            "engagementId",
+            "reviewRequestId"
           ]
         },
         {
@@ -2878,11 +2996,13 @@
             "req.conflict",
             "req.staff",
             "req.background",
-            "req.qualitysystem"
+            "req.qualitysystem",
+            "req.fraudreferral",
+            "req.peerreview"
           ],
           "entities": [
             "engagementId",
-            "requestId",
+            "oversightRequestId",
             "qualityCheckId",
             "messageId",
             "reportId",
@@ -2893,7 +3013,13 @@
             "timeId",
             "recommendationId",
             "workpaperId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "teamMemberId",
+            "templateStepId",
+            "oversightReferralId",
+            "interferenceId",
+            "peerReviewId",
+            "peerReviewCaseId"
           ]
         },
         {
@@ -2914,14 +3040,16 @@
           "entities": [
             "workpaperId",
             "engagementId",
-            "findingId"
+            "findingId",
+            "recommendationId",
+            "reviewNoteId"
           ]
         },
         {
           "id": "component.reports",
           "layer": "layer.services",
           "title": "Report production",
-          "description": "The service starts drafts from the findings, tracks referencing, sends drafts for comment issues final reports with their recommendations, notifies the organizations they name and withdraws a report its evidence doesn’t support.",
+          "description": "The service starts drafts from the findings, tracks referencing, sends drafts for comment, issues final reports with their recommendations, notifies the organizations they name and withdraws a report its evidence doesn’t support.",
           "capabilities": [
             "cap.auditreport",
             "cap.publication",
@@ -2945,7 +3073,10 @@
             "engagementId",
             "releaseId",
             "namedOrgId",
-            "messageId"
+            "messageId",
+            "reportStatementId",
+            "recommendationResponseId",
+            "seriousId"
           ]
         },
         {
@@ -2975,7 +3106,14 @@
             "releaseId",
             "messageId",
             "recoveryId",
-            "requiredReportId"
+            "requiredReportId",
+            "recommendationResponseId",
+            "correctiveActionId",
+            "officeReportId",
+            "officeReportFigureId",
+            "interferenceId",
+            "peerReviewId",
+            "seriousId"
           ]
         },
         {
@@ -3024,7 +3162,9 @@
             "req.background",
             "req.qualitysystem",
             "req.recovery",
-            "req.followupreport"
+            "req.followupreport",
+            "req.fraudreferral",
+            "req.peerreview"
           ],
           "entities": [
             "planId",
@@ -3036,7 +3176,7 @@
             "qualityCheckId",
             "messageId",
             "taskId",
-            "requestId",
+            "oversightRequestId",
             "declarationId",
             "suggestionId",
             "templateId",
@@ -3048,7 +3188,18 @@
             "releaseId",
             "recoveryId",
             "requiredReportId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "teamMemberId",
+            "templateStepId",
+            "oversightReferralId",
+            "reviewNoteId",
+            "reportStatementId",
+            "seriousId",
+            "recommendationResponseId",
+            "officeReportId",
+            "interferenceId",
+            "peerReviewId",
+            "peerReviewCaseId"
           ]
         },
         {
@@ -3257,6 +3408,25 @@
           "relationship": "Each year’s plan lists the engagements the office will start."
         },
         {
+          "title": "Review request",
+          "key": "reviewRequestId",
+          "fields": [
+            "planId",
+            "kind",
+            "office",
+            "requestedBy",
+            "requestedAt",
+            "dueAt",
+            "question",
+            "version",
+            "answer",
+            "comments",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Each request asks one body for its comments on a proposed plan."
+        },
+        {
           "title": "Engagement template",
           "key": "templateId",
           "fields": [
@@ -3264,11 +3434,23 @@
             "standard",
             "version",
             "effectiveAt",
-            "milestones",
-            "procedures",
             "documents"
           ],
           "relationship": "Each kind of engagement has a template, and each engagement keeps the version it started from."
+        },
+        {
+          "title": "Template step",
+          "key": "templateStepId",
+          "fields": [
+            "templateId",
+            "order",
+            "kind",
+            "objective",
+            "riskTested",
+            "procedure",
+            "daysFromStart"
+          ],
+          "relationship": "Each template has many steps, and each is a milestone or a test."
         },
         {
           "title": "Staff member",
@@ -3318,7 +3500,6 @@
             "criteria",
             "status",
             "managerId",
-            "team",
             "announcedAt",
             "fieldworkDueAt",
             "reportDueAt",
@@ -3329,24 +3510,76 @@
             "hoursBudget",
             "earlierReviews",
             "openProceedings",
-            "investigatorsAgreed",
             "fraudRisks"
           ],
           "relationship": "An engagement is one audit, inspection or evaluation in the plan, and its requests, work papers, findings and report belong to it."
         },
         {
-          "title": "Records request",
-          "key": "requestId",
+          "title": "Engagement team member",
+          "key": "teamMemberId",
           "fields": [
             "engagementId",
+            "staffId",
+            "role",
+            "declarationId",
+            "plannedHours",
+            "trainingPlan",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "Each entry puts one member of the staff on one engagement."
+        },
+        {
+          "title": "Oversight referral",
+          "key": "oversightReferralId",
+          "fields": [
+            "engagementId",
+            "kind",
+            "sentTo",
+            "details",
+            "sentBy",
+            "sentAt",
+            "neededBy",
+            "answer",
+            "checkAgainAt",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "An engagement can ask the investigations office a question, or send it possible fraud."
+        },
+        {
+          "title": "Oversight records request",
+          "key": "oversightRequestId",
+          "fields": [
+            "engagementId",
+            "office",
             "items",
             "sentAt",
             "dueAt",
-            "providedAt",
+            "newDueAt",
             "delayReason",
-            "escalatedAt"
+            "receivedAt",
+            "status",
+            "escalatedAt",
+            "reportedToHeadAt"
           ],
           "relationship": "An engagement sends the agency many records requests."
+        },
+        {
+          "title": "Interference with the office",
+          "key": "interferenceId",
+          "fields": [
+            "engagementId",
+            "kind",
+            "description",
+            "agencyReason",
+            "oversightRequestId",
+            "startedAt",
+            "endedAt",
+            "recordedBy",
+            "officeReportId"
+          ],
+          "relationship": "Each entry describes one attempt by the agency to limit or delay the office’s work, on one engagement or the whole office."
         },
         {
           "title": "Work paper",
@@ -3364,9 +3597,26 @@
             "version",
             "reference",
             "scope",
-            "status"
+            "status",
+            "templateStepId",
+            "riskTested"
           ],
           "relationship": "An engagement documents each procedure in a work paper."
+        },
+        {
+          "title": "Review note",
+          "key": "reviewNoteId",
+          "fields": [
+            "workpaperId",
+            "comment",
+            "askedBy",
+            "askedAt",
+            "answer",
+            "answeredBy",
+            "answeredAt",
+            "settledAt"
+          ],
+          "relationship": "A work paper can have many review notes, each with its own answer."
         },
         {
           "title": "Finding",
@@ -3378,8 +3628,6 @@
             "condition",
             "cause",
             "effect",
-            "questionedCosts",
-            "betterUse",
             "workpapers"
           ],
           "relationship": "An engagement develops findings from its work papers."
@@ -3410,6 +3658,37 @@
           "relationship": "An engagement ends in one report, with its draft and final versions."
         },
         {
+          "title": "Report statement",
+          "key": "reportStatementId",
+          "fields": [
+            "reportId",
+            "page",
+            "text",
+            "workpaperId",
+            "check",
+            "notes",
+            "checkedBy",
+            "checkedAt"
+          ],
+          "relationship": "Each fact, number or conclusion in a draft is one statement, tied to the work paper that supports it."
+        },
+        {
+          "title": "Serious problem report",
+          "key": "seriousId",
+          "fields": [
+            "engagementId",
+            "problem",
+            "facts",
+            "draftedBy",
+            "sentToHeadAt",
+            "headComments",
+            "sendBy",
+            "sentToCongressAt",
+            "officeReportId"
+          ],
+          "relationship": "Each serious problem report describes a problem one engagement found."
+        },
+        {
           "title": "Named organization",
           "key": "namedOrgId",
           "fields": [
@@ -3433,25 +3712,52 @@
           "fields": [
             "reportId",
             "findingId",
+            "repeatsId",
+            "number",
             "text",
             "addressee",
-            "agreed",
-            "plannedActions",
+            "issuedAt",
+            "decision",
+            "decidedAt",
+            "firstTargetDate",
             "targetDate",
-            "managementDecisionAt",
-            "disagreement",
+            "questionedCosts",
+            "unsupportedCosts",
+            "betterUse",
+            "disallowed",
+            "betterUseAgreed",
+            "status",
+            "closureReason",
+            "closureEvidence",
+            "closedBy",
+            "closedAt",
+            "officeDisagrees",
+            "waitingOn",
             "followupDecision",
             "legalBasis",
-            "finalActionAt",
-            "closureEvidence",
-            "potentialSavings",
-            "status",
             "decisionTimetable",
-            "decisionRevisedAt",
-            "revisionReason",
-            "officeDisagrees"
+            "finalActionAt"
           ],
           "relationship": "A report makes recommendations, each tied to a finding."
+        },
+        {
+          "title": "Recommendation response",
+          "key": "recommendationResponseId",
+          "fields": [
+            "recommendationId",
+            "kind",
+            "decision",
+            "details",
+            "newTargetDate",
+            "document",
+            "respondedBy",
+            "sentAt",
+            "officeAnswer",
+            "officeComments",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Each response answers one recommendation, and a recommendation can have many."
         },
         {
           "title": "Recovery",
@@ -3459,14 +3765,17 @@
           "fields": [
             "recommendationId",
             "debtor",
-            "disallowedAmount",
+            "kind",
+            "amount",
             "agreedAt",
-            "recordBy",
             "receivableNumber",
             "recordedAt",
             "collected",
             "offset",
-            "writtenOff"
+            "writtenOff",
+            "status",
+            "closedAt",
+            "recordBy"
           ],
           "relationship": "Each recovery follows money the agency agreed, in one management decision, is owed back until it is collected."
         },
@@ -3496,7 +3805,39 @@
             "writtenOff",
             "trends"
           ],
-          "relationship": "The followup report and the office’s semiannual report each have one for every six-month period."
+          "relationship": "The followup report and the office’s own report each have one for every period."
+        },
+        {
+          "title": "Office report",
+          "key": "officeReportId",
+          "fields": [
+            "requiredReportId",
+            "status",
+            "mainProblems",
+            "retaliationOutcomes",
+            "peerReviewId",
+            "signedBy",
+            "signedAt",
+            "dueToHeadAt",
+            "sentToHeadAt",
+            "headComments"
+          ],
+          "relationship": "Each office report covers one period, and the audit side adds its figures and matters to it."
+        },
+        {
+          "title": "Office report figure",
+          "key": "officeReportFigureId",
+          "fields": [
+            "officeReportId",
+            "code",
+            "section",
+            "count",
+            "amount",
+            "method",
+            "countedAt",
+            "checkedBy"
+          ],
+          "relationship": "Each figure is one number in one office report."
         },
         {
           "title": "Quality check",
@@ -3512,13 +3853,44 @@
             "responsibleOfficial",
             "risks"
           ],
-          "relationship": "A finished engagement may be checked in the office’s quality monitoring or the external peer review."
+          "relationship": "A finished engagement may be checked in the office’s own quality monitoring, and the whole quality system is evaluated each year."
+        },
+        {
+          "title": "Peer review",
+          "key": "peerReviewId",
+          "fields": [
+            "direction",
+            "kind",
+            "otherOffice",
+            "periodStart",
+            "periodEnd",
+            "closedFiles",
+            "sampledFiles",
+            "exceptions",
+            "rating",
+            "openRecommendations",
+            "issuedAt"
+          ],
+          "relationship": "Each peer review samples many finished engagements, of this office’s or another’s."
+        },
+        {
+          "title": "Peer review case",
+          "key": "peerReviewCaseId",
+          "fields": [
+            "engagementId",
+            "peerReviewId",
+            "exception",
+            "details"
+          ],
+          "relationship": "Each entry is one finished engagement the reviewers of this office sampled."
         },
         {
           "title": "Corrective action",
           "key": "correctiveActionId",
           "fields": [
             "qualityCheckId",
+            "recommendationId",
+            "peerReviewId",
             "problem",
             "cause",
             "source",
@@ -3534,7 +3906,7 @@
             "checkedAt",
             "checkResult"
           ],
-          "relationship": "Each deficiency a quality check finds is one corrective action."
+          "relationship": "Each corrective action fixes one thing: a deficiency a quality check found, or what a recommendation or a peer review asked for."
         },
         {
           "title": "Message",
@@ -3561,7 +3933,7 @@
             "engagementId",
             "kind"
           ],
-          "relationship": "An engagement has a task for each milestone, request and corrective action someone owns."
+          "relationship": "An engagement has a task for each milestone and request someone owns."
         },
         {
           "title": "Conflict declaration",
@@ -3663,7 +4035,7 @@
         },
         {
           "parent": "engagementId",
-          "child": "requestId",
+          "child": "oversightRequestId",
           "field": "engagementId"
         },
         {
@@ -3770,13 +4142,133 @@
           "parent": "qualityCheckId",
           "child": "correctiveActionId",
           "field": "qualityCheckId"
+        },
+        {
+          "parent": "recommendationId",
+          "child": "recommendationResponseId",
+          "field": "recommendationId"
+        },
+        {
+          "parent": "recommendationId",
+          "child": "recommendationId",
+          "field": "repeatsId"
+        },
+        {
+          "parent": "recommendationId",
+          "child": "correctiveActionId",
+          "field": "recommendationId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "correctiveActionId",
+          "field": "peerReviewId"
+        },
+        {
+          "parent": "oversightRequestId",
+          "child": "interferenceId",
+          "field": "oversightRequestId"
+        },
+        {
+          "parent": "engagementId",
+          "child": "interferenceId",
+          "field": "engagementId"
+        },
+        {
+          "parent": "officeReportId",
+          "child": "interferenceId",
+          "field": "officeReportId"
+        },
+        {
+          "parent": "engagementId",
+          "child": "seriousId",
+          "field": "engagementId"
+        },
+        {
+          "parent": "officeReportId",
+          "child": "seriousId",
+          "field": "officeReportId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "peerReviewCaseId",
+          "field": "peerReviewId"
+        },
+        {
+          "parent": "engagementId",
+          "child": "peerReviewCaseId",
+          "field": "engagementId"
+        },
+        {
+          "parent": "requiredReportId",
+          "child": "officeReportId",
+          "field": "requiredReportId"
+        },
+        {
+          "parent": "peerReviewId",
+          "child": "officeReportId",
+          "field": "peerReviewId"
+        },
+        {
+          "parent": "officeReportId",
+          "child": "officeReportFigureId",
+          "field": "officeReportId"
+        },
+        {
+          "parent": "engagementId",
+          "child": "oversightReferralId",
+          "field": "engagementId"
+        },
+        {
+          "parent": "planId",
+          "child": "reviewRequestId",
+          "field": "planId"
+        },
+        {
+          "parent": "templateId",
+          "child": "templateStepId",
+          "field": "templateId"
+        },
+        {
+          "parent": "templateStepId",
+          "child": "workpaperId",
+          "field": "templateStepId"
+        },
+        {
+          "parent": "engagementId",
+          "child": "teamMemberId",
+          "field": "engagementId"
+        },
+        {
+          "parent": "staffId",
+          "child": "teamMemberId",
+          "field": "staffId"
+        },
+        {
+          "parent": "declarationId",
+          "child": "teamMemberId",
+          "field": "declarationId"
+        },
+        {
+          "parent": "workpaperId",
+          "child": "reviewNoteId",
+          "field": "workpaperId"
+        },
+        {
+          "parent": "reportId",
+          "child": "reportStatementId",
+          "field": "reportId"
+        },
+        {
+          "parent": "workpaperId",
+          "child": "reportStatementId",
+          "field": "workpaperId"
         }
       ],
       "controls": [
         {
           "id": "control.access",
           "title": "Access",
-          "description": "Show an engagement’s work papers and findings only to its team and the office’s leaders, and show agency staff only the requests, drafts and recommendations sent to them. Review each engagement’s access each quarter, and remove it when someone leaves the team.",
+          "description": "Show an engagement’s work papers and findings only to its team and the office’s leaders, and show agency staff only the requests, drafts and recommendations sent to them. Review each engagement’s access each quarter, and remove it when someone leaves the team. Show no one outside the investigations office which case a referral led to.",
           "family": "access",
           "threat": "Someone outside the team reads or leaks findings before the report is issued.",
           "components": [
@@ -4370,6 +4862,18 @@
                   "Training hours this period"
                 ],
                 "requirement": "req.staff"
+              },
+              {
+                "ui": "table",
+                "label": "Team · audit of benefit claim payments",
+                "items": [
+                  "Person",
+                  "Role",
+                  "Planned hours",
+                  "Independence declared",
+                  "Training plan"
+                ],
+                "requirement": "req.staff"
               }
             ],
             "footer": [
@@ -4447,7 +4951,7 @@
                 "items": [
                   "Earlier review: 21-A-022, two recommendations closed · retest both",
                   "Investigations and lawsuits: none the program knows of",
-                  "Investigations office: no conflict with an open case",
+                  "Investigations office: go ahead · answered February 12",
                   "Fraud risks: false claims, and staff approving claims for people they know"
                 ],
                 "current": 3,
@@ -4484,7 +4988,7 @@
           "title": "Work papers",
           "component": "component.auditspace",
           "type": "detail",
-          "purpose": "Lets the auditor request records, document each test and its evidence, and check the testing assistant’s exceptions.",
+          "purpose": "Lets the auditor request records, document each test and its evidence, check the testing assistant’s exceptions and send possible fraud to the investigators.",
           "personas": [
             "role.auditor"
           ],
@@ -4492,7 +4996,8 @@
             "req.request-records",
             "req.evidence",
             "req.assist",
-            "req.recordsearch"
+            "req.recordsearch",
+            "req.fraudreferral"
           ],
           "layout": {
             "header": [
@@ -4548,6 +5053,16 @@
                     "basis": "No claim with the payment’s claim number in the claims file extract."
                   }
                 ]
+              },
+              {
+                "ui": "form",
+                "label": "Send possible fraud",
+                "items": [
+                  "What the test showed",
+                  "Work papers 4.2 and 4.3",
+                  "Answer: accepted · go ahead with the other tests"
+                ],
+                "requirement": "req.fraudreferral"
               }
             ],
             "footer": [
@@ -4592,7 +5107,7 @@
                   "Condition: 2,100 duplicate payments",
                   "Cause: the payment system doesn’t check for duplicates",
                   "Effect: $2.3 million paid twice",
-                  "Questioned costs: $2.3 million",
+                  "Recommendation 1: recover the duplicates · questioned costs $2.3 million, none unsupported",
                   "Work papers 4.2, 4.3"
                 ],
                 "requirement": "req.finding"
@@ -4641,6 +5156,15 @@
                   "Open notes",
                   "Signed off"
                 ]
+              },
+              {
+                "ui": "list",
+                "label": "Review notes on work paper 4.2",
+                "items": [
+                  "How were refunds left out? · answered May 6 · to settle",
+                  "Add the date of the extract · open"
+                ],
+                "requirement": "req.supervise"
               },
               {
                 "ui": "checklist",
@@ -4887,7 +5411,7 @@
                 "ui": "list",
                 "label": "Ready to close",
                 "items": [
-                  "27-A-014 rec. 1 · duplicate payment check added · evidence uploaded"
+                  "27-A-014 rec. 1 · duplicate payment check added · evidence uploaded · close as done"
                 ],
                 "requirement": "req.close"
               },
@@ -4903,12 +5427,24 @@
                 "requirement": "req.status"
               },
               {
+                "ui": "table",
+                "label": "Reports issued in the period",
+                "items": [
+                  "Report",
+                  "Questioned costs",
+                  "Unsupported",
+                  "Better use",
+                  "Decided"
+                ],
+                "requirement": "req.status"
+              },
+              {
                 "ui": "list",
                 "label": "Other matters for Congress",
                 "items": [
                   "26-I-007 · closed, not made public · description to check",
-                  "26-A-031 · no agency comment after 60 days",
-                  "25-A-018 rec. 2 · decision changed in January · reason recorded"
+                  "27-A-014 · significant problem: no check for duplicate payments",
+                  "Payment file request 7 · agency delayed access · reason recorded"
                 ],
                 "requirement": "req.matters"
               },
@@ -4947,14 +5483,15 @@
           "title": "Quality system",
           "component": "component.auditspace",
           "type": "review",
-          "purpose": "Brings together the year’s quality checks, deficiencies and independence affirmations for the yearly evaluation of the quality system.",
+          "purpose": "Brings together the year’s quality checks, deficiencies and independence affirmations for the yearly evaluation of the quality system, with the peer reviews of this office and by it.",
           "personas": [
             "role.aig",
             "role.ig"
           ],
           "requirements": [
             "req.quality",
-            "req.qualitysystem"
+            "req.qualitysystem",
+            "req.peerreview"
           ],
           "layout": {
             "header": [
@@ -5005,6 +5542,18 @@
                   "Responsible official"
                 ],
                 "requirement": "req.qualitysystem"
+              },
+              {
+                "ui": "table",
+                "label": "Peer reviews",
+                "items": [
+                  "Office reviewed",
+                  "Reviewed by",
+                  "Rating",
+                  "Exceptions",
+                  "Still open"
+                ],
+                "requirement": "req.peerreview"
               }
             ],
             "aside": [
@@ -5153,6 +5702,26 @@
                   "Decision",
                   "Corrective actions and dates",
                   "Or no action, with the reason"
+                ],
+                "requirement": "req.decision"
+              },
+              {
+                "ui": "table",
+                "label": "Corrective actions",
+                "items": [
+                  "Action",
+                  "Owner",
+                  "Due",
+                  "Status"
+                ],
+                "requirement": "req.decision"
+              },
+              {
+                "ui": "list",
+                "label": "What we sent and the office’s answer",
+                "items": [
+                  "Recommendation 2 · new date, October 30 · accepted",
+                  "Recommendation 3 · work finished · more needed: the signed policy"
                 ],
                 "requirement": "req.decision"
               },
