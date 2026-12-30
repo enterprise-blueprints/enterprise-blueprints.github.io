@@ -245,6 +245,7 @@ input::placeholder { color: var(--text-muted); }
 .performance { --dc: var(--c-cyan); --dc-bg: var(--c-cyan-bg); }
 .learning { --dc: var(--c-amber); --dc-bg: var(--c-amber-bg); }
 .separations { --dc: var(--c-slate); --dc-bg: var(--c-slate-bg); }
+.vetting { --dc: var(--c-teal); --dc-bg: var(--c-teal-bg); }
 .courts { --dc: var(--c-indigo); --dc-bg: var(--c-indigo-bg); }
 
 .arrow { margin-left: auto; font-size: 21px; line-height: 1; color: var(--accent); }

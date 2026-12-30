@@ -276,7 +276,13 @@
           "id": "step.designate-the-risk",
           "persona": "role.classifier",
           "title": "Designate the risk",
-          "handoff": "The classifier sets the position’s risk level and sensitivity, which decide the checks a person in it needs."
+          "handoff": "The classifier sets the position’s risk level and sensitivity, which decide the checks a person in it needs.",
+          "leadsTo": [
+            {
+              "domain": "vetting",
+              "step": "step.raise"
+            }
+          ]
         },
         {
           "id": "step.review-the-classification",

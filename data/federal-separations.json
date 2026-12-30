@@ -142,6 +142,10 @@
             {
               "domain": "personnel",
               "step": "step.prepare-action"
+            },
+            {
+              "domain": "vetting",
+              "step": "step.end-trust"
             }
           ]
         },
@@ -1301,7 +1305,7 @@
           }
         ],
         "includes": "The model covers every kind of departure from the agency, giving notice, opening the separation case, exit clearance of property, records, the PIV card and accounts, handing over the work, final pay, lump-sum leave and debts, the SF-50 and SF-8, the exit survey, settling a deceased employee’s pay with their survivors, and reductions in force: competitive areas and levels, retention registers, release and offers of assignment, specific notices, appeals to OPM, career transition assistance, the reemployment priority list and severance pay.",
-        "excludes": "The model leaves out deciding to remove an employee, which Workplace misconduct and Performance management describe, retirement counseling and the retirement application, which Federal retirement describes, preparing and approving the SF-50 itself, which Personnel administration does, and hiring a priority candidate, which Hiring does. It also leaves out voluntary early retirement authority and separation incentive payments, transfers of function, furloughs of 30 days or less, separations of senior executives and of military members, survivor annuities, which OPM pays, and debriefing a security clearance.",
+        "excludes": "The model leaves out deciding to remove an employee, which Workplace misconduct and Performance management describe, retirement counseling and the retirement application, which Federal retirement describes, preparing and approving the SF-50 itself, which Personnel administration does, and hiring a priority candidate, which Hiring does. It also leaves out voluntary early retirement authority and separation incentive payments, transfers of function, furloughs of 30 days or less, separations of senior executives and of military members, survivor annuities, which OPM pays, and ending a person’s clearance and their continuous vetting, which Personnel vetting describes.",
         "environment": [
           {
             "title": "Departures come without warning",

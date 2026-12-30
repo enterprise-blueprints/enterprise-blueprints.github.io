@@ -1223,6 +1223,14 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.cfr-5-731-103",
+      "kind": "guidance",
+      "title": "5 CFR 731.103 · What agencies decide and what OPM decides",
+      "url": "https://www.ecfr.gov/current/title-5/section-731.103",
+      "checked": "2026-12-16",
+      "description": "Only OPM takes a suitability action against an employee over conduct after they were appointed. An agency that acts on such conduct under its own disciplinary authority tells OPM when it intends to."
     }
   ],
   "referenceModels": {
@@ -1851,7 +1859,7 @@
           "capability": "cap.discipline",
           "measure": "measure.upheld",
           "problem": "Proposals use vague charges and omit the evidence, and the action falls on appeal.",
-          "statement": "The specialist drafts the notice of proposed action from the findings: each charge with its specifications, the proposed penalty, the penalty factors the deciding official will consider, the deciding official’s name, the deadline to reply in writing and to ask for an oral reply, the right to a representative, how to review the material relied on, and any right to appeal or grieve, with where to file and what choosing one rules out. The material relied on is assembled into one file the employee can see. The workspace sets the notice and reply periods by the kind of action. A removal, a suspension over 14 days, a reduction in grade or pay or a furlough takes 30 days’ notice, unless the employee may have committed a crime punishable by imprisonment, and the specialist tells OPM when the notice is longer.",
+          "statement": "The specialist drafts the notice of proposed action from the findings: each charge with its specifications, the proposed penalty, the penalty factors the deciding official will consider, the deciding official’s name, the deadline to reply in writing and to ask for an oral reply, the right to a representative, how to review the material relied on, and any right to appeal or grieve, with where to file and what choosing one rules out. The material relied on is assembled into one file the employee can see. The workspace sets the notice and reply periods by the kind of action. A removal, a suspension over 14 days, a reduction in grade or pay or a furlough takes 30 days’ notice, unless the employee may have committed a crime punishable by imprisonment, and the specialist tells OPM when the notice is longer. When the conduct could also make the employee unsuitable for federal employment, the specialist tells OPM that the agency intends to act and records the date.",
           "story": "As an employee relations specialist, I want proposals drafted with every required element and the material assembled, so the action holds up on appeal.",
           "rule": "A notice of proposed action states the specific reasons, names the deciding official and the penalty factors, gives the employee the material relied on and explains any right to appeal. It allows the time to reply that the law sets for the kind of action.",
           "sources": [
@@ -1859,12 +1867,14 @@
             "source.usc-5-7503",
             "source.cfr-752",
             "source.mspb-process",
-            "source.rule-accountability"
+            "source.rule-accountability",
+            "source.cfr-5-731-103"
           ],
           "acceptance": [
             "A proposal to remove sets the earliest effective date 30 days after delivery.",
             "A proposal can’t be issued while a document it relies on is missing from the material file.",
-            "A removal proposed with 45 days’ notice asks the specialist to report the longer notice to OPM."
+            "A removal proposed with 45 days’ notice asks the specialist to report the longer notice to OPM.",
+            "A proposal over a falsified time record asks the specialist to tell OPM, and can’t close until the date is recorded."
           ],
           "entities": [
             "actionId",
@@ -3228,7 +3238,8 @@
             "longerNoticeReportedAt",
             "decisionTargetAt",
             "retaliationFoundBy",
-            "priorRetaliationFinding"
+            "priorRetaliationFinding",
+            "opmNotifiedAt"
           ],
           "relationship": "Each action disciplines one employee and keeps its own file."
         },

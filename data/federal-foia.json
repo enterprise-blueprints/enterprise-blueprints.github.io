@@ -274,6 +274,10 @@
             {
               "domain": "separations",
               "step": "step.search-records"
+            },
+            {
+              "domain": "vetting",
+              "step": "step.search-records"
             }
           ]
         },

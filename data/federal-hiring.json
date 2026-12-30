@@ -91,7 +91,7 @@
       "id": "role.security",
       "title": "Personnel security specialist",
       "kind": "staff",
-      "responsibility": "The security specialist starts the checks the position requires, such as fingerprints and a background investigation, and decides whether the selected person is suitable and can start, or proposes an unfavorable action.",
+      "responsibility": "The security specialist vets the selected person, as Personnel vetting describes, tells human resources when they may start, and authorizes the PIV card.",
       "need": "The specialist needs the position’s risk level, the selected person’s forms and a way to tell human resources when the checks are clear without sharing what they found.",
       "goals": [
         "Clear each new hire in time for the start date.",
@@ -100,21 +100,6 @@
       "painPoints": [
         "Forms arrive incomplete and go back and forth.",
         "Human resources asks for status by email."
-      ]
-    },
-    {
-      "id": "role.deciding",
-      "title": "Suitability deciding official",
-      "kind": "staff",
-      "responsibility": "The deciding official decides whether the agency takes an unfavorable suitability action that a security specialist has proposed. They work independently of the specialist.",
-      "need": "The official needs the proposal, the material behind it and the person’s answer in one record, with nothing about the case said to them outside it.",
-      "goals": [
-        "Decide each case on the record alone.",
-        "Give the person reasons they can understand and answer."
-      ],
-      "painPoints": [
-        "The specialist who proposed the action explains the case in the hallway.",
-        "Decisions go out without saying how to appeal."
       ]
     },
     {
@@ -336,7 +321,7 @@
     {
       "id": "process.offer",
       "title": "Make an offer and agree on a start date",
-      "description": "The agency makes a tentative offer that depends on the checks the position requires, completes the checks, with an independent official deciding any unfavorable action, and makes a final offer with the start date.",
+      "description": "The agency makes a tentative offer that depends on the checks the position requires, has the person vetted, and makes a final offer with the start date once they are cleared.",
       "capabilities": [
         "cap.communication",
         "cap.suitability"
@@ -364,19 +349,13 @@
           "id": "step.complete-the-checks",
           "persona": "role.security",
           "title": "Complete the checks",
-          "handoff": "The security specialist runs the checks the position requires and tells human resources when the person may start."
-        },
-        {
-          "id": "step.decide-suitability",
-          "persona": "role.security",
-          "title": "Decide suitability",
-          "handoff": "The security specialist decides from the investigation whether the person is suitable, and proposes an unfavorable action when they aren’t."
-        },
-        {
-          "id": "step.decide-the-proposed-action",
-          "persona": "role.deciding",
-          "title": "Decide on the proposal",
-          "handoff": "The deciding official reads the proposal and the person’s answer and decides in writing. Human resources then makes the final offer or withdraws the tentative one."
+          "handoff": "The security specialist has the person vetted for the position and tells human resources when they may start, or that they may not.",
+          "leadsTo": [
+            {
+              "domain": "vetting",
+              "step": "step.take-request"
+            }
+          ]
         },
         {
           "id": "step.make-the-final-offer",
@@ -571,12 +550,10 @@
       "id": "cap.suitability",
       "title": "Pre-employment checks",
       "description": "Staff confirm a selected person can start, through the checks the position requires, without sharing what the checks found.",
-      "scope": "Each position’s risk is designated, and criminal history is asked about only after a conditional offer, unless the job is sensitive or the law requires it. An official independent of the one who proposed it decides any unfavorable action, which the person may appeal to OPM.",
+      "scope": "Each position’s risk is designated, and criminal history is asked about only after a conditional offer, unless the job is sensitive or the law requires it. Personnel vetting covers the checks and the decision, and this domain keeps only their status.",
       "sources": [
         "source.designation",
-        "source.usc-5-9202",
-        "source.cfr-5-731-404",
-        "source.cfr-5-731-501"
+        "source.usc-5-9202"
       ]
     },
     {
@@ -753,8 +730,7 @@
       "frequency": "Monthly",
       "records": [
         "offerId",
-        "checkId",
-        "adjudicationId"
+        "checkId"
       ],
       "sources": [
         "source.merit-hiring-plan",
@@ -1271,22 +1247,6 @@
       "description": "OPM lists the rules for deciding whether a person is suitable for federal employment, including 5 CFR part 731, which changed in July and September 2026."
     },
     {
-      "id": "source.notice",
-      "kind": "guidance",
-      "title": "5 CFR 731.402 · Notice of proposed action",
-      "url": "https://www.law.cornell.edu/cfr/text/5/731.402",
-      "checked": "2026-12-16",
-      "description": "Before an agency takes an unfavorable suitability action, its notice gives the specific reasons and the right to answer in writing, and section 731.403 allows up to 30 days to answer."
-    },
-    {
-      "id": "source.cvs",
-      "kind": "guidance",
-      "title": "5 CFR 731.206 · Reporting suitability decisions",
-      "url": "https://www.law.cornell.edu/cfr/text/5/731.206",
-      "checked": "2026-12-14",
-      "description": "Agencies report each investigation’s result and the decision based on it to the Central Verification System or its successor."
-    },
-    {
       "id": "source.usa-staffing",
       "kind": "vendor",
       "title": "OPM · USA Staffing",
@@ -1607,54 +1567,6 @@
       "description": "The agency designates every position at high, moderate or low risk, according to its potential for adverse impact on the efficiency or integrity of the service."
     },
     {
-      "id": "source.cfr-5-731-103",
-      "kind": "guidance",
-      "title": "5 CFR 731.103 · What agencies decide and what OPM decides",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.103",
-      "checked": "2026-12-16",
-      "description": "Agencies decide suitability for applicants and new appointees. They refer to OPM any case with evidence of an intentional false statement or fraud in applying, or of acts to overthrow the government."
-    },
-    {
-      "id": "source.cfr-5-731-202",
-      "kind": "guidance",
-      "title": "5 CFR 731.202 · Suitability criteria",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.202",
-      "checked": "2026-12-16",
-      "description": "A suitability decision rests only on the listed factors, such as misconduct in employment, criminal or dishonest conduct and false statements."
-    },
-    {
-      "id": "source.cfr-5-731-404",
-      "kind": "guidance",
-      "title": "5 CFR 731.404 · The decision on a suitability action",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.404",
-      "checked": "2026-12-16",
-      "description": "The official who decides is independent of the one who proposed the action and can’t discuss its merits with them privately. The decision is in writing and dated, gives the reasons and says how to appeal."
-    },
-    {
-      "id": "source.cfr-5-731-501",
-      "kind": "guidance",
-      "title": "5 CFR 731.501 · Right to appeal to OPM",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.501",
-      "checked": "2026-12-16",
-      "description": "Since September 2, 2026, a person appeals an unfavorable suitability action to OPM instead of the Merit Systems Protection Board."
-    },
-    {
-      "id": "source.cfr-5-731-502",
-      "kind": "guidance",
-      "title": "5 CFR 731.502 · Filing a suitability appeal",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.502",
-      "checked": "2026-12-16",
-      "description": "The person files an appeal online with OPM within 30 calendar days after the action takes effect, with 10 more days for an applicant whose notice came by mail."
-    },
-    {
-      "id": "source.cfr-5-731-503",
-      "kind": "guidance",
-      "title": "5 CFR 731.503 · The agency’s response to an appeal",
-      "url": "https://www.ecfr.gov/current/title-5/section-731.503",
-      "checked": "2026-12-16",
-      "description": "The agency sends OPM its response and the full record of the action within 30 calendar days of hearing about the appeal."
-    },
-    {
       "id": "source.applicant-flow",
       "kind": "guidance",
       "title": "OPM · Clarification on workforce and applicant flow data, June 2025",
@@ -1816,15 +1728,11 @@
             ]
           },
           {
-            "text": "OPM’s end-to-end hiring roadmap aims to fill a job within 80 days of the manager’s request. Before the new employee starts, the agency completes the checks the position requires and decides whether the person is suitable for federal employment. An agency can’t ask about criminal history until it makes a conditional offer, with a few exceptions. An official who didn’t propose it decides any unfavorable suitability action, and the person can appeal to OPM.",
+            "text": "OPM’s end-to-end hiring roadmap aims to fill a job within 80 days of the manager’s request. Before the new employee starts, the agency completes the checks the position requires and decides whether the person is suitable for federal employment. An agency can’t ask about criminal history until it makes a conditional offer, with a few exceptions. The Personnel vetting domain covers those checks, the decision and the person’s right to answer and appeal.",
             "sources": [
               "source.reform",
               "source.suitability",
-              "source.notice",
-              "source.cvs",
-              "source.usc-5-9202",
-              "source.cfr-5-731-404",
-              "source.cfr-5-731-501"
+              "source.usc-5-9202"
             ]
           },
           {
@@ -1837,8 +1745,8 @@
             ]
           }
         ],
-        "includes": "The model starts when a manager asks to fill a funded position. It covers planning the assessment, announcing the job on USAJOBS, receiving and rating applications, conflicts of interest, priority for displaced federal employees, issuing and sharing the certificate, notifying applicants, interviews, selection, pass-over requests, the hiring committee’s approval, the tentative and final offers, pre-employment checks, the new-hire forms, day-one readiness, the PIV card, the oath of office and verifying eligibility to work through E-Verify.",
-        "excludes": "The model leaves out workforce planning, approving a funded position, and classifying it and writing its description, which come before a request and which the federal position management and classification model covers, and the background investigation itself, which an investigating agency runs. It also leaves out probation and the personnel and payroll system the appointment goes to. A new employee’s required training continues in Learning and development. The final offer leads into Personnel administration, where HR processes the appointment. A candidate’s request for an accommodation leads there too, to the coordinator who decides it.",
+        "includes": "The model starts when a manager asks to fill a funded position. It covers planning the assessment, announcing the job on USAJOBS, receiving and rating applications, conflicts of interest, priority for displaced federal employees, issuing and sharing the certificate, notifying applicants, interviews, selection, pass-over requests, the hiring committee’s approval, the tentative and final offers, the status of pre-employment checks, the new-hire forms, day-one readiness, the PIV card, the oath of office and verifying eligibility to work through E-Verify.",
+        "excludes": "The model leaves out workforce planning, approving a funded position, and classifying it and writing its description, which come before a request and which the federal position management and classification model covers, and vetting the selected person, from the background investigation to the suitability decision and any appeal, which Personnel vetting describes. It also leaves out probation and the personnel and payroll system the appointment goes to. A new employee’s required training continues in Learning and development. The final offer leads into Personnel administration, where HR processes the appointment. A candidate’s request for an accommodation leads there too, to the coordinator who decides it.",
         "environment": [
           {
             "title": "One national job board",
@@ -1965,8 +1873,7 @@
           {
             "id": "term.suitability",
             "term": "Suitability",
-            "definition": "Whether a person’s character and conduct fit federal employment in a given position, decided from the background investigation against the criteria for the position’s risk level. One official proposes an unfavorable action and another decides it.",
-            "record": "adjudicationId"
+            "definition": "Whether a person’s character and conduct fit federal employment in a given position, decided from the background investigation against the criteria for the position’s risk level. Personnel vetting describes how it is decided."
           }
         ]
       },
@@ -2025,7 +1932,6 @@
             "req.offer",
             "req.checks",
             "req.onboard",
-            "req.adjudicate",
             "req.approval",
             "req.share",
             "req.schedule",
@@ -2068,7 +1974,6 @@
             "req.priority",
             "req.passover",
             "req.history",
-            "req.action",
             "req.firstday",
             "req.eligibility"
           ]
@@ -2660,78 +2565,22 @@
           "capability": "cap.suitability",
           "measure": "measure.checks",
           "problem": "Forms go back and forth by email, and human resources asks the security office for status one person at a time.",
-          "statement": "The security specialist starts the checks the position’s risk level requires, such as fingerprints and the background investigation forms. Each check’s status shows on the offer, and the security specialist records when the person may start. Human resources and the manager see statuses, never what the checks found.",
+          "statement": "When the person accepts the tentative offer, the workspace asks the agency’s vetting system to vet them for the position. Each check’s status comes back to the offer, with the day the person may start, any limit on their work and, in the end, whether they are cleared. Human resources and the manager see statuses, never what the checks found. When the person isn’t cleared, human resources withdraws the offer.",
           "story": "As a personnel security specialist, I want each check’s status in one place, so human resources stops asking and the new hire starts on time.",
-          "rule": "Only the security specialist, and the official who decides a proposed action, see what a check found. A person may start before the investigation ends only when the agency’s policy allows it and the security specialist approves.",
+          "rule": "The hiring case never holds what a check found or why a person wasn’t cleared. A person may start before the investigation ends only when the security office allows it.",
           "sources": [
             "source.designation",
             "source.suitability"
           ],
           "acceptance": [
             "Fingerprint results clear, and the offer shows the investigation forms as the last open check.",
-            "The manager sees “Checks clear” on the offer and nothing about what they found."
+            "The manager sees “Checks clear” on the offer and nothing about what they found.",
+            "Accepting a tentative offer sends one request for vetting, with the position and the start date the manager wants.",
+            "A person who may start early shows the date and “no access to payment systems”, with no reason."
           ],
           "entities": [
             "checkId",
             "offerId"
-          ]
-        },
-        {
-          "id": "req.adjudicate",
-          "title": "Decide suitability from the investigation and report it",
-          "step": "step.decide-suitability",
-          "capability": "cap.suitability",
-          "measure": "measure.checks",
-          "problem": "Investigation results arrive as files the security office reviews by hand, and a decision made weeks ago may never reach human resources or the government-wide record.",
-          "statement": "When the investigation comes back, the security specialist checks that it is complete enough to decide on, and sends one that isn’t back to the investigating agency. They decide whether the person is suitable against the criteria for the position’s risk level and record the decision with its basis. When the person isn’t, the specialist proposes the action and sends them the reasons, and a separate official decides. A case with evidence of an intentional false statement or fraud in applying goes to OPM instead. Human resources sees only whether the decision is favorable, and acts on it. The workspace reports the decision to the Central Verification System, the government-wide record of investigations and decisions.",
-          "story": "As a personnel security specialist, I want each investigation’s decision recorded once and passed on, so the final offer and the government-wide record never wait on a decision already made.",
-          "rule": "Before an unfavorable decision, the person gets the specific reasons in writing, may see the material behind them and has up to 30 days to answer. Only OPM decides a case of false statements or fraud in applying. Only the security specialist sees what the investigation found, and the deciding official sees it when an action is proposed.",
-          "sources": [
-            "source.cfr-5-731-202",
-            "source.notice",
-            "source.cvs",
-            "source.cfr-5-731-103"
-          ],
-          "acceptance": [
-            "An investigation missing the employment checks goes back to the investigating agency, and the offer shows the investigation as still open.",
-            "A favorable decision lets human resources send the final offer, and the decision reaches the Central Verification System.",
-            "A person facing an unfavorable decision gets the reasons in writing and 30 days to answer, and the decision waits for the answer or the deadline.",
-            "An investigation that shows an invented degree is referred to OPM, and the agency can’t propose its own action."
-          ],
-          "entities": [
-            "adjudicationId",
-            "checkId",
-            "offerId"
-          ]
-        },
-        {
-          "id": "req.action",
-          "title": "Have an independent official decide each unfavorable action",
-          "step": "step.decide-the-proposed-action",
-          "capability": "cap.suitability",
-          "measure": "measure.checks",
-          "problem": "The specialist who proposed to turn someone down also makes the final decision, or talks it over with the person who does, and the action is overturned.",
-          "statement": "The deciding official sees the proposal, the material behind it and the person’s answer, and decides once the person has answered or the 30 days have passed. The written decision gives the reasons and says how to appeal to OPM and by when. Anything the specialist adds about the case goes into the record and to the person, never to the official alone. If the person appeals, the workspace sets the date the agency’s response is due and gathers the record for OPM. The final decision goes to the Central Verification System.",
-          "story": "As the deciding official, I want the whole case in one record, so my decision rests only on what the person could see and answer.",
-          "rule": "The person who proposed an action never decides it, and the two don’t discuss its merits outside the record. Every unfavorable decision is in writing and dated, with its reasons and the right to appeal to OPM within 30 days. The agency answers an appeal within 30 days of hearing about it.",
-          "sources": [
-            "source.cfr-5-731-404",
-            "source.cfr-5-731-501",
-            "source.cfr-5-731-502",
-            "source.cfr-5-731-503",
-            "source.cvs"
-          ],
-          "acceptance": [
-            "The specialist who proposed an action can’t be assigned to decide it.",
-            "A message from the specialist to the official about the case is added to the record and sent to the person.",
-            "A decision can’t be sent without its reasons and how to appeal to OPM.",
-            "OPM’s notice of an appeal on October 5 sets the agency’s response for November 4."
-          ],
-          "entities": [
-            "adjudicationId",
-            "checkId",
-            "offerId",
-            "decisionAppealId"
           ]
         },
         {
@@ -3376,7 +3225,7 @@
           "id": "component.hr",
           "layer": "layer.experience",
           "title": "Staffing workspace",
-          "description": "A human resources specialist plans the assessment, publishes the announcement, decides qualifications, refers priority candidates, issues and shares certificates, sends pass-over requests for a decision, notifies applicants and makes offers, and the security specialist tracks the checks. The deciding official decides each unfavorable suitability action.",
+          "description": "A human resources specialist plans the assessment, publishes the announcement, decides qualifications, refers priority candidates, issues and shares certificates, sends pass-over requests for a decision, notifies applicants and makes offers, and sees the status of each person’s checks. The security specialist authorizes PIV cards.",
           "capabilities": [
             "cap.publication",
             "cap.communication",
@@ -3398,7 +3247,6 @@
             "req.offer",
             "req.checks",
             "req.task",
-            "req.adjudicate",
             "req.assist",
             "req.contact",
             "req.recordsearch",
@@ -3406,7 +3254,6 @@
             "req.passover",
             "req.share",
             "req.history",
-            "req.action",
             "req.credential",
             "req.eligibility"
           ],
@@ -3420,7 +3267,6 @@
             "offerId",
             "checkId",
             "taskId",
-            "adjudicationId",
             "contactId",
             "searchId",
             "priorityId",
@@ -3430,7 +3276,6 @@
             "credentialId",
             "onboardingId",
             "verificationId",
-            "decisionAppealId",
             "ratingId",
             "certificateCandidateId"
           ]
@@ -3705,7 +3550,6 @@
           "description": "The service drafts each applicant notice from its template when an application’s status changes and keeps it with the application.",
           "capabilities": [
             "cap.communication",
-            "cap.suitability",
             "cap.hireplanning",
             "cap.examining",
             "cap.hireselection"
@@ -3715,8 +3559,7 @@
             "req.task",
             "req.priority",
             "req.passover",
-            "req.share",
-            "req.action"
+            "req.share"
           ],
           "entities": [
             "messageId",
@@ -3727,10 +3570,8 @@
             "passoverId",
             "selectionId",
             "shareId",
-            "adjudicationId",
             "checkId",
             "offerId",
-            "decisionAppealId",
             "certificateCandidateId"
           ]
         },
@@ -3792,7 +3633,6 @@
             "req.approval",
             "req.share",
             "req.history",
-            "req.action",
             "req.arrival",
             "req.eligibility"
           ],
@@ -3809,7 +3649,6 @@
             "offerId",
             "referenceId",
             "taskId",
-            "adjudicationId",
             "suggestionId",
             "contactId",
             "retentionId",
@@ -3821,7 +3660,6 @@
             "checkId",
             "onboardingId",
             "verificationId",
-            "decisionAppealId",
             "certificateCandidateId"
           ]
         },
@@ -3893,20 +3731,16 @@
           "id": "component.investigation",
           "layer": "layer.exchange",
           "title": "Check interface",
-          "description": "The interface starts each check with the investigating agency and returns its status and the investigation, which only the security specialist sees, and reports each suitability decision to the Central Verification System.",
+          "description": "The interface asks the agency’s vetting system to vet each selected person, and returns the status of each check, the day the person may start and any limit on their work, but never what a check found.",
           "capabilities": [
             "cap.suitability"
           ],
           "requirements": [
-            "req.checks",
-            "req.adjudicate",
-            "req.action"
+            "req.checks"
           ],
           "entities": [
             "checkId",
-            "adjudicationId",
-            "offerId",
-            "decisionAppealId"
+            "offerId"
           ]
         },
         {
@@ -3969,12 +3803,12 @@
           "entities": []
         },
         {
-          "id": "component.nbis",
-          "title": "Background investigation service",
-          "description": "The government-wide service that conducts background investigations for most agencies, from the applicant’s forms to the finished investigation, through its National Background Investigation Services.",
+          "id": "component.vettingsystem",
+          "title": "Personnel vetting system",
+          "description": "The agency’s own system for vetting people, which the Personnel vetting domain describes. It keeps what the checks find, and shares only a status.",
           "layer": "layer.systems",
-          "kind": "service",
-          "owner": "The Defense Counterintelligence and Security Agency",
+          "kind": "system",
+          "owner": "The agency’s personnel security office",
           "capabilities": [],
           "requirements": [],
           "entities": []
@@ -4058,7 +3892,7 @@
           "id": "integration.checks",
           "fromComponent": "component.case",
           "toComponent": "component.investigation",
-          "exchange": "The case file starts the checks for an accepted tentative offer with the position’s risk level. The investigating agency returns each check’s status and whether it is clear."
+          "exchange": "The case file starts the checks for an accepted tentative offer with the position’s risk level. Each check’s status comes back, with the day the person may start."
         },
         {
           "id": "integration.appointment",
@@ -4081,8 +3915,8 @@
         {
           "id": "integration.investigation",
           "fromComponent": "component.investigation",
-          "toComponent": "component.nbis",
-          "exchange": "The check interface starts each investigation and receives its status and the finished investigation."
+          "toComponent": "component.vettingsystem",
+          "exchange": "The check interface sends each request for vetting with the person, the position and the date needed, and receives the status, the start date and any limit."
         },
         {
           "id": "integration.payroll",
@@ -4443,49 +4277,11 @@
             "kind",
             "status",
             "startedAt",
-            "clearedAt"
+            "clearedAt",
+            "mayStartAt",
+            "workLimits"
           ],
-          "relationship": "Each check is one that an offer depends on, such as fingerprints or the background investigation."
-        },
-        {
-          "title": "Suitability decision",
-          "key": "adjudicationId",
-          "fields": [
-            "offerId",
-            "checkId",
-            "riskLevel",
-            "decision",
-            "basis",
-            "noticeSentAt",
-            "answeredAt",
-            "decidedAt",
-            "reportedAt",
-            "proposedBy",
-            "decidedBy",
-            "opmReferredAt",
-            "opmReferralReason"
-          ],
-          "relationship": "Each decision rests on one person’s investigation and settles their offer."
-        },
-        {
-          "title": "Decision appeal",
-          "key": "decisionAppealId",
-          "fields": [
-            "adjudicationId",
-            "forum",
-            "caseNumber",
-            "noticeAt",
-            "fileBy",
-            "filedAt",
-            "lateReason",
-            "meanwhile",
-            "outcome",
-            "decidedAt",
-            "remedy",
-            "remedyDoneAt",
-            "responseDueAt"
-          ],
-          "relationship": "A person may appeal an unfavorable suitability decision to OPM."
+          "relationship": "Each check is one that an offer depends on, such as fingerprints or the background investigation, and holds only its status."
         },
         {
           "title": "Message",
@@ -4756,16 +4552,6 @@
           "field": "requestId"
         },
         {
-          "parent": "offerId",
-          "child": "adjudicationId",
-          "field": "offerId"
-        },
-        {
-          "parent": "checkId",
-          "child": "adjudicationId",
-          "field": "checkId"
-        },
-        {
           "parent": "vacancyId",
           "child": "suggestionId",
           "field": "vacancyId"
@@ -4824,11 +4610,6 @@
           "parent": "onboardingId",
           "child": "credentialId",
           "field": "onboardingId"
-        },
-        {
-          "parent": "adjudicationId",
-          "child": "decisionAppealId",
-          "field": "adjudicationId"
         },
         {
           "parent": "vacancyId",
@@ -4918,7 +4699,7 @@
         {
           "id": "control.vetting",
           "title": "Check results",
-          "description": "Pass only each check’s status across the interface, and keep what a check found with the investigating agency, the security specialist and the official who decides a proposed action. Keep the forms that ask about criminal or credit history closed until a tentative offer is sent.",
+          "description": "Pass only each check’s status across the interface, and keep what a check found in the vetting system. Keep the forms that ask about criminal or credit history closed until a tentative offer is sent.",
           "family": "protection",
           "threat": "Background investigation details reach the hiring team.",
           "components": [
@@ -4985,7 +4766,7 @@
           "vendor": "Office of Personnel Management",
           "title": "OPM’s USA Staffing with USAJOBS",
           "description": "Most agencies hire with USA Staffing, OPM’s talent acquisition system, which connects to USAJOBS. Specialists build assessments and announcements, rate applicants, issue certificates and send notices in USA Staffing, managers and experts review applicants in it, and its onboarding features collect the new-hire forms and pass the appointment to the agency’s personnel system.",
-          "consideration": "The agency configures USA Staffing rather than building it, so the screens and rules follow OPM’s product. It would need to confirm how its personnel and payroll system and its investigating agency connect, and which reports give the time to hire it wants.",
+          "consideration": "The agency configures USA Staffing rather than building it, so the screens and rules follow OPM’s product. It would need to confirm how its personnel and payroll system and its vetting system connect, and which reports give the time to hire it wants.",
           "hosting": "Runs in OPM’s USA Staffing and USAJOBS, which OPM hosts for agencies, with the two AI assistants in the agency’s Power Platform tenant. The assistants read applicants’ personal information, such as their work history and transcripts, so the tenant needs at least a FedRAMP Moderate authorization.",
           "zones": [
             {
@@ -5018,9 +4799,9 @@
               "zone": "provider"
             },
             {
-              "id": "node.nbis",
-              "title": "Background investigation service",
-              "zone": "provider"
+              "id": "node.vetting",
+              "title": "Personnel vetting system",
+              "zone": "agency"
             },
             {
               "id": "node.positions",
@@ -5076,9 +4857,9 @@
             {
               "between": [
                 "node.usastaffing",
-                "node.nbis"
+                "node.vetting"
               ],
-              "method": "The background investigation service’s interface for agencies, over HTTPS",
+              "method": "Requests and statuses exchanged over HTTPS where both systems allow it, and entered by the specialist where they don’t",
               "integrations": [
                 "integration.investigation"
               ]
@@ -5273,11 +5054,11 @@
               "node": "node.usajobs"
             },
             {
-              "component": "component.nbis",
-              "product": "the National Background Investigation Services",
-              "implementation": "Use the National Background Investigation Services, as every agency does, through the check interface.",
+              "component": "component.vettingsystem",
+              "product": "The agency’s current personnel vetting system",
+              "implementation": "Keep the system the security office has, and exchange only requests and statuses with it.",
               "existing": true,
-              "node": "node.nbis"
+              "node": "node.vetting"
             },
             {
               "component": "component.payroll",
@@ -5328,8 +5109,8 @@
           "vendor": "Microsoft",
           "title": "A hiring workspace with Microsoft Power Platform",
           "description": "An agency that hires outside USA Staffing, for example under its own excepted-service authority, builds the staff, expert and manager workspaces in Power Apps on Dataverse. A Power Pages site shows applicants their status and offers, while announcements still go to USAJOBS through Logic Apps. Azure Functions build certificates, and Power BI reports the time to hire.",
-          "consideration": "The agency would own the rating and preference rules, and an examining audit would test them. It would also need to connect to USAJOBS, its investigating agency and its personnel system.",
-          "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. Applications hold applicants’ personal information, such as their work history, transcripts and veterans’ preference documents, but the background investigations stay with the investigating agency, so the tenant needs at least a FedRAMP Moderate authorization.",
+          "consideration": "The agency would own the rating and preference rules, and an examining audit would test them. It would also need to connect to USAJOBS, its vetting system and its personnel system.",
+          "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. Applications hold applicants’ personal information, such as their work history, transcripts and veterans’ preference documents, but the background investigations stay in the vetting system, so the tenant needs at least a FedRAMP Moderate authorization.",
           "zones": [
             {
               "id": "public",
@@ -5395,9 +5176,9 @@
               "zone": "provider"
             },
             {
-              "id": "node.nbis",
-              "title": "Background investigation service",
-              "zone": "provider"
+              "id": "node.vetting",
+              "title": "Personnel vetting system",
+              "zone": "agency"
             },
             {
               "id": "node.positions",
@@ -5522,9 +5303,9 @@
             {
               "between": [
                 "node.flows",
-                "node.nbis"
+                "node.vetting"
               ],
-              "method": "The background investigation service’s interface for agencies, over HTTPS",
+              "method": "The vetting system’s API over HTTPS, limited to requests and statuses",
               "integrations": [
                 "integration.investigation"
               ]
@@ -5719,11 +5500,11 @@
               "node": "node.usajobs"
             },
             {
-              "component": "component.nbis",
-              "product": "the National Background Investigation Services",
-              "implementation": "Use the National Background Investigation Services, as every agency does, through the check interface.",
+              "component": "component.vettingsystem",
+              "product": "The agency’s current personnel vetting system",
+              "implementation": "Keep the system the security office has, and exchange only requests and statuses with it.",
               "existing": true,
-              "node": "node.nbis"
+              "node": "node.vetting"
             },
             {
               "component": "component.payroll",
@@ -6715,9 +6496,10 @@
                 "items": [
                   "Fingerprints",
                   "Investigation forms",
-                  "Investigation started"
+                  "Investigation started",
+                  "May start August 3 · no access to payment systems yet"
                 ],
-                "current": 2,
+                "current": 4,
                 "requirement": "req.checks"
               },
               {
@@ -6733,7 +6515,7 @@
             "aside": [
               {
                 "ui": "notice",
-                "label": "Checks show only their status here. What a check found stays with the security office."
+                "label": "Checks show only their status here. What a check found stays in the vetting system."
               }
             ],
             "footer": [
@@ -6741,7 +6523,11 @@
                 "ui": "buttons",
                 "items": [
                   "Send the final offer",
-                  "Mark the checks clear"
+                  "Withdraw the offer",
+                  {
+                    "label": "PIV card",
+                    "to": "screen.credential"
+                  }
                 ]
               }
             ]
@@ -6801,154 +6587,61 @@
           }
         },
         {
-          "id": "screen.suitability",
-          "title": "Suitability decision",
+          "id": "screen.credential",
+          "title": "PIV card",
           "component": "component.hr",
-          "type": "review",
-          "purpose": "Lets the security specialist check that an investigation is complete, decide suitability or propose an unfavorable action, and report the decision.",
+          "type": "detail",
+          "purpose": "Shows the security specialist where a new employee’s PIV card stands, and lets them authorize it.",
           "personas": [
             "role.security"
           ],
           "requirements": [
-            "req.adjudicate",
             "req.credential"
           ],
           "layout": {
             "header": [
               {
                 "ui": "heading",
-                "label": "Suitability · Jordan Lee · Data Analyst, GS-12 · Moderate risk"
+                "label": "PIV card · Jordan Lee · starts Monday, August 3"
               }
             ],
             "main": [
               {
                 "ui": "checklist",
-                "label": "Investigation complete",
-                "items": [
-                  "Identity and fingerprints",
-                  "Employment and references",
-                  "Law enforcement checks",
-                  "Credit check"
-                ],
-                "current": 4
-              },
-              {
-                "ui": "form",
-                "label": "Decision",
-                "items": [
-                  "Suitable, or propose an unfavorable action",
-                  "Basis",
-                  "Notice of reasons sent",
-                  "Refer to OPM: false statement or fraud"
-                ],
-                "requirement": "req.adjudicate"
-              }
-            ],
-            "aside": [
-              {
-                "ui": "notice",
-                "label": "Human resources sees only whether the decision is favorable. The decision goes to the Central Verification System when you record it."
-              },
-              {
-                "ui": "checklist",
-                "label": "PIV card · Jordan Lee",
+                "label": "Before you authorize it",
                 "items": [
                   "Sponsored with the tentative offer",
                   "Identity documents and fingerprints enrolled",
-                  "Fingerprint check adjudicated",
-                  "Investigation started",
-                  "Authorized"
+                  "Fingerprint check clear",
+                  "Investigation started"
                 ],
                 "current": 4,
                 "requirement": "req.credential"
-              }
-            ],
-            "footer": [
-              {
-                "ui": "buttons",
-                "items": [
-                  "Return to the investigating agency",
-                  "Record the decision",
-                  {
-                    "label": "Open the proposed action",
-                    "to": "screen.action"
-                  },
-                  {
-                    "label": "Offers and checks",
-                    "to": "screen.offers"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "id": "screen.action",
-          "title": "Proposed unfavorable action",
-          "component": "component.hr",
-          "type": "review",
-          "purpose": "Gives the deciding official the proposal and the person’s answer, and records the decision and any appeal.",
-          "personas": [
-            "role.deciding",
-            "role.security"
-          ],
-          "requirements": [
-            "req.action"
-          ],
-          "layout": {
-            "header": [
-              {
-                "ui": "heading",
-                "label": "Proposed action · Candidate for budget analyst · Moderate risk"
-              },
-              {
-                "ui": "steps",
-                "items": [
-                  "Notice of reasons",
-                  "Answer",
-                  "Decision",
-                  "Appeal"
-                ],
-                "current": 2
-              }
-            ],
-            "main": [
-              {
-                "ui": "checklist",
-                "label": "The record",
-                "items": [
-                  "Proposal and reasons · sent August 10",
-                  "Material the proposal rests on",
-                  "The person’s answer · received September 2"
-                ],
-                "current": 3,
-                "requirement": "req.action"
               },
               {
                 "ui": "form",
-                "label": "Decision",
+                "label": "Authorize",
                 "items": [
-                  "Take the action or not",
-                  "Reasons",
-                  "How to appeal to OPM, within 30 days"
+                  "Authorized by",
+                  "Date"
                 ],
-                "requirement": "req.action"
+                "requirement": "req.credential"
               }
             ],
             "aside": [
               {
                 "ui": "notice",
-                "label": "You can’t discuss the merits of this case with the specialist who proposed it. Anything they add goes into the record and to the person."
+                "label": "The card can be authorized once the investigation has started and the fingerprint check is clear, or when the person is cleared."
               }
             ],
             "footer": [
               {
                 "ui": "buttons",
                 "items": [
-                  "Send the decision",
+                  "Authorize the card",
                   {
-                    "label": "Back to suitability",
-                    "to": "screen.suitability"
+                    "label": "Offers and checks",
+                    "to": "screen.offers"
                   }
                 ]
               }
