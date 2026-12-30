@@ -10,7 +10,7 @@
   "summary": "A person asks a federal agency for records. The agency locates the material, reviews what it can share and sends a response.",
   "overview": "The Freedom of Information Act (FOIA) gives the public a way to request federal agency records. A requester describes the material they want. Staff who know the agency’s work help locate those records, and the FOIA office reviews the material and explains its response.",
   "example": "A reporter asks a transportation agency for the inspection reports on a local bridge from 2022 to 2024. The FOIA coordinator logs the request, places the reporter in the news media fee category and sends a search task to the bridge program office. A disclosure specialist withholds the private inspectors’ names and phone numbers, and the reporter downloads 485 pages and a letter that explains each withholding.",
-  "variation": "Some agencies have a central FOIA office. Others give individual components responsibility for their own records. A request covering several offices may involve more than one search. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws.",
+  "variation": "Some agencies have a central FOIA office. Others give individual components responsibility for their own records. A request covering several offices may involve more than one search. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws. States have public records laws of their own, with their own deadlines, exemptions and fees. Washington, for example, gives an agency five business days to provide the records, refuse them, ask what the request means or estimate when it will respond.",
   "personas": [
     {
       "id": "role.requester",
@@ -1381,6 +1381,14 @@
       "description": "The Department of Justice’s own rule keeps all letters about a request and copies of the requested records until their schedule allows disposal. No record is destroyed while a request, appeal or lawsuit about it is open."
     },
     {
+      "id": "source.rcw-42-56-520",
+      "kind": "agency-example",
+      "title": "RCW 42.56.520 · Prompt responses required",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=42.56.520",
+      "checked": "2026-12-30",
+      "description": "Washington State’s deadline for a first answer to a public records request, the estimate an agency gives and what it does when a request is unclear."
+    },
+    {
       "id": "source.usc-44-3314",
       "kind": "guidance",
       "title": "44 U.S.C. 3314 · Disposal of records",
@@ -1643,7 +1651,8 @@
             "req.recordsearch",
             "req.extend",
             "req.expedite",
-            "req.submitter"
+            "req.submitter",
+            "req.pause"
           ]
         },
         {
@@ -1780,7 +1789,7 @@
           "capability": "cap.tracking",
           "measure": "measure.visibility",
           "problem": "Requests arrive through the portal, by email and by mail, and a request that isn’t logged has no deadline anyone can see.",
-          "statement": "The workspace records every request with its channel, the time it arrived and its track, gives it a tracking number and counts its due date in working days. The requester sees the status and due date. The coordinator can change a due date only with a reason, which the history keeps. No one needs an account to make a request. A requester who wants to follow their requests online signs in with Login.gov, which brings together the requests they have made.",
+          "statement": "The workspace records every request with its channel, the time it arrived and its track, gives it a tracking number and counts its due date in working days. The requester sees the status in plain words, the due date and the date the office expects to finish. The coordinator can change a due date only with a reason, which the history keeps. No one needs an account to make a request. A requester who wants to follow their requests online signs in with Login.gov, which brings together the requests they have made. Someone without an account can ask for the status with their tracking number and email address. The answer goes only to the address on the request, and the page says the same thing whether or not they match.",
           "story": "As a FOIA coordinator, I want every request in one queue with its due date, so none waits unseen.",
           "rule": "The clock starts when the office responsible for the records receives the request, and no later than 10 working days after any FOIA office of the agency receives it. It skips weekends and federal holidays.",
           "sources": [
@@ -1791,8 +1800,9 @@
           ],
           "acceptance": [
             "A request received on Friday, January 5, 2024 shows a due date of February 5: 20 working days, skipping the Martin Luther King Jr. Day holiday.",
-            "A requester who checks the portal sees the tracking number, the date received and the due date.",
-            "A person makes a request without signing in, and gets the tracking number and the letters by email or mail."
+            "A requester who checks the portal sees the tracking number, the date received, the due date and the estimated finish date.",
+            "A person makes a request without signing in, and gets the tracking number and the letters by email or mail.",
+            "Someone who enters a tracking number with the wrong email address reads the same message as the requester would, and no email goes out."
           ],
           "entities": [
             "requestId",
@@ -1873,6 +1883,29 @@
             "feeId",
             "requestId",
             "requesterId"
+          ]
+        },
+        {
+          "id": "req.pause",
+          "title": "Pause the clock and start it again",
+          "step": "step.decide-fees",
+          "capability": "cap.tracking",
+          "measure": "measure.ontime",
+          "problem": "One number for the days paused can’t show why the clock stopped, how often or whether the law allowed it.",
+          "statement": "When the coordinator asks the requester a question that stops the clock, the workspace records why, links the letter and shows the date to answer by. The clock starts again on the day the answer arrives, and the due date moves by the working days lost.",
+          "story": "As a FOIA coordinator, I want every pause kept with its question and answer, so I can show how a due date was worked out.",
+          "rule": "The clock can stop once for the office to ask for information, and as often as needed to settle fees. The requester’s answer ends the pause.",
+          "sources": [
+            "source.statute"
+          ],
+          "acceptance": [
+            "A request due February 5, 2024 that is paused on January 10 and started again on January 17 is due February 9: four working days later, because January 15 is a holiday.",
+            "The workspace won’t pause a request a second time to ask for information, and will pause it to settle a fee."
+          ],
+          "entities": [
+            "pauseId",
+            "requestId",
+            "messageId"
           ]
         },
         {
@@ -2030,7 +2063,7 @@
           "capability": "cap.disclosure",
           "measure": "measure.marked",
           "problem": "Redactions are drawn on copies, their reasons are lost and hidden text can stay in the file.",
-          "statement": "The specialist marks each withholding on the record with its exemption and the harm release would cause. A tool may suggest personal information to withhold, but a suggestion counts only after the specialist accepts it. The workspace keeps the original unchanged, builds a release copy with the withheld content removed and lists every withholding for the response letter.",
+          "statement": "The specialist marks each withholding on the record with its exemption, chosen from the office’s list, and the harm release would cause. A tool may suggest personal information to withhold, but a suggestion counts only after the specialist accepts it. The workspace keeps the original unchanged, builds a release copy with the withheld content removed and lists every withholding for the response letter.",
           "story": "As a disclosure specialist, I want each redaction to carry its exemption, so the letter and any appeal show why it was withheld.",
           "rule": "Each withholding names one or more exemptions. The release copy shows the exemption on each redaction and carries no withheld text or hidden metadata.",
           "sources": [
@@ -2044,7 +2077,8 @@
           ],
           "entities": [
             "redactionId",
-            "documentId"
+            "documentId",
+            "exemptionId"
           ]
         },
         {
@@ -2054,7 +2088,7 @@
           "capability": "cap.disclosure",
           "measure": "measure.marked",
           "problem": "An ordinary withholding letter can tell the subject of a secret investigation that the investigation exists.",
-          "statement": "The specialist records which exclusion applies, why, the Department of Justice’s advice and who approved it. Only the people who decide it can open that record, and nothing on the request or in its letters shows that it exists. The workspace asks for a new look on a set date and counts each use for the annual report.",
+          "statement": "The specialist records which exclusion applies, why, the Department of Justice’s advice and who approved it. Only the people who decide it can open that record, and nothing on the request or in its letters shows that it exists. The workspace asks for a new look on a set date and counts each use for the annual report. The requester’s status page never shows how many records were found, because a count that drops would give an exclusion away.",
           "story": "As a disclosure specialist, I want an exclusion kept apart from the request file, so no one reveals it by accident.",
           "rule": "Only three kinds of records qualify: a criminal investigation its subject doesn’t know about, records filed under a confidential informant’s name, and certain classified FBI records. The agency consults the Department of Justice before using an exclusion, and the exclusion lasts only while its conditions do. Offices that keep criminal law enforcement records put the same standard notice in every response.",
           "sources": [
@@ -2187,14 +2221,16 @@
           ],
           "acceptance": [
             "An appeal of an Exemption 6 withholding shows each redaction it covers with its harm note.",
-            "A decision that sends the request back reopens the search task for the office named."
+            "A decision that sends the request back reopens the search task for the office named.",
+            "An appeal of the withholdings and the search ends with a decision and a reason for each."
           ],
           "entities": [
             "appealId",
             "requestId",
             "responseId",
             "redactionId",
-            "taskId"
+            "taskId",
+            "appealPointId"
           ]
         },
         {
@@ -2367,7 +2403,7 @@
               "actor": "role.coordinator",
               "condition": "The office may pause the clock once to ask for information, and again as needed to settle fees.",
               "result": "The requester receives the question and the date to answer by.",
-              "requirement": "req.fee"
+              "requirement": "req.pause"
             },
             {
               "id": "move.request.resume",
@@ -2377,7 +2413,8 @@
               "event": "The requester answers the question or agrees to the fee.",
               "actor": "role.coordinator",
               "condition": "The answer arrives by the date in the letter.",
-              "result": "The clock starts again where it stopped."
+              "result": "The clock starts again where it stopped.",
+              "requirement": "req.pause"
             },
             {
               "id": "move.request.lapse",
@@ -2387,7 +2424,8 @@
               "event": "The date in the letter passes with no answer.",
               "actor": "role.coordinator",
               "condition": "The letter said the request would close.",
-              "result": "The requester receives a closing letter, and the annual report counts the request as processed."
+              "result": "The requester receives a closing letter, and the annual report counts the request as processed.",
+              "requirement": "req.pause"
             },
             {
               "id": "move.request.withdraw",
@@ -2571,7 +2609,8 @@
             "req.extend",
             "req.latefee",
             "req.expedite",
-            "req.programreview"
+            "req.programreview",
+            "req.pause"
           ],
           "entities": [
             "requestId",
@@ -2588,7 +2627,9 @@
             "retentionId",
             "extensionId",
             "reportId",
-            "reviewId"
+            "reviewId",
+            "pauseId",
+            "searchId"
           ]
         },
         {
@@ -2606,7 +2647,8 @@
           "entities": [
             "taskId",
             "requestId",
-            "documentId"
+            "documentId",
+            "searchId"
           ]
         },
         {
@@ -2635,7 +2677,9 @@
             "responseId",
             "taskId",
             "requestId",
-            "exclusionId"
+            "exclusionId",
+            "exemptionId",
+            "appealPointId"
           ]
         },
         {
@@ -2730,7 +2774,8 @@
             "documentId",
             "redactionId",
             "requestId",
-            "suggestionId"
+            "suggestionId",
+            "exemptionId"
           ],
           "limits": [
             "Never withholds anything itself: a suggestion counts only after the disclosure specialist accepts it.",
@@ -2805,7 +2850,8 @@
             "documentId",
             "taskId",
             "requestId",
-            "suggestionId"
+            "suggestionId",
+            "searchId"
           ],
           "limits": [
             "Never deletes a record: a duplicate stays in the request file with every place it was found.",
@@ -2877,7 +2923,8 @@
             "req.task",
             "req.extend",
             "req.latefee",
-            "req.expedite"
+            "req.expedite",
+            "req.pause"
           ],
           "entities": [
             "requestId",
@@ -2887,7 +2934,8 @@
             "messageId",
             "feeId",
             "responseId",
-            "requesterId"
+            "requesterId",
+            "pauseId"
           ]
         },
         {
@@ -2906,7 +2954,8 @@
           "entities": [
             "documentId",
             "redactionId",
-            "releaseId"
+            "releaseId",
+            "exemptionId"
           ]
         },
         {
@@ -2961,7 +3010,8 @@
             "req.submitter",
             "req.exclude",
             "req.report",
-            "req.programreview"
+            "req.programreview",
+            "req.pause"
           ],
           "entities": [
             "requesterId",
@@ -2979,7 +3029,10 @@
             "extensionId",
             "exclusionId",
             "reportId",
-            "reviewId"
+            "reviewId",
+            "pauseId",
+            "redactionId",
+            "appealPointId"
           ]
         },
         {
@@ -3010,7 +3063,8 @@
             "retentionId",
             "requestId",
             "searchId",
-            "taskId"
+            "taskId",
+            "exemptionId"
           ]
         },
         {
@@ -3044,7 +3098,9 @@
           ],
           "entities": [
             "taskId",
-            "documentId"
+            "documentId",
+            "searchId",
+            "requestId"
           ]
         },
         {
@@ -3224,7 +3280,6 @@
             "dateRange",
             "track",
             "dueDate",
-            "pausedDays",
             "status",
             "reopenedAt",
             "reopenReason",
@@ -3233,9 +3288,10 @@
             "expediteAskedAt",
             "expediteRuling",
             "expediteRuledAt",
-            "format"
+            "format",
+            "estimatedFinish"
           ],
-          "relationship": "One request may have a fee record, letters, several search tasks and one or more responses."
+          "relationship": "One request may have a fee record, letters, pauses, several search tasks and one or more responses."
         },
         {
           "title": "Message",
@@ -3246,9 +3302,22 @@
             "direction",
             "template",
             "sentAt",
-            "method"
+            "method",
+            "replyBy"
           ],
           "relationship": "Each letter or reply belongs to one request."
+        },
+        {
+          "title": "Pause",
+          "key": "pauseId",
+          "fields": [
+            "requestId",
+            "messageId",
+            "reason",
+            "startedAt",
+            "endedAt"
+          ],
+          "relationship": "A request has one pause for each time its clock stopped, with the letter that asked the question."
         },
         {
           "title": "Fee",
@@ -3293,12 +3362,9 @@
             "ownerId",
             "dueAt",
             "state",
-            "remindedAt",
-            "locations",
-            "terms",
-            "result"
+            "remindedAt"
           ],
-          "relationship": "Each task asks one office to search for a request, and one task may return many records."
+          "relationship": "Each task asks one office to search for a request, and one task may return many records. Its records search keeps where the office looked and what it found."
         },
         {
           "title": "Responsive record",
@@ -3312,6 +3378,18 @@
             "requestCount"
           ],
           "relationship": "One record may have several redactions and consultations."
+        },
+        {
+          "title": "Exemption",
+          "key": "exemptionId",
+          "fields": [
+            "law",
+            "citation",
+            "title",
+            "appliesFrom",
+            "appliesUntil"
+          ],
+          "relationship": "The list holds each exemption once, with its law, and many redactions can name it."
         },
         {
           "title": "Redaction",
@@ -3371,7 +3449,8 @@
             "pagesWithheld",
             "exemptions",
             "appealDeadline",
-            "format"
+            "format",
+            "collectedAt"
           ],
           "relationship": "One response may be appealed."
         },
@@ -3381,12 +3460,24 @@
           "fields": [
             "responseId",
             "receivedAt",
-            "grounds",
             "dueDate",
             "decision",
             "decidedAt"
           ],
-          "relationship": "Each appeal concerns one response."
+          "relationship": "Each appeal concerns one response and has a point for each thing the requester challenges."
+        },
+        {
+          "title": "Appeal point",
+          "key": "appealPointId",
+          "fields": [
+            "appealId",
+            "redactionId",
+            "subject",
+            "grounds",
+            "decision",
+            "reason"
+          ],
+          "relationship": "Each point belongs to one appeal, and names the redaction it challenges when there is one."
         },
         {
           "title": "Public release",
@@ -3605,6 +3696,36 @@
           "parent": "reportId",
           "child": "reviewId",
           "field": "reportId"
+        },
+        {
+          "parent": "requestId",
+          "child": "pauseId",
+          "field": "requestId"
+        },
+        {
+          "parent": "messageId",
+          "child": "pauseId",
+          "field": "messageId"
+        },
+        {
+          "parent": "taskId",
+          "child": "searchId",
+          "field": "taskId"
+        },
+        {
+          "parent": "exemptionId",
+          "child": "redactionId",
+          "field": "exemptions"
+        },
+        {
+          "parent": "appealId",
+          "child": "appealPointId",
+          "field": "appealId"
+        },
+        {
+          "parent": "redactionId",
+          "child": "appealPointId",
+          "field": "redactionId"
         }
       ],
       "controls": [
@@ -3649,7 +3770,7 @@
         {
           "id": "control.privacy",
           "title": "Requester privacy",
-          "description": "Show requesters’ contact details only to staff working the request, and confirm identity before releasing a person’s own records.",
+          "description": "Show requesters’ contact details only to staff working the request, and confirm identity before releasing a person’s own records. Record that identity was checked, and keep no copy of an identity document on the portal.",
           "family": "privacy",
           "threat": "Someone obtains another person’s records by claiming to be them.",
           "components": [
@@ -4612,6 +4733,10 @@
                   {
                     "label": "Track my requests",
                     "to": "screen.track"
+                  },
+                  {
+                    "label": "Check a request",
+                    "to": "screen.status"
                   }
                 ]
               }
@@ -4709,7 +4834,7 @@
           "title": "My requests",
           "component": "component.portal",
           "type": "detail",
-          "purpose": "Shows a request’s status, due date, fees and response.",
+          "purpose": "Shows a request’s status, due date, estimated finish date, fees and response.",
           "personas": [
             "role.requester"
           ],
@@ -4730,7 +4855,8 @@
                 "items": [
                   "Received Jan 8",
                   "Due Feb 8",
-                  "In review"
+                  "Expected by Feb 3",
+                  "We’re checking what we can release"
                 ],
                 "requirement": "req.log"
               }
@@ -4776,6 +4902,56 @@
                   },
                   {
                     "label": "Make another request",
+                    "to": "screen.request"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.status",
+          "title": "Check a request without an account",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Emails a request’s status to the address on the request, for someone who has no account.",
+          "personas": [
+            "role.requester"
+          ],
+          "requirements": [
+            "req.log"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Check a request"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Your request",
+                "items": [
+                  "Tracking number",
+                  "Email address you gave us"
+                ],
+                "requirement": "req.log"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "If both match a request, we’ll email its status to the address we have for it. If you gave us no email address, call the Requester Service Center."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Email me the status",
+                  {
+                    "label": "Make a request",
                     "to": "screen.request"
                   }
                 ]
@@ -4934,14 +5110,15 @@
           "title": "Fees and expedited processing",
           "component": "component.desk",
           "type": "form",
-          "purpose": "Records the requester’s fee category, the estimate and any decision on a waiver or expedited processing.",
+          "purpose": "Records the requester’s fee category, the estimate, any pause of the clock and any decision on a waiver or expedited processing.",
           "personas": [
             "role.coordinator"
           ],
           "requirements": [
             "req.fee",
             "req.correspond",
-            "req.expedite"
+            "req.expedite",
+            "req.pause"
           ],
           "layout": {
             "header": [
@@ -4981,6 +5158,16 @@
                   "Reason"
                 ],
                 "requirement": "req.expedite"
+              },
+              {
+                "ui": "form",
+                "label": "Pause the clock",
+                "items": [
+                  "Reason: information or fees",
+                  "Question for the requester",
+                  "Answer by"
+                ],
+                "requirement": "req.pause"
               }
             ],
             "aside": [
@@ -5854,11 +6041,11 @@
               },
               {
                 "ui": "form",
-                "label": "Decision",
+                "label": "Decision on each point",
                 "items": [
-                  "Affirm",
-                  "Release more",
-                  "Send back for a new search"
+                  "Withholdings: affirm, release more or send back",
+                  "Search: affirm or send back for a new search",
+                  "Reason for each"
                 ],
                 "requirement": "req.appeal"
               }
