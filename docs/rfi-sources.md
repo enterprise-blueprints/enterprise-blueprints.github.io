@@ -234,6 +234,21 @@ Separations and reductions in force became a core domain in December 2026, and w
 | [G1 Administrative Support, W912JM25QA001](https://sam.gov/opp/2357fabc93264f289594a66ab4ebb964/view) | Georgia Army National Guard, January 2025 | A work statement for enlisted transitions, retirements, incentives and records. | Not scored: it serves military members, whom the domain leaves out. |
 | [Human Resources Management Systems Solutions RFI](https://sam.gov/opp/79ac3ca5533844e686b176b48aefed1b/view) | Interior Business Center, August 2021 | Requirements for a payroll and HR system, including separation pay rules. | Not scored: one attachment has a page marked Controlled Unclassified Information. |
 
+## Personnel vetting
+
+Personnel vetting became a core domain in December 2026, and we tested it against the first five documents below in [rfi-analysis-vetting.md](rfi-analysis-vetting.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Personnel Security Support Services, HS002125RE012](https://sam.gov/opp/ec1b1237446945979397d6c9fea89dac/view) | Defense Counterintelligence and Security Agency, April 2025 | A draft work statement for the agency that investigates and decides for most of the government: requests, refusals, alerts, case work, high risk cases and a call center. | The main federal test. Done. It found the most gaps. |
+| [Personnel Security Alert Management Platform, DCSA-PSAM-RFI-2026-001](https://sam.gov/opp/8ff0acae872847959a2c12f284e24ecb/view) | Defense Counterintelligence and Security Agency, September 2026 | Ten capabilities for sorting continuous vetting alerts by risk. | Short and recent. Done. |
+| [Background Investigation Case Management System, CFP-16-I-00001](https://sam.gov/opp/fcd7171df7b40e5c498522756c318402/view) | Consumer Financial Protection Bureau, November 2015 | A case system for a small security office, with links to the card service, the HR system and the government-wide record. | Old, but clear about the work. Done. |
+| [Enterprise Personnel Security Case Management System, DU100I-17-I-0003](https://sam.gov/opp/462a4642c617fac9a657a10ad98cefad/view) | Department of Housing and Urban Development, March 2017 | Eleven software features. | Short. Done. |
+| [Criminal background checks, RFP 34501-14725](https://www.tn.gov/content/dam/tn/generalservices/documents/cpo/rfp-updates/34501-14725/RFP_34501_14725.pdf) | Tennessee Department of Human Services, October 2024 | A contract for checks on child care workers and on staff who see federal tax information. | The state test. Done: the scope of services. |
+| [Personnel Security Adjudication Services, 70Z02323RFIPSAS](https://sam.gov/opp/aadeee3e73794d54b09cb565f6004274/view) | U.S. Coast Guard, April 2023 | A work statement for contractors who review cases for a government adjudicator. | Not scored: it repeats DCSA’s work in less detail. |
+| [Personnel Security Investigation Case Management System, RQ-43-16-000104](https://sam.gov/opp/aeb463c9eb21890e7306eca2334926a7/view) | Pension Benefit Guaranty Corporation, March 2016 | A matrix of 76 requirements. | Not scored: the scan is too poor to number safely. |
+| [Recruitment Management System for Police, Bid2026-486](https://www.governmentcontracts.us/government-contracts/opportunity-details/14691433096213143.htm) | City of Warwick, Rhode Island, May 2026 | Police recruiting, with a section on background investigations. | Not scored: the only copy found stops partway through. |
+
 ## Court case management
 
 Court case management became a core domain in December 2026, the library’s first state domain, and we tested it against the first two documents below in [rfi-analysis-courts.md](rfi-analysis-courts.md).
@@ -270,3 +285,4 @@ Court case management became a core domain in December 2026, the library’s fir
 19. HUD, Erie County and the Texas A&M University System against learning and development. Done: see [rfi-analysis-learning.md](rfi-analysis-learning.md).
 20. Tarrant County, the U.S. Embassy in San Salvador and the National Geospatial-Intelligence Agency against separations and reductions in force. Done: see [rfi-analysis-separations.md](rfi-analysis-separations.md).
 21. D.C. Superior Court and the Judicial Council of California against court case management, the first state domain. Done: see [rfi-analysis-courts.md](rfi-analysis-courts.md). Next, the Judicial Council’s case management, courtroom and public access areas, and Vermont’s e-courts tab against the party portal.
+22. DCSA, the Consumer Financial Protection Bureau, HUD and Tennessee against personnel vetting. Done: see [rfi-analysis-vetting.md](rfi-analysis-vetting.md).

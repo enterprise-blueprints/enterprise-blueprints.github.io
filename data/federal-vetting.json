@@ -10,7 +10,7 @@
   "summary": "An agency decides whether to trust someone with a job, sensitive work or classified information, gives anyone it refuses a fair hearing, and keeps checking for as long as they work there.",
   "overview": "A hiring office, a manager or a contracting officer’s representative asks for a person to be vetted for a position. A personnel security specialist first looks for a decision another agency already made. If there is none, the person completes their forms and signs an authorization, and the investigating agency checks their background. An adjudicator may let the person start once the first automated checks are clear, then weighs each concern the investigation raised and decides. When the answer is no, the person sees the reasons and the evidence and answers, and an official who took no part decides. People who are trusted are enrolled in continuous vetting. They report travel and changes in their lives, and the agency looks into each alert until they leave.",
   "example": "A regional office selects Casey Tran as a grants specialist, a moderate risk position, and asks for vetting on March 1. No earlier decision exists. Casey signs the forms on March 4. The automated checks come back on March 15 with one concern, a tax debt that Casey is paying off under an agreement. The adjudicator settles it and approves an early start on March 17. The report arrives on April 12 without one employment check and goes back, and the complete one raises nothing new. The adjudicator decides on April 28 that Casey is suitable, and the specialist reports the decision to the government-wide record. Human resources sees only that Casey may start, and then that vetting is finished.",
-  "variation": "An agency that hires only for low and moderate risk positions may never decide on a clearance. Defense and intelligence agencies decide thousands, often through a central office, and some conduct their own investigations. Contractor staff follow the same steps, but the decision is called fitness, and the contractor’s security officer passes on requests and reports. States and local governments vet police officers, child care workers and others under their own laws, with checks and appeals of their own.",
+  "variation": "An agency that hires only for low and moderate risk positions may never decide on a clearance. Defense and intelligence agencies decide thousands, often through a central office, and some conduct their own investigations. Contractor staff follow the same steps, but the decision is called fitness, and the contractor’s security officer passes on requests and reports. States and local governments vet police officers, child care workers and others under their own laws, with checks and appeals of their own. A state may buy its checks from a company, state by state or county by county, and two of its programs may want different answers from the same check.",
   "personas": [
     {
       "id": "role.person",
@@ -172,7 +172,7 @@
     {
       "id": "process.investigate",
       "title": "Investigate",
-      "description": "The specialist orders each check the position requires and follows it up. The investigating agency does the work, and a report that is missing something goes back.",
+      "description": "The specialist orders each check the position requires and follows it up. The investigating agency does the work, and a report that is missing something goes back. If the investigation stops early, the specialist orders the missing work again or closes the case.",
       "capabilities": [
         "cap.backgroundchecks"
       ],
@@ -392,6 +392,29 @@
       ]
     },
     {
+      "id": "process.questions",
+      "title": "Answer vetting questions",
+      "description": "A person being vetted, a security officer or the office that asked calls or writes with a question, or asks to have a record corrected. The agency’s contact center passes on what only the security office can answer.",
+      "capabilities": [
+        "cap.contact"
+      ],
+      "steps": [
+        {
+          "id": "step.ask-question",
+          "persona": "role.person",
+          "title": "Ask a question",
+          "handoff": "The person asks where their case stands, what a form means or how to correct a detail, in the portal or through the agency’s contact center."
+        },
+        {
+          "id": "step.answer-question",
+          "persona": "role.security",
+          "title": "Answer the question",
+          "handoff": "The specialist checks who is asking, answers from the case and records how the contact ended."
+        }
+      ],
+      "ongoing": true
+    },
+    {
       "id": "process.oversee",
       "title": "Oversee the program",
       "description": "The program manager moves stuck cases, keeps the checks and factors up to date and reports on the program. The specialist searches the files a request names and keeps each one for its schedule.",
@@ -400,7 +423,8 @@
         "cap.backgroundchecks",
         "cap.search",
         "cap.retention",
-        "cap.assist"
+        "cap.assist",
+        "cap.continuousvetting"
       ],
       "ongoing": true,
       "steps": [
@@ -574,6 +598,11 @@
       "sources": [
         "source.m-25-21"
       ]
+    },
+    {
+      "id": "cap.contact",
+      "title": "Public contact",
+      "description": "Staff and assistants answer questions, take requests and resolve problems by phone, chat, email, mail or in person, and record each contact."
     }
   ],
   "outcomes": [
@@ -630,6 +659,23 @@
       "sources": [
         "source.progress-report",
         "source.merit-hiring-plan"
+      ]
+    },
+    {
+      "id": "measure.firstcontact",
+      "outcome": "outcome.sooner",
+      "kind": "driver",
+      "title": "Questions about vetting are resolved the first time.",
+      "measure": "Contacts resolved the first time",
+      "method": "The workspace records how each contact ended, and counts a contact as resolved the first time when no contact from the same person on the same topic follows within 30 days.",
+      "process": "process.questions",
+      "owner": "role.security",
+      "formula": "Contacts with no repeat contact on the same topic within 30 days, divided by contacts.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "records": [
+        "contactId"
       ]
     },
     {
@@ -1298,6 +1344,30 @@
       "description": "An agency discloses a record about a person from a system of records only at that person’s written request or with their written consent, unless one of the listed exceptions applies."
     },
     {
+      "id": "source.usc-50-3381",
+      "kind": "guidance",
+      "title": "50 U.S.C. 3381 · Telling the FBI about possible espionage",
+      "url": "https://www.law.cornell.edu/uscode/text/50/3381",
+      "checked": "2026-12-30",
+      "description": "Each agency tells the FBI at once about any information that classified information is being, or may have been, disclosed to a foreign power without authority, wherever the information came from."
+    },
+    {
+      "id": "source.cfr-32-2001-80",
+      "kind": "guidance",
+      "title": "32 CFR 2001.80 · Standard forms for classified information",
+      "url": "https://www.law.cornell.edu/cfr/text/32/2001.80",
+      "checked": "2026-12-30",
+      "description": "A person signs the nondisclosure agreement, SF 312, before the government gives them access to classified information, except in an emergency. It can be signed by hand or with a digital signature that meets the rule."
+    },
+    {
+      "id": "source.usc-15-1681b",
+      "kind": "guidance",
+      "title": "15 U.S.C. 1681b · Using credit and background reports",
+      "url": "https://www.law.cornell.edu/uscode/text/15/1681b",
+      "checked": "2026-12-30",
+      "description": "Before an employer acts against someone because of a report a company sold it, the person gets a copy of the report and a description of their rights. An agency head can make a written finding that delays this for a national security investigation."
+    },
+    {
       "id": "source.apps",
       "kind": "vendor",
       "title": "Microsoft Learn · Model-driven apps",
@@ -1532,7 +1602,8 @@
             "req.results",
             "req.early",
             "req.task",
-            "req.caseload"
+            "req.caseload",
+            "req.contact"
           ]
         },
         {
@@ -1564,7 +1635,8 @@
             "req.weigh",
             "req.decide",
             "req.standards",
-            "req.assist"
+            "req.assist",
+            "req.inquire"
           ]
         },
         {
@@ -1602,7 +1674,9 @@
             "req.selfreport",
             "req.travel",
             "req.concern",
-            "req.assess"
+            "req.assess",
+            "req.threat",
+            "req.alertrules"
           ]
         },
         {
@@ -1658,7 +1732,8 @@
           "capabilities": [
             "cap.reporting",
             "cap.search",
-            "cap.retention"
+            "cap.retention",
+            "cap.contact"
           ]
         }
       ]
@@ -1672,7 +1747,7 @@
           "capability": "cap.vettingintake",
           "measure": "measure.start",
           "problem": "A manager emails the security office a name and a job title. Two weeks later no one can say whether vetting has started.",
-          "statement": "The requesting official names the person, the position, why they need vetting and the date they are needed. The position brings its risk level, sensitivity and any clearance with it, and those set the checks. A contractor or volunteer without a position record is vetted for the work the official describes, at a level the specialist confirms. The request then shows one status: requested, in progress, may start early, may start or may not start, with a date.",
+          "statement": "The requesting official names the person, the position, why they need vetting and the date they are needed. The position brings its risk level, sensitivity and any clearance with it, and those set the checks. A contractor or volunteer without a position record is vetted for the work the official describes, at a level the specialist confirms. The request then shows one status: requested, in progress, may start early, may start or may not start, with a date. An official who needs the person sooner asks for the case to go first, with the reason.",
           "story": "As a requesting official, I want one request that shows when the person may start, so I can set a start date without phoning the security office.",
           "rule": "A request holds a status and dates, never a reason. The office that asked never sees what vetting found or why a person may not start.",
           "sources": [
@@ -1682,7 +1757,8 @@
           "acceptance": [
             "A request for position PA-0533 arrives with moderate risk and no clearance already filled in.",
             "A request for a contractor names the contract and the officer’s representative, and waits for the specialist to confirm its level.",
-            "The human resources specialist sees “May start early, March 17” and no other detail."
+            "The human resources specialist sees “May start early, March 17” and no other detail.",
+            "A request to go first without a reason isn’t accepted."
           ],
           "entities": [
             "requestId",
@@ -1697,23 +1773,26 @@
           "capability": "cap.trusttransfer",
           "measure": "measure.reused",
           "problem": "A person who held the same clearance at another agency last month fills in every form again and waits four months.",
-          "statement": "When a request arrives, the workspace searches the government-wide record and the agency’s own cases. It shows any earlier investigation, decision and enrollment beside what the new position needs. The specialist accepts it, or records which exception applies: the investigation was at a lower level, the break in service was too long, the record shows conduct at odds with the core duties, or added factors weren’t considered. If OPM has a case pending on the person, nothing is accepted until OPM closes it.",
+          "statement": "When a request arrives, the workspace searches the government-wide record and the agency’s own cases. It shows any earlier investigation, decision and enrollment beside what the new position needs. The specialist accepts it, or records which exception applies: the investigation was at a lower level, the break in service was too long, the record shows conduct at odds with the core duties, or added factors weren’t considered. If OPM has a case pending on the person, nothing is accepted until OPM closes it. If the agency refused the person before, the case shows the reasons, any bar and the date it ends. Once that date has passed, the person can be vetted again and says what has changed since.",
           "story": "As a personnel security specialist, I want to see earlier decisions beside the new request, so I never ask someone to repeat vetting they already passed.",
-          "rule": "No check is ordered until the search is recorded. A favorable earlier decision that covers the position is accepted unless a listed exception applies, and the exception is recorded.",
+          "rule": "No check is ordered until the search is recorded. A favorable earlier decision that covers the position is accepted unless a listed exception applies, and the exception is recorded. No one is vetted for a position that a bar still covers, and an earlier refusal is weighed afresh once it ends.",
           "sources": [
             "source.cfr-5-731-104",
             "source.usc-50-3341",
-            "source.suitability-manual"
+            "source.suitability-manual",
+            "source.cfr-5-731-205"
           ],
           "acceptance": [
             "A favorable decision on a high risk investigation covers a moderate risk position, and the request shows “May start” within three days.",
             "Refusing an earlier decision without choosing an exception isn’t allowed.",
-            "A pending OPM case on the person stops the request and shows whom to call at OPM."
+            "A pending OPM case on the person stops the request and shows whom to call at OPM.",
+            "A request for someone barred until March 2028 stops and shows that date."
           ],
           "entities": [
             "caseId",
             "requestId",
-            "standardId"
+            "standardId",
+            "proposedDenialId"
           ]
         },
         {
@@ -1723,7 +1802,7 @@
           "capability": "cap.vettingintake",
           "measure": "measure.forms",
           "problem": "The person gets a paper form and three emails, signs the wrong release and mails it to an office that has moved.",
-          "statement": "The person signs in, sees each form their vetting needs and why, and finishes them over several sittings. Answers they gave before are filled in for them to correct. They book a time to give fingerprints and sign each authorization, including the one that lets the agency check them for as long as they hold the position. The questionnaire itself stays in the government-wide system, and the portal opens it and shows its state. The forms open only after a conditional offer, unless the job is exempt.",
+          "statement": "The person signs in, sees each form their vetting needs and why, and finishes them over several sittings. Answers they gave before are filled in for them to correct. They book a time to give fingerprints and sign each authorization, including the one that lets the agency check them for as long as they hold the position. The questionnaire itself stays in the government-wide system, and the portal opens it and shows its state. The forms open only after a conditional offer, unless the job is exempt. They also say when and where they can be interviewed, which matters most for someone posted abroad.",
           "story": "As the person being vetted, I want to see every form in one list with what is left to do, so I don’t hold up my own start date.",
           "rule": "No check starts without the person’s signed authorization, and no one is enrolled in continuous vetting without the authorization that covers it. Questions about criminal or credit history wait for a conditional offer unless a recorded exception applies.",
           "sources": [
@@ -1748,7 +1827,7 @@
           "capability": "cap.vettingintake",
           "measure": "measure.forms",
           "problem": "The investigating agency rejects a case because two months are missing from an address history, and fixing it takes almost two weeks.",
-          "statement": "The workspace checks the forms as the person submits them: every period covered, every signature dated, fingerprints on file and the level matching the position. The specialist sees each gap, asks the person about all of them at once and sends the case when none is left. A case the investigating agency still rejects keeps its reason, so the check can be improved.",
+          "statement": "The workspace checks the forms as the person submits them: every period covered, every signature dated, fingerprints on file and the level matching the position. The specialist sees each gap, asks the person about all of them at once and sends the case when none is left. A case the investigating agency still rejects keeps its reason, so the check can be improved. When the answers themselves show a possible risk, or differ from the person’s earlier forms, the specialist records a concern for the adjudicator and names the form it came from.",
           "story": "As a personnel security specialist, I want every gap listed before I send a case, so it is accepted the first time.",
           "rule": "A case with an open gap isn’t sent. A correction is the person’s own: the specialist never changes an answer for them.",
           "sources": [
@@ -1758,11 +1837,13 @@
           "acceptance": [
             "A gap of June and July 2024 in the addresses is shown before the case is sent.",
             "A case marked low tier for a moderate risk position is stopped.",
-            "A rejected case shows the investigating agency’s reason and the days lost."
+            "A rejected case shows the investigating agency’s reason and the days lost.",
+            "An arrest on the new form that an earlier form left out is recorded as a concern before the case is sent."
           ],
           "entities": [
             "caseId",
-            "checkId"
+            "checkId",
+            "concernId"
           ]
         },
         {
@@ -1772,7 +1853,7 @@
           "capability": "cap.backgroundchecks",
           "measure": "measure.checks",
           "problem": "A specialist orders the investigation they remember, and a position that needs a deeper one is filled on the wrong checks.",
-          "statement": "Each combination of risk level and clearance has a standard: the checks it needs, the years they cover, the forms, which checks must be back for an early start, whether the person is enrolled afterward and how often to repeat a check. Opening a case copies the list. The specialist orders each check from it, and records who will do it and when it is due. The program manager changes a standard only with a date, and open cases keep the one they started with.",
+          "statement": "Each combination of risk level and clearance has a standard: the checks it needs, the years they cover, the forms, which checks must be back for an early start, whether the person is enrolled afterward and how often to repeat a check. Opening a case copies the list. The specialist orders each check from it, and records who will do it and when it is due. The program manager changes a standard only with a date, and open cases keep the one they started with. The standard also says what each check covers and what it must report. A check of local records is ordered for each place the person lived: the whole state where one search covers it, and each county where none does. A check in another country waits for the specialist’s approval. Each check keeps what it cost.",
           "story": "As a personnel security specialist, I want the checks listed for me from the position, so every case for the same kind of job gets the same checks.",
           "rule": "The position’s designation decides the standard, never the person. Every check on the list is ordered, or skipped with a recorded reason.",
           "sources": [
@@ -1782,7 +1863,8 @@
           "acceptance": [
             "A moderate risk case opens with the six automated checks, such as fingerprints and criminal records, and with employment and education checks.",
             "Leaving out the credit check asks for a reason.",
-            "A standard changed on July 1 applies to cases opened that day, and not to one opened in June."
+            "A standard changed on July 1 applies to cases opened that day, and not to one opened in June.",
+            "A person who lived in two counties of a state with no statewide search has a check for each county."
           ],
           "entities": [
             "standardId",
@@ -1848,15 +1930,16 @@
           "capability": "cap.backgroundchecks",
           "measure": "measure.checks",
           "problem": "An adjudicator is halfway through a report before noticing that no one checked the person’s last job.",
-          "statement": "When the report arrives, the workspace lists the checks the standard required beside what the report holds. The specialist returns a report that is missing a check, with what is missing and a new due date, and records each concern the report raises with where it came from. The adjudicator receives a report that is ready to decide on.",
+          "statement": "When the report arrives, the workspace lists the checks the standard required beside what the report holds. The specialist returns a report that is missing a check, with what is missing and a new due date, and records each concern the report raises with where it came from. The adjudicator receives a report that is ready to decide on. An investigation can also stop before it is finished. The case then shows why, what was done and what it still needs. The specialist orders the missing work again or closes the case. A case closed without a decision can be taken up as a new one that keeps the results that are still good.",
           "story": "As a personnel security specialist, I want missing checks shown the day the report arrives, so it goes back at once and not after a week in a queue.",
-          "rule": "A case goes to the adjudicator only when every required check has a result or a recorded reason for having none.",
+          "rule": "A case goes to the adjudicator only when every required check has a result or a recorded reason for having none. When an investigation stops, any early start that depends on it is reviewed that day.",
           "sources": [
             "source.suitability-manual"
           ],
           "acceptance": [
             "The April 12 report without an employment check for 2024 goes back on April 13 with that check named.",
-            "A concern records the check it came from and the page."
+            "A concern records the check it came from and the page.",
+            "An investigation stopped because the person missed two interviews shows that reason, and their early start is on the adjudicator’s list that day."
           ],
           "entities": [
             "checkId",
@@ -1919,13 +2002,39 @@
           ]
         },
         {
+          "id": "req.inquire",
+          "title": "Get what a concern still needs",
+          "step": "step.weigh",
+          "capability": "cap.trustdecision",
+          "measure": "measure.confirmed",
+          "problem": "An adjudicator mails a list of questions about a debt, and four months later no one knows whether the person answered.",
+          "statement": "When the record leaves a question open, the adjudicator chooses how to answer it: written questions to the person, a short investigation of that one point, or an evaluation by a psychologist or physician the agency approves. Each names the concern it is about, who was asked and when the answer is due. The workspace drafts the questions for the adjudicator to sign and reminds the person before the date. The answer goes to the adjudicator the day it arrives.",
+          "story": "As an adjudicator, I want every open question tracked with its concern, so a case never waits for an answer nobody asked for.",
+          "rule": "An evaluation needs the person’s consent, and only the people deciding the case see its report. Having had counseling is never a concern on its own. The letter says what happens if the person doesn’t answer or agree.",
+          "sources": [
+            "source.sead-4"
+          ],
+          "acceptance": [
+            "Three questions about a debt go out on May 12 with an answer due June 11, and the case shows both dates.",
+            "A request that names no concern isn’t sent.",
+            "The specialist sees that an evaluation is due on July 1, and can’t open its report."
+          ],
+          "entities": [
+            "concernId",
+            "checkId",
+            "messageId",
+            "taskId",
+            "caseId"
+          ]
+        },
+        {
           "id": "req.decide",
           "title": "Record each trust decision with its reasons",
           "step": "step.decide",
           "capability": "cap.trustdecision",
           "measure": "measure.start",
           "problem": "One form records “cleared”, and no one can tell whether that means the job, the clearance or the badge.",
-          "statement": "The adjudicator records a separate decision for each thing the position needs, in order: suitability or fitness, then a clearance or a sensitive position, then the identity card if neither covers it. Each has its result, its conditions, its reason and its date. A favorable decision can note an exception that other agencies must see. An unfavorable one can’t be recorded directly: it becomes a proposed refusal first.",
+          "statement": "The adjudicator records a separate decision for each thing the position needs, in order: suitability or fitness, then a clearance or a sensitive position, then the identity card if neither covers it. Each has its result, its conditions, its reason and its date. A favorable decision can note an exception that other agencies must see. An unfavorable one can’t be recorded directly: it becomes a proposed refusal first. When the person needs an identity card, the fingerprint result and the decision go to the credential service, for a contractor or volunteer as well as an employee.",
           "story": "As an adjudicator, I want each decision recorded separately, so a person who can do the job but not hold a clearance isn’t treated as refused for both.",
           "rule": "Only a trained adjudicator decides. A person found suitable or cleared needs no separate decision for an identity card. Any doubt about a clearance is resolved in favor of national security.",
           "sources": [
@@ -1937,7 +2046,8 @@
           "acceptance": [
             "Casey Tran’s favorable suitability decision on April 28 also allows the identity card.",
             "A person can be found suitable for the job while a clearance decision is still open.",
-            "Someone whose adjudicator training has lapsed can’t record a decision."
+            "Someone whose adjudicator training has lapsed can’t record a decision.",
+            "A contractor’s favorable decision reaches the credential service that day, with no detail of the case."
           ],
           "entities": [
             "determinationId",
@@ -2029,18 +2139,20 @@
           "capability": "cap.trustrefusal",
           "measure": "measure.upheld",
           "problem": "A letter says a person “did not meet the standard”, and they can’t answer because it doesn’t say what they did.",
-          "statement": "The adjudicator chooses the concerns the refusal rests on, and the workspace drafts the notice from them: the specific reasons, the action proposed, how to see the evidence, the right to a representative, where to send an answer and by when. The action can be not hiring or removing the person, barring them for up to three years, or denying or taking away a clearance. The notice explains a clearance decision as fully as national security allows.",
+          "statement": "The adjudicator chooses the concerns the refusal rests on, and the workspace drafts the notice from them: the specific reasons, the action proposed, how to see the evidence, the right to a representative, where to send an answer and by when. The action can be not hiring or removing the person, barring them for up to three years, or denying or taking away a clearance. The notice explains a clearance decision as fully as national security allows. If a reason rests on a credit report or another report a company sold the agency, the person first gets a copy of it and a description of their rights.",
           "story": "As an adjudicator, I want the notice built from the concerns I couldn’t settle, so it says exactly what the person has to answer.",
-          "rule": "A refusal rests only on the reasons in its notice. For suitability, the notice goes out at least 30 days before the action takes effect, by mail, secure email or hand. A recent appointee stays in pay status through the notice period.",
+          "rule": "A refusal rests only on the reasons in its notice. For suitability, the notice goes out at least 30 days before the action takes effect, by mail, secure email or hand. A recent appointee stays in pay status through the notice period. The copy of a company’s report waits only when the head of the agency has made the written finding the law allows for a national security investigation.",
           "sources": [
             "source.notice",
             "source.eo-12968",
-            "source.cfr-5-731-205"
+            "source.cfr-5-731-205",
+            "source.usc-15-1681b"
           ],
           "acceptance": [
             "The May 3 notice to Taylor Reyes names two reasons and gives until June 2 to answer.",
             "A notice can’t be sent while one of its concerns is unconfirmed.",
-            "A proposed bar of four years is refused."
+            "A proposed bar of four years is refused.",
+            "A notice that relies on a credit report can’t be sent until the person has a copy of the report."
           ],
           "entities": [
             "proposedDenialId",
@@ -2056,7 +2168,7 @@
           "capability": "cap.trustrefusal",
           "measure": "measure.answered",
           "problem": "A person asks to see the evidence, and it arrives the day after their answer was due.",
-          "statement": "The portal shows the person the notice, the evidence it rests on and the date their answer is due. They can name a representative, ask for more documents, answer in writing with attachments and, for a clearance, ask to appear in person. Anything withheld is listed with why. A request that takes the agency longer than it should moves the due date.",
+          "statement": "The portal shows the person the notice, the evidence it rests on and the date their answer is due. They can name a representative, ask for more documents, answer in writing with attachments and, for a clearance, ask to appear in person. Anything withheld is listed with why. A request that takes the agency longer than it should moves the due date. When the person asks to appear, the specialist agrees a date with them, tests the connection for a video meeting and sends a reminder the day before. The person can read the summary and correct it.",
           "story": "As the person being vetted, I want the evidence and the deadline in one place, so I can answer what the agency is really relying on.",
           "rule": "The person sees the evidence before their answer is due. For a clearance, the agency provides the documents within 30 days of being asked. A summary of any appearance goes in the record.",
           "sources": [
@@ -2067,7 +2179,8 @@
           "acceptance": [
             "Taylor Reyes opens the evidence on May 4 and answers on May 24 with a letter from a former manager.",
             "Documents asked for on May 5 and sent on June 1 move the due date.",
-            "A withheld page is listed with the reason."
+            "A withheld page is listed with the reason.",
+            "A request to appear made on May 10 shows a date, a connection test and a reminder."
           ],
           "entities": [
             "proposedDenialId",
@@ -2136,18 +2249,20 @@
           "capability": "cap.continuousvetting",
           "measure": "measure.enrolled",
           "problem": "A person was cleared in 2021, was never enrolled, and no one has checked anything since.",
-          "statement": "A favorable decision for a position that calls for it puts the person on the enrollment list. The specialist confirms the decision is at the position’s level, that the person signed the authorization and that they were told what will be checked. The enrollment then runs until their trust ends. The workspace compares everyone who holds a position of trust with those enrolled, and lists each gap with its cause.",
+          "statement": "A favorable decision for a position that calls for it puts the person on the enrollment list. The specialist confirms the decision is at the position’s level, that the person signed the authorization and that they were told what will be checked. The enrollment then runs until their trust ends. The workspace compares everyone who holds a position of trust with those enrolled, and lists each gap with its cause. Someone cleared for classified information is briefed and signs the nondisclosure agreement, and an incomplete one goes back to them. The list also shows each repeat check and review that is due or overdue.",
           "story": "As a personnel security specialist, I want to see who should be enrolled and isn’t, so no one in a position of trust is overlooked.",
-          "rule": "No one is enrolled without a favorable decision at their position’s level, a signed authorization and a notice. The agency’s own record of a decision can stand in for one purged from the government-wide record.",
+          "rule": "No one is enrolled without a favorable decision at their position’s level, a signed authorization and a notice. The agency’s own record of a decision can stand in for one purged from the government-wide record. No one sees classified information before signing the agreement, except in the emergencies the rules allow.",
           "sources": [
             "source.cfr-5-731-106",
             "source.usc-5-11001",
-            "source.purged-records"
+            "source.purged-records",
+            "source.cfr-32-2001-80"
           ],
           "acceptance": [
             "Casey Tran’s decision on April 28 leads to enrollment on April 30.",
             "Twelve people without the second authorization are listed, with a letter ready for each.",
-            "A person whose old record was purged is enrolled on the agency’s record, new fingerprints and new forms."
+            "A person whose old record was purged is enrolled on the agency’s record, new fingerprints and new forms.",
+            "An agreement without a signature date goes back, and the person’s access waits."
           ],
           "entities": [
             "enrollmentId",
@@ -2162,9 +2277,9 @@
           "capability": "cap.continuousvetting",
           "measure": "measure.alerts",
           "problem": "Four hundred alerts wait in one list, and one of them is an arrest for assault.",
-          "statement": "Each alert opens a report with its source, its date and the person it seems to be about. The specialist confirms the match, sees the person’s earlier cases and reports, and marks the alert as someone else’s, already known, minor or needing a closer look. Each level of seriousness has its own due date, and an alert about violence or a threat goes to a person the same day.",
+          "statement": "Each alert opens a report with its source, its date and the person it seems to be about. The specialist confirms the match, sees the person’s earlier cases and reports, and marks the alert as someone else’s, already known, minor or needing a closer look. The agency’s written rules set how serious an alert is, and the alert shows which rule did. Each level of seriousness has its own due date, and an alert about violence or a threat goes to a person the same day.",
           "story": "As a personnel security specialist, I want new and serious alerts at the top, so I look at an arrest before a changed address.",
-          "rule": "Every alert is assessed by a person, and closing one needs a reason. Conduct the agency already knew about when it made a favorable decision isn’t the only basis for a later refusal.",
+          "rule": "Every new alert is assessed by a person, most serious first, and closing one needs a reason. A rule may only join a repeat to an alert that a person has already assessed. Conduct the agency already knew about when it made a favorable decision isn’t the only basis for a later refusal.",
           "sources": [
             "source.suitability-manual",
             "source.usc-5-11001"
@@ -2178,7 +2293,8 @@
             "reportId",
             "enrollmentId",
             "eligibilityId",
-            "caseId"
+            "caseId",
+            "alertRuleId"
           ]
         },
         {
@@ -2334,6 +2450,31 @@
           ]
         },
         {
+          "id": "req.threat",
+          "title": "Tell the right office about a threat",
+          "step": "step.assess-report",
+          "capability": "cap.securityreports",
+          "measure": "measure.alerts",
+          "problem": "A report that a cleared employee met a foreign officer sits in a vetting file for three weeks, and the FBI never hears of it.",
+          "statement": "Some reports, alerts and cases show more than a question about one person’s trust: possible espionage, terrorism, violence at work or another crime. The specialist sees which office takes each kind, such as counterintelligence, the insider threat program, the FBI, the police or the Inspector General, and sends it what it needs. The referral records what was sent, to whom and when, and what came back. That office says what vetting may do meanwhile, so an inquiry isn’t given away.",
+          "story": "As a personnel security specialist, I want to know who must hear about a threat, so I pass it on the same day.",
+          "rule": "Information that classified information may have reached a foreign power goes to the FBI at once. A referral doesn’t close the report, and the person isn’t told about it unless the office that received it agrees.",
+          "sources": [
+            "source.usc-50-3381",
+            "source.usc-5-552a"
+          ],
+          "acceptance": [
+            "A report that points to espionage can’t be closed until a referral is recorded.",
+            "A threat of violence goes to security and the police the same day.",
+            "The person’s own view shows nothing about a referral."
+          ],
+          "entities": [
+            "outsideReferralId",
+            "reportId",
+            "caseId"
+          ]
+        },
+        {
           "id": "req.raise",
           "title": "Raise the level when the work changes",
           "step": "step.raise",
@@ -2414,6 +2555,29 @@
           ]
         },
         {
+          "id": "req.contact",
+          "pattern": "pattern.contact",
+          "title": "Answer questions and take requests by any channel",
+          "step": "step.answer-question",
+          "capability": "cap.contact",
+          "measure": "measure.firstcontact",
+          "problem": "A new employee calls four offices to ask why their vetting has stopped. The answer is a wrong birth date on one form.",
+          "statement": "Questions come to the workspace as contacts on the case, whether the person, their security officer or the office that asked sent them, or the agency’s contact center passed them on. The specialist answers from the case: what it waits for, what a form means, how to report a change. A request to correct a name or a birth date, to raise a level or to accept an earlier decision becomes a task with a due date. A correction also goes to the government-wide record.",
+          "story": "As a person being vetted, I want one place to ask what my case is waiting for, so I can fix it the same day.",
+          "rule": "Every channel gives the same answer from the same rules and records, and nothing about a person’s case is shown or changed until their identity has been checked to the level that needs. Anyone asking about someone else hears only the status that office may see.",
+          "acceptance": [
+            "A question passed on by the contact center appears on the case with the transcript.",
+            "A corrected birth date is reported to the government-wide record, and the case shows it was accepted.",
+            "A manager who asks why a person’s vetting is late hears the status and the expected date."
+          ],
+          "entities": [
+            "contactId",
+            "caseId",
+            "requestId",
+            "taskId"
+          ]
+        },
+        {
           "id": "req.caseload",
           "pattern": "pattern.caseload",
           "title": "See every open case and act on the stuck ones",
@@ -2421,7 +2585,7 @@
           "capability": "cap.reporting",
           "measure": "measure.start",
           "problem": "The manager learns that a case has waited five weeks when the hiring manager’s boss calls.",
-          "statement": "The program manager sees open cases by stage, by risk level and by age against the target, with who has each one and what it waits for. They move cases when an adjudicator is away, press the investigating agency about a group of late checks, or change what is worked first. The view shows counts and case numbers. Opening a case still needs a reason to see it.",
+          "statement": "The program manager sees open cases by stage, by risk level and by age against the target, with who has each one and what it waits for. They move cases when an adjudicator is away, press the investigating agency about a group of late checks, or change what is worked first. The view shows counts and case numbers. Opening a case still needs a reason to see it. Cases are listed by priority and then by age. The manager grants or declines each request to go first, and raises a case whose first results show a serious concern. Early starts that still wait for a final decision have their own list, oldest first.",
           "story": "As the vetting program manager, I want to see what each old case is waiting for, so I can act before someone gives up on the job.",
           "rule": "Every count comes from the case files, so the view and the cases agree. A case that moves to someone else takes its open tasks with it and keeps the reason. No count shared outside the office lets a reader identify a person.",
           "sources": [
@@ -2430,7 +2594,8 @@
           "acceptance": [
             "Of 214 open cases, 31 are past their target, and 18 of those wait for one check.",
             "Moving six cases from an adjudicator on leave moves their tasks too.",
-            "The manager can’t read a concern from the caseload view."
+            "The manager can’t read a concern from the caseload view.",
+            "Granting a request to go first moves the case up and records who agreed and why."
           ],
           "entities": [
             "caseId",
@@ -2464,13 +2629,34 @@
           ]
         },
         {
+          "id": "req.alertrules",
+          "title": "Keep the rules that sort alerts and test them",
+          "step": "step.set-standards",
+          "capability": "cap.continuousvetting",
+          "measure": "measure.alerts",
+          "problem": "Alerts are worked in the order they arrive, so an arrest waits behind 60 notices about changed addresses.",
+          "statement": "The program manager keeps each rule as data: the kind of record it covers, the factor or guideline it touches, how serious it is, how soon someone must look, and whether it joins repeats. A new rule is tried on past alerts before it starts. Each month a specialist reads a sample of the alerts the rules joined or rated low, and the manager sees how often the specialist agreed and changes the rules that miss.",
+          "story": "As a vetting program manager, I want to see where a rule and a person disagreed, so I can correct the rule before it hides something.",
+          "rule": "A rule rates an alert, never a person, and anyone assessing the alert can read why. A rule changes only from a date, after it has been tried.",
+          "acceptance": [
+            "A rule rates an arrest for a violent crime as serious, due the same day.",
+            "Two notices of one court filing are joined, and both can still be opened.",
+            "The May sample shows the specialist disagreed with 3 of 50 low ratings, and names the rule behind each."
+          ],
+          "entities": [
+            "alertRuleId",
+            "factorId",
+            "reportId"
+          ]
+        },
+        {
           "id": "req.program",
           "title": "Report how long vetting takes and how it comes out",
           "step": "step.report-program",
           "capability": "cap.reporting",
           "measure": "measure.enrolled",
           "problem": "The quarterly report takes a week of copying from three systems, and its numbers don’t match last quarter’s.",
-          "statement": "The manager sees how long each stage took for each risk level, how many early starts and earlier decisions were used, who is enrolled, how alerts were assessed and how refusals and appeals came out. The figures follow the government’s definitions, so they can be sent as they are. Differences between groups of people are shown as counts, for the civil rights office to look into.",
+          "statement": "The manager sees how long each stage took for each risk level, how many early starts and earlier decisions were used, who is enrolled, how alerts were assessed and how refusals and appeals came out. The figures follow the government’s definitions, so they can be sent as they are. Differences between groups of people are shown as counts, for the civil rights office to look into. For alerts, the manager sees the time from arrival to assessment, the open ones by seriousness, and how many were about someone else or already known. The report also shows what checks cost, and the repeat checks and reviews due in the next year.",
           "story": "As the vetting program manager, I want the program’s figures from the cases themselves, so I can explain them.",
           "rule": "Each figure can be traced to the cases behind it by someone allowed to see them. A figure that could point to one person is left out of any report that leaves the office.",
           "sources": [
@@ -2680,6 +2866,17 @@
               "condition": "Every concern is settled or answered, and the report was accepted.",
               "result": "The request shows whether the person may start.",
               "requirement": "req.decide"
+            },
+            {
+              "id": "move.case.stop",
+              "from": "state.case.checks",
+              "to": "state.case.cancelled",
+              "label": "Stop",
+              "event": "The person withdraws, or the investigating agency stops the work.",
+              "actor": "role.security",
+              "condition": "The reason is recorded, and the missing work won’t be ordered again.",
+              "result": "The request shows that vetting ended, and any early start is reviewed.",
+              "requirement": "req.complete"
             }
           ]
         },
@@ -3014,7 +3211,8 @@
             "cap.trustregister",
             "cap.reporting",
             "cap.search",
-            "cap.retention"
+            "cap.retention",
+            "cap.contact"
           ],
           "requirements": [
             "req.task",
@@ -3043,7 +3241,11 @@
             "req.standards",
             "req.program",
             "req.recordsearch",
-            "req.retain"
+            "req.retain",
+            "req.inquire",
+            "req.threat",
+            "req.alertrules",
+            "req.contact"
           ],
           "entities": [
             "taskId",
@@ -3066,7 +3268,9 @@
             "eligibilityChangeId",
             "positionId",
             "searchId",
-            "retentionId"
+            "retentionId",
+            "alertRuleId",
+            "contactId"
           ]
         },
         {
@@ -3152,7 +3356,8 @@
             "caseId",
             "checkId",
             "requestId",
-            "suggestionId"
+            "suggestionId",
+            "concernId"
           ]
         },
         {
@@ -3223,7 +3428,8 @@
             "eligibilityId",
             "caseId",
             "taskId",
-            "suggestionId"
+            "suggestionId",
+            "alertRuleId"
           ]
         },
         {
@@ -3244,7 +3450,8 @@
             "req.alert",
             "req.standard",
             "req.raise",
-            "req.caseload"
+            "req.caseload",
+            "req.alertrules"
           ],
           "entities": [
             "requestId",
@@ -3257,7 +3464,9 @@
             "eligibilityId",
             "standardId",
             "standardCheckId",
-            "eligibilityChangeId"
+            "eligibilityChangeId",
+            "alertRuleId",
+            "factorId"
           ]
         },
         {
@@ -3267,12 +3476,14 @@
           "layer": "layer.services",
           "capabilities": [
             "cap.communication",
-            "cap.trustrefusal"
+            "cap.trustrefusal",
+            "cap.trustdecision"
           ],
           "requirements": [
             "req.correspond",
             "req.propose",
-            "req.independent"
+            "req.independent",
+            "req.inquire"
           ],
           "entities": [
             "messageId",
@@ -3281,7 +3492,9 @@
             "concernId",
             "determinationId",
             "requestId",
-            "eligibilityId"
+            "eligibilityId",
+            "checkId",
+            "taskId"
           ]
         },
         {
@@ -3321,7 +3534,8 @@
             "cap.search",
             "cap.retention",
             "cap.assist",
-            "cap.communication"
+            "cap.communication",
+            "cap.contact"
           ],
           "requirements": [
             "req.request",
@@ -3345,7 +3559,9 @@
             "req.recordsearch",
             "req.retain",
             "req.assist",
-            "req.correspond"
+            "req.correspond",
+            "req.inquire",
+            "req.contact"
           ],
           "entities": [
             "requestId",
@@ -3366,7 +3582,8 @@
             "reportId",
             "searchId",
             "retentionId",
-            "suggestionId"
+            "suggestionId",
+            "contactId"
           ]
         },
         {
@@ -3392,7 +3609,9 @@
             "req.raise",
             "req.passon",
             "req.endtrust",
-            "req.recordsearch"
+            "req.recordsearch",
+            "req.threat",
+            "req.alertrules"
           ],
           "entities": [
             "enrollmentId",
@@ -3405,7 +3624,10 @@
             "taskId",
             "positionId",
             "requestId",
-            "searchId"
+            "searchId",
+            "alertRuleId",
+            "outsideReferralId",
+            "factorId"
           ]
         },
         {
@@ -3434,7 +3656,8 @@
             "concernId",
             "enrollmentId",
             "eligibilityId",
-            "reportId"
+            "reportId",
+            "alertRuleId"
           ]
         },
         {
@@ -3472,13 +3695,15 @@
           "capabilities": [
             "cap.vettingintake",
             "cap.trustregister",
-            "cap.continuousvetting"
+            "cap.continuousvetting",
+            "cap.trustdecision"
           ],
           "requirements": [
             "req.request",
             "req.raise",
             "req.endtrust",
-            "req.act"
+            "req.act",
+            "req.decide"
           ],
           "entities": [
             "requestId",
@@ -3487,7 +3712,8 @@
             "eligibilityId",
             "eligibilityChangeId",
             "enrollmentId",
-            "concernId"
+            "concernId",
+            "determinationId"
           ]
         },
         {
@@ -3548,6 +3774,17 @@
           "entities": []
         },
         {
+          "id": "component.credentialing",
+          "title": "Credential issuance service",
+          "layer": "layer.systems",
+          "kind": "service",
+          "owner": "The agency, or GSA for agencies that use USAccess",
+          "description": "The service that enrolls a person’s identity documents, fingerprints and photo, prints their PIV card and keeps it current, such as GSA’s USAccess, which many agencies share, or the agency’s own.",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
           "id": "component.employeerelations",
           "title": "Employee relations case system",
           "description": "The agency’s system for misconduct reports, inquiries and discipline, such as a Workplace misconduct solution built from this library. It receives the complaints and reports about employees that the Inspector General refers, and records the discipline the agency decides.",
@@ -3565,6 +3802,17 @@
           "layer": "layer.systems",
           "kind": "partner",
           "owner": "The Office of Personnel Management",
+          "capabilities": [],
+          "requirements": [],
+          "entities": []
+        },
+        {
+          "id": "component.contactcenter",
+          "title": "Agency contact center",
+          "layer": "layer.systems",
+          "kind": "system",
+          "owner": "The agency’s contact center",
+          "description": "The agency’s contact center, which answers the public for all its programs by phone, chat, email, mail and in person, checks each caller’s identity and passes on what only a program office can resolve. The Contact center domain describes it.",
           "capabilities": [],
           "requirements": [],
           "entities": []
@@ -3674,6 +3922,12 @@
           "exchange": "The interface reads who holds each position, their moves and their last day."
         },
         {
+          "id": "integration.card",
+          "fromComponent": "component.personnel",
+          "toComponent": "component.credentialing",
+          "exchange": "For a person who needs an identity card, the interface sends the fingerprint result and the decision, and reads whether the card was issued."
+        },
+        {
           "id": "integration.conduct",
           "fromComponent": "component.casefile",
           "toComponent": "component.employeerelations",
@@ -3684,6 +3938,12 @@
           "fromComponent": "component.casefile",
           "toComponent": "component.opmsuitability",
           "exchange": "Referrals and responses to appeals go to OPM with their evidence, and OPM’s decisions come back to the case."
+        },
+        {
+          "id": "integration.contactcenter",
+          "fromComponent": "component.contactcenter",
+          "toComponent": "component.clocks",
+          "exchange": "The agency’s contact center passes on questions only the security office can answer, with the transcript, and gets each answer back. It reads a verified person’s case status and nothing else."
         }
       ],
       "entities": [
@@ -3705,7 +3965,8 @@
             "status",
             "mayStartAt",
             "workLimits",
-            "validUntil"
+            "validUntil",
+            "urgentReason"
           ],
           "relationship": "Each request asks for one person to be vetted for one position, and holds a status but never a reason."
         },
@@ -3752,7 +4013,9 @@
             "checkType",
             "yearsCovered",
             "repeatMonths",
-            "neededForEarlyStart"
+            "neededForEarlyStart",
+            "coverage",
+            "mustReport"
           ],
           "relationship": "Each entry is one check that a standard requires."
         },
@@ -3795,7 +4058,11 @@
             "rejectedReason",
             "dueAt",
             "stage",
-            "closedAt"
+            "closedAt",
+            "priority",
+            "priorityReason",
+            "interviewDates",
+            "previousCase"
           ],
           "relationship": "Each case vets one person for one request, or looks into one report about someone already trusted."
         },
@@ -3816,7 +4083,12 @@
             "result",
             "returnedAt",
             "returnedReason",
-            "document"
+            "document",
+            "place",
+            "question",
+            "cost",
+            "stoppedAt",
+            "stoppedReason"
           ],
           "relationship": "Each check is one the case needs, such as fingerprints or a former employer."
         },
@@ -3887,7 +4159,10 @@
             "decisionReasons",
             "effectiveAt",
             "barredUntil",
-            "reportedAt"
+            "reportedAt",
+            "companyReportSentAt",
+            "appearanceAskedAt",
+            "appearanceAt"
           ],
           "relationship": "Each proposal rests on the unsettled concerns in one case."
         },
@@ -3903,9 +4178,10 @@
             "sentAt",
             "workStatus",
             "answeredAt",
-            "outcome"
+            "outcome",
+            "reportId"
           ],
-          "relationship": "Each referral sends one case to OPM or another body, and records what came back."
+          "relationship": "Each referral sends one case or report to OPM, the FBI, counterintelligence, the insider threat program or another body, and records what came back."
         },
         {
           "title": "Decision appeal",
@@ -3945,7 +4221,8 @@
             "nextReviewAt",
             "conditions",
             "briefedAt",
-            "debriefedAt"
+            "debriefedAt",
+            "agreementSignedAt"
           ],
           "relationship": "Each entry is one position of trust or clearance that one person holds."
         },
@@ -3982,6 +4259,23 @@
           "relationship": "Each enrollment keeps one trusted person in continuous vetting."
         },
         {
+          "title": "Alert rule",
+          "key": "alertRuleId",
+          "fields": [
+            "code",
+            "title",
+            "recordKind",
+            "factorId",
+            "seriousness",
+            "answerHours",
+            "joinsRepeats",
+            "triedAt",
+            "effectiveAt",
+            "endsAt"
+          ],
+          "relationship": "Each rule sets how serious one kind of alert is and how soon someone must look at it. It rates the alert, never the person."
+        },
+        {
           "title": "Vetting report",
           "key": "reportId",
           "fields": [
@@ -4001,7 +4295,9 @@
             "assessedBy",
             "assessedAt",
             "assessment",
-            "assessmentReason"
+            "assessmentReason",
+            "alertRuleId",
+            "joinedTo"
           ],
           "relationship": "Each report is one alert, one person’s own report or one concern from a supervisor."
         },
@@ -4054,6 +4350,26 @@
             "method"
           ],
           "relationship": "Each letter belongs to one case, and some carry a proposed refusal."
+        },
+        {
+          "title": "Contact",
+          "key": "contactId",
+          "fields": [
+            "channel",
+            "kind",
+            "topic",
+            "identityLevel",
+            "receivedAt",
+            "handledBy",
+            "assistant",
+            "resolution",
+            "resolvedAt",
+            "handedOffTo",
+            "caseId",
+            "requestId",
+            "actionAsked"
+          ],
+          "relationship": "A vetting case may have many contacts, and each records who asked and what they were told."
         },
         {
           "title": "Suggestion",
@@ -4267,6 +4583,31 @@
           "parent": "caseId",
           "child": "retentionId",
           "field": "caseId"
+        },
+        {
+          "parent": "reportId",
+          "child": "outsideReferralId",
+          "field": "reportId"
+        },
+        {
+          "parent": "factorId",
+          "child": "alertRuleId",
+          "field": "factorId"
+        },
+        {
+          "parent": "alertRuleId",
+          "child": "reportId",
+          "field": "alertRuleId"
+        },
+        {
+          "parent": "caseId",
+          "child": "contactId",
+          "field": "caseId"
+        },
+        {
+          "parent": "requestId",
+          "child": "contactId",
+          "field": "requestId"
         }
       ],
       "controls": [
@@ -4464,8 +4805,18 @@
               "zone": "provider"
             },
             {
+              "id": "node.credentialing",
+              "title": "Credential issuance service",
+              "zone": "provider"
+            },
+            {
               "id": "node.hrsystems",
               "title": "Position, staffing and employee relations systems",
+              "zone": "agency"
+            },
+            {
+              "id": "node.contactcenter",
+              "title": "Agency contact center",
               "zone": "agency"
             },
             {
@@ -4613,6 +4964,26 @@
               "method": "Referrals and appeal responses, sent by the specialist through OPM’s secure portals",
               "integrations": [
                 "integration.opm"
+              ]
+            },
+            {
+              "between": [
+                "node.credentialing",
+                "node.flows"
+              ],
+              "method": "The credential service’s sponsorship interface, over HTTPS",
+              "integrations": [
+                "integration.card"
+              ]
+            },
+            {
+              "between": [
+                "node.contactcenter",
+                "node.flows"
+              ],
+              "method": "Flows the contact center’s program office interface calls over HTTPS, limited to case status and contacts",
+              "integrations": [
+                "integration.contactcenter"
               ]
             }
           ],
@@ -4763,6 +5134,20 @@
               "implementation": "Use OPM’s own systems, and record what was sent and decided in the case file.",
               "existing": true,
               "node": "node.opm"
+            },
+            {
+              "component": "component.credentialing",
+              "product": "GSA’s USAccess or the agency’s own credential system",
+              "implementation": "Send each result a card needs to the service the agency already uses.",
+              "existing": true,
+              "node": "node.credentialing"
+            },
+            {
+              "component": "component.contactcenter",
+              "product": "Agency contact center",
+              "implementation": "Connect to the agency’s contact center, which the Contact center domain describes, so it can read case status and pass contacts on.",
+              "existing": true,
+              "node": "node.contactcenter"
             }
           ]
         }
@@ -4943,7 +5328,8 @@
                 "items": [
                   "Your answer to each reason",
                   "Your representative (optional)",
-                  "Ask for more documents (optional)"
+                  "Ask for more documents (optional)",
+                  "Ask to appear in person or by video (for a clearance)"
                 ],
                 "requirement": "req.answer"
               },
@@ -5260,7 +5646,8 @@
                   "Person",
                   "Applicant, employee, contractor or volunteer",
                   "Position PA-0533, or the contract and the work",
-                  "Needed by"
+                  "Needed by",
+                  "Ask for it to go first, with your reason (optional)"
                 ],
                 "requirement": "req.request"
               },
@@ -5454,6 +5841,10 @@
                   {
                     "label": "Records and requests",
                     "to": "screen.records"
+                  },
+                  {
+                    "label": "Questions",
+                    "to": "screen.questions"
                   }
                 ]
               }
@@ -5498,7 +5889,8 @@
                   "Break in service too long",
                   "Conduct at odds with the core duties",
                   "Added factors not considered",
-                  "OPM case pending"
+                  "OPM case pending",
+                  "Refused before, and still barred"
                 ],
                 "current": 0
               }
@@ -5769,7 +6161,8 @@
           ],
           "requirements": [
             "req.weigh",
-            "req.confirm"
+            "req.confirm",
+            "req.inquire"
           ],
           "layout": {
             "header": [
@@ -5806,6 +6199,16 @@
                   "The person’s own account"
                 ],
                 "requirement": "req.confirm"
+              },
+              {
+                "ui": "form",
+                "label": "Ask for what is missing",
+                "items": [
+                  "Questions to the person, a short investigation or an evaluation",
+                  "What you need to know",
+                  "Answer due"
+                ],
+                "requirement": "req.inquire"
               }
             ],
             "aside": [
@@ -6203,7 +6606,8 @@
           "requirements": [
             "req.alert",
             "req.assess",
-            "req.assist"
+            "req.assist",
+            "req.threat"
           ],
           "layout": {
             "header": [
@@ -6259,6 +6663,14 @@
                   "Reason"
                 ],
                 "requirement": "req.assess"
+              },
+              {
+                "ui": "list",
+                "label": "Referred to another office",
+                "items": [
+                  "VR-2027-061 · counterintelligence · sent April 22 · hold until they answer"
+                ],
+                "requirement": "req.threat"
               }
             ],
             "aside": [
@@ -6437,6 +6849,15 @@
                   "Received May 10 · level and date of a decision"
                 ],
                 "requirement": "req.passon"
+              },
+              {
+                "ui": "list",
+                "label": "Repeat checks and agreements",
+                "items": [
+                  "9 people · repeat check due by May 31",
+                  "2 people · nondisclosure agreement incomplete"
+                ],
+                "requirement": "req.enroll"
               }
             ],
             "footer": [
@@ -6450,6 +6871,58 @@
                     "label": "Alerts and reports",
                     "to": "screen.alerts"
                   },
+                  {
+                    "label": "My cases",
+                    "to": "screen.queue"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.questions",
+          "title": "Questions",
+          "component": "component.workspace",
+          "type": "queue",
+          "purpose": "Lets the specialist answer questions about vetting and requests to correct a record, including those the contact center passes on.",
+          "personas": [
+            "role.security"
+          ],
+          "requirements": [
+            "req.contact"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Questions · 3 open"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "To answer",
+                "items": [
+                  "Casey Tran · what is my case waiting for? · passed on by the contact center",
+                  "Regional office · may this contractor start? · status only",
+                  "Devon Price · my birth date is wrong"
+                ],
+                "requirement": "req.contact"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Tell an office only the status. Tell the person about their own case once you know who they are."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Answer",
+                  "Correct the record",
                   {
                     "label": "My cases",
                     "to": "screen.queue"
@@ -6517,6 +6990,23 @@
                   "Changed",
                   "Rejected"
                 ]
+              },
+              {
+                "ui": "list",
+                "label": "Asked to go first",
+                "items": [
+                  "VC-2027-140 · program opens May 3 · grant or decline"
+                ],
+                "requirement": "req.caseload"
+              },
+              {
+                "ui": "list",
+                "label": "Early starts waiting longest for a final decision",
+                "items": [
+                  "VC-2026-388 · started October 5",
+                  "VC-2026-402 · started November 16"
+                ],
+                "requirement": "req.caseload"
               }
             ],
             "aside": [
@@ -6554,7 +7044,8 @@
             "role.manager"
           ],
           "requirements": [
-            "req.standards"
+            "req.standards",
+            "req.alertrules"
           ],
           "layout": {
             "header": [
@@ -6585,6 +7076,18 @@
                   "In effect from July 30, 2026"
                 ],
                 "requirement": "req.standards"
+              },
+              {
+                "ui": "table",
+                "label": "Rules that sort alerts",
+                "items": [
+                  "Kind of record",
+                  "Factor",
+                  "Seriousness",
+                  "Look within",
+                  "Agreed in the last sample"
+                ],
+                "requirement": "req.alertrules"
               }
             ],
             "aside": [
@@ -6654,6 +7157,17 @@
                   "Upheld in whole or part · 15",
                   "Dropped · 9",
                   "Appealed · 6"
+                ],
+                "requirement": "req.program"
+              },
+              {
+                "ui": "list",
+                "label": "Alerts this quarter",
+                "items": [
+                  "Assessed the same day · 212",
+                  "About someone else · 31",
+                  "Already known · 96",
+                  "Open and serious · 0"
                 ],
                 "requirement": "req.program"
               }

@@ -224,7 +224,7 @@ An implementation binds a system component like any other. A binding with `exist
 | `component.finance`, Financial management system | system | Acquisition, Audits, Budget, Contract administration, Grants, Investigations, Learning and development |
 | `component.positionsystem`, Position management system | system | Budget, Hiring, Personnel vetting |
 | `component.payservice`, Payment service | service | Appeals, Public records |
-| `component.contactcenter`, Agency contact center | system | Appeals, Benefit claims, Civil rights, Grants, Hiring, Public records, Retirement, Separations |
+| `component.contactcenter`, Agency contact center | system | Appeals, Benefit claims, Civil rights, Grants, Hiring, Personnel vetting, Public records, Retirement, Separations |
 | `component.sam`, SAM.gov | service | Acquisition, Contract administration, Grants |
 | `component.cpars`, Contractor Performance Assessment Reporting System | service | Acquisition, Contract administration |
 | `component.fpds`, Federal Procurement Data System | service | Acquisition, Contract administration |
@@ -279,7 +279,7 @@ Some requirements recur across domains with the same purpose and the same record
 | `pattern.tasks` | `req.task` | Task | Acquisition, Appeals, Audits, Benefit claims, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Personnel administration, Personnel vetting, Position management and classification, Workplace misconduct |
 | `pattern.caseload` | `req.caseload` | None: it reads the domain's own | Appeals, Benefit claims, Civil rights, EEO complaints, Investigations, Performance management, Personnel vetting, Retirement, State court case management |
 | `pattern.quality` | `req.sample` | Quality review | Appeals, Benefit claims, Contact center, State court case management |
-| `pattern.contact` | `req.contact` | Contact | Contact center, its home, and Appeals, Benefit claims, Civil rights, FOIA, Grants, Hiring, Retirement, Separations |
+| `pattern.contact` | `req.contact` | Contact | Contact center, its home, and Appeals, Benefit claims, Civil rights, FOIA, Grants, Hiring, Personnel vetting, Retirement, Separations |
 | `pattern.retention` | `req.retain` | Retention | Every core domain: Acquisition, Appeals, Audits, Benefit claims, Budget, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Personnel vetting, Position management and classification, Retirement, Separations and reductions in force, State court case management, Workplace misconduct |
 | `pattern.search` | `req.recordsearch` | Records search | FOIA, its home, and every other federal core domain. State court case management leaves it out, because state courts aren't under FOIA and decide public access under their own rules. |
 | `pattern.debt` | `req.debt` | Debt | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |

@@ -211,6 +211,10 @@
             {
               "domain": "separations",
               "step": "step.answer"
+            },
+            {
+              "domain": "vetting",
+              "step": "step.answer-question"
             }
           ]
         }
