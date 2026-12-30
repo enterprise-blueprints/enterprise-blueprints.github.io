@@ -514,6 +514,7 @@
       "sources": [
         "source.cfr-200-521",
         "source.cfr-200-513",
+        "source.pl-103-355-6009",
         "source.a50",
         "source.learn-fac-search"
       ]
@@ -1016,9 +1017,10 @@
       ],
       "sources": [
         "source.cfr-200-521",
+        "source.pl-103-355-6009",
         "source.a50"
       ],
-      "reported": "The audit followup official reports twice a year on audit reports still unresolved after six months."
+      "reported": "Each Inspector General’s semiannual report lists the earlier audit reports that still have no management decision, with the reasons."
     },
     {
       "unit": "percent",
@@ -1685,12 +1687,20 @@
       "description": "An employee should not take part in a matter when a reasonable person would question their impartiality, unless the agency authorizes it. The relationships covered include a member of their household, a close relative, the employer of their spouse, parent or child, and anyone they worked for in the last year."
     },
     {
+      "id": "source.pl-103-355-6009",
+      "kind": "guidance",
+      "title": "Public Law 103-355, section 6009 · Prompt management decisions (note to 5 U.S.C. 405)",
+      "url": "https://www.law.cornell.edu/uscode/text/5/405#Notes",
+      "checked": "2026-12-30",
+      "description": "The agency head makes a management decision on every finding and recommendation in an Inspector General’s audit report within six months after it is issued, and in an outside auditor’s report within six months after the agency receives it. Final action on an Inspector General’s recommendation is due within 12 months of the report. If it is late, each semiannual report says so until it is done."
+    },
+    {
       "id": "source.a50",
       "kind": "guidance",
-      "title": "OMB Circular A-50 · Audit Followup (revised September 29, 1982)",
-      "url": "https://obamawhitehouse.archives.gov/omb/circulars_a050",
-      "checked": "2026-12-15",
-      "description": "Each agency appoints a top-level audit followup official and resolves audit recommendations within six months after a final report is issued, with corrective action as rapidly as possible. Management officials respond in writing, agreeing with planned actions and dates or explaining why they disagree, with the legal basis where it applies. The followup official resolves disagreements, makes sure corrective actions are actually taken and reports twice a year on reports unresolved after six months."
+      "title": "OMB Circular A-50 · Audit, Inspection, or Evaluation Follow-Up (M-25-01, November 7, 2024)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2024/11/M-25-01-Revised-Circular-A-50.pdf",
+      "checked": "2026-12-30",
+      "description": "Each agency appoints a top-level follow-up official and generally resolves recommendations within 180 days after a final report is issued. Management officials respond in writing, agreeing with planned actions and dates or explaining why they disagree, with the legal basis where it applies. The follow-up official makes sure management decides, corrective actions are carried out and the semiannual reports reach the agency head, and confirms with the Inspector General whether reported work was really done. It replaces the 1982 circular, and doesn’t apply to single audits or to audits whose resolution an agency’s own regulations cover."
     },
     {
       "id": "source.usc-31-3352",
@@ -2435,6 +2445,7 @@
             "source.cfr-200-521",
             "source.cfr-200-513",
             "source.cfr-200-342",
+            "source.pl-103-355-6009",
             "source.a50"
           ],
           "acceptance": [

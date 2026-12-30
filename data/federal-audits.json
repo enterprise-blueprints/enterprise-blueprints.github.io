@@ -544,8 +544,9 @@
       "id": "cap.auditresolution",
       "title": "Audit resolution",
       "description": "Officials decide on each audit finding, set the corrective action and any amount to repay, and follow both until they are done.",
-      "scope": "The agency makes a management decision on each recommendation within six months of the final report, and its finance office records any money owed as a debt within 30 days. The audit followup official reports twice a year on reports still unresolved.",
+      "scope": "The agency makes a management decision on each recommendation within six months of the final report, and its finance office promptly records any money owed as a debt. The audit followup official helps the agency head report twice a year on what is still open.",
       "sources": [
+        "source.pl-103-355-6009",
         "source.a50",
         "source.usc-5-405"
       ]
@@ -613,6 +614,7 @@
         "reportId"
       ],
       "sources": [
+        "source.pl-103-355-6009",
         "source.a50",
         "source.usc-5-405",
         "source.oversight"
@@ -636,6 +638,7 @@
         "recommendationId"
       ],
       "sources": [
+        "source.pl-103-355-6009",
         "source.a50",
         "source.usc-5-405"
       ],
@@ -1030,12 +1033,20 @@
       "description": "Within 3 days after an audit, inspection or evaluation report is submitted in final form to the head of the agency, the Inspector General posts it on the office’s website, linked from its home page, with a summary of the findings, in a form that is searchable and downloadable."
     },
     {
+      "id": "source.pl-103-355-6009",
+      "kind": "guidance",
+      "title": "Public Law 103-355, section 6009 · Prompt management decisions (note to 5 U.S.C. 405)",
+      "url": "https://www.law.cornell.edu/uscode/text/5/405#Notes",
+      "checked": "2026-12-30",
+      "description": "The agency head makes a management decision on every finding and recommendation in an Inspector General’s audit report within six months after it is issued, and in an outside auditor’s report within six months after the agency receives it. Final action on an Inspector General’s recommendation is due within 12 months of the report. If it is late, each semiannual report says so until it is done."
+    },
+    {
       "id": "source.a50",
       "kind": "guidance",
-      "title": "OMB Circular A-50 · Audit Followup (revised September 29, 1982)",
-      "url": "https://obamawhitehouse.archives.gov/omb/circulars_a050",
-      "checked": "2026-12-15",
-      "description": "Each agency appoints a top-level audit followup official and resolves audit recommendations within six months after a final report is issued, with corrective action as rapidly as possible. Management officials respond in writing, agreeing with planned actions and dates or explaining why they disagree, with the legal basis where it applies. The followup official resolves disagreements, makes sure corrective actions are actually taken and reports twice a year on reports unresolved after six months. Money owed is recorded as a debt within 30 days of the decision."
+      "title": "OMB Circular A-50 · Audit, Inspection, or Evaluation Follow-Up (M-25-01, November 7, 2024)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2024/11/M-25-01-Revised-Circular-A-50.pdf",
+      "checked": "2026-12-30",
+      "description": "Each agency appoints a top-level follow-up official and generally resolves recommendations within 180 days after a final report is issued. Management officials respond in writing, agreeing with planned actions and dates or explaining why they disagree, with the legal basis where it applies. The follow-up official makes sure management decides, corrective actions are carried out and the semiannual reports reach the agency head, and confirms with the Inspector General whether reported work was really done. It replaces the 1982 circular, and doesn’t apply to single audits or to audits whose resolution an agency’s own regulations cover."
     },
     {
       "id": "source.usc-31-3516",
@@ -1239,7 +1250,7 @@
             ]
           },
           {
-            "text": "Agencies resolve each audit recommendation within six months after the final report, and take corrective action as quickly as they can. A senior audit followup official decides when management and the auditors disagree. The law calls the agency’s response a management decision, and the completion of the actions it requires final action. It also defines questioned costs and funds that could be put to better use. That official reports to the agency head twice a year on audits unresolved after six months, and money the agency agrees is owed is recorded as a debt within 30 days.",
+            "text": "Agencies resolve each audit recommendation within six months after the final report, and take corrective action as quickly as they can. A senior audit followup official decides when management and the auditors disagree. The law calls the agency’s response a management decision, and the completion of the actions it requires final action. It also defines questioned costs and funds that could be put to better use. The law gives the agency 12 months from the report to finish that work. The followup official confirms with the Inspector General that work reported as done really is, and sees that the twice-yearly reports reach the agency head.",
             "sources": [
               "source.a50",
               "source.usc-5-405"
@@ -1874,6 +1885,7 @@
           "story": "As an Assistant Inspector General, I want every recommendation tracked from the day the report is issued, so nothing waits to be typed in.",
           "rule": "Each recommendation’s six months for a management decision start on the day the final report is issued.",
           "sources": [
+            "source.pl-103-355-6009",
             "source.a50",
             "source.gagas",
             "source.bluebook"
@@ -1900,6 +1912,7 @@
           "story": "As an agency program official, I want each recommendation’s deadline and the decision it needs, so it never passes six months.",
           "rule": "Every recommendation has a management decision within six months of the final report.",
           "sources": [
+            "source.pl-103-355-6009",
             "source.a50",
             "source.usc-5-405"
           ],
@@ -1918,15 +1931,15 @@
           "capability": "cap.auditresolution",
           "measure": "measure.closed",
           "problem": "The agency agrees that a contractor was overpaid, but no one records the debt, and a year later the recommendation is closed with nothing collected.",
-          "statement": "When a management decision agrees that a cost should be repaid, the program official records who owes it and how much. The decision goes to the agency’s finance office, which records the debt in the financial system within 30 days. The workspace reads back its number and each collection, offset or write-off, and shows them beside the recommendation. The office that manages the grant, contract or payment demands and collects the debt, and its result comes back the same way.",
+          "statement": "When a management decision agrees that a cost should be repaid, the program official records who owes it and how much. The decision goes to the agency’s finance office, which promptly records the debt in the financial system. The workspace reads back its number and each collection, offset or write-off, and shows them beside the recommendation. The office that manages the grant, contract or payment demands and collects the debt, and its result comes back the same way.",
           "story": "As an agency program official, I want each debt followed from my decision to collection, so agreeing to recover money means we actually recover it.",
-          "rule": "Money the agency agrees is owed is recorded as a debt within 30 days of the decision, even if the person who owes it appeals. A recommendation to recover money closes only when the debt is collected, offset or written off under the agency’s debt rules.",
+          "rule": "Money the agency agrees is owed is recorded promptly as a debt. A recommendation to recover money closes only when the debt is collected, offset or written off under the agency’s debt rules.",
           "sources": [
             "source.a50",
             "source.usc-5-405"
           ],
           "acceptance": [
-            "Agreeing on September 1 to recover $312,000 shows October 1 as the last day to record the debt.",
+            "Agreeing to recover $312,000 shows the debt as not yet recorded until the financial system sends back its number.",
             "Closing the recommendation while $90,000 is still owed is refused.",
             "A write-off asks who approved it and why."
           ],
@@ -1965,7 +1978,7 @@
           "problem": "The agency head first hears that 40 recommendations are past six months from the Inspector General’s report to Congress.",
           "statement": "Twice a year the workspace drafts the audit followup official’s report to the agency head. It lists every audit report still unresolved after six months, with the reason and a timetable for settling it, and updates those listed last time. It gives the number resolved in the period, the costs the agency agreed to disallow, and the money collected, offset and written off. It also shows patterns across recommendations, such as the same cause in several offices. The same figures feed the agency head’s own report, which goes to Congress with the Inspector General’s semiannual report.",
           "story": "As the audit followup official, I want the report drafted from the decisions on record, so the agency head hears about late ones from us first.",
-          "rule": "The report goes to the agency head every six months. Every audit report unresolved after six months is on it, with its reason and a date.",
+          "rule": "The report reaches the agency head in time for each semiannual report to Congress. Every audit report unresolved after six months is on it, with its reason and a date.",
           "sources": [
             "source.a50",
             "source.usc-5-405"
