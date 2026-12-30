@@ -44,7 +44,9 @@ function replaceText(obj, field, from, to) {
   obj[field] = s.replace(from, to)
 }
 
-export const slugs = () => fs.readdirSync(dataDir).filter(f => /^federal-.+\.json$/.test(f)).map(f => f.slice(8, -5)).sort()
+// A domain file is named for its level of government and its slug, such as federal-appeals.json or state-courts.json.
+const domainFiles = () => fs.readdirSync(dataDir).filter(f => /^(federal|state)-.+\.json$/.test(f))
+export const slugs = () => domainFiles().map(f => f.replace(/^(federal|state)-/, "").slice(0, -5)).sort()
 
 export function shared() {
   const file = path.join(dataDir, "shared.json")
@@ -58,8 +60,9 @@ export function shared() {
 }
 
 export function open(slug) {
-  const file = path.join(dataDir, "federal-" + slug + ".json")
-  if (!fs.existsSync(file)) fail("No domain " + slug + " in data/")
+  const name = domainFiles().find(f => f.replace(/^(federal|state)-/, "") === slug + ".json")
+  if (!name) fail("No domain " + slug + " in data/")
+  const file = path.join(dataDir, name)
   return new Domain(slug, file, JSON.parse(fs.readFileSync(file, "utf8")))
 }
 

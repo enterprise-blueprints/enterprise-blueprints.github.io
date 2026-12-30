@@ -234,6 +234,19 @@ Separations and reductions in force became a core domain in December 2026, and w
 | [G1 Administrative Support, W912JM25QA001](https://sam.gov/opp/2357fabc93264f289594a66ab4ebb964/view) | Georgia Army National Guard, January 2025 | A work statement for enlisted transitions, retirements, incentives and records. | Not scored: it serves military members, whom the domain leaves out. |
 | [Human Resources Management Systems Solutions RFI](https://sam.gov/opp/79ac3ca5533844e686b176b48aefed1b/view) | Interior Business Center, August 2021 | Requirements for a payroll and HR system, including separation pay rules. | Not scored: one attachment has a page marked Controlled Unclassified Information. |
 
+## Court case management
+
+Court case management became a core domain in December 2026, the library’s first state domain, and we tested it against the first two documents below in [rfi-analysis-courts.md](rfi-analysis-courts.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Case Management System, RFP DCSC-19-RFP-0013](https://www.dccourts.gov/sites/default/files/solicitations/DCSC-19-RFP-0013-DC-Superior-Courts-Case-Management-System.pdf) | D.C. Superior Court, October 2018 | A spreadsheet of 649 requirements in Appendix J.11 of the [full package](https://www.dccourts.gov/sites/default/files/solicitations/DCSC-19-RFP-0013.zip), each with the division that asked for it, and case management plans for each division in Appendix J.12. The site refuses requests without a browser’s user agent. | Done: the 335 civil, family, probate and cross-division items. |
+| [Court Case Management Systems for the Superior Courts, RFP TCAS-2017-05-JU](https://courts.ca.gov/request/rfp/court-case-management-systems-superior-courts-california-tcas-2017-05-ju) | Judicial Council of California, 2017 | Exhibit 1 lists 1,073 business and functional requirements in 15 areas, for a master agreement any superior court can buy from. Exhibits 2 and 3 cover technical and implementation requirements. | Done: the 282 items in case initiation, disposition, e-filing and data exchanges. Its case management, courtroom and public access areas are still to score. |
+| [Next Generation Case Management System, requirements matrix V2](https://www.vtcourts.gov/sites/default/files/documents/VT%20Judiciary%20NGCMS%20RFP%20Requirements%20Matrix%20As%20Updated%20V2.xlsx) | Vermont Judiciary, 2016 | 1,633 items in 10 tabs, including 142 on e-filing, e-access and e-service. | Not scored yet: few items name a case type. Its e-courts tab would test the party portal. |
+| [Case Management System, RFP V1617-08, Attachment 9](https://ventura.courts.ca.gov/procurement/V1617-08_CMS_Attachment_9_Business_Funct_Integration_Reqs.pdf) | Superior Court of California, County of Ventura, 2016 to 2017 | About 424 items for non-criminal case types. | Not scored: a trimmed copy of the Judicial Council’s template. |
+| [Superior Court Management Feasibility Study, Business Requirements](https://www.courts.wa.gov/jis/scmfs/DL3_Business%20Requirements.pdf) | Washington Administrative Office of the Courts, June 2011 | 839 requirements, each marked with the case types that need it. | Not scored: a study that fed the RFP, and its case-type columns don’t survive text extraction. |
+| [Custom application development for public usage, RFP 38-24-002-IT](https://sf.courts.ca.gov/system/files/general/rfp-38-24-002-it-custom-application-development-public-usage.pdf) | Superior Court of California, County of San Francisco, April 2025 | A self-help app and AI chatbot for divorce, with about 20 functional items. | Not scored: too small, but the only self-help portal bought on its own that we found. |
+
 ## Suggested order
 
 1. North Carolina's hearings RFP against Appeals, our deepest domain. Done: see [rfi-analysis-appeals.md](rfi-analysis-appeals.md).
@@ -256,3 +269,4 @@ Separations and reductions in force became a core domain in December 2026, and w
 18. The Bureau of Prisons, Delaware and the Illinois State Treasurer against performance management. Done: see [rfi-analysis-performance.md](rfi-analysis-performance.md).
 19. HUD, Erie County and the Texas A&M University System against learning and development. Done: see [rfi-analysis-learning.md](rfi-analysis-learning.md).
 20. Tarrant County, the U.S. Embassy in San Salvador and the National Geospatial-Intelligence Agency against separations and reductions in force. Done: see [rfi-analysis-separations.md](rfi-analysis-separations.md).
+21. D.C. Superior Court and the Judicial Council of California against court case management, the first state domain. Done: see [rfi-analysis-courts.md](rfi-analysis-courts.md). Next, the Judicial Council’s case management, courtroom and public access areas, and Vermont’s e-courts tab against the party portal.

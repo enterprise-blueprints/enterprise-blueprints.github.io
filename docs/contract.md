@@ -194,18 +194,18 @@ Some requirements recur across domains with the same purpose and the same record
 
 | Pattern | Requirement | Record | Adopted by |
 | --- | --- | --- | --- |
-| `pattern.letters` | `req.correspond` | Message | Acquisition, Appeals, Audits, Benefit claims, Civil rights, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, Workplace misconduct |
-| `pattern.fees` | `req.fee` | Fee | Appeals, FOIA |
+| `pattern.letters` | `req.correspond` | Message | Acquisition, Appeals, Audits, Benefit claims, Civil rights, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, State court case management, Workplace misconduct |
+| `pattern.fees` | `req.fee` | Fee | Appeals, FOIA, State court case management |
 | `pattern.conflicts` | `req.conflict` | Conflict declaration | Acquisition, Appeals, Audits, Civil rights, EEO complaints, Contract administration, Grants, Hiring, Investigations, Workplace misconduct |
 | `pattern.release` | `req.release` | Public release | Appeals, Audits, Budget, Civil rights, Contact center, FOIA, Hiring, Investigations |
 | `pattern.tasks` | `req.task` | Task | Acquisition, Appeals, Audits, Benefit claims, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Personnel administration, Position management and classification, Workplace misconduct |
-| `pattern.caseload` | `req.caseload` | None: it reads the domain's own | Appeals, Benefit claims, Civil rights, EEO complaints, Investigations, Performance management, Retirement |
-| `pattern.quality` | `req.sample` | Quality review | Appeals, Benefit claims, Contact center |
+| `pattern.caseload` | `req.caseload` | None: it reads the domain's own | Appeals, Benefit claims, Civil rights, EEO complaints, Investigations, Performance management, Retirement, State court case management |
+| `pattern.quality` | `req.sample` | Quality review | Appeals, Benefit claims, Contact center, State court case management |
 | `pattern.contact` | `req.contact` | Contact | Contact center, its home, and Appeals, Benefit claims, Civil rights, FOIA, Grants, Hiring, Retirement, Separations |
-| `pattern.retention` | `req.retain` | Retention | Every core domain: Acquisition, Appeals, Audits, Benefit claims, Budget, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, Workplace misconduct |
-| `pattern.search` | `req.recordsearch` | Records search | FOIA, its home, and every other core domain |
+| `pattern.retention` | `req.retain` | Retention | Every core domain: Acquisition, Appeals, Audits, Benefit claims, Budget, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, State court case management, Workplace misconduct |
+| `pattern.search` | `req.recordsearch` | Records search | FOIA, its home, and every other federal core domain. State court case management leaves it out, because state courts aren't under FOIA and decide public access under their own rules. |
 | `pattern.debt` | `req.debt` | Debt | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |
-| `pattern.assist` | `req.assist` | Suggestion | Acquisition, Appeals, Audits, Benefit claims, Budget, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, Workplace misconduct |
+| `pattern.assist` | `req.assist` | Suggestion | Acquisition, Appeals, Audits, Benefit claims, Budget, Civil rights, Contact center, Contract administration, EEO complaints, FOIA, Grants, Hiring, Investigations, Learning and development, Performance management, Personnel administration, Position management and classification, Retirement, Separations and reductions in force, State court case management, Workplace misconduct |
 
 A pattern has an `id`, such as `pattern.letters`, a `title`, a `description` and the parts every adopting domain keeps the same:
 
@@ -582,7 +582,7 @@ Each featured domain includes a time calculation. The operation `time_delta_time
 
 ## Updating the prototype
 
-The editable files are `data/federal-*.json`. Each filename uses one lowercase domain slug. The build script discovers these files and writes the catalog, the generated diagrams and the site into `dist/`. It embeds a copy of every model in `dist/index.html`, so the page opens directly from disk. The page is assembled from [the template](../site/index.template.html), [the site styles](../site/site.css), [the reference model styles](../site/models.css), [the viewer](../site/models.js), [the architecture explorer](../site/architecture.js), [the traceability matrix](../site/traceability.js) and the SVG generators for [architecture](../site/architecture-svg.mjs) and [other diagrams](../site/visuals.mjs). Edit those source files. Git ignores `dist/`. After editing, run these commands from the project root.
+The editable files are `data/federal-*.json` and `data/state-*.json`. Each filename is its level of government followed by one lowercase domain slug, and a slug is unique across both levels. The build script discovers these files and writes the catalog, the generated diagrams and the site into `dist/`. It embeds a copy of every model in `dist/index.html`, so the page opens directly from disk. The page is assembled from [the template](../site/index.template.html), [the site styles](../site/site.css), [the reference model styles](../site/models.css), [the viewer](../site/models.js), [the architecture explorer](../site/architecture.js), [the traceability matrix](../site/traceability.js) and the SVG generators for [architecture](../site/architecture-svg.mjs) and [other diagrams](../site/visuals.mjs). Edit those source files. Git ignores `dist/`. After editing, run these commands from the project root.
 
 ```sh
 npm ci --ignore-scripts

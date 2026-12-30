@@ -2,22 +2,19 @@
 
 [Library overview](../README.md) · [Backlog](backlog.md) · [Data guide](contract.md) · [Switchover plan](switchover.md)
 
-Where this repository stood on December 28, 2026, for whoever picks it up next. Update this page or remove it once it's out of date.
+Where this repository stood on December 29, 2026, for whoever picks it up next. Update this page or remove it once it's out of date.
 
 ## Where things stand
 
 - **`main` is the live site.** Each push to `main` runs `npm test` and deploys to [enterprise-blueprints.github.io](https://enterprise-blueprints.github.io/).
-- **It has twenty federal domains.** This library replaced the original Enterprise Blueprints site on December 18, 2026. The tag `enterprise-blueprints-classic` marks the original's last version.
+- **It has twenty-one domains:** twenty federal ones and Court case management, the first state domain. This library replaced the original Enterprise Blueprints site on December 18, 2026. The tag `enterprise-blueprints-classic` marks the original's last version.
 - **[The backlog](backlog.md) lists the open work.**
 
-## The private repository is ahead
+## Work only here
 
-The library was built in a separate private repository, `public-sector-blueprints`. The [switchover plan](switchover.md) moves the work here and retires that one, but the last step hasn't happened: work continued there after the switch.
+The library was built in a separate private repository, `public-sector-blueprints`. Its last work, Court case management, moved here on December 29, 2026, so this repository has everything that one has except its history and the `packs-v1` tag. Don't change domains there. The [switchover plan](switchover.md) ends with archiving it on GitHub, which is up to the maintainer.
 
-- **What's missing here:** Court case management, the library's first state domain, with its procurement test and the small changes to the build, the site and the docs that a state domain needs.
-- **What matches:** the data for the twenty federal domains is the same in both.
-- **What it affects:** [Apps for Dataverse](https://github.com/enterprise-blueprints/apps-for-dataverse) compares its modules with the private copy and links to `#courts` on this site, which doesn't open that domain yet.
-- **What to do next:** bring those changes here, run `npm test`, and then work only in this repository. Until then, check both copies before changing a domain.
+[Apps for Dataverse](https://github.com/enterprise-blueprints/apps-for-dataverse) compares its modules with the data in this repository.
 
 ## The old `data-models` work
 

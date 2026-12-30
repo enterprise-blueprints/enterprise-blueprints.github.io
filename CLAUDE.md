@@ -4,7 +4,7 @@ A static GitHub Pages site of domain reference models. Plain HTML, CSS and JavaS
 
 Before adding or changing a domain, or testing one against procurements, read `docs/authoring.md`. It gives the order of work, the registration checklist and the build failures that are easy to cause. Change the data with the helpers in `scripts/lib/model.mjs` (`docs/editing.md`). The `new-domain` and `rfi-test` skills in `.claude/skills/` walk through building a domain and testing it.
 
-Read `docs/handoff.md` for where the work stood on December 28, 2026, including what the private repository has that this one doesn't.
+Read `docs/handoff.md` for where the work stood on December 29, 2026.
 
 ## Commands
 
@@ -13,7 +13,7 @@ Read `docs/handoff.md` for where the work stood on December 28, 2026, including 
 
 ## Layout
 
-- `data/federal-*.json` holds the content. `data/reference.schema.json` is the schema. `data/shared.json` defines the patterns several domains adopt, such as letters (`docs/contract.md`). A domain keeps its own copy of a pattern's parts, and the build fails if a copy drifts. `scripts/build.mjs` adds the cross-reference rules the schema can't express, plus rejection tests that corrupt a copy of the Appeals or Budget domain and expect the check to fail. A rejection test must fail an assertion, not crash.
+- `data/federal-*.json` and `data/state-*.json` hold the content. `data/reference.schema.json` is the schema. `data/shared.json` defines the patterns several domains adopt, such as letters (`docs/contract.md`). A domain keeps its own copy of a pattern's parts, and the build fails if a copy drifts. `scripts/build.mjs` adds the cross-reference rules the schema can't express, plus rejection tests that corrupt a copy of the Appeals or Budget domain and expect the check to fail. A rejection test must fail an assertion, not crash.
 - There are four reference models: Business (why the work exists: outcomes, measures, capabilities, challenges, the benefit calculator) and Functional (the work: processes, steps, personas, requirements, lifecycles), then Technical and Experience. Business Value was folded into Business in format 0.24.0.
 - The domains hold only the core models (`docs/core-models.md`). The enhancement packs, with their schema, build rules, fixtures and pages, were removed in format 0.22.0 and live in the `packs-v1` git tag of the private `public-sector-blueprints` repository, where this library was built before December 2026. Restore a pack from there instead of rewriting it.
 - `site/index.template.html` is the page. The build inlines `site/site.css`, `site/models.css` and the viewer scripts into it, and embeds all models as JSON, so `dist/index.html` works from disk. The build also writes a static page for each domain for search engines, such as `dist/grants/index.html` (`scripts/lib/domain-page.mjs`), with `dist/sitemap.xml` and `dist/robots.txt`. Their absolute addresses, and the 404 page's link home, come from `SITE_URL`.

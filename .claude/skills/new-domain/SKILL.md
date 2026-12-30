@@ -1,11 +1,11 @@
 ---
 name: new-domain
-description: Build a new core domain for Public Sector Blueprints, from research to a committed data/federal-<slug>.json registered in the site. Use when the maintainer asks to add, start or build a domain (a reference model for an area of government work, such as contract management or licensing), or to take an overview domain to core.
+description: Build a new core domain for Public Sector Blueprints, from research to a committed data/federal-<slug>.json or data/state-<slug>.json registered in the site. Use when the maintainer asks to add, start or build a domain (a reference model for an area of government work, such as contract management or licensing), or to take an overview domain to core.
 ---
 
 # Build a new domain
 
-A domain is one `data/federal-<slug>.json` holding its four core models: Business, Functional, Technical and Experience. This skill gives the order of work. The rules live in the docs, so read these before writing anything:
+A domain is one `data/federal-<slug>.json`, or `data/state-<slug>.json` for state government work, holding its four core models: Business, Functional, Technical and Experience. This skill gives the order of work. The rules live in the docs, so read these before writing anything:
 
 - `docs/authoring.md`: the order of work, the registration checklist and the build failures that are easy to cause.
 - `docs/core-models.md`: what a core domain holds.
@@ -43,7 +43,7 @@ Then decide what the domain shares:
 
 ## 3. Generate the file
 
-Write a Node script in the scratchpad that builds `data/federal-<slug>.json`. Copy the top-level shape, `formatVersion`, `release` and the technical `layers` from the newest domain, and write the parts in the order `docs/authoring.md` gives. Before writing, pass the domain's capabilities to `capabilityClashes` with `except` set to the new slug: a capability ID means one thing in every domain, and common ones such as `cap.planning` are taken. Once the file exists, use the helpers for the shared parts: `adoptPattern`, `addSharedSystem`, `addCapability` with a shared ID and `addLeadsTo`. Commit the JSON, not the script.
+Write a Node script in the scratchpad that builds `data/federal-<slug>.json` or `data/state-<slug>.json`. Copy the top-level shape, `formatVersion`, `release` and the technical `layers` from the newest domain, and write the parts in the order `docs/authoring.md` gives. Before writing, pass the domain's capabilities to `capabilityClashes` with `except` set to the new slug: a capability ID means one thing in every domain, and common ones such as `cap.planning` are taken. Once the file exists, use the helpers for the shared parts: `adoptPattern`, `addSharedSystem`, `addCapability` with a shared ID and `addLeadsTo`. Commit the JSON, not the script.
 
 Run `npm test` after each part. The build stops at the first failure, and `docs/authoring.md` has a table of the messages and their causes.
 

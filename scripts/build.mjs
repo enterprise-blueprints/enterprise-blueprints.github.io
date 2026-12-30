@@ -22,8 +22,12 @@ const save = (name, content) => {
   writeFileSync(target, content)
 }
 const validate = new Ajv({ allErrors: true }).compile(JSON.parse(read("data/reference.schema.json")))
-const paths = readdirSync(file("data/")).filter(n => /^federal-[a-z-]+\.json$/.test(n)).sort()
+// A domain file is named for its level of government and its slug, such as federal-appeals.json or state-courts.json.
+const paths = readdirSync(file("data/")).filter(n => /^(federal|state)-[a-z-]+\.json$/.test(n)).sort()
 const models = paths.map(name => JSON.parse(read("data/" + name)))
+// A slug names one domain across both levels, so its pages and links stay unambiguous.
+const fileSlugs = paths.map(n => n.replace(/^(federal|state)-/, ""))
+assert.equal(new Set(fileSlugs).size, fileSlugs.length, "Two domain files share a slug: " + fileSlugs.filter((s, i) => fileSlugs.indexOf(s) !== i))
 // Shared patterns, such as letters, are defined once. Each domain that adopts one keeps its own copy of the
 // parts the pattern fixes, so a domain file still reads on its own, and check() makes sure no copy drifts.
 const library = JSON.parse(read("data/shared.json"))

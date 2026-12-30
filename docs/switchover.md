@@ -20,7 +20,7 @@ An earlier version of this plan renamed the original's repository and moved this
 2. **Replace the original's files.** In a fresh clone of the public repository, tag the last version as `enterprise-blueprints-classic`, remove every file, copy in this library's files and commit. Run `npm ci` and `npm test` there.
 3. **Push the tag, then `main`.** The push runs `.github/workflows/pages.yml`, which tests the library and deploys it. The repository's Pages site already deploys from a workflow on `main`, so no setting changes.
 4. **Check the live site:** the library page, a domain page such as `/grants/`, `sitemap.xml`, `robots.txt`, `data/catalog.json` and the 404 page's link home.
-5. **Move the work.** Use a local checkout of the public repository from then on, and archive the private one on GitHub.
+5. **Move the work.** Use a local checkout of the public repository from then on, and archive the private one on GitHub. The last work done there, Court case management, moved on December 29, 2026. Archiving is still to do.
 
 ## Going back
 
