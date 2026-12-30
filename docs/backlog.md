@@ -74,6 +74,7 @@ Apps for Dataverse builds working apps from these domains. Comparing the two sho
 | Civil rights | Add the parties to a case, an agreement term, a review requirement and a comment on a finding. | A case has one field for each side. `req.agreement`, `req.review` and `req.reviewcomment` follow each of the others one by one. |
 | Civil rights | Decide whether to cover a state human rights commission. | The domain leaves out private employers, and most of a commission’s work is about them. |
 | Contact center | Add an article flag and a cause to fix. | `req.flag` tells the agent when the article changes, and `req.causes` gives each cause an owner and a date. |
+| Debts and fees patterns | Say who a debt is owed to, and let one payment cover several debts. | A court collects restitution for a victim. In Washington a clerk [splits each payment](https://app.leg.wa.gov/RCW/default.aspx?cite=9.94A.760) in a set order. |
 | Board of Appeals, Public records, Court case management | Add a fee schedule item: what is charged, per what, how much is free and from when. | All three work fees out from a schedule. Appeals keeps the schedule’s version and the courts name an item on it, and no record holds the schedule. |
 | Budget | Add a review question, a spending plan and a monthly review. | `req.questions` ties each question to a line, and `req.variance` compares spending with a plan and records each reason. No record holds any of them. |
 | Budget | Add moving money during the year, and widen the OMB decision to any deciding body. | States and cities do both. In a Washington city the administrator can [move money within a fund](https://app.leg.wa.gov/RCW/default.aspx?cite=35A.33.120), and other changes can take an ordinance. |
@@ -120,7 +121,7 @@ The twenty-one core domains are Acquisition, Appeals, Audits, Benefit claims, Bu
 
 The maintainer approved this list on December 29, 2026. It’s a backlog: being listed doesn’t mean a domain is researched, designed or next to be written. It’s shared with Apps for Dataverse, whose [full list of public sector domains](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/docs/domain-list.md) says how it was drawn up, what folds into an existing domain, what’s left out and why, and what each app already has. Change both when a domain is added, dropped or renamed.
 
-There are 55. **Level** is who does the work: federal, state, local (counties, cities, districts) or all three. **App** says whether a matching module is planned. Agencies usually buy a specialized system for the five marked No, so the library describes the work and no app is planned. **Priority** runs from 1, next in line, to 3, listed so it isn’t forgotten. None has been researched or tested against a procurement.
+There are 54. **Level** is who does the work: federal, state, local (counties, cities, districts) or all three. **App** says whether a matching module is planned. Agencies usually buy a specialized system for the five marked No, so the library describes the work and no app is planned. **Priority** runs from 1, next in line, to 3, listed so it isn’t forgotten. None has been researched or tested against a procurement.
 
 | Area | Domain | What it covers | Level | App | Priority |
 | --- | --- | --- | --- | --- | --- |
@@ -137,7 +138,6 @@ There are 55. **Level** is who does the work: federal, state, local (counties, c
 | | Policy and directives | Internal policies are drafted, cleared, issued, reviewed on schedule and retired | All | Yes | 2 |
 | | Strategic planning and performance reporting | Goals, measures and progress reviews, reported to leaders and the public | All | Yes | 2 |
 | | System authorization and security compliance | Each system is assessed, authorized, monitored and has its weaknesses fixed | All | Yes | 2 |
-| | Claims against the government | People claim for damage or injury; the agency investigates, settles or denies | All | Yes | 3 |
 | | Legislative affairs | Tracking bills, preparing testimony and answering legislators’ requests | All | Yes | 3 |
 | | IT services | Requests, access, the service catalog and the technology inventory | All | Yes | 3 |
 | | Projects and portfolios | Choosing, planning and tracking an agency’s projects | All | Yes | 3 |
