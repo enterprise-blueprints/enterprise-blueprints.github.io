@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -27,12 +27,12 @@
     {
       "id": "pattern.fees",
       "title": "Fees and waivers",
-      "description": "Some services charge a fee, and the person asking can request a waiver or a reduction. The agency works out the fee from its schedule, takes payment through its payment service and decides any waiver with a reason. A domain that uses the pattern names its own step, measure, fee schedule and the record the fee belongs to. Payments and waiver requests are records of their own, the same ones a debt uses.",
+      "description": "Some services charge a fee, and the person asking can request a waiver or a reduction. The agency works out the fee from its schedule, takes payment through its payment service and decides any waiver with a reason. A domain that uses the pattern names its own step, measure, fee schedule and the record the fee belongs to. The fee schedule, payments, entries and waiver requests are records of their own. A debt uses the same payments, entries and waiver requests.",
       "capability": "cap.fees",
       "requirement": {
         "id": "req.fee",
         "title": "Set the fee and decide any waiver",
-        "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own."
+        "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each charge, payment, refund and write-off is a dated entry of its own, and a second entry reverses a mistake. One payment can cover several fees."
       },
       "record": {
         "key": "feeId",
@@ -231,18 +231,19 @@
     {
       "id": "pattern.debt",
       "title": "Debts owed to the agency",
-      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. Payments, offsets and charges, a repayment plan and a request to waive the debt are records of their own. A fee uses the same entries and waiver request.",
+      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. A partial payment to a federal agency covers collection agencies’ fees first, then penalties, other administrative costs, interest and last the debt itself. A debt can be owed to someone other than the agency, such as a victim a court orders someone to repay, and the record says who. When someone owes several debts, each one says where it stands in the order they are paid. Payments, entries, a repayment plan and a request to waive the debt are records of their own. A fee uses the same payments, entries and waiver request.",
       "capability": "cap.debt",
       "requirement": {
         "id": "req.debt",
         "title": "Demand and collect each debt",
-        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them."
+        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts."
       },
       "record": {
         "key": "debtId",
         "title": "Debt",
         "fields": [
           "debtor",
+          "owedTo",
           "amount",
           "basis",
           "demandAt",
@@ -254,7 +255,8 @@
           "disputeAt",
           "delinquentAt",
           "transferredAt",
-          "closedAt"
+          "closedAt",
+          "payOrder"
         ]
       }
     },
@@ -325,17 +327,34 @@
       ]
     },
     {
-      "id": "record.accountentry",
-      "key": "accountEntryId",
-      "title": "Account entry",
-      "description": "One thing that changed what someone owes: a payment, a returned payment, a refund, an amount offset, interest or another charge, or an amount written off. Each entry belongs to a fee or a debt, and the balance is worked out from them. It keeps the payment service’s reference, never card or bank details.",
+      "id": "record.payment",
+      "key": "paymentReceivedId",
+      "title": "Payment received",
+      "description": "Money the agency received, recorded once, however many fees or debts it covers. The record says when it arrived, how much it was, how it was paid, who paid and how much hasn’t been put toward anything yet. It keeps the payment service’s reference, never card or bank details, and says if the payment was later returned or refunded. Each fee or debt it covers has a balance entry that points to it.",
       "fields": [
-        "kind",
+        "receivedAt",
         "amount",
         "method",
-        "serviceRef",
         "payer",
-        "recordedAt"
+        "serviceRef",
+        "unapplied",
+        "status",
+        "returnedAt"
+      ]
+    },
+    {
+      "id": "record.balanceentry",
+      "key": "balanceEntryId",
+      "title": "Balance entry",
+      "description": "One thing that changed what someone owes: a charge, a payment, a refund, an amount offset, interest, an amount waived or an amount written off. Each entry belongs to a fee or a debt, and the balance is worked out from them. On a debt, the entry says which part it changes: the debt itself, interest, a penalty or a cost. Nobody changes or erases an entry. A mistake or a returned check gets a second entry that reverses the first.",
+      "fields": [
+        "kind",
+        "part",
+        "amount",
+        "recordedAt",
+        "paymentReceivedId",
+        "reversesId",
+        "reason"
       ]
     },
     {
@@ -366,6 +385,23 @@
         "decidedBy",
         "decidedAt",
         "decisionReason"
+      ]
+    },
+    {
+      "id": "record.feescheduleitem",
+      "key": "feeScheduleItemId",
+      "title": "Fee schedule item",
+      "description": "One charge on an agency’s fee schedule: what is charged, for how much of what, how much is free, the most it can come to and the law or rule that allows it. A price change is a new item with its own dates, so a past bill still shows the price it used.",
+      "fields": [
+        "schedule",
+        "charge",
+        "unit",
+        "unitAmount",
+        "freeQuantity",
+        "maximum",
+        "authority",
+        "appliesFrom",
+        "appliesUntil"
       ]
     }
   ],

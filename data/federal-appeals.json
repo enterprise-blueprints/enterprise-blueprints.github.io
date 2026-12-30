@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -4619,9 +4619,9 @@
           "capability": "cap.fees",
           "measure": "measure.fee",
           "problem": "The board charges a filing fee, and a public library may ask for it to be waived. One library’s check comes back unpaid, and another pays twice by mistake.",
-          "statement": "Work out the fee from the case type’s fee schedule, take payment through the agency’s payment service and record any request to waive or reduce it, with its ruling. Keep each payment, returned payment and refund as a dated entry with the payment service’s reference and the person who receives any refund.",
+          "statement": "Work out the fee from the case type’s fee schedule, take payment through the agency’s payment service and record any request to waive or reduce it, with its ruling. Record each payment once, with who paid and the payment service’s reference. Keep each charge, payment, returned payment and refund as a dated entry on the fee, with the person who receives any refund.",
           "story": "As an appellant, I want to see what I owe and ask for a waiver in the same filing so that the fee doesn’t hold up my appeal.",
-          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own. An unpaid fee holds the appeal for a stated period.",
+          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each charge, payment, refund and write-off is a dated entry of its own, and a second entry reverses a mistake. One payment can cover several fees. An unpaid fee holds the appeal for a stated period.",
           "sources": [
             "source.usc-31-9701"
           ],
@@ -4631,9 +4631,11 @@
           ],
           "entities": [
             "feeId",
-            "accountEntryId",
+            "balanceEntryId",
             "appealId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -4881,8 +4883,10 @@
             "orderId",
             "assignmentId",
             "personId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -4961,11 +4965,13 @@
             "personId",
             "contactId",
             "feeId",
-            "accountEntryId",
+            "balanceEntryId",
             "messageId",
             "retentionId",
             "searchId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -5398,11 +5404,13 @@
             "personId",
             "contactId",
             "feeId",
-            "accountEntryId",
+            "balanceEntryId",
             "messageId",
             "declarationId",
             "filingId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -5530,11 +5538,13 @@
             "noteId",
             "contactId",
             "feeId",
-            "accountEntryId",
+            "balanceEntryId",
             "declarationId",
             "retentionId",
             "messageId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -5662,11 +5672,13 @@
             "releaseId",
             "publicationId",
             "handoffId",
-            "accountEntryId",
+            "balanceEntryId",
             "messageId",
             "feeId",
             "appealId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -6545,25 +6557,59 @@
             "appealId",
             "kind",
             "amount",
-            "scheduleVersion",
             "status"
           ],
           "relationship": "An appeal can owe several fees, each with its own payments, returns and refunds."
         },
         {
-          "title": "Account entry",
-          "key": "accountEntryId",
+          "title": "Fee schedule item",
+          "key": "feeScheduleItemId",
+          "fields": [
+            "schedule",
+            "charge",
+            "unit",
+            "unitAmount",
+            "freeQuantity",
+            "maximum",
+            "authority",
+            "appliesFrom",
+            "appliesUntil"
+          ],
+          "relationship": "Each charge on a fee names the schedule item its price came from."
+        },
+        {
+          "title": "Balance entry",
+          "key": "balanceEntryId",
           "fields": [
             "feeId",
             "kind",
+            "part",
             "amount",
-            "method",
-            "serviceRef",
-            "payer",
             "recordedAt",
+            "paymentReceivedId",
+            "reversesId",
+            "reason",
+            "feeScheduleItemId",
+            "quantity",
+            "unitAmount",
             "refundTo"
           ],
-          "relationship": "Each payment, returned payment or refund is one entry on a fee."
+          "relationship": "Each charge, payment, returned payment or refund is one entry on a fee."
+        },
+        {
+          "title": "Payment received",
+          "key": "paymentReceivedId",
+          "fields": [
+            "receivedAt",
+            "amount",
+            "method",
+            "payer",
+            "serviceRef",
+            "unapplied",
+            "status",
+            "returnedAt"
+          ],
+          "relationship": "One payment can cover several fees, with a balance entry for each."
         },
         {
           "title": "Waiver request",
@@ -7192,7 +7238,7 @@
         },
         {
           "parent": "feeId",
-          "child": "accountEntryId",
+          "child": "balanceEntryId",
           "field": "feeId"
         },
         {
@@ -7224,6 +7270,21 @@
           "parent": "feeId",
           "child": "waiverId",
           "field": "feeId"
+        },
+        {
+          "parent": "paymentReceivedId",
+          "child": "balanceEntryId",
+          "field": "paymentReceivedId"
+        },
+        {
+          "parent": "balanceEntryId",
+          "child": "balanceEntryId",
+          "field": "reversesId"
+        },
+        {
+          "parent": "feeScheduleItemId",
+          "child": "balanceEntryId",
+          "field": "feeScheduleItemId"
         }
       ],
       "implementations": [

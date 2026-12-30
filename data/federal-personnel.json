@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2724,7 +2724,7 @@
           "problem": "An incentive is taken back from an employee’s next paycheck with no notice and no chance to question it.",
           "statement": "When an employee must repay part of an incentive, the HR specialist sets up the debt and sends the demand: the amount and how it was worked out, the date to pay, the interest, penalty and costs that apply, and the employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A current employee gets at least 30 days’ written notice before anything is taken from their pay, generally no more than 15 percent of disposable pay each pay period. A petition for a hearing filed on time stops the deductions until it is decided. A former employee’s debt is collected like any other debt to the government and, if still unpaid, goes to Treasury.",
           "story": "As an HR specialist, I want each repayment demanded with the employee’s rights and then followed to the end, so the agency recovers what it is owed fairly.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them. Nothing is deducted from a current employee’s pay until the notice period has passed and any hearing asked for in time is decided.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts. Nothing is deducted from a current employee’s pay until the notice period has passed and any hearing asked for in time is decided.",
           "sources": [
             "source.cfr-31-901-2",
             "source.cfr-31-901-9",
@@ -2738,9 +2738,10 @@
           "entities": [
             "debtId",
             "incentiveId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         }
       ],
@@ -3219,9 +3220,10 @@
             "fmlaId",
             "incentiveId",
             "debtId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3351,9 +3353,10 @@
             "incentiveId",
             "actionId",
             "debtId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3502,9 +3505,10 @@
             "fmlaId",
             "incentiveId",
             "debtId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3857,6 +3861,7 @@
           "key": "debtId",
           "fields": [
             "debtor",
+            "owedTo",
             "amount",
             "basis",
             "demandAt",
@@ -3869,24 +3874,41 @@
             "delinquentAt",
             "transferredAt",
             "closedAt",
+            "payOrder",
             "incentiveId",
             "hearingRequestedAt"
           ],
           "relationship": "An incentive that ends early can leave a debt the employee owes."
         },
         {
-          "title": "Account entry",
-          "key": "accountEntryId",
+          "title": "Balance entry",
+          "key": "balanceEntryId",
           "fields": [
             "debtId",
             "kind",
+            "part",
             "amount",
-            "method",
-            "serviceRef",
-            "payer",
-            "recordedAt"
+            "recordedAt",
+            "paymentReceivedId",
+            "reversesId",
+            "reason"
           ],
           "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Payment received",
+          "key": "paymentReceivedId",
+          "fields": [
+            "receivedAt",
+            "amount",
+            "method",
+            "payer",
+            "serviceRef",
+            "unapplied",
+            "status",
+            "returnedAt"
+          ],
+          "relationship": "One payment can cover several debts, with a balance entry for each."
         },
         {
           "title": "Repayment plan",
@@ -4222,7 +4244,7 @@
         },
         {
           "parent": "debtId",
-          "child": "accountEntryId",
+          "child": "balanceEntryId",
           "field": "debtId"
         },
         {
@@ -4234,6 +4256,16 @@
           "parent": "debtId",
           "child": "repaymentPlanId",
           "field": "debtId"
+        },
+        {
+          "parent": "paymentReceivedId",
+          "child": "balanceEntryId",
+          "field": "paymentReceivedId"
+        },
+        {
+          "parent": "balanceEntryId",
+          "child": "balanceEntryId",
+          "field": "reversesId"
         }
       ],
       "controls": [

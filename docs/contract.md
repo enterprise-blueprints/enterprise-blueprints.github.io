@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.48.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.49.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,27 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### Payments and fee schedules are shared records, in 0.49.0
+
+Two more records are shared, one is renamed, and a public records request keeps more about who asked.
+
+**The payment received** (`record.payment`) is money that arrived, recorded once. Before, a payment was only an entry on one fee or one debt, so a check that covered two had no record of its own. Now each fee or debt it covers has an entry that points to the payment. The nine domains with a fee or a debt hold it. Its key is `paymentReceivedId`, because Grants uses `paymentId` for money going out.
+
+**The fee schedule item** (`record.feescheduleitem`) is one charge on an agency's schedule, with its price, its unit, how much is free and the dates it applies. The three domains with a fee hold it. A price change is a new item, so an old bill still shows the price it used.
+
+**The account entry is now the balance entry** (`record.balanceentry`). In many products an account is a business or a sign-in, so the old name misled. An entry now says which part of a debt it changes, the payment it came from and the entry it reverses.
+
+**A debt** also says who it is owed to and where it stands in the order debts are paid.
+
+To convert a 0.48.0 domain:
+
+- Rename `accountEntryId` to `balanceEntryId`, title it Balance entry and give it the shared fields. Move `method`, `serviceRef` and `payer` to a new Payment received record.
+- Link the payment to its entries with `paymentReceivedId`, and an entry to the one it reverses with `reversesId`.
+- Where the domain has a fee, add the Fee schedule item and link it to the entry with `feeScheduleItemId`. Take a schedule field off the fee, as Appeals did with `scheduleVersion` and State court case management with `scheduleItem`.
+- Where it has a debt, add `owedTo` and `payOrder`.
+- End the opening of `req.fee` and `req.debt` with the new sentences of each pattern's rule.
+- Set `formatVersion` to 0.49.0.
 
 ### Appeals, payments and waivers are shared records, in 0.48.0
 
@@ -200,9 +221,11 @@ Some records are held by several domains that do different work with them. A pos
 | --- | --- | --- | --- |
 | `record.position` | `positionId` | positionNumber, organization, title, series, payPlan, grade, status | Budget, Hiring, Position management and classification |
 | `record.appeal` | `decisionAppealId` | forum, caseNumber, noticeAt, fileBy, filedAt, lateReason, meanwhile, outcome, decidedAt, remedy, remedyDoneAt | Civil rights, EEO complaints, FOIA, Hiring, Performance management, Position management and classification, Separations and reductions in force, Workplace misconduct |
-| `record.accountentry` | `accountEntryId` | kind, amount, method, serviceRef, payer, recordedAt | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
+| `record.payment` | `paymentReceivedId` | receivedAt, amount, method, payer, serviceRef, unapplied, status, returnedAt | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
+| `record.balanceentry` | `balanceEntryId` | kind, part, amount, recordedAt, paymentReceivedId, reversesId, reason | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 | `record.repaymentplan` | `repaymentPlanId` | debtId, kind, amount, frequency, startsAt, agreedAt, status | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |
 | `record.waiver` | `waiverId` | requestedAt, reason, decision, amountWaived, decidedBy, decidedAt, decisionReason | Appeals, Benefit claims, FOIA, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
+| `record.feescheduleitem` | `feeScheduleItemId` | schedule, charge, unit, unitAmount, freeQuantity, maximum, authority, appliesFrom, appliesUntil | Appeals, FOIA, State court case management |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 

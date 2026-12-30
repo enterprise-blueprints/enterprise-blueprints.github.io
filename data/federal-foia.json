@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "A person asks a federal agency for records. The agency locates the material, reviews what it can share and sends a response.",
   "overview": "The Freedom of Information Act (FOIA) gives the public a way to request federal agency records. A requester describes the material they want. Staff who know the agency’s work help locate those records, and the FOIA office reviews the material and explains its response.",
   "example": "A reporter asks a transportation agency for the inspection reports on a local bridge from 2022 to 2024. The FOIA coordinator logs the request, places the reporter in the news media fee category and sends a search task to the bridge program office. A disclosure specialist withholds the private inspectors’ names and phone numbers, and the reporter downloads 485 pages and a letter that explains each withholding.",
-  "variation": "Some agencies have a central FOIA office. Others give individual components responsibility for their own records. A request covering several offices may involve more than one search. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws. States have public records laws of their own, with their own deadlines, exemptions and fees. Washington, for example, gives an agency five business days to provide the records, refuse them, ask what the request means or estimate when it will respond.",
+  "variation": "Some agencies have a central FOIA office. Others give individual components responsibility for their own records. A request covering several offices may involve more than one search. Requests for a person’s own records often fall under the Privacy Act as well, and the office processes them under both laws. States have public records laws of their own, with their own deadlines, exemptions and fees. Washington, for example, gives an agency five business days to provide the records, refuse them, ask what the request means or estimate when it will respond. It also has an agency that spends $100,000 or more a year on requests report who asked, by type of requester, and the staff time each request took.",
   "personas": [
     {
       "id": "role.requester",
@@ -1459,6 +1459,14 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.rcw-40-14-026",
+      "kind": "agency-example",
+      "title": "RCW 40.14.026 · Public records request log and agency reporting",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=40.14.026",
+      "checked": "2026-12-30",
+      "description": "Washington has agencies keep a log of public records requests. An agency that spends $100,000 or more a year on them reports yearly measures, including requests by type of requester and the staff time each one took."
     }
   ],
   "referenceModels": {
@@ -1789,7 +1797,7 @@
           "capability": "cap.tracking",
           "measure": "measure.visibility",
           "problem": "Requests arrive through the portal, by email and by mail, and a request that isn’t logged has no deadline anyone can see.",
-          "statement": "The workspace records every request with its channel, the time it arrived and its track, gives it a tracking number and counts its due date in working days. The requester sees the status in plain words, the due date and the date the office expects to finish. The coordinator can change a due date only with a reason, which the history keeps. No one needs an account to make a request. A requester who wants to follow their requests online signs in with Login.gov, which brings together the requests they have made. Someone without an account can ask for the status with their tracking number and email address. The answer goes only to the address on the request, and the page says the same thing whether or not they match.",
+          "statement": "The workspace records every request with its channel, the time it arrived and its track, gives it a tracking number and counts its due date in working days. The requester sees the status in plain words, the due date and the date the office expects to finish. The coordinator can change a due date only with a reason, which the history keeps. No one needs an account to make a request. A requester who wants to follow their requests online signs in with Login.gov, which brings together the requests they have made. Someone without an account can ask for the status with their tracking number and email address. The answer goes only to the address on the request, and the page says the same thing whether or not they match. The request keeps the requester’s name, organization, email, phone and mailing address as they gave them, and staff can link it to the requester’s other requests. It also records the kind of requester, such as an individual, a reporter, a law firm or a business. The fee category, which decides what they pay, is recorded apart.",
           "story": "As a FOIA coordinator, I want every request in one queue with its due date, so none waits unseen.",
           "rule": "The clock starts when the office responsible for the records receives the request, and no later than 10 working days after any FOIA office of the agency receives it. It skips weekends and federal holidays.",
           "sources": [
@@ -1802,7 +1810,8 @@
             "A request received on Friday, January 5, 2024 shows a due date of February 5: 20 working days, skipping the Martin Luther King Jr. Day holiday.",
             "A requester who checks the portal sees the tracking number, the date received, the due date and the estimated finish date.",
             "A person makes a request without signing in, and gets the tracking number and the letters by email or mail.",
-            "Someone who enters a tracking number with the wrong email address reads the same message as the requester would, and no email goes out."
+            "Someone who enters a tracking number with the wrong email address reads the same message as the requester would, and no email goes out.",
+            "A reporter who changes newspapers updates their email. The request they made last year still shows the newspaper and the address they gave then."
           ],
           "entities": [
             "requestId",
@@ -1869,22 +1878,25 @@
           "capability": "cap.fees",
           "measure": "measure.fees",
           "problem": "A requester doesn’t know what a request will cost, and the search waits while the office works it out.",
-          "statement": "The workspace records the requester’s fee category, applies the free search hours and pages that category allows, sends an estimate and records any decision on a fee waiver, with its reason.",
+          "statement": "The workspace records the requester’s fee category, works out the charges from the agency’s fee schedule with the free search hours and pages that category allows, sends an estimate and records any decision on a fee waiver, with its reason.",
           "story": "As a FOIA coordinator, I want the estimate to follow the requester’s category, so I can send it before anyone starts searching.",
-          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each payment, refund and write-off is a dated entry of its own. Commercial requesters pay for search, review and copying, news media and educational requesters only for copying, and others for search and copying. The office asks for payment in advance only when the estimate is over $250 or the requester has not paid before.",
+          "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each charge, payment, refund and write-off is a dated entry of its own, and a second entry reverses a mistake. One payment can cover several fees. Commercial requesters pay for search, review and copying, news media and educational requesters only for copying, and others for search and copying. The office asks for payment in advance only when the estimate is over $250 or the requester has not paid before.",
           "sources": [
             "source.statute"
           ],
           "acceptance": [
             "A news media requester asking for 485 pages receives an estimate for the 385 pages beyond the first 100, with no search charge.",
-            "An estimate of $300 pauses the request until the requester pays or narrows it."
+            "An estimate of $300 pauses the request until the requester pays or narrows it.",
+            "One $58.50 check from a requester with two requests pays a $38.50 fee and a $20 fee. The history shows one payment, with an entry on each fee."
           ],
           "entities": [
             "feeId",
             "requestId",
             "requesterId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -2117,7 +2129,7 @@
           "capability": "cap.communication",
           "measure": "measure.ontime",
           "problem": "A letter that doesn’t say what was withheld leaves the requester guessing whether to appeal.",
-          "statement": "The workspace drafts the response letter from the request and the withholding list, sends it with the release copy by the requester’s chosen method, in the format they asked for, and records what was sent, when and how. A large request can be answered in parts, each with its own letter and release copy.",
+          "statement": "The workspace drafts the response letter from the request and the withholding list, sends it with the release copy by the requester’s chosen method, in the format they asked for, and records what was sent, when and how. A large request can be answered in parts, each with its own letter and release copy. When the request closes, the coordinator enters an estimate of the staff hours it took.",
           "story": "As a FOIA coordinator, I want the letter built from the withholdings, so it always states the exemptions and appeal rights.",
           "rule": "Every response that withholds anything or finds no records is a denial. Its letter states the reasons, the exemptions used, the amount withheld, the name and title of the official responsible, the right to appeal within 90 days and the help available from the FOIA Public Liaison and the Office of Government Information Services. The records go out in the format the requester asked for when the agency can readily produce it.",
           "sources": [
@@ -2159,7 +2171,7 @@
             "requestId",
             "extensionId",
             "responseId",
-            "accountEntryId"
+            "balanceEntryId"
           ]
         },
         {
@@ -2243,19 +2255,21 @@
           "capability": "cap.foiareporting",
           "measure": "measure.annualreport",
           "problem": "Staff count requests by hand, and the totals don’t match the logs.",
-          "statement": "The report builder produces each section of the Annual FOIA Report from the request, response, fee and appeal records, with the backlog and the median and average processing times by track, and exports it in the format the Department of Justice accepts. The coordinator posts the final report with the raw data behind it. The same figures appear by month on a dashboard during the year.",
+          "statement": "The report builder produces each section of the Annual FOIA Report from the request, response, fee and appeal records, with the backlog and the median and average processing times by track, and exports it in the format the Department of Justice accepts. The coordinator posts the final report with the raw data behind it. The same figures appear by month on a dashboard during the year. The coordinator can also see requests by kind of requester and the staff hours they took, which some states ask agencies to report.",
           "story": "As a Chief FOIA Officer, I want the report drawn from the records themselves, so I can sign figures the agency can defend.",
           "rule": "The report covers the past fiscal year and goes to the Attorney General and the Office of Government Information Services by February 1. The agency posts it with its raw data, free to download in bulk. A request counts as processed when the office closes it. Processing time counts working days from the date the clock started to the date of the response, minus time paused while waiting on the requester.",
           "sources": [
             "source.statute",
             "source.handbook",
-            "source.doj-reports"
+            "source.doj-reports",
+            "source.rcw-40-14-026"
           ],
           "acceptance": [
             "The count of requests processed equals the requests closed during the fiscal year, whether the office sent a final response, the requester withdrew or it closed for another reason.",
             "The backlog equals the open requests past their deadline on September 30.",
             "A request with only its first of two releases sent still counts as pending.",
-            "The posted raw data gives the same totals as the report."
+            "The posted raw data gives the same totals as the report.",
+            "The estimated staff hours for the year equal the sum of the hours on the requests closed that year."
           ],
           "entities": [
             "requestId",
@@ -2579,8 +2593,10 @@
             "decisionAppealId",
             "documentId",
             "messageId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -2635,8 +2651,10 @@
             "reviewId",
             "pauseId",
             "searchId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -2943,7 +2961,7 @@
             "responseId",
             "requesterId",
             "pauseId",
-            "accountEntryId"
+            "balanceEntryId"
           ]
         },
         {
@@ -3041,8 +3059,10 @@
             "pauseId",
             "redactionId",
             "appealPointId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -3128,8 +3148,10 @@
             "feeId",
             "requestId",
             "requesterId",
-            "accountEntryId",
-            "waiverId"
+            "balanceEntryId",
+            "waiverId",
+            "paymentReceivedId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -3277,16 +3299,21 @@
             "name",
             "contact",
             "loginRef",
-            "organization",
-            "feeCategory"
+            "organization"
           ],
-          "relationship": "One requester may make many requests."
+          "relationship": "One requester may make many requests. Each request also keeps the name and address given with it."
         },
         {
           "title": "Request",
           "key": "requestId",
           "fields": [
             "requesterId",
+            "requesterName",
+            "requesterOrganization",
+            "requesterEmail",
+            "requesterPhone",
+            "requesterAddress",
+            "requesterKind",
             "trackingNumber",
             "channel",
             "receivedAt",
@@ -3303,7 +3330,8 @@
             "expediteRuling",
             "expediteRuledAt",
             "format",
-            "estimatedFinish"
+            "estimatedFinish",
+            "staffHours"
           ],
           "relationship": "One request may have a fee record, letters, pauses, several search tasks and one or more responses."
         },
@@ -3348,18 +3376,54 @@
           "relationship": "Each fee record belongs to one request."
         },
         {
-          "title": "Account entry",
-          "key": "accountEntryId",
+          "title": "Fee schedule item",
+          "key": "feeScheduleItemId",
+          "fields": [
+            "schedule",
+            "charge",
+            "unit",
+            "unitAmount",
+            "freeQuantity",
+            "maximum",
+            "authority",
+            "appliesFrom",
+            "appliesUntil",
+            "category"
+          ],
+          "relationship": "Each charge on a fee names the schedule item its price came from."
+        },
+        {
+          "title": "Balance entry",
+          "key": "balanceEntryId",
           "fields": [
             "feeId",
             "kind",
+            "part",
+            "amount",
+            "recordedAt",
+            "paymentReceivedId",
+            "reversesId",
+            "reason",
+            "feeScheduleItemId",
+            "quantity",
+            "unitAmount"
+          ],
+          "relationship": "Each charge, payment, refund or write-off is one entry on a fee."
+        },
+        {
+          "title": "Payment received",
+          "key": "paymentReceivedId",
+          "fields": [
+            "receivedAt",
             "amount",
             "method",
-            "serviceRef",
             "payer",
-            "recordedAt"
+            "serviceRef",
+            "unapplied",
+            "status",
+            "returnedAt"
           ],
-          "relationship": "Each payment, refund or write-off is one entry on a fee."
+          "relationship": "One payment can cover several fees, with a balance entry for each."
         },
         {
           "title": "Waiver request",
@@ -3776,13 +3840,28 @@
         },
         {
           "parent": "feeId",
-          "child": "accountEntryId",
+          "child": "balanceEntryId",
           "field": "feeId"
         },
         {
           "parent": "feeId",
           "child": "waiverId",
           "field": "feeId"
+        },
+        {
+          "parent": "paymentReceivedId",
+          "child": "balanceEntryId",
+          "field": "paymentReceivedId"
+        },
+        {
+          "parent": "balanceEntryId",
+          "child": "balanceEntryId",
+          "field": "reversesId"
+        },
+        {
+          "parent": "feeScheduleItemId",
+          "child": "balanceEntryId",
+          "field": "feeScheduleItemId"
         }
       ],
       "controls": [
@@ -4835,6 +4914,17 @@
               },
               {
                 "ui": "form",
+                "label": "About you",
+                "items": [
+                  "Name",
+                  "Organization, if you are asking for one",
+                  "Email, phone or mailing address",
+                  "Kind of requester: news media"
+                ],
+                "requirement": "req.log"
+              },
+              {
+                "ui": "form",
                 "label": "Fees",
                 "items": [
                   "Fee category: news media",
@@ -5130,7 +5220,8 @@
                 "label": "Log a request received by mail",
                 "items": [
                   "Received: Jan 8",
-                  "Requester",
+                  "Name and address, as written",
+                  "Kind of requester",
                   "Records described",
                   "Track: complex"
                 ],
@@ -5437,6 +5528,14 @@
                   "Records asked for: held until the request, appeal and any lawsuit end"
                 ],
                 "requirement": "req.retain"
+              },
+              {
+                "ui": "form",
+                "label": "When the request closes",
+                "items": [
+                  "Staff hours, estimated: 14"
+                ],
+                "requirement": "req.respond"
               }
             ],
             "aside": [
@@ -5643,6 +5742,17 @@
                   "Complex · 61",
                   "Expedited · 9"
                 ]
+              },
+              {
+                "ui": "chart",
+                "label": "Requests received by kind of requester",
+                "items": [
+                  "Individuals · 703",
+                  "Law firms · 268",
+                  "News media · 187",
+                  "Businesses · 126"
+                ],
+                "requirement": "req.report"
               }
             ],
             "footer": [

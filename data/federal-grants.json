@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2491,7 +2491,7 @@
           "problem": "Disallowed costs are agreed but never repaid, and the debts sit on the books for years.",
           "statement": "When a management decision disallows costs the recipient has already drawn, the specialist sets up the debt and the award workspace sends the demand: the amount and the finding it comes from, the date to pay, generally 30 days, the interest that runs from then, which is waived on what is paid in time, the penalty after 90 days and the recipient’s rights to dispute the debt, to appeal the decision and to ask for a payment plan. The recipient repays with interest as 2 CFR 200.410 requires, or the agency offsets the debt against later payments under its awards. A debt still unpaid at 120 days delinquent is transferred through the financial management system to Treasury’s Cross-Servicing program, unless an appeal is still open, in which case it goes within 30 days of the decision.",
           "story": "As a grants management specialist, I want each debt demanded with its rights and followed to the day it must go to Treasury, so disallowed costs are collected.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.cfr-200-346",
             "source.cfr-200-410",
@@ -2501,14 +2501,16 @@
           ],
           "acceptance": [
             "A debt demanded on June 1 with nothing paid shows as delinquent from July 1 and due for transfer by October 29.",
-            "A debt under an open appeal isn’t offered for transfer."
+            "A debt under an open appeal isn’t offered for transfer.",
+            "A $5,000 payment on a debt that also carries $120 in penalties, $30 in administrative costs and $250 in interest covers those first, in that order, and takes $4,600 off the disallowed cost."
           ],
           "entities": [
             "debtId",
             "auditFindingId",
             "paymentId",
-            "accountEntryId",
-            "repaymentPlanId"
+            "balanceEntryId",
+            "repaymentPlanId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -2891,8 +2893,9 @@
             "debtId",
             "searchId",
             "remedyId",
-            "accountEntryId",
-            "repaymentPlanId"
+            "balanceEntryId",
+            "repaymentPlanId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3296,8 +3299,9 @@
             "searchId",
             "remedyId",
             "messageId",
-            "accountEntryId",
-            "repaymentPlanId"
+            "balanceEntryId",
+            "repaymentPlanId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3372,8 +3376,9 @@
             "auditFindingId",
             "debtId",
             "reportId",
-            "accountEntryId",
-            "repaymentPlanId"
+            "balanceEntryId",
+            "repaymentPlanId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3745,6 +3750,7 @@
           "key": "debtId",
           "fields": [
             "debtor",
+            "owedTo",
             "amount",
             "basis",
             "demandAt",
@@ -3757,24 +3763,41 @@
             "delinquentAt",
             "transferredAt",
             "closedAt",
+            "payOrder",
             "awardId",
             "auditFindingId"
           ],
           "relationship": "An award can have debts, such as disallowed costs already drawn, each owed by the recipient."
         },
         {
-          "title": "Account entry",
-          "key": "accountEntryId",
+          "title": "Balance entry",
+          "key": "balanceEntryId",
           "fields": [
             "debtId",
             "kind",
+            "part",
             "amount",
-            "method",
-            "serviceRef",
-            "payer",
-            "recordedAt"
+            "recordedAt",
+            "paymentReceivedId",
+            "reversesId",
+            "reason"
           ],
           "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Payment received",
+          "key": "paymentReceivedId",
+          "fields": [
+            "receivedAt",
+            "amount",
+            "method",
+            "payer",
+            "serviceRef",
+            "unapplied",
+            "status",
+            "returnedAt"
+          ],
+          "relationship": "One payment can cover several debts, with a balance entry for each."
         },
         {
           "title": "Repayment plan",
@@ -4046,13 +4069,23 @@
         },
         {
           "parent": "debtId",
-          "child": "accountEntryId",
+          "child": "balanceEntryId",
           "field": "debtId"
         },
         {
           "parent": "debtId",
           "child": "repaymentPlanId",
           "field": "debtId"
+        },
+        {
+          "parent": "paymentReceivedId",
+          "child": "balanceEntryId",
+          "field": "paymentReceivedId"
+        },
+        {
+          "parent": "balanceEntryId",
+          "child": "balanceEntryId",
+          "field": "reversesId"
         }
       ],
       "implementations": [

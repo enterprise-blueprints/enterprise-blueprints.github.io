@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.48.0",
+  "formatVersion": "0.49.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2729,7 +2729,7 @@
           "problem": "Claimants learn of an overpayment when their benefit stops, with no idea why or what they can do.",
           "statement": "When an award or a correction reduces benefits already paid, the claims processor records the overpayment as a debt with its amount and the months it covers. The claimant gets the notice of indebtedness with the decision: the exact amount, the reasons in plain language, the rights to dispute it, to ask for a waiver within one year with a hearing and to appeal the decision behind it, and that the debt can be collected from current or future benefits. The agency’s debt management center then collects it, usually by withholding part of each later payment, and transfers what stays unpaid to Treasury. A waiver granted refunds what was collected, up to the amount waived.",
           "story": "As a claimant, I want to know why I was overpaid and what I can ask for, so I can dispute it, ask for a waiver or plan to repay.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own, and the balance is worked out from them.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.cfr-38-1-911",
             "source.cfr-38-1-963",
@@ -2744,9 +2744,10 @@
           "entities": [
             "debtId",
             "claimId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -3571,9 +3572,10 @@
             "substitutionId",
             "claimantId",
             "fiduciaryId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -4039,9 +4041,10 @@
             "claimantId",
             "issueId",
             "messageId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -4222,9 +4225,10 @@
             "awardId",
             "debtId",
             "claimId",
-            "accountEntryId",
+            "balanceEntryId",
             "repaymentPlanId",
-            "waiverId"
+            "waiverId",
+            "paymentReceivedId"
           ]
         },
         {
@@ -4842,6 +4846,7 @@
           "key": "debtId",
           "fields": [
             "debtor",
+            "owedTo",
             "amount",
             "basis",
             "demandAt",
@@ -4854,24 +4859,41 @@
             "delinquentAt",
             "transferredAt",
             "closedAt",
+            "payOrder",
             "claimId",
             "months"
           ],
           "relationship": "A claim can have debts, each an overpayment of its benefits."
         },
         {
-          "title": "Account entry",
-          "key": "accountEntryId",
+          "title": "Balance entry",
+          "key": "balanceEntryId",
           "fields": [
             "debtId",
             "kind",
+            "part",
             "amount",
-            "method",
-            "serviceRef",
-            "payer",
-            "recordedAt"
+            "recordedAt",
+            "paymentReceivedId",
+            "reversesId",
+            "reason"
           ],
           "relationship": "Each payment, offset, charge or write-off is one entry on a debt."
+        },
+        {
+          "title": "Payment received",
+          "key": "paymentReceivedId",
+          "fields": [
+            "receivedAt",
+            "amount",
+            "method",
+            "payer",
+            "serviceRef",
+            "unapplied",
+            "status",
+            "returnedAt"
+          ],
+          "relationship": "One payment can cover several debts, with a balance entry for each."
         },
         {
           "title": "Repayment plan",
@@ -5076,7 +5098,7 @@
         },
         {
           "parent": "debtId",
-          "child": "accountEntryId",
+          "child": "balanceEntryId",
           "field": "debtId"
         },
         {
@@ -5088,6 +5110,16 @@
           "parent": "debtId",
           "child": "repaymentPlanId",
           "field": "debtId"
+        },
+        {
+          "parent": "paymentReceivedId",
+          "child": "balanceEntryId",
+          "field": "paymentReceivedId"
+        },
+        {
+          "parent": "balanceEntryId",
+          "child": "balanceEntryId",
+          "field": "reversesId"
         }
       ],
       "controls": [
