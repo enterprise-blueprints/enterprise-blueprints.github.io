@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -679,7 +679,8 @@
       "formula": "Invoices paid by their due date, divided by invoices paid.",
       "frequency": "Monthly",
       "records": [
-        "invoiceId"
+        "invoiceId",
+        "disbursementId"
       ],
       "sources": [
         "source.far-32-904"
@@ -719,7 +720,8 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "invoiceId"
+        "invoiceId",
+        "disbursementId"
       ],
       "sources": [
         "source.far-32-907"
@@ -1987,7 +1989,8 @@
             "A payment to a contractor Do Not Pay matches is held, and the hold doesn’t change the invoice’s due date."
           ],
           "entities": [
-            "invoiceId"
+            "invoiceId",
+            "disbursementId"
           ]
         },
         {
@@ -2058,7 +2061,9 @@
           ],
           "entities": [
             "modificationId",
-            "contractId"
+            "contractId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -2724,7 +2729,9 @@
             "issueId",
             "modificationId",
             "evaluationId",
-            "disallowanceId"
+            "disallowanceId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -2819,7 +2826,9 @@
             "debtId",
             "balanceEntryId",
             "repaymentPlanId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -2834,7 +2843,8 @@
             "req.pay"
           ],
           "entities": [
-            "invoiceId"
+            "invoiceId",
+            "disbursementId"
           ]
         },
         {
@@ -3015,7 +3025,8 @@
           "entities": [
             "invoiceId",
             "contractId",
-            "deliverableId"
+            "deliverableId",
+            "disbursementId"
           ]
         },
         {
@@ -3038,7 +3049,9 @@
             "contractId",
             "optionId",
             "contractorId",
-            "evaluationId"
+            "evaluationId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3138,7 +3151,9 @@
             "searchId",
             "balanceEntryId",
             "repaymentPlanId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3164,7 +3179,8 @@
             "debtId",
             "balanceEntryId",
             "repaymentPlanId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "disbursementId"
           ]
         },
         {
@@ -3187,7 +3203,9 @@
             "optionId",
             "contractorId",
             "modificationId",
-            "contractId"
+            "contractId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3465,10 +3483,32 @@
             "returnedAt",
             "returnReason",
             "dueAt",
-            "paidAt",
             "interest"
           ],
           "relationship": "A contract has an invoice for each billing period."
+        },
+        {
+          "title": "Disbursement",
+          "key": "disbursementId",
+          "fields": [
+            "invoiceId",
+            "payee",
+            "payeeRef",
+            "amount",
+            "reason",
+            "fund",
+            "dueAt",
+            "approvedBy",
+            "approvedAt",
+            "status",
+            "sentAt",
+            "paidAt",
+            "serviceRef",
+            "returnedAt",
+            "returnReason",
+            "replacesId"
+          ],
+          "relationship": "An approved invoice leads to a payment, and to a second one if the first comes back."
         },
         {
           "title": "Modification",
@@ -3483,13 +3523,47 @@
             "reason",
             "changedWorkBeganAt",
             "priceChange",
-            "fundsCertifiedAt",
             "signedAt",
             "effectiveAt",
             "contractorSignedAt",
-            "reportedAt"
+            "reportedAt",
+            "signingAuthorityId"
           ],
           "relationship": "Each change to a contract is a numbered modification."
+        },
+        {
+          "title": "Signing authority",
+          "key": "signingAuthorityId",
+          "fields": [
+            "person",
+            "kind",
+            "limit",
+            "otherLimits",
+            "grantedBy",
+            "grantedAt",
+            "startsAt",
+            "endsAt",
+            "document"
+          ],
+          "relationship": "Each modification names the warrant it was signed under."
+        },
+        {
+          "title": "Funding confirmation",
+          "key": "fundingId",
+          "fields": [
+            "modificationId",
+            "program",
+            "fund",
+            "fiscalYear",
+            "amountThisYear",
+            "amountNextYear",
+            "result",
+            "availableFrom",
+            "confirmedBy",
+            "confirmedAt",
+            "declineReason"
+          ],
+          "relationship": "Each fund that pays for a modification is confirmed on its own."
         },
         {
           "title": "Option",
@@ -3834,6 +3908,26 @@
           "parent": "balanceEntryId",
           "child": "balanceEntryId",
           "field": "reversesId"
+        },
+        {
+          "parent": "modificationId",
+          "child": "fundingId",
+          "field": "modificationId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "modificationId",
+          "field": "signingAuthorityId"
+        },
+        {
+          "parent": "invoiceId",
+          "child": "disbursementId",
+          "field": "invoiceId"
+        },
+        {
+          "parent": "disbursementId",
+          "child": "disbursementId",
+          "field": "replacesId"
         }
       ],
       "controls": [

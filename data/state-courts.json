@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -3103,7 +3103,8 @@
           "entities": [
             "qualityId",
             "eventId",
-            "caseId"
+            "caseId",
+            "qualityErrorId"
           ]
         },
         {
@@ -3676,7 +3677,8 @@
             "partyId",
             "conditionId",
             "qualityId",
-            "eventId"
+            "eventId",
+            "qualityErrorId"
           ]
         },
         {
@@ -4061,7 +4063,8 @@
             "noteId",
             "bondId",
             "representationId",
-            "qualityId"
+            "qualityId",
+            "qualityErrorId"
           ]
         },
         {
@@ -4912,12 +4915,24 @@
             "sampledAt",
             "reviewerId",
             "result",
-            "errors",
-            "correctedAt",
             "eventId",
             "caseId"
           ],
           "relationship": "Each review checks one sampled register entry."
+        },
+        {
+          "title": "Quality review error",
+          "key": "qualityErrorId",
+          "fields": [
+            "qualityId",
+            "kind",
+            "description",
+            "affectsPerson",
+            "sentTo",
+            "sentAt",
+            "correctedAt"
+          ],
+          "relationship": "Each error in a sampled entry is recorded on its own."
         }
       ],
       "id": "architecture.courts",
@@ -5270,6 +5285,11 @@
           "parent": "feeScheduleItemId",
           "child": "balanceEntryId",
           "field": "feeScheduleItemId"
+        },
+        {
+          "parent": "qualityId",
+          "child": "qualityErrorId",
+          "field": "qualityId"
         }
       ],
       "implementations": [

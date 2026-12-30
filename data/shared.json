@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -117,7 +117,7 @@
     {
       "id": "pattern.quality",
       "title": "Quality review",
-      "description": "Each month the system picks a random sample of finished work, and a reviewer who took no part in it checks each piece against the same checklist. Each error is recorded, and one that affects a person goes to whoever can correct it. The share of work with an error shows whether quality is rising or falling, and the errors that recur show where training or a change is needed. A domain that uses the pattern names its own step, reviewer, measure, checklist and sample size, who corrects an error and what it does with the lessons. Checking work before it is final, or a whole office’s system of quality, is different work and stays outside the pattern.",
+      "description": "Each month the system picks a random sample of finished work, and a reviewer who took no part in it checks each piece against the same checklist. Each error is a record of its own, and one that affects a person goes to whoever can correct it. The share of work with an error shows whether quality is rising or falling, and the errors that recur show where training or a change is needed. A domain that uses the pattern names its own step, reviewer, measure, checklist and sample size, who corrects an error and what it does with the lessons. Checking work before it is final, or a whole office’s system of quality, is different work and stays outside the pattern.",
       "capability": "cap.assurance",
       "requirement": {
         "id": "req.sample",
@@ -130,9 +130,7 @@
         "fields": [
           "sampledAt",
           "reviewerId",
-          "result",
-          "errors",
-          "correctedAt"
+          "result"
         ]
       }
     },
@@ -403,6 +401,156 @@
         "appliesFrom",
         "appliesUntil"
       ]
+    },
+    {
+      "id": "record.correctiveaction",
+      "key": "correctiveActionId",
+      "title": "Corrective action",
+      "fields": [
+        "problem",
+        "cause",
+        "source",
+        "office",
+        "plan",
+        "ownerId",
+        "firstDueAt",
+        "dueAt",
+        "status",
+        "completedAt",
+        "completedBy",
+        "checkedBy",
+        "checkedAt",
+        "checkResult"
+      ],
+      "description": "One fix for a problem the agency found in its own work: what is wrong, why it happened, what will be done, who will do it and by when. The first due date stays on the record when the date moves. Someone who didn’t do the work checks that the problem is gone. The problem can come from a review, an audit, a test or repeated complaints, so one list shows every fix the agency owes itself."
+    },
+    {
+      "id": "record.requiredreport",
+      "key": "requiredReportId",
+      "title": "Required report",
+      "fields": [
+        "authority",
+        "periodStart",
+        "periodEnd",
+        "frequency",
+        "recipient",
+        "dueAt",
+        "approvedBy",
+        "approvedAt",
+        "sentAt",
+        "lateReason",
+        "publishedAt",
+        "address",
+        "previousReportId"
+      ],
+      "description": "A report a law or rule makes the agency send or post by a date. The record says which law asks for it, the period it covers, who gets it, when it is due, who approved it and when it went out. A late one says why. Each period’s report points to the one before it. The figures in the report are the domain’s own."
+    },
+    {
+      "id": "record.timeentry",
+      "key": "timeId",
+      "title": "Time entry",
+      "fields": [
+        "workedOn",
+        "hours",
+        "category",
+        "activity",
+        "approvedBy",
+        "approvedAt",
+        "correctsTimeId"
+      ],
+      "description": "One person’s hours on one day, on one piece of work or in one category, such as training. A supervisor approves it, and nobody approves their own hours. An approved entry is locked, so a mistake gets a second entry that points to the first."
+    },
+    {
+      "id": "record.qualityerror",
+      "key": "qualityErrorId",
+      "title": "Quality review error",
+      "fields": [
+        "qualityId",
+        "kind",
+        "description",
+        "affectsPerson",
+        "sentTo",
+        "sentAt",
+        "correctedAt"
+      ],
+      "description": "One error found in a quality review: what kind it is, what is wrong and whether it affects a person. One that does is sent to whoever can correct it, and the record keeps both dates. A review with several errors has a record for each, so one can be corrected while another still waits, and the same kind of error can be counted across reviews."
+    },
+    {
+      "id": "record.funding",
+      "key": "fundingId",
+      "title": "Funding confirmation",
+      "fields": [
+        "program",
+        "fund",
+        "fiscalYear",
+        "amountThisYear",
+        "amountNextYear",
+        "result",
+        "availableFrom",
+        "confirmedBy",
+        "confirmedAt",
+        "declineReason"
+      ],
+      "description": "The budget office’s answer that the money for a request is there: from which fund, how much this year and next, and who confirmed it. The answer can be yes, yes from a date, or no with a reason. A request paid from two funds has two records."
+    },
+    {
+      "id": "record.reviewrequest",
+      "key": "reviewRequestId",
+      "title": "Review request",
+      "fields": [
+        "kind",
+        "office",
+        "requestedBy",
+        "requestedAt",
+        "dueAt",
+        "question",
+        "version",
+        "answer",
+        "comments",
+        "answeredBy",
+        "answeredAt"
+      ],
+      "description": "One office asks another for its opinion before a decision, such as counsel’s review of a draft. The record says what was asked, which version they saw, when the answer is due and what they answered: agree, agree with comments, or disagree. The opinion doesn’t decide the matter. The person who asked still does."
+    },
+    {
+      "id": "record.disbursement",
+      "key": "disbursementId",
+      "title": "Disbursement",
+      "fields": [
+        "payee",
+        "payeeRef",
+        "amount",
+        "reason",
+        "fund",
+        "dueAt",
+        "approvedBy",
+        "approvedAt",
+        "status",
+        "sentAt",
+        "paidAt",
+        "serviceRef",
+        "returnedAt",
+        "returnReason",
+        "replacesId"
+      ],
+      "description": "One payment the agency makes, from its approval until the money arrives or comes back. The record keeps the finance system’s or the Treasury’s reference, never full bank details. A payment that is returned stays on file, and the one that replaces it points to it. The finance system still pays and keeps the accounts."
+    },
+    {
+      "id": "record.signingauthority",
+      "key": "signingAuthorityId",
+      "title": "Signing authority",
+      "fields": [
+        "person",
+        "kind",
+        "limit",
+        "otherLimits",
+        "grantedBy",
+        "grantedAt",
+        "startsAt",
+        "endsAt",
+        "document"
+      ],
+      "description": "What one person may sign for the agency, such as a contracting officer’s warrant: the kind of decision, the most it can be worth, any other limits and the dates it holds. Each signature points to the authority it relied on, so a check made years later sees the limit that applied that day."
     }
   ],
   "components": [

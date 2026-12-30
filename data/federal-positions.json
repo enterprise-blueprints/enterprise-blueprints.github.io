@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -63,13 +63,13 @@
       "title": "Board chair",
       "kind": "staff",
       "responsibility": "The board chair leads the position management board of senior managers, human resources and budget, which approves new, changed and abolished positions, the filling of vacancies and the annual staffing plan.",
-      "need": "The board chair needs each request with its structure review and funding check, and the plan’s progress each quarter.",
+      "need": "The board chair needs each request with its structure review and funding confirmation, and the plan’s progress each quarter.",
       "goals": [
         "Approve only positions the mission needs and the budget can pay for.",
         "Keep hiring consistent with the approved staffing plan."
       ],
       "painPoints": [
-        "Requests arrive at the meeting without a funding check.",
+        "Requests arrive at the meeting without a funding confirmation.",
         "The board can’t see how a decision changes layers or spans of control."
       ]
     },
@@ -737,10 +737,10 @@
       "kind": "driver",
       "title": "Every approved position has its funding confirmed first.",
       "measure": "Approvals with confirmed funding",
-      "method": "The specialist counts the board approvals that had a funding check on record before the decision.",
+      "method": "The specialist counts the board approvals that had a funding confirmation on record before the decision.",
       "process": "process.establish",
       "owner": "role.specialist",
-      "formula": "Approved requests with a confirmed funding check, divided by approved requests.",
+      "formula": "Approved requests with confirmed funding, divided by approved requests.",
       "unit": "percent",
       "direction": "higher",
       "frequency": "Quarterly",
@@ -1799,7 +1799,7 @@
             ]
           }
         ],
-        "includes": "The model covers the annual staffing plan and its quarterly updates; requests to establish, change, move or abolish a position, with the structure review, funding check and board decision; describing each position from the library; deciding whether the General Schedule or the Federal Wage System covers it, evaluating its series, title and grade, designating its risk and certifying it; letters to employees, accuracy reviews, desk audits and appeals; reviewing vacancies; and counting positions and full-time equivalents.",
+        "includes": "The model covers the annual staffing plan and its quarterly updates; requests to establish, change, move or abolish a position, with the structure review, funding confirmation and board decision; describing each position from the library; deciding whether the General Schedule or the Federal Wage System covers it, evaluating its series, title and grade, designating its risk and certifying it; letters to employees, accuracy reviews, desk audits and appeals; reviewing vacancies; and counting positions and full-time equivalents.",
         "excludes": "The model leaves out filling a position, which the federal hiring model covers, and building the budget itself. It also leaves out setting wage-grade pay rates from local wage surveys, OPM’s own handling of an appeal, which the Board of Appeals domain describes in general, reductions in force and other actions that remove employees, and military billets.",
         "environment": [
           {
@@ -2245,7 +2245,7 @@
           "problem": "Managers ask for positions by email with a draft description, and the board meets without knowing why the position is needed or what it replaces.",
           "statement": "The manager asks to establish, change, move or abolish a position, or to add or move the funded hours of one. One request can cover several positions with the same organization, series and grade, and a reorganization request moves a group of positions and organizations together. A request says what work the positions do, where they sit on the organization chart, whom they report to and why an existing position can’t do the work. It names the funding the manager expects, whether the staffing plan includes it and the pay period it should take effect. The manager follows the request through review and decision.",
           "story": "As a manager, I want one request that says everything the board needs, so it isn’t sent back for more.",
-          "rule": "A request names the organization, the supervisor’s position, the work and the effective date, which starts a pay period. Its kind sets its route: new positions, moves between organizations and reorganizations get a structure review, a funding check and the board; a change in funded hours goes only to the budget analyst; a change of title or location within the organization goes only to the specialist. The manager can change or withdraw a request until the first reviewer starts. A request to abolish a filled position goes to human resources, because removing an employee is outside this model.",
+          "rule": "A request names the organization, the supervisor’s position, the work and the effective date, which starts a pay period. Its kind sets its route: new positions, moves between organizations and reorganizations get a structure review, a funding confirmation and the board; a change in funded hours goes only to the budget analyst; a change of title or location within the organization goes only to the specialist. The manager can change or withdraw a request until the first reviewer starts. A request to abolish a filled position goes to human resources, because removing an employee is outside this model.",
           "acceptance": [
             "A request for a new analyst under a supervisor with two direct reports shows the supervisor’s span before and after.",
             "A request for three identical GS-9 technicians is reviewed, funded and decided once, and establishes three positions.",
@@ -2316,16 +2316,16 @@
           "capability": "cap.positionapproval",
           "measure": "measure.decided",
           "problem": "The board decides from slides, and the decision and its reasons aren’t kept with the position, so no one can later say why it exists.",
-          "statement": "The board sees each request with its structure review, funding check and place in the staffing plan, and a reorganization with its chart before and after, and approves, changes or declines it. The workspace records the decision, the reason and the members present, tells the manager and keeps the decision with the position. A change the board makes, such as a different grade or supervisor, is recorded before the position is established. The workspace also sends OPM written notice of each new position the board approves.",
+          "statement": "The board sees each request with its structure review, funding confirmation and place in the staffing plan, and a reorganization with its chart before and after, and approves, changes or declines it. The workspace records the decision, the reason and the members present, tells the manager and keeps the decision with the position. A change the board makes, such as a different grade or supervisor, is recorded before the position is established. The workspace also sends OPM written notice of each new position the board approves.",
           "story": "As the board chair, I want each request in front of us with its review and funding, so we can decide it in one meeting.",
-          "rule": "The board decides a request only with a finished structure review and a confirmed funding check. Every decision records its reason.",
+          "rule": "The board decides a request only with a finished structure review and confirmed funding. Every decision records its reason.",
           "sources": [
             "source.dod",
             "source.eo-14356",
             "source.hiring-guidance"
           ],
           "acceptance": [
-            "A request without a funding check doesn’t appear on the agenda.",
+            "A request without a funding confirmation doesn’t appear on the agenda.",
             "Declining a request records the reason and tells the manager the same day."
           ],
           "entities": [
@@ -3698,7 +3698,7 @@
           "id": "component.case",
           "layer": "layer.records",
           "title": "Case file",
-          "description": "The case file keeps each position request and classification action with its reviews, funding check, decision, evaluation, designation, audits, appeals, tasks and letters.",
+          "description": "The case file keeps each position request and classification action with its reviews, funding confirmation, decision, evaluation, designation, audits, appeals, tasks and letters.",
           "capabilities": [
             "cap.register",
             "cap.assist",
@@ -3913,7 +3913,7 @@
           "id": "integration.budget",
           "fromComponent": "component.budget",
           "toComponent": "component.forecast",
-          "exchange": "The budget system sends each program’s funded full-time equivalents and pay budget, which the plan and funding checks compare against."
+          "exchange": "The budget system sends each program’s funded full-time equivalents and pay budget, which the plan and funding confirmations compare against."
         },
         {
           "id": "integration.submission",
@@ -4066,20 +4066,23 @@
           "relationship": "Each review checks one request against the structure rules."
         },
         {
-          "title": "Funding check",
+          "title": "Funding confirmation",
           "key": "fundingId",
           "fields": [
             "requestId",
             "program",
             "fund",
-            "costThisYear",
-            "costNextYear",
-            "fteRemaining",
+            "fiscalYear",
+            "amountThisYear",
+            "amountNextYear",
             "result",
+            "availableFrom",
             "confirmedBy",
-            "confirmedAt"
+            "confirmedAt",
+            "declineReason",
+            "fteRemaining"
           ],
-          "relationship": "Each check prices one request against its program’s funding."
+          "relationship": "Each confirmation prices one request against its program’s funding."
         },
         {
           "title": "Staffing plan",
@@ -4594,7 +4597,7 @@
         {
           "id": "control.decisions",
           "title": "Decisions",
-          "description": "Tie each board decision to the version of the request, review and funding check the board saw, so a later change to the request needs a new decision.",
+          "description": "Tie each board decision to the version of the request, review and funding confirmation the board saw, so a later change to the request needs a new decision.",
           "family": "integrity",
           "threat": "A request is changed to a higher grade after the board approved it.",
           "components": [
@@ -4861,7 +4864,7 @@
             {
               "component": "component.analyst",
               "product": "Power Apps",
-              "implementation": "Build a model-driven app for funding checks and the plan’s comparison with the ceiling.",
+              "implementation": "Build a model-driven app for funding confirmations and the plan’s comparison with the ceiling.",
               "source": "source.apps",
               "node": "node.apps"
             },
@@ -4973,7 +4976,7 @@
             {
               "component": "component.case",
               "product": "Dataverse",
-              "implementation": "Keep position requests, classification actions, reviews, funding checks, decisions, evaluations, audits and appeals with their history.",
+              "implementation": "Keep position requests, classification actions, reviews, funding confirmations, decisions, evaluations, audits and appeals with their history.",
               "source": "source.data",
               "node": "node.dataverse"
             },
@@ -5258,7 +5261,7 @@
             {
               "component": "component.analyst",
               "product": "Power Apps",
-              "implementation": "Build a model-driven app for funding checks and the plan’s comparison with the ceiling.",
+              "implementation": "Build a model-driven app for funding confirmations and the plan’s comparison with the ceiling.",
               "source": "source.apps",
               "node": "node.apps"
             },
@@ -5370,7 +5373,7 @@
             {
               "component": "component.case",
               "product": "Dataverse",
-              "implementation": "Keep position requests, reviews, funding checks, decisions, audits and appeals, while USA Staffing keeps each description’s evaluation and authorizations.",
+              "implementation": "Keep position requests, reviews, funding confirmations, decisions, audits and appeals, while USA Staffing keeps each description’s evaluation and authorizations.",
               "source": "source.data",
               "node": "node.dataverse"
             },
@@ -6364,7 +6367,7 @@
         },
         {
           "id": "screen.funding",
-          "title": "Funding check",
+          "title": "Funding confirmation",
           "component": "component.analyst",
           "type": "review",
           "purpose": "Prices a request for this year and next and confirms or declines its funding.",
@@ -6405,7 +6408,7 @@
               {
                 "ui": "buttons",
                 "items": [
-                  "Record the check",
+                  "Record the answer",
                   {
                     "label": "Plan against the ceiling",
                     "to": "screen.ceiling"
@@ -6479,7 +6482,7 @@
                   "Mark affordable",
                   "Return the plan",
                   {
-                    "label": "Funding checks",
+                    "label": "Funding confirmations",
                     "to": "screen.funding"
                   }
                 ]

@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -869,7 +869,7 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "reportId"
+        "requiredReportId"
       ],
       "sources": [
         "source.cfr-29-1614-704"
@@ -1535,7 +1535,7 @@
             "id": "term.nofear",
             "term": "No FEAR Act data",
             "definition": "The complaint statistics an agency posts on its website each quarter.",
-            "record": "reportId"
+            "record": "requiredReportId"
           }
         ]
       },
@@ -2438,7 +2438,7 @@
             "Two components with 1,000 employees or more each have their own figures in the quarterly posting."
           ],
           "entities": [
-            "reportId"
+            "requiredReportId"
           ]
         },
         {
@@ -2534,7 +2534,7 @@
             "Filtering by an office shows its open complaints, oldest first."
           ],
           "entities": [
-            "reportId",
+            "requiredReportId",
             "complaintId",
             "requestId",
             "claimId",
@@ -2971,7 +2971,7 @@
             "reliefId",
             "decisionId",
             "noncomplianceId",
-            "reportId",
+            "requiredReportId",
             "retentionId",
             "searchId",
             "decisionAppealId",
@@ -3311,7 +3311,7 @@
             "reliefId",
             "complaintId",
             "noncomplianceId",
-            "reportId",
+            "requiredReportId",
             "findingId",
             "decisionId",
             "decisionAppealId",
@@ -3393,7 +3393,7 @@
             "findingId",
             "ageNoticeId",
             "practitionerId",
-            "reportId",
+            "requiredReportId",
             "adrId"
           ]
         },
@@ -3437,7 +3437,7 @@
             "decisionAppealId",
             "complaintId",
             "investigationId",
-            "reportId",
+            "requiredReportId",
             "findingId",
             "decisionId"
           ]
@@ -3455,7 +3455,7 @@
             "req.finding"
           ],
           "entities": [
-            "reportId",
+            "requiredReportId",
             "findingId",
             "complaintId",
             "decisionId"
@@ -3916,14 +3916,24 @@
           "relationship": "An employee may claim that the agency broke a settlement or a decision."
         },
         {
-          "title": "Complaint data report",
-          "key": "reportId",
+          "title": "Required report",
+          "key": "requiredReportId",
           "fields": [
-            "period",
+            "authority",
+            "periodStart",
+            "periodEnd",
+            "frequency",
+            "recipient",
+            "dueAt",
+            "approvedBy",
+            "approvedAt",
+            "sentAt",
+            "lateReason",
+            "publishedAt",
+            "address",
+            "previousReportId",
             "kind",
-            "data",
-            "postedAt",
-            "submittedAt"
+            "data"
           ],
           "relationship": "Each quarter and each year the agency reports its complaint data."
         },
@@ -4129,6 +4139,11 @@
           "parent": "ageNoticeId",
           "child": "messageId",
           "field": "ageNoticeId"
+        },
+        {
+          "parent": "requiredReportId",
+          "child": "requiredReportId",
+          "field": "previousReportId"
         }
       ],
       "controls": [

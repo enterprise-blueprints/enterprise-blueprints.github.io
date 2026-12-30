@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1981,11 +1981,13 @@
             "A request without a cost estimate can’t be sent.",
             "A request whose funds aren’t certified shows as waiting on the budget office, unless it is conditioned on next year’s funds.",
             "A request for new equipment can’t be conditioned on next year’s funds, because it isn’t a continuing service.",
-            "An amended request shows the specialist each change."
+            "An amended request shows the specialist each change.",
+            "A $300,000 request paid from two programs waits until both have confirmed their share."
           ],
           "entities": [
             "requestId",
-            "acquisitionId"
+            "acquisitionId",
+            "fundingId"
           ]
         },
         {
@@ -2118,10 +2120,12 @@
           "rule": "A solicitation above the review threshold isn’t issued until counsel clears it.",
           "acceptance": [
             "Issuing a $10 million solicitation without counsel’s clearance is refused.",
-            "Each comment shows the specialist’s answer beside it."
+            "Each comment shows the specialist’s answer beside it.",
+            "Changing the solicitation after counsel cleared it asks counsel again about the new version."
           ],
           "entities": [
-            "solicitationId"
+            "solicitationId",
+            "reviewRequestId"
           ]
         },
         {
@@ -2354,13 +2358,16 @@
             "An award signed on a Friday sends every notice by the next Monday.",
             "Signing an award without a responsibility determination is refused.",
             "Signing a $25 million award before the review board clears it is refused.",
-            "An award conditioned on fiscal year 2028 funds is signed in August with no obligation, and the notice that funds are available is drafted when they arrive."
+            "An award conditioned on fiscal year 2028 funds is signed in August with no obligation, and the notice that funds are available is drafted when they arrive.",
+            "A contracting officer with a $5 million warrant can’t sign a $9.4 million award."
           ],
           "entities": [
             "awardId",
             "decisionId",
             "acquisitionId",
-            "proposalId"
+            "proposalId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -2443,7 +2450,7 @@
           "capability": "cap.ordering",
           "measure": "measure.notified",
           "problem": "An order runs past the contract’s maximum value, and the other holders learn of it from FPDS.",
-          "statement": "The contracting officer chooses the best-value quote, records the basis for the choice and checks that the order fits the contract’s scope, period and maximum value. The order is signed, its obligation recorded and reported to FPDS, and the contract’s remaining value and the minimum guaranteed amount are updated. For an order over $7.5 million, the other holders are told who won and why and can ask for a debriefing. A protest of an order over $10 million goes only to GAO. For a simple purchase, an unsuccessful quoter is told on request, with the reason when the award wasn’t on price alone.",
+          "statement": "The contracting officer chooses the best-value quote, records the basis for the choice and checks that the order fits the contract’s scope, period and maximum value. The order is signed, its obligation recorded and reported to FPDS, and the contract’s remaining value and the minimum guaranteed amount are updated. For an order over $7.5 million, the other holders are told who won and why and can ask for a debriefing. A protest of an order over $10 million goes only to GAO. For a simple purchase, an unsuccessful quoter is told on request, with the reason when the award wasn’t on price alone. The contracting officer signs it within their warrant.",
           "story": "As a contracting officer, I want each order checked against the contract’s limits and the notices drafted when I sign, so every order stands.",
           "rule": "No order goes beyond the contract’s scope, period or maximum value.",
           "sources": [
@@ -2458,7 +2465,8 @@
           "entities": [
             "orderId",
             "awardId",
-            "acquisitionId"
+            "acquisitionId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3180,7 +3188,8 @@
           ],
           "entities": [
             "requestId",
-            "acquisitionId"
+            "acquisitionId",
+            "fundingId"
           ]
         },
         {
@@ -3255,7 +3264,9 @@
             "findingId",
             "protestId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3511,7 +3522,8 @@
             "acquisitionId",
             "researchId",
             "planId",
-            "taskId"
+            "taskId",
+            "fundingId"
           ]
         },
         {
@@ -3539,7 +3551,8 @@
             "acquisitionId",
             "questionId",
             "amendmentId",
-            "orderId"
+            "orderId",
+            "reviewRequestId"
           ]
         },
         {
@@ -3614,7 +3627,9 @@
             "proposalId",
             "orderId",
             "debriefingId",
-            "findingId"
+            "findingId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3660,7 +3675,9 @@
             "awardId",
             "decisionId",
             "proposalId",
-            "messageId"
+            "messageId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3715,7 +3732,9 @@
             "declarationId",
             "suggestionId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3739,7 +3758,10 @@
             "awardId",
             "decisionId",
             "proposalId",
-            "orderId"
+            "orderId",
+            "fundingId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3767,7 +3789,9 @@
             "awardId",
             "decisionId",
             "proposalId",
-            "orderId"
+            "orderId",
+            "reviewRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3960,10 +3984,8 @@
             "description",
             "statementOfWork",
             "estimate",
-            "fundingLine",
             "estimateBasis",
             "suggestedSources",
-            "fundsCertifiedAt",
             "fundsFiscalYear",
             "conditionedOnFunds",
             "conditionBasis",
@@ -3976,6 +3998,24 @@
             "supportContractor"
           ],
           "relationship": "An acquisition starts from one purchase request."
+        },
+        {
+          "title": "Funding confirmation",
+          "key": "fundingId",
+          "fields": [
+            "requestId",
+            "program",
+            "fund",
+            "fiscalYear",
+            "amountThisYear",
+            "amountNextYear",
+            "result",
+            "availableFrom",
+            "confirmedBy",
+            "confirmedAt",
+            "declineReason"
+          ],
+          "relationship": "Each fund that pays for a request is confirmed on its own."
         },
         {
           "title": "Market research report",
@@ -4029,11 +4069,29 @@
             "factors",
             "relativeImportance",
             "minimumQualifications",
-            "legalReviewedAt",
-            "reviewBoardAt",
             "status"
           ],
           "relationship": "An acquisition issues one solicitation, changed only by amendment."
+        },
+        {
+          "title": "Review request",
+          "key": "reviewRequestId",
+          "fields": [
+            "solicitationId",
+            "awardId",
+            "kind",
+            "office",
+            "requestedBy",
+            "requestedAt",
+            "dueAt",
+            "question",
+            "version",
+            "answer",
+            "comments",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Counsel and the contract review board each review a solicitation or an award."
         },
         {
           "title": "Amendment",
@@ -4148,13 +4206,29 @@
             "obligated",
             "conditionedOnFunds",
             "fundsAvailableNoticeAt",
-            "reviewBoardAt",
             "signedAt",
             "fpdsReportedAt",
             "noticePostedAt",
-            "notifiedAt"
+            "notifiedAt",
+            "signingAuthorityId"
           ],
           "relationship": "An acquisition ends in an award, which Contract administration takes from there."
+        },
+        {
+          "title": "Signing authority",
+          "key": "signingAuthorityId",
+          "fields": [
+            "person",
+            "kind",
+            "limit",
+            "otherLimits",
+            "grantedBy",
+            "grantedAt",
+            "startsAt",
+            "endsAt",
+            "document"
+          ],
+          "relationship": "Each award or order names the warrant it was signed under."
         },
         {
           "title": "Order",
@@ -4172,7 +4246,8 @@
             "value",
             "placedAt",
             "fpdsReportedAt",
-            "notifiedAt"
+            "notifiedAt",
+            "signingAuthorityId"
           ],
           "relationship": "An acquisition bought under an existing contract, schedule or blanket purchase agreement, or with simplified procedures, ends in an order or purchase order in place of a new award."
         },
@@ -4425,6 +4500,31 @@
           "parent": "acquisitionId",
           "child": "searchId",
           "field": "acquisitionId"
+        },
+        {
+          "parent": "requestId",
+          "child": "fundingId",
+          "field": "requestId"
+        },
+        {
+          "parent": "solicitationId",
+          "child": "reviewRequestId",
+          "field": "solicitationId"
+        },
+        {
+          "parent": "awardId",
+          "child": "reviewRequestId",
+          "field": "awardId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "awardId",
+          "field": "signingAuthorityId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "orderId",
+          "field": "signingAuthorityId"
         }
       ],
       "controls": [

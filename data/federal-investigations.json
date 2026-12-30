@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2318,12 +2318,14 @@
           ],
           "acceptance": [
             "A subpoena to a contractor for invoices records its service and a due date 14 days later.",
-            "Producing the invoices adds them to the evidence log."
+            "Producing the invoices adds them to the evidence log.",
+            "A subpoena can’t be signed until counsel has answered on that draft."
           ],
           "entities": [
             "subpoenaId",
             "caseId",
-            "evidenceId"
+            "evidenceId",
+            "reviewRequestId"
           ]
         },
         {
@@ -2407,7 +2409,7 @@
           "capability": "cap.casemanagement",
           "measure": "measure.age",
           "problem": "No one knows how many hours a case has taken, so the office can’t show where its time goes or which cases have consumed it without results.",
-          "statement": "Each agent and support specialist records the hours they spend on each case every week, with the activity, such as interviews, records analysis or travel. Time not spent on a case, such as training, is recorded against its own category. The quarterly review shows the hours each case has taken by person and activity, and the statistics count hours by kind of case and field office.",
+          "statement": "Each agent and support specialist records the hours they spend on each case every week, with the activity, such as interviews, records analysis or travel. Time not spent on a case, such as training, is recorded against its own category. The quarterly review shows the hours each case has taken by person and activity, and the statistics count hours by kind of case and field office. A mistake found after approval gets a second entry that points to the first.",
           "story": "As a special agent in charge, I want the hours spent on each case in front of me at review, so I can weigh what a case has cost against what it can still achieve.",
           "rule": "Every hour an agent records is against a case or a named category, and a week’s entries are locked once the supervisor approves them.",
           "acceptance": [
@@ -2466,7 +2468,8 @@
           ],
           "entities": [
             "reportId",
-            "caseId"
+            "caseId",
+            "reviewRequestId"
           ]
         },
         {
@@ -3414,7 +3417,8 @@
             "reprisalId",
             "requestId",
             "searchId",
-            "customerNoticeId"
+            "customerNoticeId",
+            "reviewRequestId"
           ]
         },
         {
@@ -3465,7 +3469,8 @@
             "reprisalId",
             "interferenceId",
             "prosecutionId",
-            "taskId"
+            "taskId",
+            "reviewRequestId"
           ]
         },
         {
@@ -3861,7 +3866,8 @@
             "fbiNoticeId",
             "caseId",
             "personId",
-            "timeId"
+            "timeId",
+            "reviewRequestId"
           ]
         },
         {
@@ -3883,7 +3889,8 @@
             "evidenceId",
             "subpoenaId",
             "customerNoticeId",
-            "caseId"
+            "caseId",
+            "reviewRequestId"
           ]
         },
         {
@@ -4015,7 +4022,8 @@
             "subpoenaId",
             "fbiNoticeId",
             "semiannualId",
-            "interferenceId"
+            "interferenceId",
+            "reviewRequestId"
           ]
         },
         {
@@ -4467,13 +4475,32 @@
             "caseId",
             "recipient",
             "records",
-            "reviewedBy",
             "signedBy",
             "servedAt",
             "dueAt",
             "compliedAt"
           ],
           "relationship": "Each subpoena asks one recipient for records in one case."
+        },
+        {
+          "title": "Review request",
+          "key": "reviewRequestId",
+          "fields": [
+            "subpoenaId",
+            "reportId",
+            "kind",
+            "office",
+            "requestedBy",
+            "requestedAt",
+            "dueAt",
+            "question",
+            "version",
+            "answer",
+            "comments",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Counsel’s review of one draft subpoena or one report."
         },
         {
           "title": "Customer notice",
@@ -4555,12 +4582,14 @@
           "key": "timeId",
           "fields": [
             "caseId",
-            "personnelId",
-            "category",
-            "activity",
             "workedOn",
             "hours",
-            "approvedBy"
+            "category",
+            "activity",
+            "approvedBy",
+            "approvedAt",
+            "correctsTimeId",
+            "personnelId"
           ],
           "relationship": "Each entry records one person’s hours on one case or category on one day."
         },
@@ -4983,6 +5012,21 @@
           "parent": "caseId",
           "child": "interferenceId",
           "field": "caseId"
+        },
+        {
+          "parent": "timeId",
+          "child": "timeId",
+          "field": "correctsTimeId"
+        },
+        {
+          "parent": "subpoenaId",
+          "child": "reviewRequestId",
+          "field": "subpoenaId"
+        },
+        {
+          "parent": "reportId",
+          "child": "reviewRequestId",
+          "field": "reportId"
         }
       ],
       "controls": [

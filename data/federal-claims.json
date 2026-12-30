@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -813,7 +813,8 @@
       "frequency": "Monthly",
       "records": [
         "qualityId",
-        "claimId"
+        "claimId",
+        "qualityErrorId"
       ],
       "sources": [
         "source.usc-38-7731"
@@ -913,7 +914,7 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "reviewId"
+        "decisionAppealId"
       ]
     },
     {
@@ -930,7 +931,7 @@
       "direction": "lower",
       "frequency": "Quarterly",
       "records": [
-        "reviewId"
+        "decisionAppealId"
       ],
       "sources": [
         "source.cfr-38-3-2601"
@@ -2040,13 +2041,13 @@
             "id": "term.hlr",
             "term": "Higher-level review",
             "definition": "A new look at a decision by a senior reviewer, on the same evidence.",
-            "record": "reviewId"
+            "record": "decisionAppealId"
           },
           {
             "id": "term.supplemental",
             "term": "Supplemental claim",
             "definition": "A claim on an issue already decided, with new and relevant evidence.",
-            "record": "reviewId"
+            "record": "decisionAppealId"
           },
           {
             "id": "term.substitute",
@@ -2805,7 +2806,7 @@
           "capability": "cap.awards",
           "measure": "measure.eft",
           "problem": "Claimants get the decision letter weeks before the money, or the money before any explanation.",
-          "statement": "Authorizing an award releases the decision letter and sends the payment to the Treasury’s disbursing service for the account on file, which is the claimant’s or their fiduciary’s. The claim records the payment reference and the date it was sent, and the claimant’s portal shows both the letter and the payment. Before the payment goes out, it is checked against Do Not Pay, and a match holds it for the senior reviewer.",
+          "statement": "Authorizing an award releases the decision letter and sends the payment to the Treasury’s disbursing service for the account on file, which is the claimant’s or their fiduciary’s. The claim records each payment with its reference and the date it was sent, and the claimant’s portal shows both the letter and the payment. Before the payment goes out, it is checked against Do Not Pay, and a match holds it for the senior reviewer. A payment the bank returns stays on the claim, and the one that replaces it points to it.",
           "story": "As a claimant, I want the letter and the payment together, so I know what the money is for.",
           "rule": "A payment goes only to the account the claimant, or the fiduciary appointed for them, verified, and the agency keeps the Treasury’s reference, never full bank details in the claim. No payment goes out until the payee has been checked against Do Not Pay.",
           "sources": [
@@ -2816,12 +2817,14 @@
           "acceptance": [
             "Authorizing an award sends its payment the same day and posts the letter to the portal.",
             "A changed bank account isn’t used until the claimant confirms it.",
-            "A payment to a claimant Do Not Pay lists as deceased is held, and the senior reviewer confirms the match or releases the payment."
+            "A payment to a claimant Do Not Pay lists as deceased is held, and the senior reviewer confirms the match or releases the payment.",
+            "A June payment the bank returns shows as returned. The payment sent in its place points to it, and July’s is a record of its own."
           ],
           "entities": [
             "awardId",
             "claimId",
-            "claimantId"
+            "claimantId",
+            "disbursementId"
           ]
         },
         {
@@ -2844,7 +2847,7 @@
             "A supplemental claim filed 11 months after the decision keeps the original claim’s effective date."
           ],
           "entities": [
-            "reviewId",
+            "decisionAppealId",
             "decisionId",
             "issueId"
           ]
@@ -2867,7 +2870,7 @@
             "A review that finds an exam wasn’t requested returns the issue with the error recorded."
           ],
           "entities": [
-            "reviewId",
+            "decisionAppealId",
             "decisionId",
             "issueId"
           ]
@@ -2891,7 +2894,7 @@
             "The issue is decided again by someone other than the reviewer who returned it."
           ],
           "entities": [
-            "reviewId",
+            "decisionAppealId",
             "claimId",
             "issueId",
             "assignmentId"
@@ -3024,7 +3027,8 @@
           "entities": [
             "qualityId",
             "claimId",
-            "issueId"
+            "issueId",
+            "qualityErrorId"
           ]
         },
         {
@@ -3042,7 +3046,8 @@
             "Training assigned without naming the error it targets can’t be saved."
           ],
           "entities": [
-            "qualityId"
+            "qualityId",
+            "qualityErrorId"
           ]
         },
         {
@@ -3498,7 +3503,7 @@
             "representativeId",
             "documentId",
             "messageId",
-            "reviewId",
+            "decisionAppealId",
             "hearingId",
             "issueId",
             "substitutionId"
@@ -3635,12 +3640,15 @@
           "entities": [
             "awardId",
             "decisionId",
-            "reviewId",
+            "decisionAppealId",
             "qualityId",
             "claimId",
             "referenceId",
             "retentionId",
-            "issueId"
+            "issueId",
+            "qualityErrorId",
+            "claimantId",
+            "disbursementId"
           ]
         },
         {
@@ -4044,7 +4052,8 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "disbursementId"
           ]
         },
         {
@@ -4066,7 +4075,8 @@
             "assignmentId",
             "qualityId",
             "taskId",
-            "issueId"
+            "issueId",
+            "qualityErrorId"
           ]
         },
         {
@@ -4107,7 +4117,7 @@
             "examId",
             "decisionId",
             "awardId",
-            "reviewId",
+            "decisionAppealId",
             "qualityId",
             "suggestionId",
             "contactId",
@@ -4228,7 +4238,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "claimantId",
+            "disbursementId"
           ]
         },
         {
@@ -4680,9 +4692,6 @@
             "preparedBy",
             "authorizedBy",
             "authorizedAt",
-            "paymentMethod",
-            "paymentRef",
-            "paidAt",
             "deductions",
             "withholdings",
             "overpayment",
@@ -4695,20 +4704,52 @@
           "relationship": "Each award pays one decision."
         },
         {
-          "title": "Decision review",
-          "key": "reviewId",
+          "title": "Disbursement",
+          "key": "disbursementId",
+          "fields": [
+            "awardId",
+            "payee",
+            "payeeRef",
+            "amount",
+            "reason",
+            "fund",
+            "dueAt",
+            "approvedBy",
+            "approvedAt",
+            "status",
+            "sentAt",
+            "paidAt",
+            "serviceRef",
+            "returnedAt",
+            "returnReason",
+            "replacesId",
+            "method"
+          ],
+          "relationship": "An award that pays monthly has a payment for each month, and one for any back pay."
+        },
+        {
+          "title": "Decision appeal",
+          "key": "decisionAppealId",
           "fields": [
             "decisionId",
+            "forum",
+            "caseNumber",
+            "noticeAt",
+            "fileBy",
+            "filedAt",
+            "lateReason",
+            "meanwhile",
+            "outcome",
+            "decidedAt",
+            "remedy",
+            "remedyDoneAt",
             "issueIds",
             "option",
-            "receivedAt",
             "reviewerId",
             "conference",
-            "outcome",
-            "dutyToAssistError",
-            "decidedAt"
+            "dutyToAssistError"
           ],
-          "relationship": "Each review asks for another look at issues of one decision."
+          "relationship": "Each one takes issues of one decision to a supplemental claim, a higher-level review or the Board."
         },
         {
           "title": "Assignment",
@@ -4731,12 +4772,24 @@
             "claimId",
             "sampledAt",
             "reviewerId",
-            "result",
-            "errors",
-            "returnedAt",
-            "correctedAt"
+            "result"
           ],
           "relationship": "Each quality review checks one sampled claim."
+        },
+        {
+          "title": "Quality review error",
+          "key": "qualityErrorId",
+          "fields": [
+            "qualityId",
+            "issueId",
+            "kind",
+            "description",
+            "affectsPerson",
+            "sentTo",
+            "sentAt",
+            "correctedAt"
+          ],
+          "relationship": "Each error in a sampled claim is recorded on its own, with the issue it concerns."
         },
         {
           "title": "Task",
@@ -5013,7 +5066,7 @@
         },
         {
           "parent": "decisionId",
-          "child": "reviewId",
+          "child": "decisionAppealId",
           "field": "decisionId"
         },
         {
@@ -5120,6 +5173,26 @@
           "parent": "balanceEntryId",
           "child": "balanceEntryId",
           "field": "reversesId"
+        },
+        {
+          "parent": "qualityId",
+          "child": "qualityErrorId",
+          "field": "qualityId"
+        },
+        {
+          "parent": "issueId",
+          "child": "qualityErrorId",
+          "field": "issueId"
+        },
+        {
+          "parent": "awardId",
+          "child": "disbursementId",
+          "field": "awardId"
+        },
+        {
+          "parent": "disbursementId",
+          "child": "disbursementId",
+          "field": "replacesId"
         }
       ],
       "controls": [

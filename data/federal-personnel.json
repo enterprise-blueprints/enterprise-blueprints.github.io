@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.49.0",
+  "formatVersion": "0.50.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2002,7 +2002,9 @@
             "Approving with no funds left in the budget is refused."
           ],
           "entities": [
-            "awardId"
+            "awardId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -2076,7 +2078,7 @@
           "capability": "cap.personnelactions",
           "measure": "measure.ontime",
           "problem": "Actions are approved after their effective date, so pay is retroactive and records are wrong.",
-          "statement": "The appointing officer sees each action waiting with its effective date, the checks the specialist made and any problem found, and approves or returns it. Only someone with delegated appointing authority can approve, and the approval is dated.",
+          "statement": "The appointing officer sees each action waiting with its effective date, the checks the specialist made and any problem found, and approves or returns it. Only someone with delegated appointing authority can approve, and the approval is dated. Each delegation is on file with its limits and dates, and the approval names the one it used.",
           "story": "As an appointing officer, I want actions ordered by effective date with the specialist’s checks, so I approve each one in time.",
           "rule": "Only an appointing officer approves an action, on or before its effective date unless the rules allow otherwise.",
           "sources": [
@@ -2084,10 +2086,12 @@
           ],
           "acceptance": [
             "A user without appointing authority can’t approve.",
-            "An action due tomorrow is at the top of the list."
+            "An action due tomorrow is at the top of the list.",
+            "An official whose delegation ended last week can’t approve today, and the actions they approved before still show it."
           ],
           "entities": [
-            "actionId"
+            "actionId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3161,7 +3165,9 @@
             "wgiId",
             "assignmentId",
             "fmlaId",
-            "incentiveId"
+            "incentiveId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3223,7 +3229,8 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3356,7 +3363,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3396,7 +3405,8 @@
             "taskId",
             "wgiId",
             "assignmentId",
-            "incentiveId"
+            "incentiveId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3508,7 +3518,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "fundingId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3811,13 +3823,31 @@
             "amount",
             "hours",
             "nominatedBy",
-            "fundsCertifiedAt",
             "approvedBy",
             "opmApprovalAt",
             "paidAt",
-            "notifiedAt"
+            "notifiedAt",
+            "signingAuthorityId"
           ],
           "relationship": "A nomination becomes an award for one employee or a group."
+        },
+        {
+          "title": "Funding confirmation",
+          "key": "fundingId",
+          "fields": [
+            "awardId",
+            "program",
+            "fund",
+            "fiscalYear",
+            "amountThisYear",
+            "amountNextYear",
+            "result",
+            "availableFrom",
+            "confirmedBy",
+            "confirmedAt",
+            "declineReason"
+          ],
+          "relationship": "Each award’s money is confirmed against the award budget."
         },
         {
           "title": "Incentive",
@@ -3961,9 +3991,26 @@
             "reportedAt",
             "correctsActionId",
             "accommodationId",
-            "status"
+            "status",
+            "signingAuthorityId"
           ],
           "relationship": "Each change to an employee’s appointment, position or pay is a personnel action, and a correction refers to the action it corrects."
+        },
+        {
+          "title": "Signing authority",
+          "key": "signingAuthorityId",
+          "fields": [
+            "person",
+            "kind",
+            "limit",
+            "otherLimits",
+            "grantedBy",
+            "grantedAt",
+            "startsAt",
+            "endsAt",
+            "document"
+          ],
+          "relationship": "Each approval of an award or a personnel action names the authority it relied on."
         },
         {
           "title": "Message",
@@ -4266,6 +4313,21 @@
           "parent": "balanceEntryId",
           "child": "balanceEntryId",
           "field": "reversesId"
+        },
+        {
+          "parent": "awardId",
+          "child": "fundingId",
+          "field": "awardId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "awardId",
+          "field": "signingAuthorityId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "actionId",
+          "field": "signingAuthorityId"
         }
       ],
       "controls": [

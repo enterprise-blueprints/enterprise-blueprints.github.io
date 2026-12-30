@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.49.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.50.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,33 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### Eight more shared records, in 0.50.0
+
+These are kinds of work that several domains do the same way. Each domain had its own version, or a few fields on another record.
+
+| Record | What changes |
+| --- | --- |
+| **Corrective action** (`record.correctiveaction`) | One fix, with its cause, owner, dates and a check by someone else. FOIA's program review, Audits' quality checks and the Contact center's repeat causes each lead to one. |
+| **Required report** (`record.requiredreport`) | A report the law asks for, with its period, due date and approval. FOIA's annual report, Audits' followup report and the EEO complaint data report are now this record. |
+| **Time entry** (`record.timeentry`) | The same fields in Audits and Investigations. An approved entry is locked, and a second entry corrects it. |
+| **Quality review error** (`record.qualityerror`) | One error from a quality review. Before, a review kept all its errors in one field, so nobody could say which had been corrected. |
+| **Funding confirmation** (`record.funding`) | The budget office's answer. It was a record in Positions, and a date on something else in Acquisition, Contract administration and Personnel. |
+| **Review request** (`record.reviewrequest`) | An opinion from another office, such as counsel. It keeps which version they saw. |
+| **Disbursement** (`record.disbursement`) | One payment going out. A benefit paid every month now has a payment for each month, and a returned one can be replaced. |
+| **Signing authority** (`record.signingauthority`) | What one person may sign, and up to how much. Three domains checked a limit that no record held. |
+
+**Benefit claims now uses the decision appeal.** Its Decision review was the same thing under another name.
+
+**Audits' Quality review is now the Quality check** (`qualityCheckId`). It covers the office's yearly check and the outside peer review, which isn't the shared quality review pattern.
+
+To convert a 0.49.0 domain:
+
+- Take `errors` and `correctedAt` off the Quality review record, and add a Quality review error for each error.
+- Rename `reportId` in FOIA and EEO complaints, and `followupReportId` in Audits, to `requiredReportId`.
+- Rename `reviewId` in Benefit claims to `decisionAppealId`, and `qualityId` in Audits to `qualityCheckId`.
+- Move funds, counsel's review and payment fields off the records that held them, onto the new ones.
+- Set `formatVersion` to 0.50.0.
 
 ### Payments and fee schedules are shared records, in 0.49.0
 
@@ -220,12 +247,20 @@ Some records are held by several domains that do different work with them. A pos
 | Record | Key | Fields every domain keeps | Held by |
 | --- | --- | --- | --- |
 | `record.position` | `positionId` | positionNumber, organization, title, series, payPlan, grade, status | Budget, Hiring, Position management and classification |
-| `record.appeal` | `decisionAppealId` | forum, caseNumber, noticeAt, fileBy, filedAt, lateReason, meanwhile, outcome, decidedAt, remedy, remedyDoneAt | Civil rights, EEO complaints, FOIA, Hiring, Performance management, Position management and classification, Separations and reductions in force, Workplace misconduct |
+| `record.appeal` | `decisionAppealId` | forum, caseNumber, noticeAt, fileBy, filedAt, lateReason, meanwhile, outcome, decidedAt, remedy, remedyDoneAt | Benefit claims, Civil rights, EEO complaints, FOIA, Hiring, Performance management, Position management and classification, Separations and reductions in force, Workplace misconduct |
 | `record.payment` | `paymentReceivedId` | receivedAt, amount, method, payer, serviceRef, unapplied, status, returnedAt | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 | `record.balanceentry` | `balanceEntryId` | kind, part, amount, recordedAt, paymentReceivedId, reversesId, reason | Appeals, Benefit claims, Contract administration, FOIA, Grants, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 | `record.repaymentplan` | `repaymentPlanId` | debtId, kind, amount, frequency, startsAt, agreedAt, status | Benefit claims, Contract administration, Grants, Learning and development, Personnel administration, Separations and reductions in force |
 | `record.waiver` | `waiverId` | requestedAt, reason, decision, amountWaived, decidedBy, decidedAt, decisionReason | Appeals, Benefit claims, FOIA, Learning and development, Personnel administration, Separations and reductions in force, State court case management |
 | `record.feescheduleitem` | `feeScheduleItemId` | schedule, charge, unit, unitAmount, freeQuantity, maximum, authority, appliesFrom, appliesUntil | Appeals, FOIA, State court case management |
+| `record.correctiveaction` | `correctiveActionId` | problem, cause, source, office, plan, ownerId, firstDueAt, dueAt, status, completedAt, completedBy, checkedBy, checkedAt, checkResult | Audits, Contact center, FOIA |
+| `record.requiredreport` | `requiredReportId` | authority, periodStart, periodEnd, frequency, recipient, dueAt, approvedBy, approvedAt, sentAt, lateReason, publishedAt, address, previousReportId | Audits, EEO complaints, FOIA |
+| `record.timeentry` | `timeId` | workedOn, hours, category, activity, approvedBy, approvedAt, correctsTimeId | Audits, Investigations |
+| `record.qualityerror` | `qualityErrorId` | qualityId, kind, description, affectsPerson, sentTo, sentAt, correctedAt | Appeals, Benefit claims, Contact center, State court case management |
+| `record.funding` | `fundingId` | program, fund, fiscalYear, amountThisYear, amountNextYear, result, availableFrom, confirmedBy, confirmedAt, declineReason | Acquisition, Contract administration, Personnel administration, Position management and classification |
+| `record.reviewrequest` | `reviewRequestId` | kind, office, requestedBy, requestedAt, dueAt, question, version, answer, comments, answeredBy, answeredAt | Acquisition, Investigations, Workplace misconduct |
+| `record.disbursement` | `disbursementId` | payee, payeeRef, amount, reason, fund, dueAt, approvedBy, approvedAt, status, sentAt, paidAt, serviceRef, returnedAt, returnReason, replacesId | Benefit claims, Contract administration, Grants |
+| `record.signingauthority` | `signingAuthorityId` | person, kind, limit, otherLimits, grantedBy, grantedAt, startsAt, endsAt, document | Acquisition, Contract administration, Personnel administration |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 
