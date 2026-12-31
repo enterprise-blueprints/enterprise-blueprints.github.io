@@ -249,6 +249,7 @@ input::placeholder { color: var(--text-muted); }
 .ethics { --dc: var(--c-blue); --dc-bg: var(--c-blue-bg); }
 .permits { --dc: var(--c-brown); --dc-bg: var(--c-brown-bg); }
 .inspections { --dc: var(--c-orange); --dc-bg: var(--c-orange-bg); }
+.licensing { --dc: var(--c-teal); --dc-bg: var(--c-teal-bg); }
 .courts { --dc: var(--c-indigo); --dc-bg: var(--c-indigo-bg); }
 
 .arrow { margin-left: auto; font-size: 21px; line-height: 1; color: var(--accent); }

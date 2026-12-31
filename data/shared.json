@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.54.0",
+  "formatVersion": "0.55.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -891,7 +891,6 @@
       "key": "regulatoryHoldId",
       "title": "Hold",
       "fields": [
-        "siteId",
         "heldParty",
         "effect",
         "office",
@@ -902,6 +901,326 @@
         "liftedAt"
       ],
       "description": "Something that stops a permit, a renewal or a place from operating until an office lifts it. It says what it stops and whom to call, and never why."
+    },
+    {
+      "id": "record.authorizationtype",
+      "key": "authorizationTypeId",
+      "title": "Permit or license type",
+      "fields": [
+        "code",
+        "title",
+        "kind",
+        "organization",
+        "decidedByBody",
+        "authority",
+        "termMonths",
+        "renewalOpensDays",
+        "continuesWhileRenewing",
+        "inPublicLookup",
+        "effectiveAt",
+        "endsAt"
+      ],
+      "description": "One kind of permit or license, such as a building permit or a nursing license. It names the law behind it, who decides, how long it lasts and whether an old one stays good during a renewal."
+    },
+    {
+      "id": "record.authorizationrequirement",
+      "key": "authorizationRequirementId",
+      "title": "Permit or license requirement",
+      "fields": [
+        "authorizationTypeId",
+        "kind",
+        "stage",
+        "requestType",
+        "instructions",
+        "isRequired",
+        "requiredAmount",
+        "obtainedBy",
+        "goodForMonths",
+        "authority",
+        "effectiveAt",
+        "endsAt"
+      ],
+      "description": "One thing that a permit or a license takes, such as a plan, an exam or a bond. It says who gets it and the dates the rule applies."
+    },
+    {
+      "id": "record.regulatorydeadline",
+      "key": "regulatoryDeadlineId",
+      "title": "Time limit",
+      "fields": [
+        "organization",
+        "kind",
+        "appliesWhen",
+        "days",
+        "dayCount",
+        "holidayCalendar",
+        "clockStart",
+        "extensionDays",
+        "lateResult",
+        "authority",
+        "effectiveAt",
+        "endsAt"
+      ],
+      "description": "How many days a rule gives for one step, what starts the count, which days count and what happens when the time runs out."
+    },
+    {
+      "id": "record.regulatoryapplication",
+      "key": "regulatoryApplicationId",
+      "title": "Permit or license application",
+      "fields": [
+        "authorizationTypeId",
+        "authorizationId",
+        "regulatoryDeadlineId",
+        "organization",
+        "number",
+        "requestType",
+        "applicantName",
+        "applicantEmail",
+        "applicantPhone",
+        "applicantAddress",
+        "receivedAt",
+        "receivedMethod",
+        "completeAt",
+        "firstDueAt",
+        "dueAt",
+        "extraDays",
+        "extraDaysReason",
+        "applicantAgreedAt",
+        "daysCounted",
+        "status",
+        "decision",
+        "decidedBy",
+        "decidedAt",
+        "decisionReasons",
+        "decisionSentAt"
+      ],
+      "description": "One request for a permit or a license, or to renew or change one. It keeps the applicant’s name and address as they were that day, the day it became complete, the first due date and the decision with its reasons."
+    },
+    {
+      "id": "record.applicationparty",
+      "key": "applicationPartyId",
+      "title": "Application party",
+      "fields": [
+        "regulatoryApplicationId",
+        "role",
+        "name",
+        "email",
+        "phone",
+        "licenseNumber",
+        "licenseCheckedAt",
+        "isMainContact",
+        "preferredMethod",
+        "preferredLanguage"
+      ],
+      "description": "Someone with a part in an application, such as an owner, a contractor or a lawyer."
+    },
+    {
+      "id": "record.applicationitem",
+      "key": "applicationRequirementId",
+      "title": "Application item",
+      "fields": [
+        "regulatoryApplicationId",
+        "authorizationRequirementId",
+        "text",
+        "organization",
+        "askedAt",
+        "dueAt",
+        "status",
+        "receivedAt",
+        "document",
+        "checkedBy",
+        "checkedAt",
+        "notes",
+        "goodUntil"
+      ],
+      "description": "One thing an application needs, with who owes it and whether someone checked it. It keeps the words of the requirement as they were that day."
+    },
+    {
+      "id": "record.applicationpause",
+      "key": "applicationPauseId",
+      "title": "Pause",
+      "fields": [
+        "regulatoryApplicationId",
+        "reason",
+        "startsAt",
+        "endsAt",
+        "whatWasAsked",
+        "waitingOn",
+        "warnedAboutDelay"
+      ],
+      "description": "A time when an application’s days don’t count, with the reason and who has to act."
+    },
+    {
+      "id": "record.authorization",
+      "key": "authorizationId",
+      "title": "Permit or license",
+      "fields": [
+        "authorizationTypeId",
+        "number",
+        "holder",
+        "firstIssuedAt",
+        "startsAt",
+        "expiresAt",
+        "lastRenewedAt",
+        "certificateAt",
+        "status",
+        "statusAt"
+      ],
+      "description": "A permit or a license that an agency gave someone, with its number, its dates and whether it is good today."
+    },
+    {
+      "id": "record.authorizationcondition",
+      "key": "authorizationConditionId",
+      "title": "Permit or license condition",
+      "fields": [
+        "regulatoryApplicationId",
+        "authorizationId",
+        "source",
+        "number",
+        "text",
+        "howOften",
+        "dueAt",
+        "repeats",
+        "status",
+        "confirmedBy",
+        "confirmedAt",
+        "proof"
+      ],
+      "description": "One thing the holder must do or must not do. It can come from the decision on an application, an agreement or an order."
+    },
+    {
+      "id": "record.financialassurance",
+      "key": "financialAssuranceId",
+      "title": "Bond or insurance",
+      "fields": [
+        "authorizationId",
+        "regulatoryApplicationId",
+        "kind",
+        "amount",
+        "issuer",
+        "number",
+        "coveredParty",
+        "startsAt",
+        "endsAt",
+        "releasedAt"
+      ],
+      "description": "A bond, an insurance policy or another promise of money that a permit or a license depends on, with the day it ends."
+    },
+    {
+      "id": "record.regulatorycomplaint",
+      "key": "regulatoryComplaintId",
+      "title": "Complaint or report",
+      "fields": [
+        "number",
+        "receivedAt",
+        "method",
+        "whatHappened",
+        "happenedAt",
+        "someoneHurt",
+        "immediateDanger",
+        "noName",
+        "firstPriority",
+        "priority",
+        "priorityReason",
+        "firstStep",
+        "firstStepReason",
+        "sentToOffice",
+        "receivedByOfficeAt",
+        "result",
+        "personToldAt",
+        "status"
+      ],
+      "description": "What someone told the agency about a place or a license holder. The first priority stays when someone changes it. The person’s own details are kept in another record."
+    },
+    {
+      "id": "record.reporterdetails",
+      "key": "reporterDetailsId",
+      "title": "Reporter’s details",
+      "fields": [
+        "regulatoryComplaintId",
+        "name",
+        "email",
+        "phone",
+        "address",
+        "connection",
+        "keepPrivate",
+        "agreedToShareAt",
+        "preferredLanguage"
+      ],
+      "description": "The name and contact details of someone who complained or reported a problem, kept apart so that only a few staff can open them."
+    },
+    {
+      "id": "record.enforcementcase",
+      "key": "enforcementCaseId",
+      "title": "Enforcement case",
+      "fields": [
+        "number",
+        "kind",
+        "openedAt",
+        "ownerId",
+        "emergency",
+        "proposedAt",
+        "answerDueAt",
+        "answer",
+        "answeredAt",
+        "settlementTerms",
+        "settledAt",
+        "settlementApprovedBy",
+        "decidedBy",
+        "decidedAt",
+        "outcome",
+        "reasons",
+        "onHoldSince",
+        "status"
+      ],
+      "description": "A case against a business, an owner or a license holder, from the notice to the final decision. Someone who took no part in the investigation decides it."
+    },
+    {
+      "id": "record.sanction",
+      "key": "sanctionId",
+      "title": "Penalty or order",
+      "fields": [
+        "enforcementCaseId",
+        "kind",
+        "howWorkedOut",
+        "amount",
+        "amountHeldBack",
+        "heldBackUntil",
+        "terms",
+        "startsAt",
+        "endsAt",
+        "status"
+      ],
+      "description": "One result of an enforcement case, such as a fine, an order to fix something or a suspension, with its dates and any part held back."
+    },
+    {
+      "id": "record.dailycloseout",
+      "key": "closeoutId",
+      "title": "Daily closeout",
+      "fields": [
+        "counter",
+        "businessDate",
+        "cashCounted",
+        "recordedTotal",
+        "processorTotal",
+        "bankTotal",
+        "difference",
+        "explanation",
+        "countedBy",
+        "checkedBy",
+        "checkedAt"
+      ],
+      "description": "One counter’s money for one day, compared with the payment processor and the bank. A second person checks it."
+    },
+    {
+      "id": "record.staffnote",
+      "key": "staffNoteId",
+      "title": "Staff note",
+      "fields": [
+        "text",
+        "writtenBy",
+        "writtenAt"
+      ],
+      "description": "A note that staff leave for each other. It says who wrote it and when, and it can be asked for in a records request."
     }
   ],
   "components": [

@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.54.0",
+  "formatVersion": "0.55.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -316,7 +316,13 @@
           "id": "step.next-step",
           "persona": "role.supervisor",
           "title": "Close it or go further",
-          "handoff": "The supervisor closes the violation, or chooses the next step from the same list for everyone."
+          "handoff": "The supervisor closes the violation, or chooses the next step from the same list for everyone.",
+          "leadsTo": [
+            {
+              "domain": "licensing",
+              "step": "step.take-in"
+            }
+          ]
         }
       ]
     },
@@ -5646,7 +5652,7 @@
           "relationship": "Each system that a contractor must test has one for each time the test is due."
         },
         {
-          "title": "Report of a problem",
+          "title": "Complaint or report",
           "key": "regulatoryComplaintId",
           "fields": [
             "siteId",

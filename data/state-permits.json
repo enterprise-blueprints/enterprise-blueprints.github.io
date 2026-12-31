@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.54.0",
+  "formatVersion": "0.55.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -5053,7 +5053,7 @@
       ],
       "entities": [
         {
-          "title": "Permit type",
+          "title": "Permit or license type",
           "key": "authorizationTypeId",
           "fields": [
             "code",
@@ -5103,7 +5103,7 @@
           "relationship": "A permit type has a time limit for each step, and can have several for different sizes of work."
         },
         {
-          "title": "Permit requirement",
+          "title": "Permit or license requirement",
           "key": "authorizationRequirementId",
           "fields": [
             "authorizationTypeId",
@@ -5155,7 +5155,7 @@
           "relationship": "A project holds every application for one piece of work. A large project can hold smaller ones."
         },
         {
-          "title": "Permit application",
+          "title": "Permit or license application",
           "key": "regulatoryApplicationId",
           "fields": [
             "permitProjectId",
@@ -5410,7 +5410,7 @@
           "relationship": "A combined project has no more than one open hearing."
         },
         {
-          "title": "Permit",
+          "title": "Permit or license",
           "key": "authorizationId",
           "fields": [
             "authorizationTypeId",
@@ -5432,7 +5432,7 @@
           "relationship": "A permit keeps its number through every renewal, and each application it came from points to it. A new holder gets a permit of their own, which points back to the old one."
         },
         {
-          "title": "Permit condition",
+          "title": "Permit or license condition",
           "key": "authorizationConditionId",
           "fields": [
             "regulatoryApplicationId",
