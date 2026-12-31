@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2730,7 +2730,7 @@
           "problem": "Claimants learn of an overpayment when their benefit stops, with no idea why or what they can do.",
           "statement": "When an award or a correction reduces benefits already paid, the claims processor records the overpayment as a debt with its amount and the months it covers. The claimant gets the notice of indebtedness with the decision: the exact amount, the reasons in plain language, the rights to dispute it, to ask for a waiver within one year with a hearing and to appeal the decision behind it, and that the debt can be collected from current or future benefits. The agency’s debt management center then collects it, usually by withholding part of each later payment, and transfers what stays unpaid to Treasury. A waiver granted refunds what was collected, up to the amount waived.",
           "story": "As a claimant, I want to know why I was overpaid and what I can ask for, so I can dispute it, ask for a waiver or plan to repay.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.cfr-38-1-911",
             "source.cfr-38-1-963",

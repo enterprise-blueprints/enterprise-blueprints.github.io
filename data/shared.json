@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -229,12 +229,12 @@
     {
       "id": "pattern.debt",
       "title": "Debts owed to the agency",
-      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. A partial payment to a federal agency covers collection agencies’ fees first, then penalties, other administrative costs, interest and last the debt itself. A debt can be owed to someone other than the agency, such as a victim a court orders someone to repay, and the record says who. When someone owes several debts, each one says where it stands in the order they are paid. Payments, entries, a repayment plan and a request to waive the debt are records of their own. A fee uses the same payments, entries and waiver request.",
+      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A state or a city follows its own law instead, which can let it record a lien, use a collection agency or go to court. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. A partial payment to a federal agency covers collection agencies’ fees first, then penalties, other administrative costs, interest and last the debt itself. A debt can be owed to someone other than the agency, such as a victim a court orders someone to repay, and the record says who. When someone owes several debts, each one says where it stands in the order they are paid. Payments, entries, a repayment plan and a request to waive the debt are records of their own. A fee uses the same payments, entries and waiver request.",
       "capability": "cap.debt",
       "requirement": {
         "id": "req.debt",
         "title": "Demand and collect each debt",
-        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts."
+        "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts."
       },
       "record": {
         "key": "debtId",
@@ -777,6 +777,131 @@
         "validUntil"
       ],
       "description": "One look at whether an organization or a person can get an award: whether it is registered, whether it is barred, and what it owes. It says where someone looked, when and what they found. An answer goes out of date, so the next look is a new record and the old one stays."
+    },
+    {
+      "id": "record.site",
+      "key": "siteId",
+      "title": "Site",
+      "fields": [
+        "address",
+        "parcelNumber",
+        "mapPoint",
+        "use",
+        "description",
+        "parentSiteId"
+      ],
+      "description": "A place that an agency permits or inspects, such as a shop, a school or an empty lot. Every office uses the same one, so a permit, a visit and a violation at one address come together. The agency’s land records are the source of the address, and a shop inside a tower points to the tower."
+    },
+    {
+      "id": "record.inspectiontype",
+      "key": "inspectionTypeId",
+      "title": "Inspection type",
+      "fields": [
+        "code",
+        "title",
+        "office",
+        "description",
+        "authority",
+        "usualMinutes",
+        "effectiveAt",
+        "endsAt"
+      ],
+      "description": "One kind of inspection, such as a restaurant’s routine visit or a building’s framing. It names the law behind it and the time it usually takes, and it has its own checklist."
+    },
+    {
+      "id": "record.checklistitem",
+      "key": "checklistItemId",
+      "title": "Checklist item",
+      "fields": [
+        "inspectionTypeId",
+        "number",
+        "section",
+        "whatToCheck",
+        "rule",
+        "usualSeverity",
+        "usualDaysToFix",
+        "isRequired",
+        "effectiveAt",
+        "endsAt"
+      ],
+      "description": "One thing an inspector checks, with its rule. It has the dates it applies, so an old visit keeps the checklist it used."
+    },
+    {
+      "id": "record.inspection",
+      "key": "inspectionId",
+      "title": "Inspection",
+      "fields": [
+        "inspectionTypeId",
+        "siteId",
+        "followsInspectionId",
+        "reason",
+        "scheduledFor",
+        "inspectorId",
+        "otherInspectors",
+        "entryResult",
+        "startedAt",
+        "finishedAt",
+        "result",
+        "summary",
+        "personMet",
+        "reportGivenAt"
+      ],
+      "description": "One visit to one site, even when nobody let the inspector in. A second look is an inspection of its own that points to the one before it."
+    },
+    {
+      "id": "record.inspectionresult",
+      "key": "inspectionResultId",
+      "title": "Inspection result",
+      "fields": [
+        "inspectionId",
+        "checklistItemId",
+        "text",
+        "result",
+        "whatWasSeen",
+        "photos"
+      ],
+      "description": "The answer to one checklist item at one visit. It keeps the words of the item as they were that day."
+    },
+    {
+      "id": "record.violation",
+      "key": "violationId",
+      "title": "Violation",
+      "fields": [
+        "inspectionId",
+        "inspectionResultId",
+        "repeatsViolationId",
+        "rule",
+        "whatWasSeen",
+        "severity",
+        "foundAt",
+        "firstDueAt",
+        "dueAt",
+        "newDateReason",
+        "newDateAllowedBy",
+        "howFixed",
+        "reportedFixedAt",
+        "confirmedBy",
+        "confirmedAt",
+        "status"
+      ],
+      "description": "One way a site breaks one rule, with its own date and its own fix. The first due date stays when someone allows a later one, and a person from the office confirms each fix."
+    },
+    {
+      "id": "record.regulatoryhold",
+      "key": "regulatoryHoldId",
+      "title": "Hold",
+      "fields": [
+        "siteId",
+        "heldParty",
+        "effect",
+        "office",
+        "whoToCall",
+        "placedBy",
+        "startsAt",
+        "liftedBy",
+        "liftedAt"
+      ],
+      "description": "Something that stops a permit, a renewal or a place from operating until an office lifts it. It says what it stops and whom to call, and never why."
     }
   ],
   "components": [

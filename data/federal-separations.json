@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2131,7 +2131,7 @@
           "problem": "An employee leaves owing 40 hours of advanced leave, and the agency writes it off because no one set it against her last pay.",
           "statement": "When a departing employee owes the agency, such as for advanced annual or sick leave, a travel advance, property not returned or an overpayment, the specialist sets up the debt and sets it against the final pay and lump-sum leave where the employee agrees or the law allows. What is left is demanded in writing with the amount and how it was worked out, the date to pay, the interest, penalty and costs that apply, and the former employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A debt still unpaid goes to Treasury.",
           "story": "As an HR specialist, I want each debt settled from the final pay or demanded fairly, so the agency recovers what it is owed.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.usc-5-5551"
           ],

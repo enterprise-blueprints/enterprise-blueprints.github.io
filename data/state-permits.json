@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -382,7 +382,13 @@
           "id": "step.close",
           "persona": "role.inspector",
           "title": "Give final approval",
-          "handoff": "The inspector passes the final inspection. The certificate goes out, and the permit closes."
+          "handoff": "The inspector passes the final inspection. The certificate goes out, and the permit closes.",
+          "leadsTo": [
+            {
+              "domain": "inspections",
+              "step": "step.list-sites"
+            }
+          ]
         },
         {
           "id": "step.follow-quiet",
@@ -5562,7 +5568,7 @@
           "relationship": "An inspection has one result for each item checked."
         },
         {
-          "title": "Problem found",
+          "title": "Violation",
           "key": "violationId",
           "fields": [
             "inspectionId",

@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -597,7 +597,7 @@
       "direction": "lower",
       "frequency": "Monthly",
       "records": [
-        "violationId",
+        "fundingViolationId",
         "allotmentId"
       ],
       "sources": [
@@ -1602,7 +1602,7 @@
             "The letters can’t be sent before OMB clears them."
           ],
           "entities": [
-            "violationId",
+            "fundingViolationId",
             "allotmentId",
             "postingId"
           ]
@@ -2223,7 +2223,7 @@
             "allotmentId",
             "programId",
             "postingId",
-            "violationId",
+            "fundingViolationId",
             "reviewQuestionId",
             "planLineId",
             "spendingReviewId",
@@ -2574,7 +2574,7 @@
             "apportionmentId",
             "changeId",
             "allotmentId",
-            "violationId",
+            "fundingViolationId",
             "planLineId",
             "spendingReviewId",
             "adjustmentId"
@@ -2895,7 +2895,7 @@
         },
         {
           "title": "Funding violation",
-          "key": "violationId",
+          "key": "fundingViolationId",
           "fields": [
             "allotmentId",
             "limit",
@@ -3302,7 +3302,7 @@
         },
         {
           "parent": "allotmentId",
-          "child": "violationId",
+          "child": "fundingViolationId",
           "field": "allotmentId"
         },
         {

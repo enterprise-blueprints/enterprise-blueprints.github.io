@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1797,7 +1797,7 @@
           "problem": "A former employee is sent to Treasury for a training debt she was never told about.",
           "statement": "When an employee who left voluntarily owes for training, the specialist sets up the debt and sends the demand: the amount and how it was worked out from the agreement, the date to pay, the interest, penalty and costs that apply, and the employee’s rights to see the records, to dispute the debt, to agree a repayment schedule and to ask for a waiver. A debt still owed at separation can be offset against the final pay. A former employee’s debt is collected like any other debt to the government and, if still unpaid, goes to Treasury.",
           "story": "As a training specialist, I want each debt demanded with the employee’s rights and then followed to the end, so the agency recovers what it is owed fairly.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.usc-5-4108",
             "source.cfr-5-550-k"

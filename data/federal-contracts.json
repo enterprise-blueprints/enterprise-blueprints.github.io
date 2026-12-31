@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.53.0",
+  "formatVersion": "0.54.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -2288,7 +2288,7 @@
           "problem": "Disallowed costs are agreed with the contractor but never collected.",
           "statement": "As soon as the contracting officer determines that the contractor owes money and how much, such as disallowed costs already paid, the workspace drafts a demand for payment with the debt, its basis, its amount by line of accounting, the date to pay and the interest, penalty and costs that apply, even if the contractor has agreed to repay. A contractor may ask in writing to pay in installments or to defer collection, and the contracting officer tells the payment office while the request is considered. If the debt isn’t paid within 30 days of the date due and no such request is open, the payment office withholds it from the contractor’s payments. A debt still unpaid is transferred to Treasury for collection, and the contracting officer follows up until it is collected and credited to the right appropriation. An appeal under the Disputes clause, which the model leaves out, doesn’t stop collection by itself.",
           "story": "As a contracting officer, I want the demand drafted from my decision and the debt followed until it is paid, so nothing owed is forgotten.",
-          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or transferred to Treasury by the deadline unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
+          "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts.",
           "sources": [
             "source.far-32-604",
             "source.far-32-606",
