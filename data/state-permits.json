@@ -10,7 +10,7 @@
   "summary": "Someone who wants to build, open or run something asks the agency first. The agency checks the plans, hears from the neighbors, decides on time and makes sure the work and the conditions match what it approved.",
   "overview": "A person answers a few questions and learns which permits their project needs. They apply once for all of them. The office says within a set number of days whether anything is missing. Reviewers from each office check the plans together, and their comments go back in one letter. When the law calls for it, the neighbors are told and can comment. An official approves, approves with conditions or refuses, with reasons. Inspectors then check the work before it is covered up, and each condition is confirmed by a named office before the permit closes. Some permits stay open for years, such as one to discharge water, and their holders report on schedule and renew.",
   "example": "Rosa Delgado wants to turn an empty shop at 418 Alder Street into a bakery. On February 1, 2027, Rosa applies for the two permits the project needs, and chooses one review for both. The city says on February 10 that the application is complete, so its decision is due May 21. Notice goes to the neighbors on February 17, and they have until March 10 to comment. On March 12 the city sends 14 comments on the plans in one letter. Rosa’s new plans arrive on April 5. Those 24 days don’t count, so the due date moves to June 14. The city approves on April 28 with three conditions, and one answers a neighbor’s worry about early deliveries. The inspector finds two problems on June 8 and sees them fixed on June 15. After the final inspection on September 14, the bakery can open.",
-  "variation": "Time limits differ from state to state. Washington allows 65, 100 or 170 days, and refunds part of the fee when a decision is late. Florida counts business days, sets the limit by the size of the work and takes 10 percent off the fee for each day late. Many small towns have one person who checks plans and inspects, and some hire a private firm. Environmental permits can last for years, with regular reports. A federal water permit lasts up to five. In some places a board or the council decides, after a public hearing.",
+  "variation": "Time limits differ from state to state. Washington allows 65, 100 or 170 days, and refunds part of the fee when a decision is late. Florida counts business days, sets the limit by the size of the work and takes 10 percent off the fee for each day late. New Jersey is preparing a system that issues permits for home solar panels at once, by fixed rules. Many small towns have one person who checks plans and inspects, and some hire a private firm. Environmental permits can last for years, with regular reports. A federal water permit lasts up to five. In some places a board or the council decides, after a public hearing.",
   "personas": [
     {
       "id": "role.applicant",
@@ -152,6 +152,12 @@
           "handoff": "The applicant describes the project and gets a list of the permits, documents, fees and time it is likely to need."
         },
         {
+          "id": "step.get-answer",
+          "persona": "role.official",
+          "title": "Get an answer in writing",
+          "handoff": "The official answers in writing when someone asks whether a rule or a permit applies to what they plan."
+        },
+        {
           "id": "step.meet-early",
           "persona": "role.coordinator",
           "title": "Meet before applying",
@@ -199,6 +205,12 @@
           "handoff": "The coordinator sends the plans to every office that has to check them, each with a due date."
         },
         {
+          "id": "step.ask-agencies",
+          "persona": "role.coordinator",
+          "title": "Ask other agencies",
+          "handoff": "The coordinator asks each agency that another law names, and follows any environmental review to its end."
+        },
+        {
           "id": "step.review-plans",
           "persona": "role.planreviewer",
           "title": "Review the plans",
@@ -229,9 +241,16 @@
       "title": "Tell the public",
       "description": "When a permit calls for it, the office tells the neighbors, takes comments and holds a hearing. It keeps proof of each notice and answers what people said.",
       "capabilities": [
+        "cap.permitdecision",
         "cap.publicnotice"
       ],
       "steps": [
+        {
+          "id": "step.draft-permit",
+          "persona": "role.coordinator",
+          "title": "Draft the permit",
+          "handoff": "For a permit that lasts for years, the coordinator drafts its limits, its reports and the reasons for them, so the public can comment on the draft."
+        },
         {
           "id": "step.give-notice",
           "persona": "role.technician",
@@ -322,6 +341,12 @@
           "persona": "role.applicant",
           "title": "Ask for an inspection",
           "handoff": "The holder picks an inspection and a day, and says that the work is ready."
+        },
+        {
+          "id": "step.plan-visits",
+          "persona": "role.inspector",
+          "title": "Plan the visits",
+          "handoff": "The lead inspector gives each visit to someone who can do it, and moves visits when the day changes."
         },
         {
           "id": "step.inspect",
@@ -417,10 +442,11 @@
     {
       "id": "process.run",
       "title": "Run the permit office",
-      "description": "The official keeps the rules current, moves stuck work, has finished work checked and reports how long permits take. The office answers questions, searches its records and keeps or destroys files on time.",
+      "description": "The official keeps the rules current, moves stuck work, has the money matched each day, has finished work checked and reports how long permits take. The office answers questions, searches its records and keeps or destroys files on time.",
       "capabilities": [
         "cap.permitstatus",
         "cap.contact",
+        "cap.fees",
         "cap.tracking",
         "cap.assurance",
         "cap.reporting",
@@ -437,10 +463,28 @@
           "handoff": "Anyone can find a project by its address and see where it stands, what was approved and what each inspection found."
         },
         {
+          "id": "step.make-request",
+          "persona": "role.applicant",
+          "title": "Ask for something else",
+          "handoff": "The applicant or holder asks for more time, a refund or a faster review, takes an application back or asks to bring back an expired permit."
+        },
+        {
           "id": "step.answer",
           "persona": "role.technician",
           "title": "Answer questions",
           "handoff": "The technician answers by phone, email, chat or at the counter, from the same record the applicant sees."
+        },
+        {
+          "id": "step.charge-time",
+          "persona": "role.coordinator",
+          "title": "Charge time to a project",
+          "handoff": "Where the applicant pays for the time a project takes, each person records it, and the coordinator watches the deposit."
+        },
+        {
+          "id": "step.balance-money",
+          "persona": "role.technician",
+          "title": "Match the day’s money",
+          "handoff": "The technician counts the cash, and compares the day’s payments with the bank, the processor and the finance system."
         },
         {
           "id": "step.balance",
@@ -538,7 +582,7 @@
       "id": "cap.permitinspection",
       "title": "Inspection of permitted work",
       "description": "Inspectors check work against the approved plans as it goes on, follow up each problem and give final approval.",
-      "scope": "It covers inspections that a permit calls for. Routine inspections of businesses, such as restaurants, are a separate program.",
+      "scope": "It covers inspections that a permit calls for, and who makes each visit. Routine inspections of businesses, such as restaurants, are a separate program.",
       "sources": [
         "source.fl-553-79",
         "source.nashville"
@@ -1465,6 +1509,110 @@
       "description": "In a test of 25 records, four transportation fees and two school fees were wrong. Some used the wrong district, and some gave no credit for a building that was torn down."
     },
     {
+      "id": "source.cfr-40-124-6",
+      "kind": "guidance",
+      "title": "40 CFR 124.6 · Draft permits",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol24/xml/CFR-2025-title40-vol24-sec124-6.xml",
+      "checked": "2026-12-30",
+      "description": "Once an application is complete, the agency tentatively decides to draft a permit or refuse. A draft water permit holds its conditions, limits, schedules and monitoring. The rule also applies to states that run the program."
+    },
+    {
+      "id": "source.cfr-40-124-8",
+      "kind": "guidance",
+      "title": "40 CFR 124.8 · Fact sheets",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol24/xml/CFR-2025-title40-vol24-sec124-8.xml",
+      "checked": "2026-12-30",
+      "description": "A fact sheet explains the draft permit for a major plant, or one that draws wide public interest. It gives the main facts, the reasons for the conditions with the rules behind them, and how the public can take part. It goes to the applicant, and to anyone who asks."
+    },
+    {
+      "id": "source.cfr-40-270-42",
+      "kind": "guidance",
+      "title": "40 CFR 270.42 · Changes to a hazardous waste permit",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol29/xml/CFR-2025-title40-vol29-sec270-42.xml",
+      "checked": "2026-12-30",
+      "description": "Changes come in three classes. The holder can make many small ones and tell the agency within 7 days. A Class 3 change alters the plant or how it runs, and needs a public notice, a meeting and at least 60 days for comments."
+    },
+    {
+      "id": "source.cfr-50-402-14",
+      "kind": "guidance",
+      "title": "50 CFR 402.14 · Consulting about endangered species",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title50-vol11/xml/CFR-2025-title50-vol11-sec402-14.xml",
+      "checked": "2026-12-30",
+      "description": "A federal agency whose action may affect a listed species or its habitat consults the wildlife service. A formal consultation ends within 90 days unless it is extended, and the written opinion follows within 45. An extension of more than 60 days needs the applicant’s consent."
+    },
+    {
+      "id": "source.cfr-36-800-3",
+      "kind": "guidance",
+      "title": "36 CFR 800.3 · Starting a review of historic places",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title36-vol3/xml/CFR-2025-title36-vol3-sec800-3.xml",
+      "checked": "2026-12-30",
+      "description": "A federal agency decides whether its action could affect historic places, and finds the state or tribal historic preservation officer to consult. It should fit those steps in with the other reviews the project needs."
+    },
+    {
+      "id": "source.usc-42-4336a",
+      "kind": "guidance",
+      "title": "42 U.S.C. 4336a · Time limits for environmental reviews",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap55-subchapI-sec4336a.htm",
+      "checked": "2026-12-30",
+      "description": "A federal agency finishes an environmental assessment within one year and an environmental impact statement within two, unless it sets a new date in consultation with the applicant."
+    },
+    {
+      "id": "source.cfr-28-42-405",
+      "kind": "guidance",
+      "title": "28 CFR 42.405 · Information in other languages",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title28-vol1/xml/CFR-2025-title28-vol1-sec42-405.xml",
+      "checked": "2026-12-30",
+      "description": "A program that takes federal money takes reasonable steps to give written information in other languages, where many of the people it serves or affects need it."
+    },
+    {
+      "id": "source.nj-solar",
+      "kind": "agency-example",
+      "title": "New Jersey P.L. 2025, c. 174 · Permits at once for home solar",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/174_.PDF",
+      "checked": "2026-12-30",
+      "description": "New Jersey must run a platform that checks applications for home solar systems against the construction code, and releases a permit at once when the system complies. It first confirms that a licensed contractor, architect or engineer applied. The platform is due within 18 months."
+    },
+    {
+      "id": "source.la-expedited",
+      "kind": "agency-example",
+      "title": "Louisiana Administrative Code 33:I, Chapter 18 · Faster permits",
+      "url": "https://deq.louisiana.gov/assets/docs/General/LAC33Chapter18.pdf",
+      "checked": "2026-12-30",
+      "description": "An applicant can ask the state environmental agency for a faster review, and pays for the overtime it takes. The agency answers within 10 working days, may refuse for any reason and lists each request on its website. The applicant can set the most they will pay."
+    },
+    {
+      "id": "source.la-request",
+      "kind": "agency-example",
+      "title": "Louisiana Department of Environmental Quality · Permit Processing Support, 2026",
+      "url": "https://wwwcfprd.doa.louisiana.gov/osp/lapac/agency/pdf/9041300-03.pdf",
+      "checked": "2026-12-30",
+      "description": "The state asks firms to help review air, water and waste permits. They decide which rules apply, draft permits with their reasons, report hours by task and list their other clients every quarter."
+    },
+    {
+      "id": "source.nj-request",
+      "kind": "agency-example",
+      "title": "New Jersey Department of Community Affairs · Permitting platform, 2026",
+      "url": "https://nj.gov/dca/news/pdf/2026-06-15_DCA-Permitting-Portal_RFI_Release_Version.pdf",
+      "checked": "2026-12-30",
+      "description": "The department enforces the building code for about 70 towns, and some 495 others have offices of their own. It wants each to keep its own fees and steps while the state sees across all of them."
+    },
+    {
+      "id": "source.kitsap-request",
+      "kind": "agency-example",
+      "title": "Kitsap County, Washington · Permitting software, 2026",
+      "url": "https://www.kitsap.gov/das/Documents/2025-005%20RFP%20Kitsap%20County%20Community%20Develpment%20Permitting%20Software.pdf",
+      "checked": "2026-12-30",
+      "description": "The county’s staff list 140 things their permit system should do. Many are about matching the day’s money, planning inspectors’ days and letting applicants ask for more time or a refund."
+    },
+    {
+      "id": "source.malibu-request",
+      "kind": "agency-example",
+      "title": "City of Malibu · Land management system, 2022",
+      "url": "https://www.malibucity.org/DocumentCenter/View/30673",
+      "checked": "2026-12-30",
+      "description": "The city charges staff time, postage and notices to a project’s deposit. It wants a warning when the balance runs low, and a refund of what is left when the project ends."
+    },
+    {
       "id": "source.ga-schedule",
       "kind": "agency-example",
       "title": "Georgia Archives · Local government schedules, building permits and plans",
@@ -1592,8 +1740,8 @@
             ]
           }
         ],
-        "includes": "The model covers finding which permits a project needs, early meetings, one application for several permits, fees, checking that an application is complete, time limits and pauses, review by several offices and by private firms, rounds of plans and comments, public notice, comments and hearings, decisions with conditions, holds, issuing permits, inspections of permitted work, problems and stop-work orders, changes to approved plans, certificates, permits that run out, and permits that last for years with reports, transfers and renewals. It also covers acting on an appeal, public lookup, and reporting how long permits take.",
-        "excludes": "The model leaves out changing the zoning map or the building code. Licenses for people and professions are a separate domain, and so are routine inspections of businesses, complaints and the fines that follow. It leaves out how an appeal is heard, environmental impact studies and the design of buildings. It uses a site’s address and parcel from the agency’s own land records, and doesn’t keep those records or the map.",
+        "includes": "The model covers finding which permits a project needs, written answers about which rules apply, early meetings, one application for several permits, simple permits issued at once by fixed rules, faster review for a price, fees, checking that an application is complete, time limits and pauses, review by several offices, other agencies and private firms, one system for many offices, rounds of plans and comments, public notice, comments and hearings, decisions with conditions, holds, issuing permits, inspections of permitted work, problems and stop-work orders, changes to approved plans, certificates, permits that run out, and permits that last for years with reports, transfers and renewals. It also covers acting on an appeal, public lookup, and reporting how long permits take.",
+        "excludes": "The model leaves out changing the zoning map or the building code. Licenses for people and professions are a separate domain, and so are routine inspections of businesses, complaints and the fines that follow. It leaves out how an appeal is heard, writing environmental studies and the design of buildings. It uses a site’s address and parcel from the agency’s own land records, and doesn’t keep those records or the map.",
         "environment": [
           {
             "title": "A clock set by law",
@@ -1699,6 +1847,7 @@
           ],
           "requirements": [
             "req.needs",
+            "req.determine",
             "req.meeting",
             "req.apply",
             "req.fee",
@@ -1718,7 +1867,10 @@
           "requirements": [
             "req.project",
             "req.clock",
+            "req.faster",
+            "req.instant",
             "req.route",
+            "req.agencies",
             "req.outside",
             "req.review",
             "req.task",
@@ -1742,6 +1894,7 @@
             "Comments get no answer."
           ],
           "requirements": [
+            "req.draftpermit",
             "req.notice",
             "req.comment",
             "req.hearing",
@@ -1779,6 +1932,7 @@
           ],
           "requirements": [
             "req.book",
+            "req.visits",
             "req.inspect",
             "req.fix",
             "req.stopwork"
@@ -1811,7 +1965,12 @@
           ],
           "requirements": [
             "req.lookup",
+            "req.request",
             "req.contact",
+            "req.notes",
+            "req.charge",
+            "req.money",
+            "req.offices",
             "req.sample",
             "req.recordsearch",
             "req.retain"
@@ -1893,13 +2052,36 @@
           ]
         },
         {
+          "id": "req.determine",
+          "title": "Say in writing whether a permit is needed",
+          "step": "step.get-answer",
+          "capability": "cap.permitguidance",
+          "measure": "measure.answered",
+          "problem": "A plant manager asks whether a new boiler needs a permit, and gets a different answer from each person who picks up the phone.",
+          "statement": "Someone can ask for a written answer about their own case: whether a permit is needed, which rules apply, or whether a plan meets them. The question is handled as an application of its own kind, with a due date and any fee. It ends in a signed answer with its reasons and the facts it rests on, and no permit is issued. An agency can use the same path to certify a project that another agency will permit.",
+          "story": "As a permit official, I want each answer on file with its reasons, so the next person who asks hears the same thing.",
+          "rule": "The answer covers only the facts it names, and says until when it can be relied on. The person who asked is told how to challenge it.",
+          "sources": [
+            "source.la-request"
+          ],
+          "acceptance": [
+            "Harbor Street Foundry asks which air rules cover a new furnace, and the signed answer names three and the size it was told.",
+            "A question about a fence at 12 Quay Street ends in a letter that says no permit is needed."
+          ],
+          "entities": [
+            "regulatoryApplicationId",
+            "authorizationTypeId",
+            "messageId"
+          ]
+        },
+        {
           "id": "req.meeting",
           "title": "Keep what was said at an early meeting",
           "step": "step.meet-early",
           "capability": "cap.permitguidance",
           "measure": "measure.complete",
           "problem": "A reviewer told the architect that one exit was enough. Six months later another reviewer asks for two, and nobody wrote it down.",
-          "statement": "An applicant can ask for a meeting before they apply. The coordinator invites the offices that will review the project. Afterward, the coordinator sends notes of what each office said, and the notes stay with the project so later reviewers see them.",
+          "statement": "An applicant can ask for a meeting before they apply, and pick from the times that are open. The coordinator invites the offices that will review the project. Afterward, the coordinator sends notes of what each office said, and the notes stay with the project so later reviewers see them.",
           "story": "As a permit coordinator, I want the notes of an early meeting on the project, so reviewers don’t contradict each other.",
           "rule": "A meeting is offered and not required, unless a rule for that kind of permit says so. The notes are advice and don’t approve anything.",
           "sources": [
@@ -1922,7 +2104,7 @@
           "capability": "cap.intake",
           "measure": "measure.complete",
           "problem": "An owner types the same address, contractor and description on four forms.",
-          "statement": "The applicant fills in one application for every permit the project needs. They describe the work, name the site or sites, and add the owner, contractor, architect and anyone else with a part in it. Names can be typed in, and the person doesn’t need an account. Plans go in as files, and each permit shows its own list of documents. A paper application is entered by a technician and follows the same path.",
+          "statement": "The applicant fills in one application for every permit the project needs. They describe the work, name the site or sites, and add the owner, contractor, architect and anyone else with a part in it. Names can be typed in, and the person doesn’t need an account. Anyone they name as a main contact gets the letters, and says which language they want and whether to use email, text or paper. Plans go in as files, signed or sealed where the law asks for it. Each permit shows its own list of documents, and the assistant points out what seems to be missing before anything is sent. A paper application is entered by a technician and follows the same path.",
           "story": "As an applicant, I want to enter the project once, so I don’t repeat myself for each permit.",
           "rule": "The day the application arrives is recorded and never changes. A complete building permit application is judged by the rules in force on that day.",
           "sources": [
@@ -1951,7 +2133,7 @@
           "capability": "cap.fees",
           "measure": "measure.feeright",
           "problem": "Two staff members work out the fee for the same house and get different answers, and a credit for the old building is missed.",
-          "statement": "The office’s fee schedule works out each fee from the kind of permit, the value and size of the work, the homes added and the district. It shows how it got there. The applicant pays through the payment service, all at once or part now and part when the permit is issued. They can ask for a waiver, such as for low-cost housing. A technician can correct a fee, with a reason.",
+          "statement": "The office’s fee schedule works out each fee from the kind of permit, the value and size of the work, the homes added and the district. It shows how it got there. The applicant pays through the payment service, all at once or in parts, each due at a set step such as the issue of the permit or the final inspection. A charge for paying by card is shown on its own. They can ask for a waiver, such as for low-cost housing. A technician can correct a fee, with a reason.",
           "story": "As an applicant, I want to see how my fee was worked out, so I can check it and pay it without calling.",
           "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each charge, payment, refund and write-off is a dated entry of its own, and a second entry reverses a mistake. One payment can cover several fees. The schedule in force on the day the application arrived sets the fee.",
           "sources": [
@@ -2054,7 +2236,7 @@
           "capability": "cap.tracking",
           "measure": "measure.decided",
           "problem": "The office says it is on time, the applicant says it is a month late, and nobody can show the count.",
-          "statement": "The system works out each application’s due date from its time limit, the day it was complete, the kind of days counted, holidays and every pause. It keeps the first due date beside the current one. Staff and the applicant see the same count: days used, days paused and days left. The applicant can agree to more time or give up the limit in writing. When the project changes so much that it needs a new check, the clock starts again, with the reason.",
+          "statement": "The system works out each application’s due date from its time limit, the day it was complete, the kind of days counted, holidays and every pause. It keeps the first due date beside the current one. Staff and the applicant see the same count: days used, days paused and days left. Beside it is an estimate of when the decision will really come, from how long similar permits took lately. The applicant can agree to more time or give up the limit in writing. When the project changes so much that it needs a new check, the clock starts again, with the reason.",
           "story": "As a permit coordinator, I want the due date worked out for me, so I can spend my time on the plans.",
           "rule": "A legal deadline is worked out and never typed. Only a recorded pause, an agreed extension or a restart can move it.",
           "sources": [
@@ -2073,13 +2255,38 @@
           ]
         },
         {
+          "id": "req.faster",
+          "title": "Offer a faster review, and keep it fair",
+          "step": "step.set-dates",
+          "capability": "cap.tracking",
+          "measure": "measure.decided",
+          "problem": "A company asks for its permit in half the time. Nobody knows who may say yes, what it costs or who else is waiting.",
+          "statement": "Where the agency offers it, an applicant can ask for a faster review and set the most they will pay. The coordinator answers within the time the rules allow, with an estimate of the hours and the cost. Work starts once the applicant accepts. Every step the law asks for still happens, such as the days for public comment.",
+          "story": "As a permit coordinator, I want one way to answer these requests, so paying for speed never buys a different decision.",
+          "rule": "The office can say no, and gives the reason. A faster review never promises an approval or a date. It ends when the applicant’s limit is reached or an answer is late, and the public can see which applications had one.",
+          "sources": [
+            "source.la-expedited"
+          ],
+          "acceptance": [
+            "Harbor Street Foundry asks on March 1 and sets a limit of $8,000. The answer is due within 10 working days.",
+            "The notice of the draft permit says that the review was a faster one.",
+            "When the hours reach $8,000, the application goes back to the usual line unless the foundry agrees to pay more."
+          ],
+          "entities": [
+            "applicantRequestId",
+            "timeChargeId",
+            "feeId",
+            "regulatoryApplicationId"
+          ]
+        },
+        {
           "id": "req.route",
           "title": "Send plans to every office at once",
           "step": "step.send-plans",
           "capability": "cap.planreview",
           "measure": "measure.firstround",
           "problem": "The plans go to zoning, then building, then fire. The fire office sees them in week nine.",
-          "statement": "The kind of permit and the project’s answers say which subjects need a review. The coordinator checks the list and sends the plans to all of them together, each with a due date. When one review has to wait for another, the record says which. A reviewer who is late shows on the coordinator’s page before it matters.",
+          "statement": "The kind of permit, the place and the project’s answers say which subjects need a review. The coordinator checks the list and sends the plans to all of them together, each with a due date. When one review has to wait for another, the record says which. A reviewer who is late shows on the coordinator’s page before it matters.",
           "story": "As a permit coordinator, I want every review to start on the same day, so the slowest one is the only wait.",
           "rule": "Every review of a round has an owner and a due date that falls before the application’s own.",
           "sources": [
@@ -2104,9 +2311,9 @@
           "capability": "cap.planreview",
           "measure": "measure.firstround",
           "problem": "The water district gets plans by email and answers by letter, and the letter is never filed.",
-          "statement": "A utility, another agency or a private firm can review plans in the same place as staff. They see only the projects sent to them. A private provider also signs a statement that the plans meet the code, and the office records the firm’s license and insurance. The office can check a sample of a firm’s work.",
+          "statement": "A utility, another agency or a private firm can review plans in the same place as staff. They see only the projects sent to them. A private provider also signs a statement that the plans meet the code, with the license number of the person who signs, and the office records the firm’s license and insurance. A firm can inspect the same way. Before each project, the firm and the applicant each say how they are connected, if they are. The firm also keeps a list of its other clients for the office. The office can check a sample of a firm’s work.",
           "story": "As a plan reviewer at the water district, I want to open the plans and write my comments in one place, so the city has them the same day.",
-          "rule": "Someone outside the agency can open a project only while they have a review on it. The office still makes the decision.",
+          "rule": "Someone outside the agency can open a project only while they have a review or an inspection on it, and never one for a client of theirs. The office still makes the decision.",
           "sources": [
             "source.fl-553-791",
             "source.rcw-36-70b-080"
@@ -2121,13 +2328,40 @@
           ]
         },
         {
+          "id": "req.agencies",
+          "title": "Ask every agency that another law names",
+          "step": "step.ask-agencies",
+          "capability": "cap.planreview",
+          "measure": "measure.firstround",
+          "problem": "The permit is ready to sign when someone notices that nobody asked the wildlife agency.",
+          "statement": "The rules for each kind of permit list what other laws may ask for. That can be a view from another agency or a tribe, a review of effects on the environment, or a check for historic places. The coordinator decides which apply and how deep each one goes, and says why. Each request keeps the agency, the law, the day it was asked, the day an answer is due and what came back.",
+          "story": "As a permit coordinator, I want these requests to go out early and side by side, so the last one doesn’t hold up the permit.",
+          "rule": "A permit can’t be decided while a required answer is missing, unless the law says that silence is an answer. What an agency asks for becomes a condition or gets a written reply. The agency that decides the permit answers for the environmental review, whoever wrote it.",
+          "sources": [
+            "source.cfr-50-402-14",
+            "source.cfr-36-800-3",
+            "source.usc-42-4336a"
+          ],
+          "acceptance": [
+            "The historic preservation office is asked about 90 Mill Road on March 3, and its answer arrives on March 28.",
+            "A project that can’t affect a historic place is marked “not needed”, with the reason.",
+            "The environmental assessment for a new dock has its own due date, one year after the agency decides it is needed."
+          ],
+          "entities": [
+            "applicationRequirementId",
+            "authorizationRequirementId",
+            "applicationPauseId",
+            "regulatoryApplicationId"
+          ]
+        },
+        {
           "id": "req.review",
           "title": "Write comments an applicant can act on",
           "step": "step.review-plans",
           "capability": "cap.planreview",
           "measure": "measure.firstround",
           "problem": "A comment says “see code”, and the architect calls three people to find out which one.",
-          "statement": "The reviewer works from the current plans. Each comment is its own record with its page, the rule it rests on and whether it must be fixed or is only advice. The reviewer can start from a standard comment and change it. At the end they choose a result: approved, approved with notes, or needs changes.",
+          "statement": "The reviewer works from the current plans. Each comment is its own record with its page, the rule it rests on, a link to the rule’s text and whether it must be fixed or is only advice. The reviewer can start from a standard comment and change it. At the end they choose a result: approved, approved with notes, or needs changes.",
           "story": "As a plan reviewer, I want standard comments with their rules, so I write clearly and treat every applicant the same.",
           "rule": "A comment that must be fixed names a rule. A reviewer can’t add new comments in a later round on something that hasn’t changed, unless safety needs it, and then says why.",
           "sources": [
@@ -2269,13 +2503,40 @@
           ]
         },
         {
+          "id": "req.draftpermit",
+          "title": "Draft the permit with its limits and reasons",
+          "step": "step.draft-permit",
+          "capability": "cap.permitdecision",
+          "measure": "measure.noticeproof",
+          "problem": "Neighbors are asked to comment on a permit for a plant, and all they can see is the application.",
+          "statement": "For a permit that lasts for years, the coordinator drafts the permit itself before the public notice. Each limit is a condition with what is measured, the most allowed, the unit and how often. A fact sheet goes with it, and explains the plant, where each limit comes from and how to comment. When the plant will one day have to be closed safely, the draft names the plan, its cost and the bond that covers it.",
+          "story": "As a permit coordinator, I want each limit tied to its reason, so the public, the holder and a court can follow it.",
+          "rule": "The public comments on the same draft the official will sign. The final permit says what changed from the draft and why. An intent to refuse gets the same notice as a draft permit.",
+          "sources": [
+            "source.cfr-40-124-6",
+            "source.cfr-40-124-8",
+            "source.cfr-40-124-17"
+          ],
+          "acceptance": [
+            "The draft for Harbor Street Foundry limits zinc to 2.0 milligrams per liter, measured monthly, and the fact sheet names the rule.",
+            "After comments, the draft’s yearly test becomes a quarterly one, and the final permit says why.",
+            "The holder’s monthly report opens with the limits from the permit already in it."
+          ],
+          "entities": [
+            "regulatoryApplicationId",
+            "authorizationConditionId",
+            "financialAssuranceId",
+            "publicNoticeId"
+          ]
+        },
+        {
           "id": "req.notice",
           "title": "Give notice, and keep proof of each one",
           "step": "step.give-notice",
           "capability": "cap.publicnotice",
           "measure": "measure.noticeproof",
           "problem": "The newspaper asked the office to confirm an ad, nobody answered, and the hearing went ahead without it.",
-          "statement": "When a permit calls for notice, the workspace drafts it in plain words: what is planned, where, how to see the documents, how to comment and by when. It lists every way the law says to tell people, with the first and last day for each. It finds the owners nearby from the land records. The technician records the day each one happened and attaches the proof, such as the newspaper’s statement or a dated photo of the sign.",
+          "statement": "When a permit calls for notice, the workspace drafts it in plain words: what is planned, where, how to see the documents, how to comment and by when. It lists every way the law says to tell people, from a letter or a sign to a state or federal register, with the first and last day for each. It finds the owners nearby from the land records. The technician records the day each one happened and attaches the proof, such as the newspaper’s statement or a dated photo of the sign.",
           "story": "As a permit technician, I want a list of every notice due with its last day, so none is missed.",
           "rule": "Each way of telling people has its own dates and proof. A decision or a hearing can’t go ahead while a required one is missing or late.",
           "sources": [
@@ -2426,7 +2687,7 @@
           "capability": "cap.fees",
           "measure": "measure.decided",
           "problem": "The law promises money back for a late decision, and applicants get it only if they know to ask.",
-          "statement": "On the day a decision is recorded, the system compares it with the due date. If the office was late and the rule for that permit gives money back, it works out the amount and shows how. The official approves it, and the refund goes through the finance system.",
+          "statement": "On the day a decision is recorded, the system compares it with the due date. If the office was late and the rule for that permit gives money back, it works out the amount and shows how. The official approves it, and the refund goes through the finance system. Each fee also says how much comes back when an application is withdrawn, refused or runs out, and a refund goes back the way the money came.",
           "story": "As an applicant, I want the refund to come without asking, so the rule means something.",
           "rule": "The share comes from the time limit’s own record, such as 10 percent when Washington’s limit is passed by up to a fifth and 20 percent beyond that. An agreed extension is counted before the refund.",
           "sources": [
@@ -2453,18 +2714,20 @@
           "capability": "cap.communication",
           "measure": "measure.told",
           "problem": "A neighbor who spoke at the hearing learns about the approval from the noise.",
-          "statement": "The workspace drafts each letter when its event happens: complete, missing items, comments, a pause, a notice, a decision, a permit about to run out and a renewal due. Each template holds the parts the law asks for. A decision goes to the applicant, the owner, everyone who commented and everyone who asked for it. It says how to appeal and by when.",
+          "statement": "The workspace drafts each letter when its event happens: complete, missing items, comments, a pause, a notice, a decision, a permit about to run out and a renewal due. Each template holds the parts the law asks for, and the official can change the rest of the wording. A letter goes out in the language and the way the person chose, where the office offers it. A decision goes to the applicant, the owner, everyone who commented and everyone who asked for it. It says how to appeal and by when.",
           "story": "As a permit technician, I want the list of people to tell built for me, so no one is left out.",
           "rule": "A deadline or change that a letter announces takes effect on the day the letter is sent. A decision letter always gives the reasons and the last day to appeal.",
           "sources": [
             "source.rcw-36-70b-130",
             "source.rcw-36-70c-040",
-            "source.rcw-36-70b-070"
+            "source.rcw-36-70b-070",
+            "source.cfr-28-42-405"
           ],
           "acceptance": [
             "The bakery decision goes to Rosa, the building’s owner and the 13 people who commented, on April 28.",
             "The letter that asks for new plans can’t be saved without the warning about a long silence.",
-            "Each letter is on the project, with the day and the way it was sent."
+            "Each letter is on the project, with the day and the way it was sent.",
+            "An owner who chose Spanish and text messages gets a text in Spanish, with a link to the letter."
           ],
           "entities": [
             "messageId",
@@ -2503,6 +2766,32 @@
           ]
         },
         {
+          "id": "req.instant",
+          "title": "Issue simple permits at once, by fixed rules",
+          "step": "step.issue",
+          "capability": "cap.permitdecision",
+          "measure": "measure.decided",
+          "problem": "A homeowner waits three weeks for a permit to put up the same solar panels that the office has approved 400 times.",
+          "statement": "The official can mark a narrow kind of work as one that needs no review. The applicant answers exact questions, and the system checks the answers and the contractor’s license against fixed rules. When every rule is met, the permit goes out at once with its approved documents and inspections. Anything else goes to a person, with the rule that wasn’t met. Another company’s checking service can do the check and send back its result.",
+          "story": "As a permit technician, I want routine work to go straight through, so I have time for the projects that need me.",
+          "rule": "Only fixed rules that the official approved can issue a permit without review, and the same answers always give the same result. An AI suggestion never does. A permit issued this way says so, and is still inspected. A sample of them is checked every month.",
+          "sources": [
+            "source.nj-solar"
+          ],
+          "acceptance": [
+            "Panels that weigh three pounds per square foot, on a one-family house, get a permit on a Sunday night.",
+            "An application with an expired contractor’s license goes to the technician, and says why.",
+            "The official stops permits at once for one kind of panel, and the next application goes to a reviewer."
+          ],
+          "entities": [
+            "authorizationTypeId",
+            "regulatoryApplicationId",
+            "applicationPartyId",
+            "authorizationId",
+            "qualityId"
+          ]
+        },
+        {
           "id": "req.appeal",
           "title": "Follow an appeal and do what it decides",
           "step": "step.carry-out-appeal",
@@ -2534,7 +2823,7 @@
           "capability": "cap.permitinspection",
           "measure": "measure.inspected",
           "problem": "A crew waits two days because the inspection line was busy.",
-          "statement": "The holder sees which inspections the permit needs, which are done and which can come next. They choose one, pick a day and say who will be there. The office groups visits by area and gives an arrival window the evening before.",
+          "statement": "The holder sees which inspections the permit needs, which are done and which can come next. They choose one, pick a day and say who will be there. A builder with many units can book them all at once. The office groups visits by area and gives an arrival window the evening before.",
           "story": "As a permit holder, I want to book the next inspection from the site, so my crew keeps working.",
           "rule": "An inspection can be booked only when the ones it depends on have passed and no hold blocks it. Work that will be covered is inspected first.",
           "sources": [
@@ -2549,6 +2838,31 @@
             "inspectionTypeId",
             "authorizationId",
             "regulatoryHoldId"
+          ]
+        },
+        {
+          "id": "req.visits",
+          "title": "Plan each day’s visits, and change the plan",
+          "step": "step.plan-visits",
+          "capability": "cap.permitinspection",
+          "measure": "measure.inspected",
+          "problem": "One inspector has 14 visits and another has three. When a truck breaks down, five builders wait all afternoon.",
+          "statement": "The system suggests who makes each visit from the kind of inspection, the area, the usual length and who is at work that day. The lead inspector can move any visit, and can send several inspectors to one. The holder gets a message when they are next, or when the visit moves. The start and end of each visit show how long each kind really takes.",
+          "story": "As a lead inspector, I want to move visits as the day changes, so nobody waits for someone who isn’t coming.",
+          "rule": "Each visit has one lead inspector, who answers for the result. A visit that moves keeps its place ahead of requests that came later. The office records arrival and departure, and doesn’t follow inspectors between visits.",
+          "sources": [
+            "source.kitsap-request"
+          ],
+          "acceptance": [
+            "When an inspector calls in sick on June 8, their seven visits go to three others, and each holder is told.",
+            "The electrical and plumbing inspectors make one visit to 90 Mill Road together.",
+            "Framing visits are planned for 30 minutes and take 45, so the plan is changed."
+          ],
+          "entities": [
+            "inspectionId",
+            "inspectionTypeId",
+            "siteId",
+            "messageId"
           ]
         },
         {
@@ -2636,14 +2950,16 @@
           "problem": "The builder moves a wall, and the approved plans still show it in the old place.",
           "statement": "The holder sends a change to the approved plans with what is different and why. The coordinator sends it only to the offices it touches. Once they approve it, the new pages join the approved set and the inspector sees them. The change can add a fee or a condition.",
           "story": "As a permit holder, I want a small change checked quickly, so the job doesn’t stop.",
-          "rule": "The first approval stays in force for everything the change doesn’t touch. A change that turns the project into something else needs a new application.",
+          "rule": "The first approval stays in force for everything the change doesn’t touch. For an operating permit, the rules sort changes into classes, and the class says what notice and approval a change needs. A change that turns the project into something else needs a new application.",
           "sources": [
             "source.rcw-36-70b-080",
-            "source.seattle"
+            "source.seattle",
+            "source.cfr-40-270-42"
           ],
           "acceptance": [
             "Moving the oven to the back wall goes to the fire and building offices only.",
-            "Adding two apartments upstairs needs a new application, and the holder is told why."
+            "Adding two apartments upstairs needs a new application, and the holder is told why.",
+            "A waste yard that wants to double its tanks asks for a change of the highest class, so it gets a notice, a meeting and 60 days for comments."
           ],
           "entities": [
             "planSubmissionId",
@@ -2682,9 +2998,9 @@
           "capability": "cap.permitinspection",
           "measure": "measure.closed",
           "problem": "A family moves in, and learns when they sell the house that it never had a final inspection.",
-          "statement": "The final inspection shows whatever is still open: inspections, problems, conditions, fees and holds. When nothing is, the inspector passes it, the certificate goes out the same day and the permit closes. A temporary certificate can cover part of a building until a set date.",
+          "statement": "The final inspection shows whatever is still open: inspections, problems, conditions, fees and holds. When nothing is, the inspector passes it, the certificate goes out the same day and the permit closes. A temporary certificate can cover part of a building until a set date. The office can add checks for a kind of permit.",
           "story": "As a permit holder, I want to see what still stands between me and opening day, so I can deal with it early.",
-          "rule": "No certificate goes out while an inspection, a problem or a condition is open, unless a temporary one names it and its date.",
+          "rule": "No certificate goes out while an inspection, a problem or a condition is open, unless a temporary one names it and its date. A permit closes only after the permits that hang from it.",
           "sources": [
             "source.fl-553-79",
             "source.nashville"
@@ -2707,7 +3023,7 @@
           "capability": "cap.permitinspection",
           "measure": "measure.closed",
           "problem": "Four hundred permits ran out with no final inspection, and the office found out when an auditor asked.",
-          "statement": "The workspace lists permits with no work started, no inspection for months or an end date coming up. It writes to the holder in good time, says what they can do and offers more time where the rules allow. A new owner can close a permit that an earlier owner left open.",
+          "statement": "The workspace lists permits with no work started, no inspection for months an end date coming up, or an approval that nobody has followed with a building permit. It writes to the holder in good time, says what they can do and offers more time where the rules allow. A new owner can close a permit that an earlier owner left open.",
           "story": "As a permit technician, I want a list of quiet permits each week, so I can write before they run out.",
           "rule": "A permit runs out only after the holder was warned. A buyer isn’t refused a permit, or fined, only because an earlier owner’s was never closed.",
           "sources": [
@@ -2921,6 +3237,113 @@
           ]
         },
         {
+          "id": "req.request",
+          "title": "Take any other request the same way",
+          "step": "step.make-request",
+          "capability": "cap.permitstatus",
+          "measure": "measure.answered",
+          "problem": "A builder needs three more months, and is told to write to someone who left last year.",
+          "statement": "An applicant or holder asks from the project page: more time, a refund, a faster review, a correction to what they told the office, or bringing back a permit that ran out. They can take back an application, or give up a permit they no longer need. Each request is a record with its reason and its date. The office answers in writing, and the answer changes the dates, the fee or the permit.",
+          "story": "As an applicant, I want to ask in one place and see the answer, so I don’t have to call.",
+          "rule": "Asking for more time before the end date keeps a permit from running out until the office answers. A refusal gives the reason. Taking an application back needs no approval, and closes it that day.",
+          "sources": [
+            "source.kitsap-request",
+            "source.fl-553-79"
+          ],
+          "acceptance": [
+            "The builder at 77 Orchard Lane asks on May 3 for 90 more days, and has an answer on May 7.",
+            "A withdrawn application shows the part of its fee that comes back, and the rule behind it.",
+            "A permit that ran out in April can be brought back until October, and after that needs a new application."
+          ],
+          "entities": [
+            "applicantRequestId",
+            "regulatoryApplicationId",
+            "authorizationId",
+            "feeId"
+          ]
+        },
+        {
+          "id": "req.notes",
+          "title": "Leave a note for whoever comes next",
+          "step": "step.answer",
+          "capability": "cap.contact",
+          "measure": "measure.questions",
+          "problem": "The plan reviewer saw that the lot floods in spring. The inspector finds out in rubber boots.",
+          "statement": "Staff can leave a short note on an application or a permit, with their name and the date. A note can be addressed to a kind of inspection, and appears when that visit is opened. Notes sit beside the letters and comments, and never replace them.",
+          "story": "As a permit technician, I want to pass on what I learned, so the next person doesn’t start from nothing.",
+          "rule": "A note never decides anything, and a comment the applicant has to act on goes in the letter. Notes are records. The page says so, because a records request can reach them.",
+          "sources": [
+            "source.kitsap-request",
+            "source.malibu-request"
+          ],
+          "acceptance": [
+            "“Ask for the gate code” shows up when the final inspection at 12 Quay Street is opened.",
+            "A note can’t be changed after a day. A correction is a new note."
+          ],
+          "entities": [
+            "staffNoteId",
+            "regulatoryApplicationId",
+            "authorizationId",
+            "inspectionTypeId"
+          ]
+        },
+        {
+          "id": "req.charge",
+          "title": "Charge time to a project’s deposit",
+          "step": "step.charge-time",
+          "capability": "cap.fees",
+          "measure": "measure.feeright",
+          "problem": "An applicant gets a bill for 60 hours of review with no word on who did what.",
+          "statement": "Some fees are for the time a project takes. The applicant pays a deposit, and each person who works on the project records the day, the hours and what they did. Postage and newspaper notices can be charged too. Each month the charges come out of the deposit, and the applicant gets a statement. When the deposit falls below its set level, the coordinator and the applicant are told.",
+          "story": "As a permit coordinator, I want to see what is left before the work stops, so I can ask for more in time.",
+          "rule": "Each charge names a person, a day and the work. Nobody approves their own time. When the project ends, what is left goes back to whoever paid it, and a private reviewer’s time is charged the same way.",
+          "sources": [
+            "source.malibu-request",
+            "source.la-expedited"
+          ],
+          "acceptance": [
+            "The deposit for 90 Mill Road starts at $5,000, and a warning goes out when $1,000 is left.",
+            "May’s statement lists 12 hours by three people and $84 for postage.",
+            "The project ends with $310 left, and the refund goes out that week."
+          ],
+          "entities": [
+            "timeChargeId",
+            "permitProjectId",
+            "paymentReceivedId",
+            "feeId",
+            "balanceEntryId",
+            "planReviewId"
+          ]
+        },
+        {
+          "id": "req.money",
+          "title": "Match the money every day",
+          "step": "step.balance-money",
+          "capability": "cap.fees",
+          "measure": "measure.feeright",
+          "problem": "The bank has $240 more than the permit system, and it takes a week to find out why.",
+          "statement": "At the end of each day, every counter counts its cash and checks. The system compares what it recorded with the count, the bank, the card processor and the finance system, and lists each difference. Each fee on the schedule names the account and fund it belongs to, so a fee shared by two offices is two charges. Unpaid fees are shown by age, and reminders go out before and after the due date.",
+          "story": "As a permit technician, I want each difference found the same day, so I can still remember what happened.",
+          "rule": "Whoever takes money doesn’t set fees or approve refunds. A payment entered with an earlier date is listed for whoever checks the day. A difference is explained in writing and never adjusted away. A fee long past due can place a hold.",
+          "sources": [
+            "source.kitsap-request",
+            "source.norfolk"
+          ],
+          "acceptance": [
+            "The north counter is $20 short on June 8, and the technician records why before leaving.",
+            "A $400 plan fee is two charges: $300 to building and $100 to fire.",
+            "A refund over $1,000 needs the official’s approval."
+          ],
+          "entities": [
+            "closeoutId",
+            "paymentReceivedId",
+            "balanceEntryId",
+            "feeScheduleItemId",
+            "feeId",
+            "regulatoryHoldId"
+          ]
+        },
+        {
           "id": "req.caseload",
           "pattern": "pattern.caseload",
           "title": "See every open case and act on the stuck ones",
@@ -2972,6 +3395,34 @@
             "inspectionTypeId",
             "checklistItemId",
             "feeScheduleItemId"
+          ]
+        },
+        {
+          "id": "req.offices",
+          "title": "Run many offices on one set of rules",
+          "step": "step.set-rules",
+          "capability": "cap.tracking",
+          "measure": "measure.decided",
+          "problem": "A builder who works in 12 towns fills in 12 forms, and the state can’t say how long any of them takes.",
+          "statement": "A state or county can run permits for many places. A list says which office handles each place, and an address outside them all is caught before anyone pays. The offices share the kinds of permit, and each can set its own fees and time limits where the law lets it. A change to a shared rule goes to every office at once, or to the ones chosen. A town with its own system sends and receives the same facts.",
+          "story": "As a permit official, I want each office to keep its own settings while I see across all of them, so I can compare them fairly.",
+          "rule": "Every application belongs to one office, and staff see only their own office’s work unless they are given more. A project that crosses a line has one application for each office and one coordinator. An office can’t loosen a rule that the law sets for everyone.",
+          "sources": [
+            "source.nj-request",
+            "source.nj-solar"
+          ],
+          "acceptance": [
+            "An address in the next town is caught on the first page, with that town’s permit office and phone number.",
+            "A bridge between two towns has two applications in one project.",
+            "A new form goes to all 70 towns on July 1."
+          ],
+          "entities": [
+            "officeAreaId",
+            "authorizationTypeId",
+            "feeScheduleItemId",
+            "regulatoryDeadlineId",
+            "regulatoryApplicationId",
+            "siteId"
           ]
         },
         {
@@ -3236,7 +3687,18 @@
               "actor": "role.applicant",
               "condition": "The applicant says so in writing.",
               "result": "Any refund due under the fee rules is worked out.",
-              "requirement": "req.clock"
+              "requirement": "req.request"
+            },
+            {
+              "id": "move.application.atonce",
+              "from": "state.application.received",
+              "to": "state.application.approved",
+              "label": "Approve by fixed rules",
+              "event": "Every fixed rule for a simple kind of work is met.",
+              "actor": "role.technician",
+              "condition": "The kind of permit allows it, and the contractor’s license is good.",
+              "result": "The permit goes out at once, and says that no one reviewed it.",
+              "requirement": "req.instant"
             },
             {
               "id": "move.application.lapse",
@@ -3287,8 +3749,7 @@
             {
               "id": "state.permit.expired",
               "title": "Expired",
-              "description": "The time ended with no final inspection or renewal.",
-              "final": true
+              "description": "The time ended with no final inspection or renewal. For a while it can still be brought back."
             },
             {
               "id": "state.permit.passed",
@@ -3336,6 +3797,28 @@
               "condition": "The holder was warned, and no renewal or extension applies.",
               "result": "Work has to stop until there is a new permit.",
               "requirement": "req.quiet"
+            },
+            {
+              "id": "move.permit.giveup",
+              "from": "state.permit.active",
+              "to": "state.permit.closed",
+              "label": "Give it up",
+              "event": "The holder no longer needs the permit.",
+              "actor": "role.applicant",
+              "condition": "No work was started, or what was started is safe.",
+              "result": "The office confirms the last day.",
+              "requirement": "req.request"
+            },
+            {
+              "id": "move.permit.back",
+              "from": "state.permit.expired",
+              "to": "state.permit.active",
+              "label": "Bring it back",
+              "event": "The official approves a request to bring the permit back.",
+              "actor": "role.official",
+              "condition": "The request came in the time the rules allow.",
+              "result": "The permit gets a new end date.",
+              "requirement": "req.request"
             },
             {
               "id": "move.permit.continue",
@@ -3471,16 +3954,19 @@
             "cap.permitguidance",
             "cap.intake",
             "cap.fees",
+            "cap.permitdecision",
             "cap.tracking",
             "cap.communication",
             "cap.planreview",
             "cap.permitinspection",
-            "cap.permitcompliance"
+            "cap.permitcompliance",
+            "cap.permitstatus"
           ],
           "requirements": [
             "req.needs",
             "req.apply",
             "req.fee",
+            "req.instant",
             "req.project",
             "req.clock",
             "req.missing",
@@ -3493,7 +3979,10 @@
             "req.report",
             "req.danger",
             "req.renew",
-            "req.transfer"
+            "req.transfer",
+            "req.request",
+            "req.faster",
+            "req.charge"
           ],
           "entities": [
             "authorizationTypeId",
@@ -3510,6 +3999,8 @@
             "balanceEntryId",
             "paymentReceivedId",
             "waiverId",
+            "authorizationId",
+            "qualityId",
             "applicationPauseId",
             "messageId",
             "publicCommentId",
@@ -3518,13 +4009,14 @@
             "planReviewId",
             "inspectionId",
             "inspectionTypeId",
-            "authorizationId",
             "regulatoryHoldId",
             "violationId",
             "inspectionResultId",
             "monitoringReportId",
             "authorizationConditionId",
-            "financialAssuranceId"
+            "financialAssuranceId",
+            "applicantRequestId",
+            "timeChargeId"
           ]
         },
         {
@@ -3565,12 +4057,13 @@
             "cap.assist",
             "cap.permitguidance",
             "cap.planreview",
-            "cap.publicnotice",
             "cap.permitdecision",
-            "cap.permitconditions",
             "cap.fees",
+            "cap.publicnotice",
+            "cap.permitconditions",
             "cap.communication",
             "cap.permitcompliance",
+            "cap.permitstatus",
             "cap.contact",
             "cap.reporting",
             "cap.assurance",
@@ -3590,21 +4083,31 @@
             "req.route",
             "req.outside",
             "req.return",
+            "req.agencies",
+            "req.draftpermit",
+            "req.charge",
+            "req.faster",
+            "req.money",
             "req.notice",
             "req.topics",
             "req.hearing",
             "req.decide",
             "req.conditions",
             "req.refund",
+            "req.determine",
             "req.issue",
             "req.correspond",
+            "req.instant",
             "req.appeal",
             "req.enforce",
             "req.transfer",
+            "req.request",
             "req.contact",
+            "req.notes",
             "req.caseload",
             "req.times",
             "req.typerules",
+            "req.offices",
             "req.sample",
             "req.recordsearch",
             "req.retain"
@@ -3625,26 +4128,32 @@
             "permitProjectId",
             "applicationPauseId",
             "planCommentId",
+            "authorizationConditionId",
             "publicNoticeId",
+            "timeChargeId",
+            "paymentReceivedId",
+            "feeId",
+            "balanceEntryId",
+            "applicantRequestId",
+            "closeoutId",
+            "feeScheduleItemId",
+            "regulatoryHoldId",
             "noticeDeliveryId",
             "siteId",
             "commentTopicId",
             "publicCommentId",
             "hearingId",
-            "authorizationConditionId",
-            "feeId",
-            "balanceEntryId",
-            "regulatoryHoldId",
+            "authorizationTypeId",
             "applicationPartyId",
+            "qualityId",
             "decisionAppealId",
             "violationId",
             "contactId",
-            "requiredReportId",
-            "authorizationTypeId",
+            "staffNoteId",
             "inspectionTypeId",
+            "requiredReportId",
             "checklistItemId",
-            "feeScheduleItemId",
-            "qualityId",
+            "officeAreaId",
             "qualityErrorId",
             "searchId",
             "retentionId"
@@ -3691,14 +4200,17 @@
           "capabilities": [
             "cap.permitinspection",
             "cap.permitcompliance",
+            "cap.contact",
             "cap.permitconditions"
           ],
           "requirements": [
             "req.book",
             "req.checkreport",
+            "req.visits",
             "req.inspect",
             "req.fix",
             "req.stopwork",
+            "req.notes",
             "req.final",
             "req.confirm"
           ],
@@ -3709,9 +4221,13 @@
             "regulatoryHoldId",
             "monitoringReportId",
             "violationId",
+            "siteId",
+            "messageId",
             "inspectionResultId",
             "checklistItemId",
             "authorizationConditionId",
+            "staffNoteId",
+            "regulatoryApplicationId",
             "financialAssuranceId",
             "taskId"
           ]
@@ -3779,7 +4295,7 @@
         {
           "id": "component.intakeagent",
           "title": "Application check assistant",
-          "description": "Reads each new application, and lists what it found and what seems to be missing, for the technician to check.",
+          "description": "Reads each application, and lists what it found and what seems to be missing. The applicant can see the list before sending, and the technician checks it after.",
           "layer": "layer.agents",
           "kind": "agent",
           "job": "intake",
@@ -3905,18 +4421,22 @@
         {
           "id": "component.clocks",
           "title": "Dates and tasks",
-          "description": "The service works out each due date from the time limit and the pauses, sets tasks, sends reminders and works out refunds.",
+          "description": "The service works out each due date from the time limit and the pauses, estimates finish dates, sets tasks, suggests who makes each visit, sends reminders and works out refunds.",
           "layer": "layer.services",
           "capabilities": [
             "cap.tracking",
+            "cap.permitinspection",
+            "cap.planreview",
             "cap.intake",
             "cap.fees",
-            "cap.permitinspection",
             "cap.permitcompliance",
             "cap.permitconditions"
           ],
           "requirements": [
             "req.clock",
+            "req.visits",
+            "req.faster",
+            "req.agencies",
             "req.pause",
             "req.complete",
             "req.missing",
@@ -3933,17 +4453,21 @@
             "regulatoryApplicationId",
             "regulatoryDeadlineId",
             "applicationPauseId",
+            "inspectionId",
+            "inspectionTypeId",
+            "siteId",
             "messageId",
+            "applicantRequestId",
+            "timeChargeId",
+            "feeId",
             "applicationRequirementId",
             "authorizationRequirementId",
             "financialAssuranceId",
             "permitProjectId",
-            "feeId",
             "balanceEntryId",
             "taskId",
             "planReviewId",
             "authorizationId",
-            "inspectionId",
             "monitoringReportId",
             "authorizationConditionId",
             "authorizationTypeId"
@@ -4012,16 +4536,19 @@
         {
           "id": "component.rules",
           "title": "Permit rules",
-          "description": "The list of permit types keeps each one’s time limits, documents, fees, inspections and checklists, with the dates they apply.",
+          "description": "The list of permit types keeps each one’s time limits, documents, fees, inspections and checklists, with the dates they apply. It also holds the fixed rules for permits issued at once, and says which office covers each place.",
           "layer": "layer.records",
           "capabilities": [
             "cap.tracking",
+            "cap.permitdecision",
             "cap.permitguidance",
             "cap.fees",
             "cap.permitinspection"
           ],
           "requirements": [
             "req.typerules",
+            "req.instant",
+            "req.offices",
             "req.needs",
             "req.fee",
             "req.clock",
@@ -4034,15 +4561,18 @@
             "inspectionTypeId",
             "checklistItemId",
             "feeScheduleItemId",
+            "regulatoryApplicationId",
+            "applicationPartyId",
+            "authorizationId",
+            "qualityId",
+            "officeAreaId",
             "siteId",
             "feeId",
             "balanceEntryId",
             "paymentReceivedId",
             "waiverId",
-            "regulatoryApplicationId",
             "applicationPauseId",
             "inspectionId",
-            "authorizationId",
             "regulatoryHoldId"
           ]
         },
@@ -4054,16 +4584,16 @@
           "capabilities": [
             "cap.intake",
             "cap.permitguidance",
-            "cap.planreview",
             "cap.tracking",
-            "cap.publicnotice",
-            "cap.permitconditions",
+            "cap.planreview",
             "cap.permitdecision",
-            "cap.fees",
             "cap.permitinspection",
-            "cap.permitcompliance",
             "cap.permitstatus",
             "cap.contact",
+            "cap.fees",
+            "cap.publicnotice",
+            "cap.permitconditions",
+            "cap.permitcompliance",
             "cap.assurance",
             "cap.search",
             "cap.retention",
@@ -4072,7 +4602,17 @@
           ],
           "requirements": [
             "req.apply",
+            "req.determine",
             "req.meeting",
+            "req.faster",
+            "req.agencies",
+            "req.draftpermit",
+            "req.instant",
+            "req.visits",
+            "req.request",
+            "req.notes",
+            "req.charge",
+            "req.offices",
             "req.complete",
             "req.missing",
             "req.project",
@@ -4121,41 +4661,45 @@
             "applicationSiteId",
             "siteId",
             "applicationRequirementId",
+            "authorizationTypeId",
             "messageId",
+            "applicantRequestId",
+            "timeChargeId",
+            "feeId",
             "authorizationRequirementId",
-            "regulatoryDeadlineId",
+            "applicationPauseId",
+            "authorizationConditionId",
             "financialAssuranceId",
+            "publicNoticeId",
+            "authorizationId",
+            "qualityId",
+            "inspectionId",
+            "inspectionTypeId",
+            "staffNoteId",
+            "paymentReceivedId",
+            "balanceEntryId",
             "planReviewId",
+            "officeAreaId",
+            "feeScheduleItemId",
+            "regulatoryDeadlineId",
             "planSubmissionId",
             "planCommentId",
-            "applicationPauseId",
-            "publicNoticeId",
             "noticeDeliveryId",
             "publicCommentId",
             "hearingId",
             "commentTopicId",
-            "authorizationConditionId",
-            "feeId",
-            "balanceEntryId",
-            "authorizationId",
             "regulatoryHoldId",
             "decisionAppealId",
             "taskId",
-            "inspectionId",
-            "inspectionTypeId",
             "inspectionResultId",
             "checklistItemId",
             "violationId",
             "monitoringReportId",
-            "authorizationTypeId",
             "contactId",
-            "qualityId",
             "qualityErrorId",
             "searchId",
             "retentionId",
             "suggestionId",
-            "feeScheduleItemId",
-            "paymentReceivedId",
             "waiverId"
           ]
         },
@@ -4229,14 +4773,16 @@
         {
           "id": "component.payments",
           "title": "Payment interface",
-          "description": "The interface sends people to the payment processor, records the reference that comes back and sends each day’s totals and refunds to finance.",
+          "description": "The interface sends people to the payment processor, records the reference that comes back, sends each day’s totals and refunds to finance, and compares the day with the bank and the processor.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.fees"
           ],
           "requirements": [
             "req.fee",
-            "req.refund"
+            "req.refund",
+            "req.money",
+            "req.charge"
           ],
           "entities": [
             "feeId",
@@ -4245,7 +4791,12 @@
             "paymentReceivedId",
             "waiverId",
             "regulatoryApplicationId",
-            "regulatoryDeadlineId"
+            "regulatoryDeadlineId",
+            "closeoutId",
+            "regulatoryHoldId",
+            "timeChargeId",
+            "permitProjectId",
+            "planReviewId"
           ]
         },
         {
@@ -4261,7 +4812,8 @@
           "requirements": [
             "req.apply",
             "req.outside",
-            "req.issue"
+            "req.issue",
+            "req.instant"
           ],
           "entities": [
             "regulatoryApplicationId",
@@ -4275,26 +4827,44 @@
             "authorizationId",
             "regulatoryHoldId",
             "authorizationConditionId",
-            "feeId"
+            "feeId",
+            "authorizationTypeId",
+            "qualityId"
           ]
         },
         {
           "id": "component.outsideoffices",
           "title": "Outside review interface",
-          "description": "The interface sends plans to utilities and other agencies that use their own system, and brings back their comments.",
+          "description": "The interface sends plans to utilities and other agencies that use their own system, and brings back their comments. It also trades permits with towns that keep their own system, and sends simple applications to a checking service.",
           "layer": "layer.exchange",
           "capabilities": [
-            "cap.planreview"
+            "cap.planreview",
+            "cap.tracking",
+            "cap.permitdecision"
           ],
           "requirements": [
             "req.route",
-            "req.outside"
+            "req.outside",
+            "req.agencies",
+            "req.offices",
+            "req.instant"
           ],
           "entities": [
             "planReviewId",
             "planSubmissionId",
             "authorizationRequirementId",
-            "financialAssuranceId"
+            "financialAssuranceId",
+            "applicationRequirementId",
+            "applicationPauseId",
+            "regulatoryApplicationId",
+            "officeAreaId",
+            "authorizationTypeId",
+            "feeScheduleItemId",
+            "regulatoryDeadlineId",
+            "siteId",
+            "applicationPartyId",
+            "authorizationId",
+            "qualityId"
           ]
         },
         {
@@ -4344,10 +4914,10 @@
         {
           "id": "component.reviewersystem",
           "title": "Other offices’ review systems",
-          "description": "The systems that a water district, a fire district or a state agency uses to review plans.",
+          "description": "The systems that a water district, a town, a state agency or a checking service uses to review plans or handle permits.",
           "layer": "layer.systems",
           "kind": "partner",
-          "owner": "Utilities, fire districts and other agencies",
+          "owner": "Utilities, towns, other agencies and checking services",
           "capabilities": [],
           "requirements": [],
           "entities": []
@@ -4460,7 +5030,7 @@
           "id": "integration.finance",
           "fromComponent": "component.payments",
           "toComponent": "component.finance",
-          "exchange": "The interface sends each day’s payments and each approved refund."
+          "exchange": "The interface sends each day’s payments and each approved refund, and gets back what the bank received."
         },
         {
           "id": "integration.register",
@@ -4496,6 +5066,7 @@
             "canBeTransferred",
             "inPublicLookup",
             "startWorkDays",
+            "canBeIssuedAtOnce",
             "effectiveAt",
             "endsAt"
           ],
@@ -4506,6 +5077,7 @@
           "key": "regulatoryDeadlineId",
           "fields": [
             "authorizationTypeId",
+            "organization",
             "kind",
             "requestType",
             "appliesWhen",
@@ -4536,6 +5108,7 @@
             "instructions",
             "isRequired",
             "requiredAmount",
+            "obtainedBy",
             "goodForMonths",
             "authority",
             "effectiveAt",
@@ -4568,6 +5141,7 @@
             "coordinatorId",
             "combinedReview",
             "meetingNotes",
+            "lowBalance",
             "startedAt",
             "dueAt",
             "status"
@@ -4583,8 +5157,10 @@
             "authorizationId",
             "siteId",
             "regulatoryDeadlineId",
+            "organization",
             "number",
             "requestType",
+            "changeClass",
             "applicantName",
             "applicantEmail",
             "applicantPhone",
@@ -4610,7 +5186,10 @@
             "deadlineWaivedAt",
             "daysCounted",
             "status",
+            "draftSentAt",
+            "factSheet",
             "decision",
+            "decisionBasis",
             "decidedBy",
             "decidedAt",
             "decisionReasons",
@@ -4632,7 +5211,9 @@
             "phone",
             "licenseNumber",
             "licenseCheckedAt",
-            "isMainContact"
+            "isMainContact",
+            "preferredMethod",
+            "preferredLanguage"
           ],
           "relationship": "An application names each person or company with a part in it, such as the owner, the contractor and the architect."
         },
@@ -4653,6 +5234,9 @@
             "authorizationRequirementId",
             "financialAssuranceId",
             "text",
+            "organization",
+            "askedAt",
+            "dueAt",
             "status",
             "receivedAt",
             "document",
@@ -4685,6 +5269,8 @@
             "round",
             "receivedAt",
             "submittedBy",
+            "sealedBy",
+            "sealLicense",
             "version",
             "whatChanged",
             "document",
@@ -4704,7 +5290,9 @@
             "organization",
             "reviewerId",
             "outsideReviewer",
+            "noTiesAt",
             "signedStatement",
+            "signerLicense",
             "sentAt",
             "dueAt",
             "finishedAt",
@@ -4847,6 +5435,10 @@
             "source",
             "number",
             "text",
+            "whatToMeasure",
+            "limit",
+            "unit",
+            "howOften",
             "whatSetsItOff",
             "whoPays",
             "confirmingOffice",
@@ -4885,6 +5477,7 @@
             "regulatoryApplicationId",
             "kind",
             "amount",
+            "costToCover",
             "issuer",
             "number",
             "coveredParty",
@@ -4941,7 +5534,9 @@
             "requestedFor",
             "requestedBy",
             "scheduledFor",
+            "arrivalWindow",
             "inspectorId",
+            "otherInspectors",
             "outsideInspector",
             "entryResult",
             "startedAt",
@@ -5042,9 +5637,11 @@
           "fields": [
             "regulatoryApplicationId",
             "authorizationId",
+            "permitProjectId",
             "amount",
             "status",
             "howWorkedOut",
+            "dueStep",
             "dueAt"
           ],
           "relationship": "An application can have several fees, such as one for plan review and one for the permit."
@@ -5054,12 +5651,15 @@
           "key": "feeScheduleItemId",
           "fields": [
             "authorizationTypeId",
+            "organization",
             "schedule",
             "charge",
             "unit",
             "unitAmount",
             "freeQuantity",
             "maximum",
+            "account",
+            "refundIfWithdrawn",
             "authority",
             "appliesFrom",
             "appliesUntil"
@@ -5086,6 +5686,8 @@
           "title": "Payment received",
           "key": "paymentReceivedId",
           "fields": [
+            "permitProjectId",
+            "closeoutId",
             "receivedAt",
             "amount",
             "method",
@@ -5111,6 +5713,86 @@
             "decisionReason"
           ],
           "relationship": "An applicant may ask the office to waive all or part of a fee."
+        },
+        {
+          "title": "Time charge",
+          "key": "timeChargeId",
+          "fields": [
+            "permitProjectId",
+            "planReviewId",
+            "feeId",
+            "person",
+            "workedOn",
+            "hours",
+            "hourlyRate",
+            "otherCost",
+            "whatFor",
+            "approvedBy"
+          ],
+          "relationship": "A project that pays by the hour has one for each day a person worked on it. Each month’s charges become a fee."
+        },
+        {
+          "title": "Daily closeout",
+          "key": "closeoutId",
+          "fields": [
+            "counter",
+            "businessDate",
+            "cashCounted",
+            "recordedTotal",
+            "processorTotal",
+            "bankTotal",
+            "difference",
+            "explanation",
+            "countedBy",
+            "checkedBy",
+            "checkedAt"
+          ],
+          "relationship": "Each counter has one for each day it takes money, and it covers that day’s payments."
+        },
+        {
+          "title": "Applicant’s request",
+          "key": "applicantRequestId",
+          "fields": [
+            "regulatoryApplicationId",
+            "authorizationId",
+            "kind",
+            "reason",
+            "askedAt",
+            "newDate",
+            "mostToPay",
+            "decision",
+            "decisionReason",
+            "decidedBy",
+            "decidedAt",
+            "endedAt"
+          ],
+          "relationship": "An application or a permit can have several, such as more time and then a refund."
+        },
+        {
+          "title": "Staff note",
+          "key": "staffNoteId",
+          "fields": [
+            "regulatoryApplicationId",
+            "authorizationId",
+            "inspectionTypeId",
+            "text",
+            "writtenBy",
+            "writtenAt"
+          ],
+          "relationship": "An application or a permit can have many notes. One can wait for a kind of inspection."
+        },
+        {
+          "title": "Office and its area",
+          "key": "officeAreaId",
+          "fields": [
+            "organization",
+            "place",
+            "hasOwnSystem",
+            "phone",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "Each place a site can be in belongs to one office at a time."
         },
         {
           "title": "Task",
@@ -5186,6 +5868,7 @@
             "sampledAt",
             "reviewerId",
             "result",
+            "regulatoryApplicationId",
             "planReviewId",
             "inspectionId",
             "feeId"
@@ -5533,6 +6216,11 @@
           "field": "authorizationId"
         },
         {
+          "parent": "permitProjectId",
+          "child": "feeId",
+          "field": "permitProjectId"
+        },
+        {
           "parent": "authorizationTypeId",
           "child": "feeScheduleItemId",
           "field": "authorizationTypeId"
@@ -5553,9 +6241,59 @@
           "field": "feeScheduleItemId"
         },
         {
+          "parent": "permitProjectId",
+          "child": "paymentReceivedId",
+          "field": "permitProjectId"
+        },
+        {
+          "parent": "closeoutId",
+          "child": "paymentReceivedId",
+          "field": "closeoutId"
+        },
+        {
           "parent": "feeId",
           "child": "waiverId",
           "field": "feeId"
+        },
+        {
+          "parent": "permitProjectId",
+          "child": "timeChargeId",
+          "field": "permitProjectId"
+        },
+        {
+          "parent": "planReviewId",
+          "child": "timeChargeId",
+          "field": "planReviewId"
+        },
+        {
+          "parent": "feeId",
+          "child": "timeChargeId",
+          "field": "feeId"
+        },
+        {
+          "parent": "regulatoryApplicationId",
+          "child": "applicantRequestId",
+          "field": "regulatoryApplicationId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "applicantRequestId",
+          "field": "authorizationId"
+        },
+        {
+          "parent": "regulatoryApplicationId",
+          "child": "staffNoteId",
+          "field": "regulatoryApplicationId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "staffNoteId",
+          "field": "authorizationId"
+        },
+        {
+          "parent": "inspectionTypeId",
+          "child": "staffNoteId",
+          "field": "inspectionTypeId"
         },
         {
           "parent": "regulatoryApplicationId",
@@ -5591,6 +6329,11 @@
           "parent": "planCommentId",
           "child": "suggestionId",
           "field": "planCommentId"
+        },
+        {
+          "parent": "regulatoryApplicationId",
+          "child": "qualityId",
+          "field": "regulatoryApplicationId"
         },
         {
           "parent": "planReviewId",
@@ -5690,6 +6433,19 @@
             "component.fieldapp"
           ],
           "check": "Name a test inspector as a party on a project, and try to assign the inspection to them."
+        },
+        {
+          "id": "control.money",
+          "title": "Different hands for money",
+          "description": "Give setting fees, taking payments and approving refunds to different people, and require a second approval above a set amount. List each payment entered with an earlier date, each refund and each write-off for someone who did none of them.",
+          "family": "integrity",
+          "threat": "A technician takes cash for a permit, then writes the fee off.",
+          "components": [
+            "component.workspace",
+            "component.payments",
+            "component.permitfile"
+          ],
+          "check": "Sign in as someone who takes payments, and try to change a fee, approve a refund and write off a charge."
         },
         {
           "id": "control.approved",
@@ -6282,7 +7038,8 @@
           ],
           "requirements": [
             "req.apply",
-            "req.fee"
+            "req.fee",
+            "req.instant"
           ],
           "layout": {
             "header": [
@@ -6350,6 +7107,19 @@
                   "Owner’s permission"
                 ],
                 "current": 3
+              },
+              {
+                "ui": "list",
+                "label": "Before you send",
+                "items": [
+                  "Sheet A-3 is on the sheet list, and we didn’t find it in your files."
+                ],
+                "requirement": "req.apply"
+              },
+              {
+                "ui": "notice",
+                "label": "Some simple work, such as rooftop solar on a house, gets its permit at once. This project needs a review.",
+                "requirement": "req.instant"
               },
               {
                 "ui": "notice",
@@ -6445,7 +7215,8 @@
                 "items": [
                   "30 · Used by the city",
                   "24 · Waiting for you",
-                  "June 14 · Decision due"
+                  "June 14 · Decision due",
+                  "About May 5 · Likely decision"
                 ],
                 "requirement": "req.clock"
               },
@@ -6470,7 +7241,10 @@
                     "label": "Reports and renewal",
                     "to": "screen.operate"
                   },
-                  "Ask a question"
+                  {
+                    "label": "Ask for something else",
+                    "to": "screen.request"
+                  }
                 ]
               }
             ]
@@ -6632,6 +7406,7 @@
                 "ui": "buttons",
                 "items": [
                   "Book",
+                  "Book several",
                   "Say it is fixed",
                   "Send the change",
                   {
@@ -6730,6 +7505,93 @@
                   "Sign and send",
                   "Nothing to report",
                   "Report a danger",
+                  {
+                    "label": "My project",
+                    "to": "screen.project"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.request",
+          "title": "Ask for something else",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Takes any other request about an application or a permit, and shows the answer to earlier ones.",
+          "personas": [
+            "role.applicant"
+          ],
+          "requirements": [
+            "req.request",
+            "req.faster",
+            "req.charge"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Ask the city · building permit at 77 Orchard Lane"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "What do you need?",
+                "items": [
+                  "More time, a refund, a faster review, a correction, or to take it back",
+                  "Why",
+                  "The new date you need"
+                ],
+                "requirement": "req.request"
+              },
+              {
+                "ui": "table",
+                "label": "Your requests",
+                "items": [
+                  "What you asked for",
+                  "Asked",
+                  "Answer",
+                  "Why"
+                ],
+                "requirement": "req.request"
+              },
+              {
+                "ui": "table",
+                "label": "May statement",
+                "items": [
+                  "Day",
+                  "Work",
+                  "Hours",
+                  "Charge",
+                  "Left in your deposit"
+                ],
+                "requirement": "req.charge"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "form",
+                "label": "Faster review",
+                "items": [
+                  "The most you will pay",
+                  "The date you hope for"
+                ],
+                "requirement": "req.faster"
+              },
+              {
+                "ui": "notice",
+                "label": "You pay for the extra hours. It doesn’t change what the rules ask for, and it doesn’t promise an approval.",
+                "requirement": "req.faster"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  "Take back my application",
                   {
                     "label": "My project",
                     "to": "screen.project"
@@ -6973,6 +7835,10 @@
                     "to": "screen.contact"
                   },
                   {
+                    "label": "Match the money",
+                    "to": "screen.money"
+                  },
+                  {
                     "label": "Records",
                     "to": "screen.records"
                   }
@@ -7185,6 +8051,18 @@
                     "to": "screen.round"
                   },
                   {
+                    "label": "Other agencies",
+                    "to": "screen.agencies"
+                  },
+                  {
+                    "label": "Draft the permit",
+                    "to": "screen.draftpermit"
+                  },
+                  {
+                    "label": "Time and deposit",
+                    "to": "screen.account"
+                  },
+                  {
                     "label": "Draft the decision",
                     "to": "screen.decision"
                   },
@@ -7265,6 +8143,334 @@
                   {
                     "label": "Project",
                     "to": "screen.projectfile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.agencies",
+          "title": "Other agencies",
+          "component": "component.workspace",
+          "type": "detail",
+          "purpose": "Lists what other laws ask for on a project, with who was asked, by when and what came back.",
+          "personas": [
+            "role.coordinator"
+          ],
+          "requirements": [
+            "req.agencies"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "90 Mill Road · what other laws ask for"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Asked",
+                "items": [
+                  "Agency",
+                  "Law",
+                  "Asked",
+                  "Due",
+                  "Answer"
+                ],
+                "requirement": "req.agencies"
+              },
+              {
+                "ui": "form",
+                "label": "Environmental review",
+                "items": [
+                  "Exempt, a short study or a full one",
+                  "Why",
+                  "Who writes it",
+                  "Due"
+                ],
+                "requirement": "req.agencies"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Not needed here",
+                "items": [
+                  "Wildlife · the site is paved and has no water"
+                ],
+                "requirement": "req.agencies"
+              },
+              {
+                "ui": "notice",
+                "label": "The permit can’t be decided while a required answer is missing."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Ask an agency",
+                  "Record an answer",
+                  "Turn it into a condition",
+                  {
+                    "label": "Project",
+                    "to": "screen.projectfile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.draftpermit",
+          "title": "Draft the permit",
+          "component": "component.workspace",
+          "type": "review",
+          "purpose": "Holds the draft of a permit that lasts for years, with each limit and the reason for it.",
+          "personas": [
+            "role.coordinator"
+          ],
+          "requirements": [
+            "req.draftpermit"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Harbor Street Foundry · draft permit to discharge water"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Limits",
+                "items": [
+                  "What is measured",
+                  "Limit",
+                  "Unit",
+                  "How often",
+                  "Rule"
+                ],
+                "requirement": "req.draftpermit"
+              },
+              {
+                "ui": "document",
+                "label": "Fact sheet",
+                "items": [
+                  "The foundry sends treated water to the harbor.",
+                  "The zinc limit comes from the state’s rule for salt water.",
+                  "Comment by the date in the notice, or ask for a hearing."
+                ],
+                "requirement": "req.draftpermit"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "table",
+                "label": "If the plant closes",
+                "items": [
+                  "Plan",
+                  "Cost",
+                  "Bond"
+                ],
+                "requirement": "req.draftpermit"
+              },
+              {
+                "ui": "list",
+                "label": "Changed since the draft",
+                "items": [
+                  "The yearly test is now every quarter, because of a comment"
+                ],
+                "requirement": "req.draftpermit"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send for comment",
+                  "Show what changed",
+                  {
+                    "label": "Public notice",
+                    "to": "screen.notice"
+                  },
+                  {
+                    "label": "Project",
+                    "to": "screen.projectfile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.account",
+          "title": "Time and deposit",
+          "component": "component.workspace",
+          "type": "detail",
+          "purpose": "Shows what a project’s deposit paid for, and what is left.",
+          "personas": [
+            "role.coordinator"
+          ],
+          "requirements": [
+            "req.charge",
+            "req.faster"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "90 Mill Road · deposit"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "$5,000 · Paid in",
+                  "$3,840 · Charged",
+                  "$1,160 · Left"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Charged this month",
+                "items": [
+                  "Day",
+                  "Who",
+                  "Work",
+                  "Hours",
+                  "Amount"
+                ],
+                "requirement": "req.charge"
+              },
+              {
+                "ui": "form",
+                "label": "Add a charge",
+                "items": [
+                  "Day",
+                  "Hours",
+                  "Postage or notices",
+                  "What it was for"
+                ],
+                "requirement": "req.charge"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Faster review",
+                "items": [
+                  "Asked May 3 · answer due May 17",
+                  "Most they will pay · $3,000",
+                  "Our estimate · $2,400"
+                ],
+                "requirement": "req.faster"
+              },
+              {
+                "ui": "notice",
+                "label": "A warning goes to you and the applicant when $1,000 is left.",
+                "requirement": "req.charge"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send the statement",
+                  "Ask for more",
+                  "Refund what is left",
+                  "Answer the request",
+                  {
+                    "label": "Project",
+                    "to": "screen.projectfile"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.money",
+          "title": "Match the day’s money",
+          "component": "component.workspace",
+          "type": "review",
+          "purpose": "Compares a day’s payments with the cash, the processor, the bank and the finance system.",
+          "personas": [
+            "role.technician"
+          ],
+          "requirements": [
+            "req.money"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "North counter · June 8, 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "$4,310 · Recorded",
+                  "$4,290 · Counted and banked",
+                  "$20 · Short"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "The day",
+                "items": [
+                  "Way of paying",
+                  "Recorded",
+                  "Counted or reported",
+                  "Difference"
+                ],
+                "requirement": "req.money"
+              },
+              {
+                "ui": "table",
+                "label": "Look at these",
+                "items": [
+                  "Payment",
+                  "Fee",
+                  "Why it is listed",
+                  "Explanation"
+                ],
+                "requirement": "req.money"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Unpaid fees by age",
+                "items": [
+                  "Up to 30 days · $6,200",
+                  "31 to 60 days · $1,150",
+                  "61 to 90 days · $400",
+                  "Over 90 days · $275"
+                ],
+                "requirement": "req.money"
+              },
+              {
+                "ui": "notice",
+                "label": "Someone else checks this page. You can’t approve a refund you took in.",
+                "requirement": "req.money"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Explain a difference",
+                  "Close the day",
+                  "Send reminders",
+                  {
+                    "label": "My work",
+                    "to": "screen.queue"
                   }
                 ]
               }
@@ -7456,7 +8662,8 @@
           "requirements": [
             "req.decide",
             "req.conditions",
-            "req.refund"
+            "req.refund",
+            "req.determine"
           ],
           "layout": {
             "header": [
@@ -7518,6 +8725,14 @@
                 "ui": "notice",
                 "label": "Decided on day 53 of 100, so no refund is due.",
                 "requirement": "req.refund"
+              },
+              {
+                "ui": "list",
+                "label": "Questions to answer in writing",
+                "items": [
+                  "Harbor Street Foundry · which air rules cover a new furnace? · due June 20"
+                ],
+                "requirement": "req.determine"
               }
             ],
             "footer": [
@@ -7547,7 +8762,8 @@
           ],
           "requirements": [
             "req.issue",
-            "req.correspond"
+            "req.correspond",
+            "req.instant"
           ],
           "layout": {
             "header": [
@@ -7594,6 +8810,14 @@
                   "90 Mill Road · no new permits · call Environmental Health"
                 ],
                 "requirement": "req.issue"
+              },
+              {
+                "ui": "list",
+                "label": "Issued at once today",
+                "items": [
+                  "31 Bay Road · solar panels · every rule met, license good"
+                ],
+                "requirement": "req.instant"
               }
             ],
             "footer": [
@@ -7624,7 +8848,8 @@
           "requirements": [
             "req.appeal",
             "req.enforce",
-            "req.transfer"
+            "req.transfer",
+            "req.request"
           ],
           "layout": {
             "header": [
@@ -7690,6 +8915,14 @@
                 "requirement": "req.transfer"
               },
               {
+                "ui": "list",
+                "label": "Asked for",
+                "items": [
+                  "Nothing is waiting for an answer"
+                ],
+                "requirement": "req.request"
+              },
+              {
                 "ui": "notice",
                 "label": "A suspension needs notice first, unless there is an emergency."
               }
@@ -7722,7 +8955,8 @@
             "role.technician"
           ],
           "requirements": [
-            "req.contact"
+            "req.contact",
+            "req.notes"
           ],
           "layout": {
             "header": [
@@ -7773,6 +9007,14 @@
               },
               {
                 "ui": "list",
+                "label": "Notes from staff",
+                "items": [
+                  "Fire, February 20 · The alley floods in spring. Look at the back steps."
+                ],
+                "requirement": "req.notes"
+              },
+              {
+                "ui": "list",
                 "label": "Asked most this week",
                 "items": [
                   "Where is my permit?",
@@ -7786,6 +9028,7 @@
                 "items": [
                   "Settled",
                   "Pass it on",
+                  "Leave a note",
                   {
                     "label": "Project",
                     "to": "screen.projectfile"
@@ -7896,7 +9139,9 @@
             "role.official"
           ],
           "requirements": [
-            "req.typerules"
+            "req.typerules",
+            "req.offices",
+            "req.instant"
           ],
           "layout": {
             "header": [
@@ -7946,6 +9191,26 @@
             ],
             "aside": [
               {
+                "ui": "list",
+                "label": "Offices that use this",
+                "items": [
+                  "North office · its own fee",
+                  "Lakeside · its own system",
+                  "Hill Valley · the shared rules"
+                ],
+                "requirement": "req.offices"
+              },
+              {
+                "ui": "form",
+                "label": "Issue at once",
+                "items": [
+                  "Exact questions to ask",
+                  "What each answer must be",
+                  "Who approved the rules"
+                ],
+                "requirement": "req.instant"
+              },
+              {
                 "ui": "notice",
                 "label": "Applications already open keep the rules they started with."
               }
@@ -7955,6 +9220,7 @@
                 "ui": "buttons",
                 "items": [
                   "Save from that date",
+                  "Send to every office",
                   "See who is affected",
                   {
                     "label": "The office’s work",
@@ -8416,10 +9682,95 @@
                 "ui": "buttons",
                 "items": [
                   "Start the next visit",
+                  "Tell them they’re next",
                   "Tell them I’m late",
+                  {
+                    "label": "Plan the visits",
+                    "to": "screen.planvisits"
+                  },
                   {
                     "label": "Inspect",
                     "to": "screen.inspect"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.planvisits",
+          "title": "Plan the visits",
+          "component": "component.fieldapp",
+          "type": "dashboard",
+          "purpose": "Lets the lead inspector share out the day’s visits, and move them when something changes.",
+          "personas": [
+            "role.inspector"
+          ],
+          "requirements": [
+            "req.visits"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Tuesday, June 8, 2027 · all inspectors"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "41 · Visits",
+                  "6 · Inspectors at work",
+                  "7 · Need someone new"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "By inspector",
+                "items": [
+                  "Inspector",
+                  "Area",
+                  "Visits",
+                  "Hours planned",
+                  "Free"
+                ],
+                "requirement": "req.visits"
+              },
+              {
+                "ui": "table",
+                "label": "To move",
+                "items": [
+                  "Address",
+                  "Inspection",
+                  "Window",
+                  "Suggested inspector"
+                ],
+                "requirement": "req.visits"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Planned and real minutes",
+                "items": [
+                  "Framing · planned 30, took 45",
+                  "Electrical · planned 30, took 25"
+                ],
+                "requirement": "req.visits"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Accept the plan",
+                  "Move a visit",
+                  "Send two inspectors",
+                  "Tell the holders",
+                  {
+                    "label": "Today’s visits",
+                    "to": "screen.visits"
                   }
                 ]
               }
@@ -8438,7 +9789,8 @@
           "requirements": [
             "req.inspect",
             "req.fix",
-            "req.stopwork"
+            "req.stopwork",
+            "req.notes"
           ],
           "layout": {
             "header": [
@@ -8502,6 +9854,14 @@
                 "items": [
                   "Grease trap before opening"
                 ]
+              },
+              {
+                "ui": "list",
+                "label": "Notes for this visit",
+                "items": [
+                  "Plan review, April 26 · Check the landing outside the new exit."
+                ],
+                "requirement": "req.notes"
               }
             ],
             "footer": [

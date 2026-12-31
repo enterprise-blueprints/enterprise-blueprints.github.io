@@ -279,6 +279,22 @@ Court case management became a core domain in December 2026, the library’s fir
 | [Superior Court Management Feasibility Study, Business Requirements](https://www.courts.wa.gov/jis/scmfs/DL3_Business%20Requirements.pdf) | Washington Administrative Office of the Courts, June 2011 | 839 requirements, each marked with the case types that need it. | Not scored: a study that fed the RFP, and its case-type columns don’t survive text extraction. |
 | [Custom application development for public usage, RFP 38-24-002-IT](https://sf.courts.ca.gov/system/files/general/rfp-38-24-002-it-custom-application-development-public-usage.pdf) | Superior Court of California, County of San Francisco, April 2025 | A self-help app and AI chatbot for divorce, with about 20 functional items. | Not scored: too small, but the only self-help portal bought on its own that we found. |
 
+## Permits and plan review
+
+Permits and plan review became a core domain in December 2026, and we tested it against the first seven documents below in [rfi-analysis-permits.md](rfi-analysis-permits.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Community Development Permitting Software, RFP 2025-005](https://www.kitsap.gov/das/Documents/2025-005%20RFP%20Kitsap%20County%20Community%20Develpment%20Permitting%20Software.pdf) | Kitsap County, Washington, January 2026 | 140 needs in Exhibit A, written by the county’s own staff. Many are about money and inspectors’ days. | The most detailed one. Done: Exhibit A. |
+| [Land Management System RFP, Attachment 2](https://www.malibucity.org/DocumentCenter/View/30673) | City of Malibu, California, September 2022 | A long list for several departments. The Planning section has 70 items. | The planner’s view. Done: the Planning section. The other sections would test inspections and code enforcement. |
+| [Modular Digital Permitting Platform RFI](https://nj.gov/dca/news/pdf/2026-06-15_DCA-Permitting-Portal_RFI_Release_Version.pdf) | New Jersey Department of Community Affairs, July 2026 | Questions about one platform for many towns, with permits issued at once. | The state test. Done. |
+| [Permit Processing Support, RFQ 3000026542](https://wwwcfprd.doa.louisiana.gov/osp/lapac/agency/pdf/9041300-03.pdf) | Louisiana Department of Environmental Quality, July 2026 | A statement of work for firms that review air, water and waste permits. | The environmental test, and about the work and not a system. Done. |
+| [DOI Permit Solution, 140D0425R0114](https://sam.gov/opp/9b4d64e0809443df82424b563666e155/view) | Department of the Interior, July 2025 | Twelve needs for a system that serves several bureaus. | Short. Done. |
+| [Permit support, W9127823L0022](https://sam.gov/opp/04a9e16d9ac54610b2147d070ee0b520/view) | U.S. Army Corps of Engineers, June 2023 | Eleven tasks for permits in waters and wetlands. | The federal test. Done. |
+| [On-Call Building Plan Review and Inspection Services](https://www.sherwoodoregon.gov/wp-content/uploads/2026/04/Sherwood-Building-RFP-Final-4-13-26.pdf) | City of Sherwood, Oregon, April 2026 | What a small city asks of the firms that review and inspect for it. | Short. Done: section 4. |
+| [Electronic Permit and Case Record System](https://boston.gov/sites/default/files/file/2024/01/Electronic%20Permit%20and%20Case%20Record%20System_0.pdf) | City of Boston, December 2023 | A system for a health commission’s permits and inspections. | Saved for Inspections. |
+| [Online permitting notice](https://www.sandiego.gov/sites/default/files/2026-11/dsd_permitting_rfp.pdf) | City of San Diego, November 2026 | A one-page notice. The request itself is on a bidding site. | Worth reading once its requirements are public. |
+
 ## Suggested order
 
 1. North Carolina's hearings RFP against Appeals, our deepest domain. Done: see [rfi-analysis-appeals.md](rfi-analysis-appeals.md).
@@ -304,3 +320,4 @@ Court case management became a core domain in December 2026, the library’s fir
 21. D.C. Superior Court and the Judicial Council of California against court case management, the first state domain. Done: see [rfi-analysis-courts.md](rfi-analysis-courts.md). Next, the Judicial Council’s case management, courtroom and public access areas, and Vermont’s e-courts tab against the party portal.
 22. DCSA, the Consumer Financial Protection Bureau, HUD and Tennessee against personnel vetting. Done: see [rfi-analysis-vetting.md](rfi-analysis-vetting.md). Next, the FBI and the National Geospatial-Intelligence Agency on yearly financial reports from people with access to classified information.
 23. HUD, AmeriCorps, Justice, the Office of the National Coordinator for Health IT, the National Library of Medicine, San Diego, California State Parks and HUD’s Inspector General against ethics and financial disclosure. Done: see [rfi-analysis-ethics.md](rfi-analysis-ethics.md).
+24. New Jersey, Kitsap County, Malibu, Louisiana, Interior, the Army Corps and Sherwood against permits and plan review. Done: see [rfi-analysis-permits.md](rfi-analysis-permits.md). Next, Boston against Inspections, once we write it.
