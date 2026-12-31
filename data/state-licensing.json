@@ -6641,6 +6641,7 @@
             "givenUpAt",
             "signedInAt",
             "leftAt",
+            "qualificationId",
             "note"
           ],
           "relationship": "Each person who will sit the exam has one, and it shows whether they came."
@@ -6731,8 +6732,7 @@
             "decision",
             "reasons",
             "similarDecisions",
-            "document",
-            "privateAdviceCount"
+            "document"
           ],
           "relationship": "Each question the board, its panel or its reviewer decides has a record of its own, with who took part."
         },
@@ -6929,9 +6929,7 @@
             "placedBy",
             "startsAt",
             "liftedBy",
-            "liftedAt",
-            "reason",
-            "onlyWarns"
+            "liftedAt"
           ],
           "relationship": "Another agency, or a case here, can hold a license or a renewal. The holder sees whom to call."
         },
@@ -7819,6 +7817,11 @@
           "parent": "regulatoryApplicationId",
           "child": "examSeatId",
           "field": "regulatoryApplicationId"
+        },
+        {
+          "parent": "qualificationId",
+          "child": "examSeatId",
+          "field": "qualificationId"
         },
         {
           "parent": "licenseHolderId",
