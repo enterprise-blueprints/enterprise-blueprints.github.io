@@ -197,10 +197,10 @@ The city issued this request for proposals on September 23, 2022. Attachment 2 i
 | 58 | Stop work on a case during an appeal, and charge staff time for it | Awkward | req.appeal | The order can be on hold, but staff time has no place. |
 | 59 | Follow liens and their release | Fits | req.lien | |
 | 60 | Carry the violations from the first notice to the next | Fits | req.notice | |
-| 61 | Follow cases sent to the city attorney | Nowhere | |  |
+| 61 | Follow cases sent to the city attorney | Nowhere | | Legal matters, a domain added since, follows them. |
 | 62 | Let the city define how a complaint can end | Fits | req.firststep, req.programrules | |
 | 63 | Follow agreements and send reminders | Fits | req.settle, req.task | |
-| 64 | Follow the status of lawsuits | Nowhere | |  |
+| 64 | Follow the status of lawsuits | Nowhere | | Legal matters, a domain added since, follows them. |
 | 65 | Send a courtesy notice, then a notice of violation, then a citation, two weeks apart | Fits | req.nextstep | |
 | 66 | Use Microsoft Word templates that staff can change | Platform | |  |
 | 67 | Leave fixed items out of the next letter | Fits | req.notice, violationId | |

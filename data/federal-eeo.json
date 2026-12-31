@@ -251,7 +251,13 @@
           "id": "step.withdraw",
           "persona": "role.employee",
           "title": "Withdraw or go to court",
-          "handoff": "The employee withdraws in writing, or tells the office they have sued, and the office stops the work and records why the matter ended."
+          "handoff": "The employee withdraws in writing, or tells the office they have sued, and the office stops the work and records why the matter ended.",
+          "leadsTo": [
+            {
+              "domain": "legal",
+              "step": "step.log-lawsuit"
+            }
+          ]
         }
       ]
     },

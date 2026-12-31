@@ -96,6 +96,7 @@ A new domain moves through three stages. Public records and hiring reached the s
 | Federal benefit claims | Core |
 | Federal contact center | Core |
 | Executive correspondence and tasking | Core |
+| Legal matters | Core |
 | Federal acquisition | Core |
 | Federal contract administration | Core |
 | Federal Inspector General audits, inspections and evaluations | Core |
