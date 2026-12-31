@@ -327,6 +327,18 @@ Professional and business licensing became a core domain in December 2026, and w
 | [Licensing system, request for information](https://www.governmentcontracts.us/government-contracts/opportunity-details/84798899299814408.htm?searchText=Safety) | Vermont Office of Professional Regulation, December 2025 | Seven pages of goals, with a prosecutor’s case system and a docket. | The newest one. Done. |
 | [Licensing system, RFP 2026-ADMIN-01](https://apps.das.nh.gov/NHProcurement/File/rfp-2026-admin-01.pdf) | New Hampshire, 2026 | Not read. The site refuses automated reading. | The best next test, once someone downloads it. |
 
+## Legal matters
+
+Legal matters became a core domain in December 2026, and we tested it against the first four documents below in [rfi-analysis-legal.md](rfi-analysis-legal.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Legal case management and billing, RFP-PRC-FY26-0394](https://media.governmentnavigator.com/media/bid/1753293461_2025-07-23_RFP-PRC-FY26-0394.pdf) | Santa Clara County, California, July 2025 | 243 functional requirements, and 21 for its defense counsel office. | The most detailed one, above all on charging offices. Done. |
+| [Legal case management, RFP 23-934](https://www.cityoftulsa.org/media/21665/rfp-23-934-plus-addendum-2.pdf) | Tulsa, Oklahoma, March 2023 | 82 short requirements, with discovery and witnesses. | Done: Attachment A. |
+| [Legal case and document management, RFP 1284](https://media.governmentnavigator.com/media/bid/1742325349_RFP_1284_-_Legal_Case_and_Document_Management_System.pdf) | San Diego County, California, March 2025 | A statement of work. The detailed requirements are in a separate workbook. | Done: sections 1 to 5.1. |
+| [Civil matter and case management, RFP KC001265](https://cdn.kingcounty.gov/-/media/king-county/depts/pao/documents/rfp-use-cases/kc001265/kc001265-rfp.pdf?rev=52802680350742ee99245be632605870&hash=07395A5EBEA49A358D08C2A6C098FE1A) | King County, Washington, 2025 | Goals, objectives and the stages of advice and of a case. The detailed requirements are in two attachments. | Done: the main document. |
+| [Records management](https://www.cityofwhiteplains.com/DocumentCenter/View/12026/RFP-Records-Management-Final) | White Plains, New York, 2026 | Everything a small law office does, and contracts for every department. | Not scored. A good next test. |
+
 ## Suggested order
 
 1. North Carolina's hearings RFP against Appeals, our deepest domain. Done: see [rfi-analysis-appeals.md](rfi-analysis-appeals.md).
@@ -356,3 +368,4 @@ Professional and business licensing became a core domain in December 2026, and w
 25. Boston, Malibu’s code officers, the Texas Railroad Commission, HUD, FDA and Hawaii against inspections and enforcement. Done: see [rfi-analysis-inspections.md](rfi-analysis-inspections.md). Next, Clark County, Washington.
 26. Nebraska, Delaware, Texas’s court certification commission and Vermont against professional and business licensing. Done: see [rfi-analysis-licensing.md](rfi-analysis-licensing.md). Next, New Hampshire.
 27. Missouri, Alabama, Delaware and Indiana against benefits based on need. Done: see [rfi-analysis-needs.md](rfi-analysis-needs.md). Next, Alabama’s child care request.
+28. Santa Clara County, Tulsa, San Diego County and King County against legal matters. Done: see [rfi-analysis-legal.md](rfi-analysis-legal.md). Next, White Plains.

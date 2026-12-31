@@ -10,7 +10,7 @@
   "summary": "An agency’s lawyers give advice, decide claims, defend lawsuits and answer subpoenas. They keep the evidence, meet each date, pay only what was approved, and get the cause fixed.",
   "overview": "Offices bring their questions to the agency’s lawyers, and people bring claims against the agency. The office checks each new matter for conflicts before anyone starts work. It gives each one a lead attorney and shows it only to the team. Lawyers keep their advice where the next lawyer can find it. A claim gets a decision and a letter that starts the time to sue. In a lawsuit, people are told to keep their records, and each court date has an owner. A settlement needs written approval at the right level, a signed release and a plan to fix the cause.",
   "example": "On October 6, 2026, an agency truck hits Elena Marsh on her bicycle. On January 11, 2027, the agency gets her claim for $68,400. The office checks for conflicts, and one attorney who used to work at her law firm stays out of it. The next day, 14 people are told to keep what they have. The driver says that his light was green, and on May 12 the agency denies the claim. Marsh sues in September. A garage video, saved because of the hold, shows that the truck turned without stopping. The Justice Department settles for $52,000 in January 2028. She signs a release on February 3 and is paid on February 24. By the end of April, the fleet office has put new mirrors on 22 trucks.",
-  "variation": "In a federal agency, the Justice Department conducts almost every lawsuit, and the agency’s lawyers prepare the facts and give advice. A state’s attorney general may do both, for every agency. A county or city attorney often handles claims, lawsuits, contracts and advice in one small office, or a risk manager decides the claims. Time limits differ, too. A federal agency has six months to decide an injury claim. In Washington State, a person can sue after 60 days. The days, the approval levels and the reviewers are settings, so each office can enter its own.",
+  "variation": "In a federal agency, the Justice Department conducts almost every lawsuit, and the agency’s lawyers prepare the facts and give advice. A state’s attorney general may do both, for every agency. A county or city attorney often handles claims, lawsuits, contracts and advice in one small office, or a risk manager decides the claims. Some counties’ lawyers charge the offices they work for, and others are paid from one budget. Time limits differ, too. A federal agency has six months to decide an injury claim. In Washington State, a person can sue after 60 days. The days, the approval levels and the reviewers are settings, so each office can enter its own.",
   "personas": [
     {
       "id": "role.claimant",
@@ -336,6 +336,30 @@
           "handoff": "The attorney sends the facts, the documents and a view of the case to whoever represents the agency."
         },
         {
+          "id": "step.answer-other-side",
+          "persona": "role.attorney",
+          "title": "Answer the other side",
+          "handoff": "The attorney splits each request for papers or answers into parts, and sends each part to whoever knows."
+        },
+        {
+          "id": "step.send-evidence",
+          "persona": "role.paralegal",
+          "title": "Hand over evidence",
+          "handoff": "The paralegal sends each approved set of papers, with its page numbers and a list of what was held back."
+        },
+        {
+          "id": "step.ready-witnesses",
+          "persona": "role.attorney",
+          "title": "Get witnesses ready",
+          "handoff": "The attorney keeps track of what each witness knows, what they said and when they can come."
+        },
+        {
+          "id": "step.follow-case",
+          "persona": "role.paralegal",
+          "title": "Follow the case in court",
+          "handoff": "The paralegal lists each filing and each ruling, and the stage the lawsuit has reached."
+        },
+        {
           "id": "step.record-result",
           "persona": "role.attorney",
           "title": "Record how it ended",
@@ -444,6 +468,12 @@
       ],
       "steps": [
         {
+          "id": "step.keep-firms",
+          "persona": "role.paralegal",
+          "title": "Keep a list of firms",
+          "handoff": "The paralegal keeps each firm’s contract, its limit, its insurance and what it does well."
+        },
+        {
           "id": "step.agree-scope",
           "persona": "role.attorney",
           "title": "Agree on the scope",
@@ -454,6 +484,18 @@
           "persona": "role.approver",
           "title": "Approve the firm",
           "handoff": "Someone with the authority approves the scope and the limit, and the paying office agrees."
+        },
+        {
+          "id": "step.share-work",
+          "persona": "role.counsel",
+          "title": "Share the work",
+          "handoff": "The firm takes the matter, adds its papers and says each month where the case stands."
+        },
+        {
+          "id": "step.ask-more",
+          "persona": "role.counsel",
+          "title": "Ask before spending more",
+          "handoff": "The firm asks before it hires an expert, adds a person or goes past its limit."
         },
         {
           "id": "step.send-bill",
@@ -476,17 +518,92 @@
       ]
     },
     {
+      "id": "process.charge",
+      "title": "Charge offices for legal work",
+      "description": "Some legal offices are paid by the offices they work for. The hours on each matter become a statement that the attorneys check first and the office can question.",
+      "capabilities": [
+        "cap.charging"
+      ],
+      "steps": [
+        {
+          "id": "step.set-our-rates",
+          "persona": "role.chief",
+          "title": "Set our rates",
+          "handoff": "The chief lawyer sets what an hour costs, by kind of work, client or matter."
+        },
+        {
+          "id": "step.check-statement",
+          "persona": "role.attorney",
+          "title": "Check the draft",
+          "handoff": "The attorneys look at their own lines before anyone else sees them."
+        },
+        {
+          "id": "step.send-statement",
+          "persona": "role.paralegal",
+          "title": "Send the statement",
+          "handoff": "The paralegal sends each office its statement, and the amount goes to finance."
+        },
+        {
+          "id": "step.question-charge",
+          "persona": "role.official",
+          "title": "Question a charge",
+          "handoff": "The office marks a line that looks wrong, and gets an answer or a credit."
+        }
+      ]
+    },
+    {
+      "id": "process.file",
+      "title": "Keep the file",
+      "description": "Papers, notes and names stay with the matter, so the next person can pick it up. Old files follow their schedule.",
+      "capabilities": [
+        "cap.legalfile",
+        "cap.search",
+        "cap.retention"
+      ],
+      "ongoing": true,
+      "steps": [
+        {
+          "id": "step.file-papers",
+          "persona": "role.paralegal",
+          "title": "File the papers",
+          "handoff": "The paralegal checks where each paper and email went, and marks what is private or final."
+        },
+        {
+          "id": "step.write-notes",
+          "persona": "role.attorney",
+          "title": "Write notes",
+          "handoff": "The attorney writes down what they learned from a call, a hearing or a witness."
+        },
+        {
+          "id": "step.keep-people",
+          "persona": "role.paralegal",
+          "title": "Keep one list of people",
+          "handoff": "The paralegal joins double entries, and keeps names and addresses current."
+        },
+        {
+          "id": "step.search-files",
+          "persona": "role.paralegal",
+          "title": "Search the files",
+          "handoff": "The paralegal finds and holds the files that a records request or an audit names."
+        },
+        {
+          "id": "step.close-old",
+          "persona": "role.paralegal",
+          "title": "Close out old files",
+          "handoff": "The paralegal transfers or destroys files on schedule, once someone approves."
+        }
+      ]
+    },
+    {
       "id": "process.run",
       "title": "Run the office",
       "description": "The chief lawyer watches dates, workload and cost, and shows leaders what the agency keeps paying for. Staff close files and keep records.",
       "capabilities": [
-        "cap.tracking",
         "cap.matteropening",
+        "cap.tracking",
         "cap.reporting",
         "cap.communication",
-        "cap.assist",
-        "cap.search",
-        "cap.retention"
+        "cap.assist"
       ],
       "ongoing": true,
       "steps": [
@@ -533,22 +650,16 @@
           "handoff": "The attorney checks that nothing is owed, ends the hold and writes down the result."
         },
         {
+          "id": "step.list-past-jobs",
+          "persona": "role.attorney",
+          "title": "List past jobs",
+          "handoff": "Each lawyer lists the firms, clients and major cases they worked for before."
+        },
+        {
           "id": "step.check-suggestions",
           "persona": "role.attorney",
           "title": "Check suggestions",
           "handoff": "A person accepts, changes or rejects what an AI assistant suggests."
-        },
-        {
-          "id": "step.search-files",
-          "persona": "role.paralegal",
-          "title": "Search the files",
-          "handoff": "The paralegal finds and holds the files that a records request or an audit names."
-        },
-        {
-          "id": "step.close-old",
-          "persona": "role.paralegal",
-          "title": "Close out old files",
-          "handoff": "The paralegal transfers or destroys files on schedule, once someone approves."
         }
       ]
     }
@@ -558,7 +669,7 @@
       "id": "cap.matteropening",
       "title": "Opening legal matters",
       "description": "Each question, claim, lawsuit or subpoena becomes one matter, checked for conflicts, with one lead attorney and a team that can open it.",
-      "scope": "It covers requests, logging, conflict checks, walls, assignments, workload, hours and closing.",
+      "scope": "It covers requests, logging, past jobs, conflict checks, walls, assignments, workload, hours and closing.",
       "sources": [
         "source.wa-rpc-1-11",
         "source.santaclara-rfp",
@@ -590,10 +701,11 @@
       "id": "cap.lawsuits",
       "title": "Handling lawsuits",
       "description": "Each lawsuit has its dates, its documents and its result on file, whoever represents the agency in court.",
-      "scope": "It covers civil cases where the agency sues or is sued. Prosecution and the court’s own file are separate.",
+      "scope": "It covers civil cases where the agency sues or is sued, with their dates, filings, evidence and witnesses. Prosecution and the court’s own file are separate.",
       "sources": [
         "source.usc-28-516",
         "source.frcp-12",
+        "source.frcp-34",
         "source.king-rfp"
       ]
     },
@@ -634,10 +746,31 @@
       "id": "cap.outsidecounsel",
       "title": "Managing outside lawyers",
       "description": "Each outside firm works to an agreed scope and rates, and each bill line is checked against them.",
-      "scope": "It covers scopes, rates, limits, bills and costs by matter. The contract with the firm is in Contract administration.",
+      "scope": "It covers the list of firms, scopes, rates, limits, shared papers, bills and costs by matter. The contract with the firm is in Contract administration.",
       "sources": [
         "source.md-oag-2026",
         "source.santaclara-rfp"
+      ]
+    },
+    {
+      "id": "cap.legalfile",
+      "title": "Keeping the legal file",
+      "description": "Every paper, note and name on a matter is in one place, with its versions and who may read it.",
+      "scope": "It covers papers, templates, notes, and one entry for each person and firm. Editing papers and searching email need their own tools.",
+      "sources": [
+        "source.tulsa-rfp",
+        "source.santaclara-rfp",
+        "source.sandiego-rfp"
+      ]
+    },
+    {
+      "id": "cap.charging",
+      "title": "Charging offices for legal work",
+      "description": "An office that pays for its lawyers gets a checked statement of the hours, and can question any line.",
+      "scope": "It covers rates, drafts, statements, questions and credits. The finance system collects the money.",
+      "sources": [
+        "source.santaclara-rfp",
+        "source.sandiego-rfp"
       ]
     },
     {
@@ -987,6 +1120,47 @@
       ]
     },
     {
+      "id": "measure.filed",
+      "outcome": "outcome.protected",
+      "kind": "driver",
+      "title": "The next person can pick up the file.",
+      "measure": "Papers filed within a week",
+      "method": "The system compares the day each paper arrived with the day someone checked its place, its kind and its markings.",
+      "process": "process.file",
+      "owner": "role.paralegal",
+      "formula": "Papers checked within seven days after they arrived, divided by papers that arrived.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "records": [
+        "legalDocumentId"
+      ],
+      "sources": [
+        "source.tulsa-rfp"
+      ]
+    },
+    {
+      "id": "measure.statements",
+      "outcome": "outcome.protected",
+      "kind": "driver",
+      "title": "Offices are charged right the first time.",
+      "measure": "Statement lines with no credit",
+      "method": "The system counts the lines on each statement that were later credited or moved.",
+      "process": "process.charge",
+      "owner": "role.chief",
+      "formula": "Statement lines never credited or moved, divided by statement lines sent.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Quarterly",
+      "records": [
+        "officeStatementId",
+        "timeId"
+      ],
+      "sources": [
+        "source.santaclara-rfp"
+      ]
+    },
+    {
       "id": "measure.assist",
       "outcome": "outcome.advised",
       "kind": "driver",
@@ -1010,7 +1184,7 @@
       "title": "Records searches are returned on time.",
       "measure": "Records searches returned by their due date",
       "method": "Each quarter the search log compares each search’s return date with its due date.",
-      "process": "process.run",
+      "process": "process.file",
       "owner": "role.paralegal",
       "formula": "Searches returned by their due date, divided by searches due in the quarter.",
       "unit": "percent",
@@ -1027,7 +1201,7 @@
       "title": "Files are kept, transferred and destroyed on schedule.",
       "measure": "Files disposed of within 90 days after their period ends",
       "method": "Each year the paralegal lists the files whose period ended and compares each one’s disposal date with the end of its period. A file disposed of while a hold was open is reported on its own.",
-      "process": "process.run",
+      "process": "process.file",
       "owner": "role.paralegal",
       "formula": "Files transferred or destroyed within 90 days after their period ended, divided by files whose period ended.",
       "unit": "percent",
@@ -1227,12 +1401,44 @@
       "description": "The rule lists reasons to refuse, such as a law against it, classified facts, a secret source or a trade secret."
     },
     {
+      "id": "source.frcp-6",
+      "kind": "guidance",
+      "title": "Federal Rule of Civil Procedure 6 · Counting days",
+      "url": "https://www.law.cornell.edu/rules/frcp/rule_6",
+      "checked": "2026-12-31",
+      "description": "Every day counts, weekends included. When the last day is a Saturday, a Sunday or a legal holiday, the time runs to the next day that isn’t."
+    },
+    {
       "id": "source.frcp-12",
       "kind": "guidance",
       "title": "Federal Rule of Civil Procedure 12 · Time to answer a lawsuit",
       "url": "https://www.law.cornell.edu/rules/frcp/rule_12",
       "checked": "2026-12-31",
       "description": "Most defendants have 21 days to answer. The United States and its agencies have 60 days after the United States attorney is served."
+    },
+    {
+      "id": "source.frcp-26",
+      "kind": "guidance",
+      "title": "Federal Rule of Civil Procedure 26 · Trading evidence",
+      "url": "https://www.law.cornell.edu/rules/frcp/rule_26",
+      "checked": "2026-12-31",
+      "description": "A party that holds something back as private has to describe it without giving it away. An answer that turns out to be wrong or incomplete has to be corrected."
+    },
+    {
+      "id": "source.frcp-33",
+      "kind": "guidance",
+      "title": "Federal Rule of Civil Procedure 33 · Written questions",
+      "url": "https://www.law.cornell.edu/rules/frcp/rule_33",
+      "checked": "2026-12-31",
+      "description": "Answers and objections are due 30 days after the questions are served, unless the court or the two sides change it."
+    },
+    {
+      "id": "source.frcp-34",
+      "kind": "guidance",
+      "title": "Federal Rule of Civil Procedure 34 · Requests for papers",
+      "url": "https://www.law.cornell.edu/rules/frcp/rule_34",
+      "checked": "2026-12-31",
+      "description": "A written response to a request for papers is due 30 days after it is served, unless the court or the two sides change it."
     },
     {
       "id": "source.frcp-37",
@@ -1500,8 +1706,8 @@
             ]
           }
         ],
-        "includes": "The model covers requests for legal advice, claims against the agency for an injury or a loss, and civil lawsuits by or against it. It covers subpoenas and other demands for files and testimony. It covers conflict checks, walls between lawyers, legal holds, court dates, settlements and judgments, releases, payments, and fixing the cause. It also covers outside lawyers and their bills, hours, workload, costs and records.",
-        "excludes": "The model leaves out prosecution, public defense and the court’s own file. An EEO complaint, a bid protest, a contract claim or a grievance starts in its own domain, and comes here only when it goes to court. Requests for public records go to Public records. Money that others owe the agency is collected elsewhere. The model doesn’t know every court’s rules, so an attorney confirms each date. Searching email and marking up documents need their own tools.",
+        "includes": "The model covers requests for legal advice, claims against the agency for an injury or a loss, and civil lawsuits by or against it. It covers subpoenas and other demands for files and testimony. It covers conflict checks, walls between lawyers, legal holds, court dates, filings, evidence and witnesses. It covers settlements and judgments, releases, payments, and fixing the cause. It also covers outside lawyers and their bills, hours, charging offices for legal work, workload, costs, papers and records.",
+        "excludes": "The model leaves out prosecution, public defense and the court’s own file. An EEO complaint, a bid protest, a contract claim or a grievance starts in its own domain, and comes here only when it goes to court. Requests for public records go to Public records. Money that others owe the agency is collected elsewhere. The model doesn’t know any court’s rules. An office types in its own or loads a set that it buys, and an attorney confirms each date. Searching email, numbering pages and marking up documents need their own tools.",
         "environment": [
           {
             "title": "Almost everything is private",
@@ -1586,6 +1792,18 @@
             "record": "legalDemandId"
           },
           {
+            "id": "term.discovery",
+            "term": "Discovery",
+            "definition": "The part of a lawsuit when each side can ask the other for papers, written answers and testimony.",
+            "record": "discoveryRequestId"
+          },
+          {
+            "id": "term.motion",
+            "term": "Motion",
+            "definition": "A request to the judge to decide something, such as keeping a video private.",
+            "record": "courtFilingId"
+          },
+          {
             "id": "term.engagement",
             "term": "Engagement",
             "definition": "The agreed work of one outside firm on one matter: the scope, the people, the rates and the limit.",
@@ -1621,6 +1839,8 @@
           ],
           "requirements": [
             "req.parties",
+            "req.onelist",
+            "req.pastjobs",
             "req.checknames",
             "req.wall",
             "req.conflict"
@@ -1689,6 +1909,7 @@
             "A moved date erases the old one."
           ],
           "requirements": [
+            "req.daterules",
             "req.logsuit",
             "req.setdates",
             "req.confirmdates",
@@ -1698,6 +1919,23 @@
             "req.weighdemand",
             "req.approvetestimony",
             "req.answerdemand"
+          ]
+        },
+        {
+          "id": "challenge.scattered",
+          "title": "The case is in five places",
+          "description": "The papers are on a laptop, the witness list is in a notebook, and the last ruling is in someone’s email.",
+          "causes": [
+            "Each person keeps a file of their own.",
+            "Nobody writes down what was sent."
+          ],
+          "requirements": [
+            "req.papers",
+            "req.notes",
+            "req.followcase",
+            "req.discovery",
+            "req.handover",
+            "req.witnesses"
           ]
         },
         {
@@ -1724,12 +1962,30 @@
             "Each program keeps its own list."
           ],
           "requirements": [
+            "req.firmlist",
             "req.scope",
             "req.approvefirm",
+            "req.firmwork",
+            "req.firmrequest",
             "req.sendbill",
             "req.checkbill",
             "req.approvebill",
             "req.loghours"
+          ]
+        },
+        {
+          "id": "challenge.mysterycharge",
+          "title": "Offices don’t know what they’re paying for",
+          "description": "A total arrives with no hours, no rate and nobody to ask.",
+          "causes": [
+            "Hours are typed again into another system.",
+            "Mistakes are found after the bill goes out."
+          ],
+          "requirements": [
+            "req.ourrates",
+            "req.draftstatement",
+            "req.officestatement",
+            "req.questioncharge"
           ]
         },
         {
@@ -1773,6 +2029,7 @@
           "capabilities": [
             "cap.settlements",
             "cap.outsidecounsel",
+            "cap.charging",
             "cap.reporting"
           ]
         },
@@ -1780,6 +2037,7 @@
           "id": "group.running",
           "title": "Running the office",
           "capabilities": [
+            "cap.legalfile",
             "cap.tracking",
             "cap.communication",
             "cap.search",
@@ -1820,7 +2078,7 @@
           "capability": "cap.matteropening",
           "measure": "measure.conflicts",
           "problem": "Two lawyers work on the same accident for a month, one on the claim and one on the insurance.",
-          "statement": "The paralegal opens a matter with a number, a type, the office it’s for, the day it arrived and everyone involved. Advice, a claim, a lawsuit and a subpoena are all matters. When one leads to another, such as a claim that becomes a lawsuit, the second points to the first.",
+          "statement": "The paralegal opens a matter with a number, a type, the office it’s for, the day it arrived and everyone involved. Advice, a claim, a lawsuit and a subpoena are all matters. When a claim becomes a lawsuit, the second points to the first. A large matter can have smaller ones inside it, and a new one can start as a copy of an earlier one.",
           "story": "As a paralegal, I want one record for each piece of work, so nothing is opened twice.",
           "rule": "Other systems see only the matter’s number, never its name. A quick question that takes a few minutes can be answered on the request, without a matter.",
           "sources": [
@@ -1860,13 +2118,36 @@
           ]
         },
         {
+          "id": "req.pastjobs",
+          "title": "List where each lawyer worked before",
+          "step": "step.list-past-jobs",
+          "capability": "cap.matteropening",
+          "measure": "measure.conflicts",
+          "problem": "The new attorney spent six years at the firm on the other side, and the check finds nothing.",
+          "statement": "Each attorney and paralegal lists the firms, clients and major cases they worked for before, with the dates. They add to it when something changes, and look at it again each year. Every conflict check searches these lists along with the matters.",
+          "story": "As an agency attorney, I want to list my old clients once, so I don’t have to remember them for every new matter.",
+          "rule": "Nobody gets a matter before their list is done. Only the person and the chief lawyer can read it, because an old client’s name can be private.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.wa-rpc-1-11"
+          ],
+          "acceptance": [
+            "Haddad’s list shows the firm that he left in August 2026, and the check on January 11 finds it.",
+            "An attorney who starts on a Monday can’t be assigned until the list is signed."
+          ],
+          "entities": [
+            "pastJobId",
+            "conflictCheckId"
+          ]
+        },
+        {
           "id": "req.checknames",
           "title": "Search every matter for the same names",
           "step": "step.check-names",
           "capability": "cap.matteropening",
           "measure": "measure.conflicts",
           "problem": "The office finds out in the second month that it once advised the other side.",
-          "statement": "The system searches the people in every matter, open and closed, and what each lawyer has declared about past work. It looks for other names and close spellings. The result goes to the chief lawyer. The paralegal sees only that there may be a match, because the other matter may be private.",
+          "statement": "The system searches the people in every matter, open and closed, and each lawyer’s list of past jobs. It looks for other names and close spellings. The result goes to the chief lawyer. The paralegal sees only that there may be a match, because the other matter may be private.",
           "story": "As a chief lawyer, I want each new name checked against everything we have, so we find a problem on the first day.",
           "rule": "Work can’t start until the check is done. It keeps the names searched, the day, and who looked at the result.",
           "sources": [
@@ -1880,6 +2161,7 @@
           "entities": [
             "conflictCheckId",
             "casePartyId",
+            "pastJobId",
             "legalMatterId"
           ]
         },
@@ -1890,7 +2172,7 @@
           "capability": "cap.matteropening",
           "measure": "measure.conflicts",
           "problem": "Everyone agrees that a lawyer will stay out of the case, and the system still shows it to him.",
-          "statement": "The chief lawyer decides whether a match is a real conflict. If it is, they name who has to stay out, and the system closes the matter to that person at once. If the whole office has a conflict, the matter goes to an outside firm. The reason stays with the check, and only the chief lawyer can read it.",
+          "statement": "The chief lawyer decides whether a match is a real conflict. If it is, they name who has to stay out, and the system closes the matter to that person at once. A wall can keep out a whole team, when two parts of the office have to stay apart. If the whole office has a conflict, the matter goes to an outside firm. The reason stays with the check, and only the chief lawyer can read it.",
           "story": "As a chief lawyer, I want a wall that works in the system, so I can show that it was there.",
           "rule": "A wall starts the day it’s decided and stays after the matter closes. The person can’t find the matter in a search, a list or a count, and can’t be added to the team.",
           "sources": [
@@ -2356,7 +2638,7 @@
           "capability": "cap.lawsuits",
           "measure": "measure.courtdates",
           "problem": "One calendar says the 9th, another says the 12th, and nobody knows which came from the judge.",
-          "statement": "The paralegal enters each deadline, hearing and deposition with the rule, the law or the order that set it, and who is responsible. For common events, such as being served, the system suggests the dates that follow. The dates show on the team’s own calendars.",
+          "statement": "The paralegal enters each deadline, hearing and deposition with the rule, the law or the order that set it, and who is responsible. For common events, such as being served, the office’s own rules suggest the dates that follow. The dates show on the team’s own calendars.",
           "story": "As a paralegal, I want the usual dates suggested, so I check them and don’t count days by hand.",
           "rule": "A suggested date is marked as one until an attorney confirms it. Each date has one person responsible, and a backup.",
           "sources": [
@@ -2370,6 +2652,7 @@
           ],
           "entities": [
             "matterDateId",
+            "dateRuleId",
             "legalMatterId"
           ]
         },
@@ -2441,6 +2724,106 @@
             "matterDateId",
             "casePartyId",
             "taskId"
+          ]
+        },
+        {
+          "id": "req.discovery",
+          "title": "Answer the other side’s questions in time",
+          "step": "step.answer-other-side",
+          "capability": "cap.lawsuits",
+          "measure": "measure.courtdates",
+          "problem": "A list of 40 questions arrives, and the attorney works through it alone in the last week.",
+          "statement": "In a lawsuit, each side can ask the other for papers, written answers and testimony. Lawyers call this discovery. The attorney logs each request, splits it into parts, and sends each part to the person who knows. What the agency asks the other side is tracked the same way.",
+          "story": "As an agency attorney, I want to see which answers are still missing, so I can ask for them before the last day.",
+          "rule": "An answer or an objection goes out by the last day, and each objection has a reason. An answer that turns out to be wrong is corrected.",
+          "sources": [
+            "source.frcp-33",
+            "source.frcp-34",
+            "source.frcp-26",
+            "source.tulsa-rfp",
+            "source.king-rfp"
+          ],
+          "acceptance": [
+            "A request for papers served on November 22, 2027, is due on December 22.",
+            "Six of nine parts are in by December 10, and the fleet office gets a reminder for the rest."
+          ],
+          "entities": [
+            "discoveryRequestId",
+            "matterDateId",
+            "taskId"
+          ]
+        },
+        {
+          "id": "req.handover",
+          "title": "Keep a list of what was handed over",
+          "step": "step.send-evidence",
+          "capability": "cap.lawsuits",
+          "measure": "measure.courtdates",
+          "problem": "The other side says that it never got the video, and nobody can prove otherwise.",
+          "statement": "Each set of papers that goes out has a number, a day, the pages in it and the way it went. A list of what was held back goes with it. What arrives from the other side is listed the same way. The agency’s own evidence tool numbers the pages and covers what is private.",
+          "story": "As a paralegal, I want to show exactly what we sent and when, so nobody can say we hid something.",
+          "rule": "An attorney approves each set before it goes out, and nobody changes it afterward. If something private went out by mistake, the system shows who has it.",
+          "sources": [
+            "source.frcp-26",
+            "source.frcp-34",
+            "source.tulsa-rfp"
+          ],
+          "acceptance": [
+            "Set 1 goes out on December 22, 2027, with 214 pages and the garage video, and the receipt is on file.",
+            "Three papers are held back, each with a reason that gives nothing away."
+          ],
+          "entities": [
+            "productionId",
+            "discoveryRequestId",
+            "legalDemandId"
+          ]
+        },
+        {
+          "id": "req.witnesses",
+          "title": "Keep track of each witness",
+          "step": "step.ready-witnesses",
+          "capability": "cap.lawsuits",
+          "measure": "measure.courtdates",
+          "problem": "Two people call the same witness on the same day, and neither knows that he moves away in June.",
+          "statement": "The matter shows what each witness knows, who talked to them and when, their statement, and the days they can’t come. The attorney sees who still has to be asked or sent a subpoena. When a hearing moves, each witness who is needed gets the new date.",
+          "story": "As an agency attorney, I want to know who can come and what they’ll say, so nothing surprises me in court.",
+          "rule": "A witness’s home address and phone are shown only to the team. A statement is kept as it was given, and a change is a new one.",
+          "sources": [
+            "source.tulsa-rfp",
+            "source.king-rfp"
+          ],
+          "acceptance": [
+            "The garage’s mechanic gave a statement on January 22, 2027, and can’t come in the first week of December.",
+            "A witness who hasn’t agreed to a date shows on the attorney’s list."
+          ],
+          "entities": [
+            "casePartyId",
+            "matterDateId",
+            "legalDocumentId"
+          ]
+        },
+        {
+          "id": "req.followcase",
+          "title": "Follow each filing and ruling",
+          "step": "step.follow-case",
+          "capability": "cap.lawsuits",
+          "measure": "measure.courtdates",
+          "problem": "A motion was decided two weeks ago, and the team reads about it in the newspaper.",
+          "statement": "The matter shows the stage a lawsuit has reached: the answer, trading evidence, motions, mediation, trial or appeal. Each filing by either side is listed with its day, when an answer is due, the hearing and what the judge decided. A ruling suggests the dates that follow.",
+          "story": "As a paralegal, I want one page that tells the whole case, so I can answer a question about it in a minute.",
+          "rule": "A filing counts from the day the court has it. An appeal stays on the same matter, with its own court and number.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.king-rfp"
+          ],
+          "acceptance": [
+            "The motion of November 16, 2027, shows its hearing on December 14 and the ruling from that day.",
+            "The page shows the trial date, the next hearing and each motion with no ruling yet."
+          ],
+          "entities": [
+            "courtFilingId",
+            "matterDateId",
+            "legalMatterId"
           ]
         },
         {
@@ -2704,6 +3087,29 @@
           ]
         },
         {
+          "id": "req.firmlist",
+          "title": "Keep a list of firms that are ready to work",
+          "step": "step.keep-firms",
+          "capability": "cap.outsidecounsel",
+          "measure": "measure.bills",
+          "problem": "The firm’s insurance ran out in March, and it was in court for the agency in May.",
+          "statement": "Each firm, or lawyer who works alone, has one entry: its contract, the limit on that contract, its insurance, what it’s good at and how its earlier work went. The system adds up what every matter has spent against the contract. It warns before the contract or the insurance ends.",
+          "story": "As a paralegal, I want one list of firms we can call, so we don’t start a search on the day we’re sued.",
+          "rule": "A firm with no current contract or insurance can’t get new work. What the office writes about a firm’s work stays inside the office.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.md-oag-2026"
+          ],
+          "acceptance": [
+            "The harbor firm’s contract allows $300,000 a year, and $61,000 of it is spent, on four matters.",
+            "Insurance that ends in 30 days shows on the paralegal’s list."
+          ],
+          "entities": [
+            "counselFirmId",
+            "counselEngagementId"
+          ]
+        },
+        {
           "id": "req.scope",
           "title": "Agree on the work, the people and the rates",
           "step": "step.agree-scope",
@@ -2745,6 +3151,54 @@
             "At $68,000 the attorney gets a warning."
           ],
           "entities": [
+            "counselEngagementId",
+            "signingAuthorityId"
+          ]
+        },
+        {
+          "id": "req.firmwork",
+          "title": "Trade papers and news with a firm in one place",
+          "step": "step.share-work",
+          "capability": "cap.outsidecounsel",
+          "measure": "measure.bills",
+          "problem": "The firm emails a draft to three people, and two of them change it.",
+          "statement": "The firm gets a new matter with its papers on the firm’s own page, and says whether it can take it. It adds its drafts and filings there, and says each month where the case stands. The attorney hears about each one.",
+          "story": "As outside counsel, I want one place for the papers, so I’m not looking for an attachment from March.",
+          "rule": "A firm sees only its own matters, and only the papers that the attorney shared. Its access ends when the work ends.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.sandiego-rfp"
+          ],
+          "acceptance": [
+            "The harbor firm gets 14 papers on June 2, 2027, and takes the matter the same day.",
+            "Someone whom the firm takes off its list can’t open the page an hour later."
+          ],
+          "entities": [
+            "counselEngagementId",
+            "legalDocumentId",
+            "counselFirmId"
+          ]
+        },
+        {
+          "id": "req.firmrequest",
+          "title": "Have a firm ask before it spends more",
+          "step": "step.ask-more",
+          "capability": "cap.outsidecounsel",
+          "measure": "measure.bills",
+          "problem": "A bill has $9,000 for an expert whom nobody at the agency had heard of.",
+          "statement": "Before a firm hires an expert or an investigator, adds a person or goes past its limit, it asks on its page. It says what it needs, why, what it costs and by when. Someone with the authority answers there.",
+          "story": "As outside counsel, I want a yes in writing before I hire an expert, so I know that I’ll be paid back.",
+          "rule": "A cost that needed a yes and has none shows as a problem on the bill. A no has a reason.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.md-oag-2026"
+          ],
+          "acceptance": [
+            "The firm asks on June 22, 2027, for a harbor expert at $6,500, and hears yes on June 24.",
+            "When the expert’s bill arrives, the approved amount shows next to it."
+          ],
+          "entities": [
+            "firmRequestId",
             "counselEngagementId",
             "signingAuthorityId"
           ]
@@ -2820,6 +3274,194 @@
           ]
         },
         {
+          "id": "req.ourrates",
+          "title": "Set what the lawyers’ time costs",
+          "step": "step.set-our-rates",
+          "capability": "cap.charging",
+          "measure": "measure.statements",
+          "problem": "The rate went up in July, and half of the statements still use the old one.",
+          "statement": "Some legal offices charge the offices they work for. The chief lawyer sets what an hour costs for each kind of work, such as an attorney’s or a paralegal’s. One client or one matter can have a rate of its own. An office can also pay a flat fee, or nothing.",
+          "story": "As a chief lawyer, I want each rate to have a start date, so a new one never changes an old statement.",
+          "rule": "An hour is charged at the rate for the day it was worked. A rate for one matter comes before one for a client, and that comes before the usual one.",
+          "sources": [
+            "source.santaclara-rfp"
+          ],
+          "acceptance": [
+            "An attorney’s hour costs $160 until June 30, 2027, and $165 after that.",
+            "Work for the audit office shows its hours and no charge."
+          ],
+          "entities": [
+            "ourRateId",
+            "timeId"
+          ]
+        },
+        {
+          "id": "req.draftstatement",
+          "title": "Check the hours before anyone is charged",
+          "step": "step.check-statement",
+          "capability": "cap.charging",
+          "measure": "measure.statements",
+          "problem": "An office is charged for a meeting about someone else’s case.",
+          "statement": "Each month the system puts the hours and costs that can be charged into a draft for each office. The attorneys look at their own lines. They can fix the words, move a line to the right matter, split it, or hold it for later.",
+          "story": "As an agency attorney, I want to see my lines before the client does, so I’m not explaining a mistake.",
+          "rule": "A draft locks its hours, and only a few named people can change them after that. An hour that hasn’t been charged stays on a list until someone decides what to do with it.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.sandiego-rfp"
+          ],
+          "acceptance": [
+            "The draft for June 2027 has 22.5 hours for the harbor office, and one line is held.",
+            "Two hours that belong to two matters are split, one hour on each."
+          ],
+          "entities": [
+            "officeStatementId",
+            "timeId",
+            "matterCostId"
+          ]
+        },
+        {
+          "id": "req.officestatement",
+          "title": "Send each office a statement it can read",
+          "step": "step.send-statement",
+          "capability": "cap.charging",
+          "measure": "measure.statements",
+          "problem": "The harbor office gets a total of $3,600, and no idea what it paid for.",
+          "statement": "The statement lists each matter, who worked on it, the hours, the rate and what they did, in words that give no advice away. An office that isn’t charged gets the same page with hours only. The amount goes to the finance system, which collects it.",
+          "story": "As a paralegal, I want statements to go out on the same day each month, so offices can plan for them.",
+          "rule": "A statement that went out is never changed. A mistake is fixed with a credit that points to the line it takes back.",
+          "sources": [
+            "source.santaclara-rfp"
+          ],
+          "acceptance": [
+            "The June statement for the harbor office shows 22.5 hours and $3,600.",
+            "A credit of $320 in August takes back two of those hours."
+          ],
+          "entities": [
+            "officeStatementId",
+            "timeId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "req.questioncharge",
+          "title": "Let an office question a charge",
+          "step": "step.question-charge",
+          "capability": "cap.charging",
+          "measure": "measure.statements",
+          "problem": "A manager thinks that a line is wrong, and pays it because asking takes a month.",
+          "statement": "An office sees its statements on the same page as its questions to the lawyers. It can mark a line and say what looks wrong. The attorney who did the work answers, and the paralegal sends a credit or says why the charge stands.",
+          "story": "As a program official, I want to ask about one line, so I don’t have to hold up the whole bill.",
+          "rule": "A line in question isn’t collected until someone answers. The rest of the statement is still owed.",
+          "sources": [
+            "source.santaclara-rfp"
+          ],
+          "acceptance": [
+            "The harbor office asks about two hours on July 14, 2027, and gets a credit in August.",
+            "A question with no answer after ten days goes to the chief lawyer."
+          ],
+          "entities": [
+            "officeStatementId",
+            "timeId"
+          ]
+        },
+        {
+          "id": "req.papers",
+          "title": "Keep every paper with its matter",
+          "step": "step.file-papers",
+          "capability": "cap.legalfile",
+          "measure": "measure.filed",
+          "problem": "The signed agreement is on one attorney’s laptop, and she has retired.",
+          "statement": "Papers arrive from a page, a scan, the court or an email with the matter’s number on it. Each one gets its kind, its date, its writer and a place in the folders for that kind of matter. Letters, filings and agreements start from templates that fill in names and dates.",
+          "story": "As a paralegal, I want email to find the right matter by its number, so I don’t file messages one by one.",
+          "rule": "A new version never replaces an old one. A paper marked as final is locked, and so is a copy that went out. Private papers and lawyers’ advice are marked when they’re filed.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.tulsa-rfp",
+            "source.sandiego-rfp"
+          ],
+          "acceptance": [
+            "An email with 27-118 on it is in the file a minute later, for the paralegal to check.",
+            "A paper moved to another matter keeps its number and its history.",
+            "The list of letters on a matter prints with the date and the writer of each."
+          ],
+          "entities": [
+            "legalDocumentId",
+            "legalMatterTypeId",
+            "legalMatterId"
+          ]
+        },
+        {
+          "id": "req.notes",
+          "title": "Keep notes, and mark the private ones",
+          "step": "step.write-notes",
+          "capability": "cap.legalfile",
+          "measure": "measure.filed",
+          "problem": "An attorney’s view of a witness is in a paper notebook, and the next attorney starts over.",
+          "statement": "The team can write a short note on a matter, a person or a date, after a call or a hearing. The writer says who can read it: only themselves, the lawyers on the team or the whole team. Notes show in the order they were written.",
+          "story": "As an agency attorney, I want to leave what I learned for whoever comes next, so the case doesn’t depend on my memory.",
+          "rule": "A note isn’t changed after a day: a correction is a new note that points to it. A private note still belongs to the agency, and a hold covers it.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.tulsa-rfp"
+          ],
+          "acceptance": [
+            "A note from the hearing on December 14, 2027, shows under that date.",
+            "When the lead changes, the chief lawyer can open the earlier lead’s private notes to the new one."
+          ],
+          "entities": [
+            "staffNoteId",
+            "legalMatterId",
+            "matterDateId"
+          ]
+        },
+        {
+          "id": "req.onelist",
+          "title": "Keep one entry for each person and firm",
+          "step": "step.keep-people",
+          "capability": "cap.legalfile",
+          "measure": "measure.conflicts",
+          "problem": "One person is on four matters under three spellings, with two old addresses.",
+          "statement": "Each person, company, law firm and judge has one entry, with other names, where they work, and old addresses with their dates. A matter points to the entry and says what part the person has in it. The system warns about a likely double, and the paralegal joins the two.",
+          "story": "As a paralegal, I want to fix a phone number once, so it’s right on every matter.",
+          "rule": "Joining two entries keeps every matter and note from both. An entry never shows a matter that the reader can’t open, and doesn’t say that there is one.",
+          "sources": [
+            "source.santaclara-rfp",
+            "source.tulsa-rfp"
+          ],
+          "acceptance": [
+            "Marsh’s lawyer is on three matters, and a new phone number shows on all of them.",
+            "Two entries for one repair shop are joined, and both names still find it."
+          ],
+          "entities": [
+            "knownPartyId",
+            "casePartyId"
+          ]
+        },
+        {
+          "id": "req.daterules",
+          "title": "Keep the rules that suggest dates",
+          "step": "step.keep-settings",
+          "capability": "cap.tracking",
+          "measure": "measure.courtdates",
+          "problem": "A paralegal counts 30 days on a wall calendar, and the last one is a holiday.",
+          "statement": "Each rule says which event starts the count, how many days, whether weekends count, and what happens when the last day is a weekend or a holiday. A rule can be for one court or one kind of matter. An office types in its own, or loads a set that it buys and turns on the rules it wants.",
+          "story": "As a chief lawyer, I want common dates worked out the same way each time, so nobody counts on their fingers.",
+          "rule": "A rule only suggests a date, and an attorney still confirms it. When a rule or a holiday changes, the chief lawyer sees each open date that came from it.",
+          "sources": [
+            "source.frcp-6",
+            "source.santaclara-rfp",
+            "source.tulsa-rfp"
+          ],
+          "acceptance": [
+            "A request served on November 4, 2027, is due on Monday, December 6, because December 4 is a Saturday.",
+            "A new holiday changes three suggested dates, and marks two confirmed ones for an attorney to check."
+          ],
+          "entities": [
+            "dateRuleId",
+            "matterDateId"
+          ]
+        },
+        {
           "id": "req.task",
           "pattern": "pattern.tasks",
           "title": "Give each task an owner and a due date, and remind the owner",
@@ -2877,9 +3519,9 @@
           "capability": "cap.matteropening",
           "measure": "measure.moving",
           "problem": "Nobody can say whether the agency’s own lawyers cost more than a firm.",
-          "statement": "Attorneys and paralegals record their hours each day, by matter and kind of work. The list starts with the matters they touched. A supervisor approves the week. An office that charges its clients sends them a bill from the same hours.",
+          "statement": "Attorneys and paralegals record their hours each day, by matter and kind of work. The list starts with the matters they touched. Someone who helps on a private matter can add hours with only its number. The system reminds people whose week is short, a supervisor approves it, and the hours go on to the timekeeping system.",
           "story": "As an agency attorney, I want my matters listed for me, so recording time takes a minute.",
-          "rule": "Hours go on a matter or a named category. A mistake found after approval gets a second entry that points to the first.",
+          "rule": "Hours go on a matter or a named category, and only in a week that’s still open. A mistake found after approval gets a second entry that points to the first.",
           "sources": [
             "source.santaclara-rfp",
             "source.sandiego-rfp"
@@ -2951,7 +3593,7 @@
           "capability": "cap.matteropening",
           "measure": "measure.claimtime",
           "problem": "The council raises the approval limit, and the system still sends every claim to the mayor.",
-          "statement": "The chief lawyer keeps the kinds of matters, the days for each date, the proof to ask for, the approval levels and the templates. Each change has a start date and the law behind it. Someone tests it on an old matter first.",
+          "statement": "The chief lawyer keeps the kinds of matters, the days for each date, the proof to ask for, the last steps before closing, the approval levels and the templates. Each change has a start date and the law behind it. Someone tests it on an old matter first.",
           "story": "As a chief lawyer, I want to change a limit the day the law changes, so nobody follows the old one.",
           "rule": "A change applies to new matters. An open one keeps the days it started with, unless the law says otherwise.",
           "sources": [
@@ -2975,9 +3617,9 @@
           "capability": "cap.matteropening",
           "measure": "measure.moving",
           "problem": "A hold from a case that ended in 2019 is still stopping the agency from clearing its files.",
-          "statement": "Before closing, the attorney sees what is left: a date, a promise, a bill, a payment, a fix or an open hold. They record the result and end the hold, and everyone who was told to keep records is told that they can stop. If the matter starts again, it’s reopened with a reason, and its first closing date stays.",
+          "statement": "Before closing, the attorney sees what is left: a date, a promise, a bill, a payment, a fix, an open hold and the last steps for that kind of matter. They record the result and end the hold, and everyone who was told to keep records is told that they can stop. If the matter starts again, it’s reopened with a reason, and its first closing date stays.",
           "story": "As a program official, I want to hear when a hold is over, so I can clean up.",
-          "rule": "A hold ends only when no other matter needs the same records. People get a notice in writing when it ends.",
+          "rule": "Nobody can change a closed matter, or add papers or hours to it, unless it’s opened again. A hold ends only when no other matter needs the same records, and people are told in writing.",
           "sources": [
             "source.usgs-431-11",
             "source.king-rfp"
@@ -3393,6 +4035,98 @@
           ]
         },
         {
+          "id": "life.statement",
+          "title": "Statement",
+          "entity": "officeStatementId",
+          "description": "A statement is checked before an office sees it, and never changes after it goes out.",
+          "initial": "state.statement.draft",
+          "states": [
+            {
+              "id": "state.statement.draft",
+              "title": "Draft",
+              "description": "The hours are locked, and the attorneys are checking their lines."
+            },
+            {
+              "id": "state.statement.checked",
+              "title": "Checked",
+              "description": "Each attorney has looked, and what was held is off."
+            },
+            {
+              "id": "state.statement.sent",
+              "title": "Sent",
+              "description": "The office has it, and finance is collecting the amount."
+            },
+            {
+              "id": "state.statement.asked",
+              "title": "In question",
+              "description": "The office asked about a line."
+            },
+            {
+              "id": "state.statement.settled",
+              "title": "Settled",
+              "description": "It was paid, or credited, or had no charge.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.statement.check",
+              "from": "state.statement.draft",
+              "to": "state.statement.checked",
+              "label": "Finish checking",
+              "event": "The last attorney finishes.",
+              "actor": "role.attorney",
+              "condition": "Every line was looked at.",
+              "result": "Held lines wait for a later draft.",
+              "requirement": "req.draftstatement"
+            },
+            {
+              "id": "move.statement.send",
+              "from": "state.statement.checked",
+              "to": "state.statement.sent",
+              "label": "Send",
+              "event": "The paralegal sends it to the office.",
+              "actor": "role.paralegal",
+              "condition": "Each line has a rate, or no charge.",
+              "result": "The amount goes to finance.",
+              "requirement": "req.officestatement"
+            },
+            {
+              "id": "move.statement.ask",
+              "from": "state.statement.sent",
+              "to": "state.statement.asked",
+              "label": "Question a line",
+              "event": "The office marks a line.",
+              "actor": "role.official",
+              "condition": "It says what looks wrong.",
+              "result": "The attorney who did the work hears.",
+              "requirement": "req.questioncharge"
+            },
+            {
+              "id": "move.statement.answer",
+              "from": "state.statement.asked",
+              "to": "state.statement.sent",
+              "label": "Answer",
+              "event": "The attorney answers.",
+              "actor": "role.attorney",
+              "condition": "There is a reason or a credit.",
+              "result": "The office sees it on its page.",
+              "requirement": "req.questioncharge"
+            },
+            {
+              "id": "move.statement.settle",
+              "from": "state.statement.sent",
+              "to": "state.statement.settled",
+              "label": "Settle",
+              "event": "Finance confirms the payment.",
+              "actor": "role.paralegal",
+              "condition": "No line is in question.",
+              "result": "The hours show as charged.",
+              "requirement": "req.officestatement"
+            }
+          ]
+        },
+        {
           "id": "life.settlement",
           "title": "Settlement",
           "entity": "settlementId",
@@ -3512,7 +4246,7 @@
         "The system suggests a date, and an attorney confirms it.",
         "Nothing that moves is erased: not a court date, a due date or an earlier answer.",
         "No payment goes out before a written approval and a signed release, unless a court orders it.",
-        "Every dollar belongs to one matter."
+        "Every dollar and every hour belongs to one matter."
       ],
       "id": "architecture.legal",
       "layers": [
@@ -3578,11 +4312,12 @@
         {
           "id": "component.officepage",
           "title": "Ask the lawyers page",
-          "description": "Anyone in the agency asks a question, confirms a hold, hands over a subpoena or reports on a fix.",
+          "description": "Anyone in the agency asks a question, confirms a hold, hands over a subpoena, reports on a fix or questions a charge.",
           "layer": "layer.experience",
           "capabilities": [
             "cap.matteropening",
             "cap.legaladvice",
+            "cap.charging",
             "cap.legalholds",
             "cap.legaldemands",
             "cap.settlements"
@@ -3591,6 +4326,8 @@
             "req.asklegal",
             "req.giveadvice",
             "req.updateadvice",
+            "req.officestatement",
+            "req.questioncharge",
             "req.confirmhold",
             "req.logdemand",
             "req.approvetestimony",
@@ -3600,6 +4337,8 @@
             "reviewRequestId",
             "legalAdviceId",
             "messageId",
+            "officeStatementId",
+            "timeId",
             "holdNoticeId",
             "legalHoldId",
             "legalDemandId",
@@ -3620,18 +4359,21 @@
             "cap.matteropening",
             "cap.settlements",
             "cap.lawsuits",
+            "cap.legalfile",
             "cap.legaladvice",
             "cap.assist",
             "cap.legalholds",
             "cap.legaldemands",
             "cap.claimdecisions",
             "cap.outsidecounsel",
+            "cap.charging",
             "cap.reporting",
             "cap.search",
             "cap.retention"
           ],
           "requirements": [
             "req.task",
+            "req.pastjobs",
             "req.logmatter",
             "req.parties",
             "req.checknames",
@@ -3640,6 +4382,8 @@
             "req.conflict",
             "req.promises",
             "req.setdates",
+            "req.notes",
+            "req.papers",
             "req.facts",
             "req.pastadvice",
             "req.assist",
@@ -3649,6 +4393,10 @@
             "req.logsuit",
             "req.confirmdates",
             "req.movedate",
+            "req.followcase",
+            "req.witnesses",
+            "req.discovery",
+            "req.handover",
             "req.hold",
             "req.chasehold",
             "req.briefcounsel",
@@ -3662,12 +4410,19 @@
             "req.recommend",
             "req.paydeal",
             "req.scope",
+            "req.firmlist",
             "req.checkbill",
             "req.approvebill",
             "req.loghours",
+            "req.draftstatement",
+            "req.officestatement",
+            "req.questioncharge",
+            "req.onelist",
             "req.caseload",
             "req.reportcosts",
             "req.fixcause",
+            "req.daterules",
+            "req.ourrates",
             "req.rules",
             "req.recordsearch",
             "req.retain"
@@ -3676,27 +4431,38 @@
             "taskId",
             "matterDateId",
             "legalMatterId",
+            "pastJobId",
+            "conflictCheckId",
             "legalMatterTypeId",
             "casePartyId",
-            "conflictCheckId",
             "recusalId",
             "declarationId",
             "settlementId",
+            "dateRuleId",
+            "staffNoteId",
+            "legalDocumentId",
             "legalAdviceId",
             "reviewRequestId",
             "suggestionId",
             "matterCostId",
             "messageId",
+            "courtFilingId",
+            "discoveryRequestId",
+            "productionId",
+            "legalDemandId",
             "legalHoldId",
             "holdNoticeId",
-            "legalDemandId",
             "signingAuthorityId",
             "legalClaimId",
             "timeId",
             "disbursementId",
             "counselEngagementId",
             "counselRateId",
+            "counselFirmId",
+            "officeStatementId",
+            "knownPartyId",
             "correctiveActionId",
+            "ourRateId",
             "searchId",
             "retentionId"
           ]
@@ -3742,7 +4508,8 @@
             "req.approvedeal",
             "req.decideclaim",
             "req.recommend",
-            "req.approvefirm"
+            "req.approvefirm",
+            "req.firmrequest"
           ],
           "entities": [
             "settlementId",
@@ -3751,13 +4518,14 @@
             "legalMatterId",
             "timeId",
             "matterCostId",
-            "counselEngagementId"
+            "counselEngagementId",
+            "firmRequestId"
           ]
         },
         {
           "id": "component.firmpage",
           "title": "Outside counsel page",
-          "description": "Firms see their scope and rates, send bills and answer questions about a line.",
+          "description": "Firms take new work, trade papers, ask before spending more, and send bills.",
           "layer": "layer.experience",
           "capabilities": [
             "cap.outsidecounsel"
@@ -3765,6 +4533,8 @@
           "requirements": [
             "req.scope",
             "req.approvebill",
+            "req.firmwork",
+            "req.firmrequest",
             "req.sendbill"
           ],
           "entities": [
@@ -3772,7 +4542,11 @@
             "counselRateId",
             "legalMatterId",
             "matterCostId",
-            "disbursementId"
+            "disbursementId",
+            "legalDocumentId",
+            "counselFirmId",
+            "firmRequestId",
+            "signingAuthorityId"
           ]
         },
         {
@@ -3909,13 +4683,16 @@
         {
           "id": "component.conflictsearch",
           "title": "Conflict search",
-          "description": "The service searches the people in every matter, even private ones, and tells only the chief lawyer what matched.",
+          "description": "The service searches the people in every matter and each lawyer’s past jobs, and tells only the chief lawyer what matched.",
           "layer": "layer.services",
           "capabilities": [
-            "cap.matteropening"
+            "cap.matteropening",
+            "cap.legalfile"
           ],
           "requirements": [
             "req.parties",
+            "req.onelist",
+            "req.pastjobs",
             "req.checknames",
             "req.wall",
             "req.conflict"
@@ -3923,6 +4700,8 @@
           "entities": [
             "casePartyId",
             "legalMatterId",
+            "knownPartyId",
+            "pastJobId",
             "conflictCheckId",
             "recusalId",
             "declarationId"
@@ -3937,8 +4716,8 @@
             "cap.matteropening",
             "cap.claimdecisions",
             "cap.lawsuits",
-            "cap.legaldemands",
             "cap.tracking",
+            "cap.legaldemands",
             "cap.settlements"
           ],
           "requirements": [
@@ -3949,6 +4728,10 @@
             "req.setdates",
             "req.confirmdates",
             "req.movedate",
+            "req.daterules",
+            "req.discovery",
+            "req.witnesses",
+            "req.followcase",
             "req.logdemand",
             "req.task",
             "req.promises"
@@ -3959,6 +4742,11 @@
             "taskId",
             "legalClaimId",
             "messageId",
+            "dateRuleId",
+            "discoveryRequestId",
+            "casePartyId",
+            "legalDocumentId",
+            "courtFilingId",
             "legalDemandId",
             "settlementId"
           ]
@@ -4001,16 +4789,18 @@
         {
           "id": "component.figures",
           "title": "Workload and cost figures",
-          "description": "The service counts matters, dates, hours, bills and settlements, by office and by cause.",
+          "description": "The service counts matters, dates, hours, bills and settlements, by office and by cause, and drafts each office’s statement.",
           "layer": "layer.services",
           "capabilities": [
             "cap.matteropening",
-            "cap.reporting"
+            "cap.reporting",
+            "cap.charging"
           ],
           "requirements": [
             "req.caseload",
             "req.reportcosts",
-            "req.loghours"
+            "req.loghours",
+            "req.draftstatement"
           ],
           "entities": [
             "legalMatterId",
@@ -4020,22 +4810,25 @@
             "settlementId",
             "matterCostId",
             "timeId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "officeStatementId"
           ]
         },
         {
           "id": "component.matterfile",
           "title": "Matter file",
-          "description": "The file keeps each matter with its people, dates, claim, holds, demands, settlements, firms and costs.",
+          "description": "The file keeps each matter with its people, dates, filings, claim, holds, demands, settlements, firms, hours and costs.",
           "layer": "layer.records",
           "capabilities": [
             "cap.matteropening",
-            "cap.claimdecisions",
+            "cap.legalfile",
             "cap.lawsuits",
+            "cap.outsidecounsel",
+            "cap.charging",
+            "cap.claimdecisions",
             "cap.legalholds",
             "cap.legaldemands",
             "cap.settlements",
-            "cap.outsidecounsel",
             "cap.tracking",
             "cap.assist",
             "cap.search",
@@ -4045,6 +4838,19 @@
             "req.asklegal",
             "req.logmatter",
             "req.parties",
+            "req.onelist",
+            "req.pastjobs",
+            "req.notes",
+            "req.followcase",
+            "req.discovery",
+            "req.handover",
+            "req.witnesses",
+            "req.firmlist",
+            "req.firmwork",
+            "req.firmrequest",
+            "req.draftstatement",
+            "req.officestatement",
+            "req.questioncharge",
             "req.checknames",
             "req.wall",
             "req.assignmatter",
@@ -4093,24 +4899,35 @@
             "legalMatterId",
             "legalMatterTypeId",
             "casePartyId",
+            "knownPartyId",
+            "pastJobId",
             "conflictCheckId",
-            "recusalId",
+            "staffNoteId",
             "matterDateId",
+            "courtFilingId",
+            "discoveryRequestId",
             "taskId",
+            "productionId",
+            "legalDemandId",
+            "legalDocumentId",
+            "counselFirmId",
+            "counselEngagementId",
+            "firmRequestId",
+            "signingAuthorityId",
+            "officeStatementId",
+            "timeId",
+            "matterCostId",
+            "messageId",
+            "recusalId",
             "declarationId",
             "legalClaimId",
             "claimProofId",
-            "messageId",
-            "signingAuthorityId",
             "legalHoldId",
             "holdNoticeId",
+            "dateRuleId",
             "settlementId",
-            "legalDemandId",
-            "timeId",
-            "matterCostId",
             "disbursementId",
             "correctiveActionId",
-            "counselEngagementId",
             "counselRateId",
             "suggestionId",
             "legalAdviceId",
@@ -4149,17 +4966,22 @@
         {
           "id": "component.documents",
           "title": "Legal documents",
-          "description": "The store keeps each matter’s papers: court filings, evidence, drafts, releases and exact copies of what was sent.",
+          "description": "The store keeps each matter’s papers: court filings, evidence, drafts, releases and exact copies of what was sent. It files email by the matter’s number.",
           "layer": "layer.records",
           "capabilities": [
-            "cap.claimdecisions",
+            "cap.legalfile",
             "cap.lawsuits",
+            "cap.outsidecounsel",
+            "cap.claimdecisions",
             "cap.legaldemands",
             "cap.settlements",
             "cap.search",
             "cap.retention"
           ],
           "requirements": [
+            "req.papers",
+            "req.handover",
+            "req.firmwork",
             "req.fileclaim",
             "req.askproof",
             "req.findfacts",
@@ -4170,14 +4992,20 @@
             "req.retain"
           ],
           "entities": [
+            "legalDocumentId",
+            "legalMatterTypeId",
+            "legalMatterId",
+            "productionId",
+            "discoveryRequestId",
+            "legalDemandId",
+            "counselEngagementId",
+            "counselFirmId",
             "legalClaimId",
             "claimProofId",
             "messageId",
             "taskId",
             "casePartyId",
-            "legalMatterId",
             "matterDateId",
-            "legalDemandId",
             "settlementId",
             "searchId",
             "retentionId"
@@ -4186,10 +5014,12 @@
         {
           "id": "component.legalrules",
           "title": "Types and approval levels",
-          "description": "The list keeps the kinds of matters, their days, the proof to ask for, who can approve what, and the templates.",
+          "description": "The list keeps the kinds of matters, the date rules, the proof to ask for, who can approve what, the office’s own rates and the templates.",
           "layer": "layer.records",
           "capabilities": [
             "cap.matteropening",
+            "cap.tracking",
+            "cap.charging",
             "cap.claimdecisions",
             "cap.settlements",
             "cap.outsidecounsel",
@@ -4198,6 +5028,8 @@
           ],
           "requirements": [
             "req.rules",
+            "req.daterules",
+            "req.ourrates",
             "req.decideclaim",
             "req.approvedeal",
             "req.approvefirm",
@@ -4208,11 +5040,14 @@
           "entities": [
             "legalMatterTypeId",
             "signingAuthorityId",
+            "dateRuleId",
+            "matterDateId",
+            "ourRateId",
+            "timeId",
             "legalClaimId",
             "settlementId",
             "counselEngagementId",
             "legalDemandId",
-            "matterDateId",
             "legalMatterId",
             "claimProofId",
             "messageId"
@@ -4229,37 +5064,46 @@
           "requirements": [
             "req.logsuit",
             "req.movedate",
-            "req.briefcounsel"
+            "req.briefcounsel",
+            "req.followcase"
           ],
           "entities": [
             "legalMatterId",
             "casePartyId",
             "matterDateId",
             "messageId",
-            "taskId"
+            "taskId",
+            "courtFilingId"
           ]
         },
         {
           "id": "component.paylink",
           "title": "Payment link",
-          "description": "The link sends approved payments and bills to finance, and brings back what was paid.",
+          "description": "The link sends approved payments, bills, statements and hours where they’re needed, and brings back what was paid.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.settlements",
             "cap.outsidecounsel",
-            "cap.reporting"
+            "cap.reporting",
+            "cap.charging",
+            "cap.matteropening"
           ],
           "requirements": [
             "req.paydeal",
             "req.approvebill",
-            "req.reportcosts"
+            "req.reportcosts",
+            "req.officestatement",
+            "req.loghours"
           ],
           "entities": [
             "disbursementId",
             "settlementId",
             "matterCostId",
             "timeId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "officeStatementId",
+            "messageId",
+            "legalMatterId"
           ]
         },
         {
@@ -4346,7 +5190,7 @@
           "id": "integration.questions",
           "fromComponent": "component.officepage",
           "toComponent": "component.matterfile",
-          "exchange": "Questions, hold confirmations, subpoenas and reports on a fix go to the matter file."
+          "exchange": "Questions, hold confirmations, subpoenas, reports on a fix and questions about a charge go to the matter file."
         },
         {
           "id": "integration.answers",
@@ -4358,7 +5202,13 @@
           "id": "integration.firmbills",
           "fromComponent": "component.firmpage",
           "toComponent": "component.matterfile",
-          "exchange": "Bill lines go to the matter file, and the scope, the rates and any question about a line come back."
+          "exchange": "Bill lines, news and requests go to the matter file. The scope, the rates and each answer come back."
+        },
+        {
+          "id": "integration.firmpapers",
+          "fromComponent": "component.firmpage",
+          "toComponent": "component.documents",
+          "exchange": "The firm reads the papers it was given, and adds its own drafts and filings."
         },
         {
           "id": "integration.legalwork",
@@ -4424,7 +5274,13 @@
           "id": "integration.typedays",
           "fromComponent": "component.legalrules",
           "toComponent": "component.dates",
-          "exchange": "The days for each type go to the service that suggests dates."
+          "exchange": "The date rules and holidays go to the service that suggests dates."
+        },
+        {
+          "id": "integration.hoursout",
+          "fromComponent": "component.paylink",
+          "toComponent": "component.payroll",
+          "exchange": "Approved hours go to the timekeeping system, so nobody types them twice."
         },
         {
           "id": "integration.suggested",
@@ -4484,13 +5340,13 @@
           "id": "integration.topay",
           "fromComponent": "component.matterfile",
           "toComponent": "component.paylink",
-          "exchange": "A payment goes to the link only when its approval and its release are on file."
+          "exchange": "A payment goes to the link only when its approval and its release are on file. Statements and approved hours go the same way."
         },
         {
           "id": "integration.payments",
           "fromComponent": "component.paylink",
           "toComponent": "component.finance",
-          "exchange": "Approved payments and bills go to finance, and the day and the amount paid come back."
+          "exchange": "Approved payments, bills and statements go to finance, and the day and the amount paid come back."
         },
         {
           "id": "integration.counts",
@@ -4515,11 +5371,16 @@
             "backupAttorney",
             "priority",
             "status",
+            "stage",
             "startedFromMatter",
+            "partOfMatter",
+            "relatedMatters",
             "relatedCaseNumber",
             "court",
             "caseTitle",
             "courtCaseNumber",
+            "appealCourt",
+            "appealNumber",
             "agencySide",
             "filedAt",
             "servedAt",
@@ -4550,8 +5411,9 @@
             "parentType",
             "usualKind",
             "defaultTeam",
-            "firstDates",
             "proofToAskFor",
+            "folders",
+            "closingSteps",
             "daysToDecide",
             "daysToAskAgain",
             "fixPlanAbove",
@@ -4576,7 +5438,13 @@
             "endsAt",
             "otherNames",
             "side",
-            "weRepresent"
+            "weRepresent",
+            "knownPartyId",
+            "whatTheyKnow",
+            "talkedToAt",
+            "talkedToBy",
+            "cantComeOn",
+            "agreedToComeAt"
           ],
           "relationship": "A matter has one for each party, lawyer, witness, expert, insurer and judge. A lawyer names whom they speak for."
         },
@@ -4606,9 +5474,10 @@
             "startsAt",
             "endsAt",
             "legalMatterId",
-            "enteredBy"
+            "enteredBy",
+            "teamKeptOut"
           ],
-          "relationship": "A wall is one of these. It names the person who stays out and the matter. It gives no reason and points to nothing that does."
+          "relationship": "A wall is one of these. It names the person or the team that stays out, and the matter. It gives no reason and points to nothing that does."
         },
         {
           "title": "Conflict declaration",
@@ -4744,6 +5613,7 @@
             "endsAt",
             "place",
             "setBy",
+            "dateRuleId",
             "rule",
             "countedFrom",
             "ownerPerson",
@@ -4936,9 +5806,9 @@
           "fields": [
             "legalMatterId",
             "signingAuthorityId",
-            "firm",
+            "counselFirmId",
             "leadCounsel",
-            "contract",
+            "takenAt",
             "scope",
             "feeType",
             "estimate",
@@ -4947,6 +5817,8 @@
             "payingOffice",
             "payingOfficeAgreedAt",
             "conflictConfirmedAt",
+            "lastNews",
+            "lastNewsAt",
             "approvedBy",
             "approvedAt",
             "startsAt",
@@ -4974,6 +5846,8 @@
             "legalMatterId",
             "counselEngagementId",
             "counselRateId",
+            "firmRequestId",
+            "officeStatementId",
             "disbursementId",
             "kind",
             "paidTo",
@@ -5006,9 +5880,16 @@
             "activity",
             "approvedBy",
             "approvedAt",
-            "correctsTimeId"
+            "correctsTimeId",
+            "ourRateId",
+            "officeStatementId",
+            "canBeCharged",
+            "heldAt",
+            "question",
+            "answer",
+            "creditedAt"
           ],
-          "relationship": "Each entry is one person’s hours on one matter, or one category, on one day."
+          "relationship": "Each entry is one person’s hours on one matter, or one category, on one day. An office’s statement is made of these."
         },
         {
           "title": "Task",
@@ -5022,9 +5903,10 @@
             "legalMatterId",
             "matterDateId",
             "settlementId",
+            "discoveryRequestId",
             "proof"
           ],
-          "relationship": "Each task belongs to a matter. One can come from a date, and one can be a promise in a settlement."
+          "relationship": "Each task belongs to a matter. It can come from a date, be a promise in a settlement, or be one part of an answer to the other side."
         },
         {
           "title": "Message",
@@ -5044,6 +5926,236 @@
             "cameBackAt"
           ],
           "relationship": "Each letter, notice and answer is one, so the record shows what each person got."
+        },
+        {
+          "title": "Past job",
+          "key": "pastJobId",
+          "fields": [
+            "person",
+            "workedFor",
+            "kind",
+            "whatItWas",
+            "side",
+            "startsAt",
+            "endsAt",
+            "signedAt",
+            "lookedAtAgainAt"
+          ],
+          "relationship": "Each lawyer has one for each firm, client or major case from before. Only that person and the chief lawyer can read it."
+        },
+        {
+          "title": "Known person or firm",
+          "key": "knownPartyId",
+          "fields": [
+            "name",
+            "kind",
+            "otherNames",
+            "worksFor",
+            "email",
+            "phone",
+            "address",
+            "oldAddresses",
+            "vendorNumber",
+            "joinedInto",
+            "checkedAt"
+          ],
+          "relationship": "One entry for each person, company, law firm or judge. The people in each matter point to it."
+        },
+        {
+          "title": "Legal document",
+          "key": "legalDocumentId",
+          "fields": [
+            "legalMatterId",
+            "courtFilingId",
+            "casePartyId",
+            "number",
+            "kind",
+            "title",
+            "writtenBy",
+            "writtenAt",
+            "cameFrom",
+            "arrivedAt",
+            "version",
+            "finalAt",
+            "lockedAt",
+            "whoCanRead",
+            "privileged",
+            "medical",
+            "checkedBy",
+            "checkedAt",
+            "movedFrom"
+          ],
+          "relationship": "One paper on a matter, with its versions. It can be part of a filing, or a witness’s statement."
+        },
+        {
+          "title": "Staff note",
+          "key": "staffNoteId",
+          "fields": [
+            "legalMatterId",
+            "matterDateId",
+            "knownPartyId",
+            "correctsNoteId",
+            "whoCanRead",
+            "text",
+            "writtenBy",
+            "writtenAt"
+          ],
+          "relationship": "A note belongs to a matter, a date or a person. A correction points to the first note."
+        },
+        {
+          "title": "Court filing",
+          "key": "courtFilingId",
+          "fields": [
+            "legalMatterId",
+            "kind",
+            "title",
+            "filedBySide",
+            "filedAt",
+            "docketNumber",
+            "answersFiling",
+            "answerDueAt",
+            "hearingAt",
+            "ruling",
+            "ruledAt",
+            "status"
+          ],
+          "relationship": "One paper filed with the court by either side, such as an answer, a motion or an appeal."
+        },
+        {
+          "title": "Discovery request",
+          "key": "discoveryRequestId",
+          "fields": [
+            "legalMatterId",
+            "number",
+            "direction",
+            "kind",
+            "askedBy",
+            "servedAt",
+            "whatItAsks",
+            "dueAt",
+            "newDueAt",
+            "objection",
+            "signedBy",
+            "answeredAt",
+            "correctedAt",
+            "status"
+          ],
+          "relationship": "One set of questions or requests from one side to the other. A task tracks each part of the answer."
+        },
+        {
+          "title": "Evidence handed over",
+          "key": "productionId",
+          "fields": [
+            "legalMatterId",
+            "discoveryRequestId",
+            "legalDemandId",
+            "setNumber",
+            "direction",
+            "sentTo",
+            "pages",
+            "whatIsInIt",
+            "heldBack",
+            "approvedBy",
+            "approvedAt",
+            "sentAt",
+            "sentHow",
+            "receivedAt",
+            "askedBackAt"
+          ],
+          "relationship": "One set of papers that went out or came in. It answers a request in a lawsuit, or a demand."
+        },
+        {
+          "title": "Date rule",
+          "key": "dateRuleId",
+          "fields": [
+            "legalMatterTypeId",
+            "court",
+            "kind",
+            "countedFrom",
+            "amount",
+            "unit",
+            "weekendsCount",
+            "whenLastDayIsClosed",
+            "holidayCalendar",
+            "authority",
+            "setName",
+            "turnedOn",
+            "effectiveAt",
+            "endsAt"
+          ],
+          "relationship": "One rule suggests one kind of date. The office writes it, or it comes in a set that the office buys."
+        },
+        {
+          "title": "Outside firm",
+          "key": "counselFirmId",
+          "fields": [
+            "knownPartyId",
+            "contract",
+            "contractLimit",
+            "spentToDate",
+            "goodAt",
+            "insuranceEndsAt",
+            "startsAt",
+            "endsAt",
+            "howItDid",
+            "status"
+          ],
+          "relationship": "Each firm, or lawyer who works alone, has one. Its work on each matter is an engagement."
+        },
+        {
+          "title": "Request from a firm",
+          "key": "firmRequestId",
+          "fields": [
+            "counselEngagementId",
+            "signingAuthorityId",
+            "kind",
+            "what",
+            "why",
+            "amount",
+            "askedBy",
+            "askedAt",
+            "neededBy",
+            "decision",
+            "reason",
+            "decidedBy",
+            "decidedAt"
+          ],
+          "relationship": "A firm asks before it hires an expert, adds a person or goes past its limit."
+        },
+        {
+          "title": "Our rate",
+          "key": "ourRateId",
+          "fields": [
+            "role",
+            "clientOffice",
+            "legalMatterId",
+            "feeType",
+            "amount",
+            "setBy",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "What an hour of the office’s own work costs. One can be for a client or for one matter."
+        },
+        {
+          "title": "Office statement",
+          "key": "officeStatementId",
+          "fields": [
+            "number",
+            "clientOffice",
+            "periodStart",
+            "periodEnd",
+            "hours",
+            "amount",
+            "credited",
+            "creditsStatement",
+            "checkedAt",
+            "sentAt",
+            "serviceRef",
+            "paidAt",
+            "status"
+          ],
+          "relationship": "One office’s hours and costs for one month. The finance system collects the amount."
         },
         {
           "title": "Suggestion",
@@ -5114,6 +6226,11 @@
           "field": "legalMatterId"
         },
         {
+          "parent": "knownPartyId",
+          "child": "casePartyId",
+          "field": "knownPartyId"
+        },
+        {
           "parent": "legalMatterId",
           "child": "conflictCheckId",
           "field": "legalMatterId"
@@ -5162,6 +6279,11 @@
           "parent": "legalMatterId",
           "child": "matterDateId",
           "field": "legalMatterId"
+        },
+        {
+          "parent": "dateRuleId",
+          "child": "matterDateId",
+          "field": "dateRuleId"
         },
         {
           "parent": "legalMatterId",
@@ -5224,6 +6346,11 @@
           "field": "signingAuthorityId"
         },
         {
+          "parent": "counselFirmId",
+          "child": "counselEngagementId",
+          "field": "counselFirmId"
+        },
+        {
           "parent": "counselEngagementId",
           "child": "counselRateId",
           "field": "counselEngagementId"
@@ -5244,6 +6371,16 @@
           "field": "counselRateId"
         },
         {
+          "parent": "firmRequestId",
+          "child": "matterCostId",
+          "field": "firmRequestId"
+        },
+        {
+          "parent": "officeStatementId",
+          "child": "matterCostId",
+          "field": "officeStatementId"
+        },
+        {
           "parent": "disbursementId",
           "child": "matterCostId",
           "field": "disbursementId"
@@ -5252,6 +6389,16 @@
           "parent": "legalMatterId",
           "child": "timeId",
           "field": "legalMatterId"
+        },
+        {
+          "parent": "ourRateId",
+          "child": "timeId",
+          "field": "ourRateId"
+        },
+        {
+          "parent": "officeStatementId",
+          "child": "timeId",
+          "field": "officeStatementId"
         },
         {
           "parent": "legalMatterId",
@@ -5267,6 +6414,11 @@
           "parent": "settlementId",
           "child": "taskId",
           "field": "settlementId"
+        },
+        {
+          "parent": "discoveryRequestId",
+          "child": "taskId",
+          "field": "discoveryRequestId"
         },
         {
           "parent": "legalMatterId",
@@ -5287,6 +6439,86 @@
           "parent": "legalDemandId",
           "child": "messageId",
           "field": "legalDemandId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "legalDocumentId",
+          "field": "legalMatterId"
+        },
+        {
+          "parent": "courtFilingId",
+          "child": "legalDocumentId",
+          "field": "courtFilingId"
+        },
+        {
+          "parent": "casePartyId",
+          "child": "legalDocumentId",
+          "field": "casePartyId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "staffNoteId",
+          "field": "legalMatterId"
+        },
+        {
+          "parent": "matterDateId",
+          "child": "staffNoteId",
+          "field": "matterDateId"
+        },
+        {
+          "parent": "knownPartyId",
+          "child": "staffNoteId",
+          "field": "knownPartyId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "courtFilingId",
+          "field": "legalMatterId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "discoveryRequestId",
+          "field": "legalMatterId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "productionId",
+          "field": "legalMatterId"
+        },
+        {
+          "parent": "discoveryRequestId",
+          "child": "productionId",
+          "field": "discoveryRequestId"
+        },
+        {
+          "parent": "legalDemandId",
+          "child": "productionId",
+          "field": "legalDemandId"
+        },
+        {
+          "parent": "legalMatterTypeId",
+          "child": "dateRuleId",
+          "field": "legalMatterTypeId"
+        },
+        {
+          "parent": "knownPartyId",
+          "child": "counselFirmId",
+          "field": "knownPartyId"
+        },
+        {
+          "parent": "counselEngagementId",
+          "child": "firmRequestId",
+          "field": "counselEngagementId"
+        },
+        {
+          "parent": "signingAuthorityId",
+          "child": "firmRequestId",
+          "field": "signingAuthorityId"
+        },
+        {
+          "parent": "legalMatterId",
+          "child": "ourRateId",
+          "field": "legalMatterId"
         },
         {
           "parent": "legalAdviceId",
@@ -5322,7 +6554,7 @@
         {
           "id": "control.walls",
           "title": "Walls that hold",
-          "description": "Block a walled-off person from the matter, its documents, its hours and its advice. Refuse to add them to the team. Keep the wall when the matter closes, and list every wall for the chief lawyer each quarter.",
+          "description": "Block a walled-off person from the matter, its documents, its hours and its advice. Do the same for each person on a walled-off team, and for anyone who joins it later. Refuse to add them to the matter’s team. Keep the wall when the matter closes, and list every wall for the chief lawyer each quarter.",
           "family": "access",
           "threat": "A lawyer who used to work for the other side is added to the team by mistake.",
           "components": [
@@ -5487,7 +6719,7 @@
           "vendor": "Microsoft",
           "title": "A legal matters system with Microsoft Power Platform",
           "description": "The agency builds the legal workspace, the claims desk and the approvals in Power Apps on Dataverse. Power Pages carries the pages for claims, for offices with a question and for outside firms. SharePoint keeps each matter’s documents. Logic Apps runs the dates, the notices, the conflict search and the payments. Purview holds email and files for a lawsuit.",
-          "consideration": "Access is the hardest part. An attorney has to be able to run a conflict check without seeing the matters it searches, so the search runs under its own account. Test the walls on documents, too, because SharePoint has its own permissions. The system doesn’t know any court’s rules. A list of common dates is enough for a small office, and one with many lawsuits may want to buy a service that keeps the rules current.",
+          "consideration": "Access is the hardest part. An attorney has to be able to run a conflict check without seeing the matters it searches, so the search runs under its own account. Test the walls on documents, too, because SharePoint has its own permissions. The system doesn’t know any court’s rules. A list of common date rules is enough for a small office. One with many lawsuits may want to buy a set that someone else keeps current.",
           "hosting": "Runs in the agency’s Microsoft 365, Power Platform and Azure Government tenant. The courts, court counsel and the mail service keep their own systems.",
           "zones": [
             {
@@ -5580,7 +6812,7 @@
                 "node.page",
                 "node.dataverse"
               ],
-              "method": "Power Pages table permissions, limited to one person’s claim, one office’s questions or one firm’s bills",
+              "method": "Power Pages table permissions, limited to one person’s claim, one office’s questions and statements, or one firm’s work",
               "integrations": [
                 "integration.webclaims",
                 "integration.questions",
@@ -5595,7 +6827,8 @@
               ],
               "method": "Power Pages’ SharePoint document integration",
               "integrations": [
-                "integration.claimpapers"
+                "integration.claimpapers",
+                "integration.firmpapers"
               ]
             },
             {
@@ -5723,9 +6956,10 @@
                 "node.flows",
                 "node.hr"
               ],
-              "method": "A nightly file through the on-premises data gateway",
+              "method": "Nightly files through the on-premises data gateway",
               "integrations": [
-                "integration.staff"
+                "integration.staff",
+                "integration.hoursout"
               ]
             }
           ],
@@ -5747,7 +6981,7 @@
             {
               "component": "component.firmpage",
               "product": "Power Pages",
-              "implementation": "Give each firm a page with its scope, its rates and a bill form that checks each line.",
+              "implementation": "Give each firm a page with its work, its papers, its requests and a bill form that checks each line.",
               "source": "source.pages",
               "node": "node.page"
             },
@@ -5817,14 +7051,14 @@
             {
               "component": "component.paylink",
               "product": "Logic Apps",
-              "implementation": "Check the approval and the release again, and then send the payment to finance.",
+              "implementation": "Check the approval and the release again, and then send the payment. Send statements to finance and hours to the timekeeping system.",
               "source": "source.logic",
               "node": "node.flows"
             },
             {
               "component": "component.figures",
               "product": "Power BI",
-              "implementation": "Report matters, hours, costs and settlements by office, type and cause, with small groups hidden.",
+              "implementation": "Report matters, hours, costs and settlements by office, type and cause, with small groups hidden. Lay out each draft statement.",
               "source": "source.reports",
               "node": "node.reports"
             },
@@ -5894,7 +7128,7 @@
             {
               "component": "component.payroll",
               "product": "The agency’s current personnel and payroll system",
-              "implementation": "Keep the system the agency has, and read who works where and who is leaving.",
+              "implementation": "Keep the system the agency has. Read who works where and who is leaving, and send it approved hours.",
               "existing": true,
               "node": "node.hr"
             }
@@ -6201,6 +7435,84 @@
                   {
                     "label": "Fix a cause",
                     "to": "screen.fix"
+                  },
+                  {
+                    "label": "What we were charged",
+                    "to": "screen.ourstatement"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.ourstatement",
+          "title": "What we were charged",
+          "component": "component.officepage",
+          "type": "detail",
+          "purpose": "Shows an office each matter, the hours and the rate behind a charge, and takes a question about one line.",
+          "personas": [
+            "role.official"
+          ],
+          "requirements": [
+            "req.officestatement",
+            "req.questioncharge"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Harbor office · June 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "$3,600 · 22.5 hours"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "The work",
+                "items": [
+                  "Matter",
+                  "Who",
+                  "What they did",
+                  "Hours",
+                  "Amount"
+                ],
+                "requirement": "req.officestatement"
+              },
+              {
+                "ui": "form",
+                "label": "Question a line",
+                "items": [
+                  "Which line?",
+                  "What looks wrong?"
+                ],
+                "requirement": "req.questioncharge"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "timeline",
+                "label": "Your question",
+                "items": [
+                  "July 14 · You asked about two hours",
+                  "August 3 · A credit of $320"
+                ],
+                "requirement": "req.questioncharge"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send the question",
+                  {
+                    "label": "Your office and the lawyers",
+                    "to": "screen.officehome"
                   }
                 ]
               }
@@ -6563,12 +7875,102 @@
                     "to": "screen.hours"
                   },
                   {
+                    "label": "My past jobs",
+                    "to": "screen.pastjobs"
+                  },
+                  {
+                    "label": "Check a draft statement",
+                    "to": "screen.draftstatement"
+                  },
+                  {
+                    "label": "Send statements",
+                    "to": "screen.statements"
+                  },
+                  {
+                    "label": "File the papers",
+                    "to": "screen.papers"
+                  },
+                  {
+                    "label": "People and firms",
+                    "to": "screen.people"
+                  },
+                  {
+                    "label": "Outside firms",
+                    "to": "screen.firms"
+                  },
+                  {
                     "label": "Records",
                     "to": "screen.records"
                   },
                   {
                     "label": "Every matter",
                     "to": "screen.overview"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.pastjobs",
+          "title": "My past jobs",
+          "component": "component.legalworkspace",
+          "type": "form",
+          "purpose": "Takes the firms, clients and cases that a lawyer worked for before, once, for every conflict check.",
+          "personas": [
+            "role.attorney",
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.pastjobs"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Omar Haddad · Signed in September 2026"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Where I worked before",
+                "items": [
+                  "Firm, client or case",
+                  "What it was",
+                  "Side",
+                  "From",
+                  "Until"
+                ],
+                "requirement": "req.pastjobs"
+              },
+              {
+                "ui": "form",
+                "label": "Add one",
+                "items": [
+                  "Who did you work for?",
+                  "Which major cases?",
+                  "From and until"
+                ],
+                "requirement": "req.pastjobs"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Only you and the chief lawyer can read this.",
+                "requirement": "req.pastjobs"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign",
+                  "Nothing has changed this year",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
                   }
                 ]
               }
@@ -6603,7 +8005,7 @@
                   "Kind of matter",
                   "Which office is it for?",
                   "Day it arrived",
-                  "Did it start from another matter?"
+                  "Is it part of another matter, or did it start from one?"
                 ],
                 "requirement": "req.logmatter"
               },
@@ -6750,7 +8152,7 @@
                 "label": "Your decision",
                 "items": [
                   "Is it a real conflict?",
-                  "Who has to stay out?",
+                  "Which person or team has to stay out?",
                   "Why?"
                 ],
                 "requirement": "req.wall"
@@ -6860,7 +8262,7 @@
           "title": "Matter",
           "component": "component.legalworkspace",
           "type": "detail",
-          "purpose": "Puts one matter’s people, dates, papers, promises and costs on one page.",
+          "purpose": "Puts one matter’s people, dates, papers, notes and promises on one page.",
           "personas": [
             "role.attorney",
             "role.paralegal"
@@ -6868,7 +8270,9 @@
           "requirements": [
             "req.parties",
             "req.promises",
-            "req.setdates"
+            "req.setdates",
+            "req.notes",
+            "req.papers"
           ],
           "layout": {
             "header": [
@@ -6929,7 +8333,25 @@
                   "Doctor’s report",
                   "Driver’s report",
                   "Garage video, October 6"
-                ]
+                ],
+                "requirement": "req.papers"
+              },
+              {
+                "ui": "timeline",
+                "label": "Notes",
+                "items": [
+                  "January 22 · The mechanic copied the video himself"
+                ],
+                "requirement": "req.notes"
+              },
+              {
+                "ui": "form",
+                "label": "Add a note",
+                "items": [
+                  "What did you learn?",
+                  "Who can read it?"
+                ],
+                "requirement": "req.notes"
               }
             ],
             "footer": [
@@ -6939,6 +8361,14 @@
                   {
                     "label": "Declare any ties",
                     "to": "screen.ties"
+                  },
+                  {
+                    "label": "The case in court",
+                    "to": "screen.courtcase"
+                  },
+                  {
+                    "label": "Trade evidence",
+                    "to": "screen.discovery"
                   },
                   {
                     "label": "Holds",
@@ -7293,6 +8723,192 @@
                   {
                     "label": "What I owe",
                     "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.courtcase",
+          "title": "The case in court",
+          "component": "component.legalworkspace",
+          "type": "detail",
+          "purpose": "Shows the stage a lawsuit has reached, each filing and ruling, and the witnesses.",
+          "personas": [
+            "role.attorney",
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.followcase",
+            "req.witnesses"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Marsh lawsuit · December 14, 2027"
+              },
+              {
+                "ui": "steps",
+                "items": [
+                  "Answer",
+                  "Trading evidence",
+                  "Motions",
+                  "Mediation",
+                  "Trial",
+                  "Appeal"
+                ],
+                "current": 2,
+                "requirement": "req.followcase"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Filings",
+                "items": [
+                  "Filed",
+                  "What",
+                  "By",
+                  "Hearing",
+                  "Ruling"
+                ],
+                "requirement": "req.followcase"
+              },
+              {
+                "ui": "table",
+                "label": "Witnesses",
+                "items": [
+                  "Name",
+                  "What they know",
+                  "Last talked to",
+                  "Can’t come"
+                ],
+                "requirement": "req.witnesses"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "form",
+                "label": "Add a filing",
+                "items": [
+                  "What is it?",
+                  "Who filed it, and when?",
+                  "When is an answer due?"
+                ],
+                "requirement": "req.followcase"
+              },
+              {
+                "ui": "notice",
+                "label": "The mechanic hasn’t agreed to a trial date yet.",
+                "requirement": "req.witnesses"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  {
+                    "label": "Trade evidence",
+                    "to": "screen.discovery"
+                  },
+                  {
+                    "label": "Calendar",
+                    "to": "screen.calendar"
+                  },
+                  {
+                    "label": "Matter",
+                    "to": "screen.matter"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.discovery",
+          "title": "Trade evidence",
+          "component": "component.legalworkspace",
+          "type": "review",
+          "purpose": "Splits what the other side asked for into parts, and lists each set of papers that went out or came in.",
+          "personas": [
+            "role.attorney",
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.discovery",
+            "req.handover"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Marsh lawsuit · First request for papers"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "December 22 · Due",
+                  "6 of 9 · Parts in"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Parts",
+                "items": [
+                  "What they ask for",
+                  "Who knows",
+                  "Answer or objection",
+                  "In?"
+                ],
+                "requirement": "req.discovery"
+              },
+              {
+                "ui": "table",
+                "label": "Sets handed over",
+                "items": [
+                  "Set",
+                  "Pages",
+                  "Went out",
+                  "Received"
+                ],
+                "requirement": "req.handover"
+              },
+              {
+                "ui": "table",
+                "label": "Held back",
+                "items": [
+                  "What it is",
+                  "Why"
+                ],
+                "requirement": "req.handover"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Three parts are with the fleet office. It got a reminder on December 10.",
+                "requirement": "req.discovery"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send a part to someone",
+                  "Approve the set",
+                  "Send the set",
+                  {
+                    "label": "The case in court",
+                    "to": "screen.courtcase"
+                  },
+                  {
+                    "label": "Matter",
+                    "to": "screen.matter"
                   }
                 ]
               }
@@ -8059,6 +9675,78 @@
           }
         },
         {
+          "id": "screen.firms",
+          "title": "Outside firms",
+          "component": "component.legalworkspace",
+          "type": "list",
+          "purpose": "Shows each firm’s contract, what is left of it, its insurance and what it does well.",
+          "personas": [
+            "role.paralegal",
+            "role.attorney"
+          ],
+          "requirements": [
+            "req.firmlist"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Outside firms"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "12 · Ready to work",
+                  "1 · Insurance ends soon"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Firms",
+                "items": [
+                  "Firm",
+                  "Good at",
+                  "Contract ends",
+                  "Left of the limit",
+                  "Insurance ends"
+                ],
+                "requirement": "req.firmlist"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "form",
+                "label": "How did the last matter go?",
+                "items": [
+                  "What went well?",
+                  "What didn’t?"
+                ],
+                "requirement": "req.firmlist"
+              },
+              {
+                "ui": "notice",
+                "label": "The firm never sees what you write here.",
+                "requirement": "req.firmlist"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Ask for new insurance papers",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.bill",
           "title": "Check a bill",
           "component": "component.legalworkspace",
@@ -8230,7 +9918,8 @@
                 "ui": "metric",
                 "items": [
                   "31 · Hours on matters",
-                  "4 · Training"
+                  "4 · Training",
+                  "5 · Still missing"
                 ]
               }
             ],
@@ -8271,6 +9960,294 @@
                 "ui": "buttons",
                 "items": [
                   "Send the week",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.draftstatement",
+          "title": "Check a draft statement",
+          "component": "component.legalworkspace",
+          "type": "review",
+          "purpose": "Shows an attorney their own lines before an office is charged for them.",
+          "personas": [
+            "role.attorney"
+          ],
+          "requirements": [
+            "req.draftstatement"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Harbor office · Draft for June 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "22.5 · Hours",
+                  "1 · Line held"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Your lines",
+                "items": [
+                  "Day",
+                  "Matter",
+                  "What you did",
+                  "Hours",
+                  "Can be charged?"
+                ],
+                "requirement": "req.draftstatement"
+              },
+              {
+                "ui": "form",
+                "label": "Fix a line",
+                "items": [
+                  "Change the words",
+                  "Move it or split it",
+                  "Hold it for later"
+                ],
+                "requirement": "req.draftstatement"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "These hours are locked. A supervisor can open them again.",
+                "requirement": "req.draftstatement"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "My lines are right",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.statements",
+          "title": "Statements",
+          "component": "component.legalworkspace",
+          "type": "list",
+          "purpose": "Tracks each office’s statement from draft to paid, with questions and hours nobody has charged.",
+          "personas": [
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.officestatement",
+            "req.questioncharge"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "June 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "14 · Ready to send",
+                  "2 · Still being checked",
+                  "1 · In question"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Statements",
+                "items": [
+                  "Office",
+                  "Hours",
+                  "Amount",
+                  "Stage"
+                ],
+                "requirement": "req.officestatement"
+              },
+              {
+                "ui": "table",
+                "label": "Questions from offices",
+                "items": [
+                  "Office",
+                  "Line",
+                  "What looks wrong",
+                  "Who answers"
+                ],
+                "requirement": "req.questioncharge"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "table",
+                "label": "Not charged yet",
+                "items": [
+                  "Matter",
+                  "Hours",
+                  "Since"
+                ],
+                "requirement": "req.officestatement"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send the ones that are ready",
+                  "Give a credit",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.papers",
+          "title": "File the papers",
+          "component": "component.legalworkspace",
+          "type": "queue",
+          "purpose": "Shows papers and email that just arrived, with the matter each one went to, for someone to check.",
+          "personas": [
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.papers"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Arrived since yesterday"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "23 · To check",
+                  "2 · No matter found"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "New papers",
+                "items": [
+                  "What it is",
+                  "From",
+                  "Matter",
+                  "Kind",
+                  "Folder"
+                ],
+                "requirement": "req.papers"
+              },
+              {
+                "ui": "form",
+                "label": "Mark it",
+                "items": [
+                  "Is it final?",
+                  "Is it private or medical?",
+                  "Is it a lawyer’s advice?"
+                ],
+                "requirement": "req.papers"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Email that has a matter’s number on it files itself.",
+                "requirement": "req.papers"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "It’s right",
+                  "Move it to another matter",
+                  "Start from a template",
+                  {
+                    "label": "What I owe",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.people",
+          "title": "People and firms",
+          "component": "component.legalworkspace",
+          "type": "list",
+          "purpose": "Keeps one entry for each person, company, law firm and judge, and joins the doubles.",
+          "personas": [
+            "role.paralegal"
+          ],
+          "requirements": [
+            "req.onelist"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "People and firms"
+              }
+            ],
+            "main": [
+              {
+                "ui": "search",
+                "label": "Find someone",
+                "items": [
+                  "Fifth Street Repair"
+                ],
+                "requirement": "req.onelist"
+              },
+              {
+                "ui": "table",
+                "label": "Likely doubles",
+                "items": [
+                  "Name",
+                  "Other entry",
+                  "What matches"
+                ],
+                "requirement": "req.onelist"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "table",
+                "label": "Old addresses",
+                "items": [
+                  "Address",
+                  "Until"
+                ],
+                "requirement": "req.onelist"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Join these two",
+                  "They’re different",
                   {
                     "label": "What I owe",
                     "to": "screen.mywork"
@@ -8457,11 +10434,150 @@
           }
         },
         {
+          "id": "screen.daterules",
+          "title": "Date rules",
+          "component": "component.legalworkspace",
+          "type": "form",
+          "purpose": "Keeps the rules that suggest dates, the holidays, and any set of court rules the office bought.",
+          "personas": [
+            "role.chief"
+          ],
+          "requirements": [
+            "req.daterules"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Federal court · Request for papers"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "The rule",
+                "items": [
+                  "What starts the count?",
+                  "How many days?",
+                  "Do weekends count?",
+                  "What if the last day is a weekend or a holiday?"
+                ],
+                "requirement": "req.daterules"
+              },
+              {
+                "ui": "table",
+                "label": "Sets of rules",
+                "items": [
+                  "Set",
+                  "Where it’s from",
+                  "Turned on?",
+                  "Last changed"
+                ],
+                "requirement": "req.daterules"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "table",
+                "label": "Holidays",
+                "items": [
+                  "Day",
+                  "Which courts"
+                ],
+                "requirement": "req.daterules"
+              },
+              {
+                "ui": "notice",
+                "label": "This change touches three suggested dates and two confirmed ones.",
+                "requirement": "req.daterules"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Try it on an old matter",
+                  "Save with a start date",
+                  {
+                    "label": "Rules",
+                    "to": "screen.rules"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.ourrates",
+          "title": "Our rates",
+          "component": "component.legalworkspace",
+          "type": "form",
+          "purpose": "Sets what an hour of the office’s own work costs, and for whom.",
+          "personas": [
+            "role.chief"
+          ],
+          "requirements": [
+            "req.ourrates"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Our rates"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Rates",
+                "items": [
+                  "Kind of work",
+                  "Client or matter",
+                  "Rate",
+                  "From",
+                  "Until"
+                ],
+                "requirement": "req.ourrates"
+              },
+              {
+                "ui": "form",
+                "label": "Add a rate",
+                "items": [
+                  "For whom?",
+                  "By the hour, a flat fee or no charge?",
+                  "Amount",
+                  "Start date"
+                ],
+                "requirement": "req.ourrates"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "An attorney’s hour goes from $160 to $165 on July 1, 2027.",
+                "requirement": "req.ourrates"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  {
+                    "label": "Rules",
+                    "to": "screen.rules"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.rules",
           "title": "Rules",
           "component": "component.legalworkspace",
           "type": "form",
-          "purpose": "Keeps each type’s days, proof, approval levels and templates.",
+          "purpose": "Keeps each type’s days, proof, last steps, approval levels and templates.",
           "personas": [
             "role.chief"
           ],
@@ -8511,6 +10627,15 @@
                 "ui": "notice",
                 "label": "The deputy’s limit goes up to $50,000 on July 1, 2027.",
                 "requirement": "req.rules"
+              },
+              {
+                "ui": "list",
+                "label": "Last steps before closing",
+                "items": [
+                  "Release on file",
+                  "Medical papers put away"
+                ],
+                "requirement": "req.rules"
               }
             ],
             "footer": [
@@ -8519,6 +10644,14 @@
                 "items": [
                   "Try it on an old matter",
                   "Save with a start date",
+                  {
+                    "label": "Date rules",
+                    "to": "screen.daterules"
+                  },
+                  {
+                    "label": "Our rates",
+                    "to": "screen.ourrates"
+                  },
                   {
                     "label": "Every matter",
                     "to": "screen.overview"
@@ -9173,12 +11306,13 @@
           "title": "Approve a firm",
           "component": "component.approvaldesk",
           "type": "review",
-          "purpose": "Shows the work, the people, the limit and the office that pays, before a firm starts.",
+          "purpose": "Shows the work, the people, the limit and the office that pays, and what a firm asks for later.",
           "personas": [
             "role.approver"
           ],
           "requirements": [
-            "req.approvefirm"
+            "req.approvefirm",
+            "req.firmrequest"
           ],
           "layout": {
             "header": [
@@ -9218,6 +11352,17 @@
                 "ui": "notice",
                 "label": "The harbor office agreed to pay on June 1.",
                 "requirement": "req.approvefirm"
+              },
+              {
+                "ui": "table",
+                "label": "The firm asks for more",
+                "items": [
+                  "What",
+                  "Why",
+                  "Amount",
+                  "Needed by"
+                ],
+                "requirement": "req.firmrequest"
               }
             ],
             "footer": [
@@ -9299,10 +11444,141 @@
               {
                 "ui": "buttons",
                 "items": [
-                  "Ask to add a person",
+                  {
+                    "label": "Papers and news",
+                    "to": "screen.firmpapers"
+                  },
+                  {
+                    "label": "Ask before spending more",
+                    "to": "screen.askmore"
+                  },
                   {
                     "label": "Send a bill",
                     "to": "screen.sendbill"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.firmpapers",
+          "title": "Papers and news",
+          "component": "component.firmpage",
+          "type": "detail",
+          "purpose": "Gives a firm the papers for a matter, and takes its answer, its drafts and its news.",
+          "personas": [
+            "role.counsel"
+          ],
+          "requirements": [
+            "req.firmwork"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "27-131 · Harbor case"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Papers",
+                "items": [
+                  "What",
+                  "From",
+                  "Day"
+                ],
+                "requirement": "req.firmwork"
+              },
+              {
+                "ui": "upload",
+                "label": "Add a draft or a filing",
+                "requirement": "req.firmwork"
+              },
+              {
+                "ui": "form",
+                "label": "Where does the case stand?",
+                "items": [
+                  "What happened this month?",
+                  "What comes next?"
+                ],
+                "requirement": "req.firmwork"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "You took this matter on June 2.",
+                "requirement": "req.firmwork"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send the news",
+                  "We can’t take it",
+                  {
+                    "label": "Your work for the agency",
+                    "to": "screen.firmhome"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.askmore",
+          "title": "Ask before spending more",
+          "component": "component.firmpage",
+          "type": "form",
+          "purpose": "Takes a request for an expert, another person or a higher limit, before the money is spent.",
+          "personas": [
+            "role.counsel"
+          ],
+          "requirements": [
+            "req.firmrequest"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "27-131 · Harbor case"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Your request",
+                "items": [
+                  "What do you need?",
+                  "Why?",
+                  "What will it cost?",
+                  "By when?"
+                ],
+                "requirement": "req.firmrequest"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "timeline",
+                "label": "Earlier requests",
+                "items": [
+                  "June 22 · Harbor expert, $6,500",
+                  "June 24 · Approved"
+                ],
+                "requirement": "req.firmrequest"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send it",
+                  {
+                    "label": "Your work for the agency",
+                    "to": "screen.firmhome"
                   }
                 ]
               }
