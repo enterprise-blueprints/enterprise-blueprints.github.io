@@ -215,6 +215,10 @@
             {
               "domain": "vetting",
               "step": "step.answer-question"
+            },
+            {
+              "domain": "correspondence",
+              "step": "step.log-item"
             }
           ]
         }

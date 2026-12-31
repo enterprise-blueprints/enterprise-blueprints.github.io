@@ -388,7 +388,13 @@
           "id": "step.report-a-serious-problem",
           "persona": "role.supervisor",
           "title": "Report a serious problem",
-          "handoff": "The special agent in charge drafts a report of a particularly serious problem, or of records the agency refused, and the Inspector General sends it to the agency head."
+          "handoff": "The special agent in charge drafts a report of a particularly serious problem, or of records the agency refused, and the Inspector General sends it to the agency head.",
+          "leadsTo": [
+            {
+              "domain": "correspondence",
+              "step": "step.track-reports"
+            }
+          ]
         },
         {
           "id": "step.prepare-for-peer-review",

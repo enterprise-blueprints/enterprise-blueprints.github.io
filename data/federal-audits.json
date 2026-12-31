@@ -278,7 +278,13 @@
           "id": "step.comment",
           "persona": "role.owner",
           "title": "Comment on the draft",
-          "handoff": "The agency program official agrees or disagrees with each recommendation in writing, with the planned action and its date."
+          "handoff": "The agency program official agrees or disagrees with each recommendation in writing, with the planned action and its date.",
+          "leadsTo": [
+            {
+              "domain": "correspondence",
+              "step": "step.start-package"
+            }
+          ]
         },
         {
           "id": "step.issue-report",

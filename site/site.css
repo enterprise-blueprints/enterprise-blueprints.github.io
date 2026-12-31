@@ -235,6 +235,7 @@ input::placeholder { color: var(--text-muted); }
 .misconduct { --dc: var(--c-orange); --dc-bg: var(--c-orange-bg); }
 .claims { --dc: var(--c-indigo); --dc-bg: var(--c-indigo-bg); }
 .contact { --dc: var(--c-teal); --dc-bg: var(--c-teal-bg); }
+.correspondence { --dc: var(--c-gold); --dc-bg: var(--c-gold-bg); }
 .acquisition { --dc: var(--c-brown); --dc-bg: var(--c-brown-bg); }
 .contracts { --dc: var(--c-olive); --dc-bg: var(--c-olive-bg); }
 .audits { --dc: var(--c-crimson); --dc-bg: var(--c-crimson-bg); }
