@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "Employees leave the agency with their work handed over, their access ended and their final pay, leave and papers settled, and when positions must be abolished, the agency ranks, notifies, places and pays the employees affected by the rules.",
   "overview": "Every year some employees resign, retire, move to other agencies, reach the end of a temporary appointment, are removed or die. Whatever the reason, HR opens a separation case: the employee returns the agency’s equipment, cards and records, the supervisor takes over their work, the security officer ends their PIV card and accounts on the last day, payroll pays the final salary and the unused annual leave, and the employee gets the SF-50 and the SF-8 for unemployment benefits. When the agency must abolish positions because of lack of work, shortage of funds or reorganization, it runs a reduction in force: it sets competitive areas and levels, ranks the employees in each level by tenure, performance and veterans’ preference, and releases them from the bottom, offering each a position held by someone ranked lower where one exists. Each employee gets a notice at least 60 days ahead, priority for vacancies, severance if separated, and the right to appeal to OPM.",
   "example": "A program analyst resigns on March 1, 2027, to take a job in the private sector, with a last day of March 26. HR opens the case the same day and her supervisor plans the handover of her two projects. On March 26 she returns her laptop and badge, the card is terminated that afternoon and her accounts are disabled at 6 p.m. Her final salary and 142 hours of annual leave are paid on April 9. In the same year the agency closes a regional office: 38 employees get specific notices on June 1 for August 6, nine accept positions offered to them, and the rest are registered for priority placement and paid severance.",
-  "variation": "Agencies differ in who runs clearance, the security office, the facilities office or HR, and in how they set competitive areas, which must follow their published organizational charts. The Defense Department gives 120 days’ notice of a reduction in force by its own statute, and some agencies offer voluntary early retirement or separation incentive payments first to reduce the number of employees released. Agencies with unions bargain the effects of a reduction in force.",
+  "variation": "Agencies differ in who runs clearance, the security office, the facilities office or HR, and in how they set competitive areas, which must follow their published organizational charts. The Defense Department gives 120 days’ notice of a reduction in force by its own statute, and some agencies offer voluntary early retirement or separation incentive payments first to reduce the number of employees released. Agencies with unions bargain the effects of a reduction in force. The ranking by tenure, performance and veterans’ preference, the 60 days’ notice, the appeal to OPM and the placement programs are federal. A state or a city lays people off under its own law or contracts, often by seniority, as Washington does. Opening a case, clearing property and access, handing over the work and settling the final pay are the same everywhere.",
   "personas": [
     {
       "id": "role.employee",
@@ -733,7 +733,8 @@
       "owner": "role.supervisor",
       "formula": "Departures with a completed handover, divided by departures with a planned last day.",
       "records": [
-        "handoverId"
+        "handoverId",
+        "handoverItemId"
       ],
       "sources": [
         "source.gao-26-108427"
@@ -1237,6 +1238,14 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.wac-357-46",
+      "kind": "guidance",
+      "title": "WAC 357-46 · Washington State: Layoff and separation",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-46&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State ranks employees for a layoff by seniority, and can separate someone who can’t do the job because of a disability, which isn’t discipline."
     }
   ],
   "referenceModels": {
@@ -1573,7 +1582,7 @@
           "capability": "cap.separations",
           "measure": "measure.early",
           "problem": "An employee emails her supervisor that she is leaving in two weeks, and HR hears about it from payroll after she has gone.",
-          "statement": "The employee gives notice in My separation: the kind of departure, such as a resignation, a transfer to another agency or a retirement, the last day and the date it takes effect, a forwarding address and, if they wish, their reasons in their own words, which go into their record as they wrote them. An employee who chooses to retire is sent to retirement counseling first. The employee can ask to withdraw before the date, and the agency can refuse only for a valid reason it gives in writing, such as having hired a replacement, never to avoid an adverse action.",
+          "statement": "The employee gives notice in My separation: the kind of departure, such as a resignation, a transfer to another agency or a retirement, the last day and the date it takes effect, a forwarding address and, if they wish, their reasons in their own words, which go into their record as they wrote them. An employee who chooses to retire is sent to retirement counseling first. The employee can ask to withdraw before the date, and the agency can refuse only for a valid reason it gives in writing, such as having hired a replacement, never to avoid an adverse action. The case keeps the date of the request, the answer and any reason for a refusal.",
           "story": "As a departing employee, I want to give notice once and have everyone who needs it told, so I can leave on the date I chose.",
           "rule": "A notice reaches the supervisor and HR the moment it is given, and a refusal of a withdrawal records its reason.",
           "sources": [
@@ -1594,15 +1603,19 @@
           "capability": "cap.separations",
           "measure": "measure.early",
           "problem": "A temporary employee’s appointment ends on Friday, and no one tells HR, so she is paid for two weeks she didn’t work.",
-          "statement": "The supervisor sees each notice from the team and confirms the last day. The supervisor starts the separation themself when a temporary or term appointment ends, which the workspace shows 30 days ahead, or when an employee stops coming to work. A removal decided in Workplace misconduct or Performance management, or a separation by a reduction in force, starts the case on its own with the decision’s date.",
+          "statement": "The supervisor sees each notice from the team and confirms the last day. The supervisor starts the separation themself when a temporary or term appointment ends, which the workspace shows 30 days ahead, or when an employee stops coming to work. A removal decided in Workplace misconduct or Performance management, a decision to end a job in probation or a separation by a reduction in force starts the case on its own with the decision’s date. Some governments can also separate an employee who can’t do the job because of a disability. As in Washington, that isn’t discipline, and the case says so.",
           "story": "As a supervisor, I want to see each departure on my team ahead of time, so the last day is set and no one is paid by mistake.",
           "rule": "Every separation has a last day confirmed by the supervisor or set by the decision that caused it.",
           "acceptance": [
             "An appointment ending April 30 shows to the supervisor on March 31.",
-            "A removal decided on May 3, effective May 10, opens a case with May 10 as the last day."
+            "A removal decided on May 3, effective May 10, opens a case with May 10 as the last day.",
+            "A job that ends in probation on March 7 opens a case with March 7 as the last day."
           ],
           "entities": [
             "separationId"
+          ],
+          "sources": [
+            "source.wac-357-46"
           ]
         },
         {
@@ -1635,7 +1648,7 @@
           "capability": "cap.separations",
           "measure": "measure.finalpay",
           "problem": "An employee retires with 300 hours of annual leave and waits two months for the payout, which payroll worked out at the wrong rate.",
-          "statement": "The specialist confirms the final salary through the last day and the unused annual leave, which is paid as a lump sum at the rate the employee would have been paid had they stayed on leave until it ran out, holidays aside. Any debt the employee owes, such as advanced leave or a travel advance, is set against it. An employee moving to another federal agency has their leave transferred instead of paid. Payroll pays it in the next pay period after the last day.",
+          "statement": "The specialist confirms the final salary through the last day and the unused annual leave, which is paid as a lump sum at the rate the employee would have been paid had they stayed on leave until it ran out, holidays aside. Any debt the employee owes, such as advanced leave or a travel advance, is set against it. An employee moving to another federal agency has their leave transferred instead of paid. Payroll pays it in the next pay period after the last day. The case also lists any service agreement the employee hasn’t finished, such as for an incentive or training, with what they owe if it ends early.",
           "story": "As a departing employee, I want my last pay and leave paid on time and right, so I can plan the weeks after I leave.",
           "rule": "The final pay and lump-sum leave are sent to payroll by the end of the last day, and the payout covers every hour of unused annual leave unless the leave transfers.",
           "sources": [
@@ -1643,10 +1656,12 @@
           ],
           "acceptance": [
             "An employee with 142 hours of leave is paid for 142 hours at their rate on March 26.",
-            "An employee transferring to another agency has their leave balance sent to the new agency instead."
+            "An employee transferring to another agency has their leave balance sent to the new agency instead.",
+            "An employee who leaves six months before a training agreement ends sees the amount owed before the final pay is settled."
           ],
           "entities": [
-            "separationId"
+            "separationId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -1656,7 +1671,7 @@
           "capability": "cap.separations",
           "measure": "measure.papers",
           "problem": "A former employee is turned away by the state unemployment office because she never got the SF-8.",
-          "statement": "By the last day the specialist gives the employee the SF-8, the notice about unemployment compensation, and tells them what happens to their health and life insurance, their Thrift Savings Plan account and their retirement contributions. The SF-50 follows once the action is processed. Everything stays in My separation, which a former employee can still open, and is sent to their forwarding address. The benefits notice says that health coverage continues free for 31 days, during which the employee can convert to an individual policy, and that they can then keep their coverage for up to 18 months by electing temporary continuation of coverage within 60 days and paying the whole premium and an administrative charge. The notice of that right goes no later than 30 days after the free extension ends, and the separation case records when it went and any election.",
+          "statement": "By the last day the specialist gives the employee the SF-8, the notice about unemployment compensation, and tells them what happens to their health and life insurance, their Thrift Savings Plan account and their retirement contributions. The SF-50 follows once the action is processed. Everything stays in My separation, which a former employee can still open, and is sent to their forwarding address. The benefits notice says that health coverage continues free for 31 days, during which the employee can convert to an individual policy, and that they can then keep their coverage for up to 18 months by electing temporary continuation of coverage within 60 days and paying the whole premium and an administrative charge. The notice of that right goes no later than 30 days after the free extension ends, and the separation case records when it went and any election. The case shows that last date for the notice, so no one works it out by hand.",
           "story": "As a departing employee, I want every paper I will need after I leave, so I can claim benefits and keep my coverage.",
           "rule": "Every departing employee gets the SF-8 and the benefits notice by the last day, and the SF-50 when it is processed, and the notice of temporary continuation of coverage is never later than the law allows.",
           "sources": [
@@ -1700,7 +1715,7 @@
           "capability": "cap.exitclearance",
           "measure": "measure.handover",
           "problem": "A grants specialist with 20 years’ experience retires, and her team spends months rebuilding what she knew about each grantee.",
-          "statement": "As soon as a departure is known, the supervisor plans the handover with the employee: their open work, deadlines, files and where they are kept, the contacts they deal with and who takes each over. The employee moves their files to shared places before the last day. For an employee whose knowledge is hard to replace, the supervisor can arrange time working alongside their successor.",
+          "statement": "As soon as a departure is known, the supervisor plans the handover with the employee: their open work, deadlines, files and where they are kept, the contacts they deal with and who takes each over. The employee moves their files to shared places before the last day. For an employee whose knowledge is hard to replace, the supervisor can arrange time working alongside their successor. Each project, set of files and contact is an item of its own, with who takes it over and whether that’s done.",
           "story": "As a supervisor, I want the employee’s work, files and contacts handed over before they go, so the team doesn’t start over.",
           "rule": "Every planned departure has a handover plan completed before the last day.",
           "sources": [
@@ -1711,7 +1726,8 @@
             "A plan not completed 3 days before the last day shows to the supervisor’s manager."
           ],
           "entities": [
-            "handoverId"
+            "handoverId",
+            "handoverItemId"
           ]
         },
         {
@@ -1743,12 +1759,13 @@
           "capability": "cap.exitclearance",
           "measure": "measure.survey",
           "problem": "The agency loses a third of its IT specialists in a year and has no idea why.",
-          "statement": "Before the last day My separation asks the employee to answer a short exit survey: why they are leaving, where they are going, what would have kept them and whether they would come back. It says that the answers are read without their name and don’t affect their record or references. Answering is voluntary.",
+          "statement": "Before the last day My separation asks the employee to answer a short exit survey: why they are leaving, where they are going, what would have kept them and whether they would come back. It says that the answers are read without their name and don’t affect their record or references. Answering is voluntary. The answers are saved apart from the separation, with only the office, the kind of departure, the month and a range for length of service. No one, HR included, can trace them back.",
           "story": "As a departing employee, I want to say why I’m leaving without it following me, so the agency can fix what drove me away.",
           "rule": "Every voluntary departure is asked to answer the survey, and the answers are reported without names.",
           "acceptance": [
             "An employee resigning gets the survey with the acknowledgment of their notice.",
-            "A report on fewer than 5 answers from one unit isn’t shown."
+            "A report on fewer than 5 answers from one unit isn’t shown.",
+            "The separation case shows that the survey was sent, and never whether it was answered or what it said."
           ],
           "entities": [
             "surveyId"
@@ -1779,7 +1796,7 @@
           "capability": "cap.separations",
           "measure": "measure.survivors",
           "problem": "A widow sends the claim form three times because no one told her the death certificate had to be included.",
-          "statement": "The HR contact tells the survivor what to send: the claim for unpaid compensation with a death certificate, and proof of their relationship where needed. The specialist records each claim as it arrives, lists what is still missing and tells the survivor in one letter.",
+          "statement": "The HR contact tells the survivor what to send: the claim for unpaid compensation with a death certificate, and proof of their relationship where needed. The specialist records each claim as it arrives, lists what is still missing and tells the survivor in one letter. The survivor’s name, address and phone number are kept on the claim as they gave them, along with whether they claim as a named beneficiary, a relative or for the estate.",
           "story": "As a survivor, I want to know everything I must send, so I don’t have to send it twice.",
           "rule": "Every claim is recorded the day it arrives, and the survivor is told in one letter what is missing.",
           "sources": [
@@ -1834,7 +1851,8 @@
             "An effective date less than 60 days after the planned notices is refused."
           ],
           "entities": [
-            "rifId"
+            "rifId",
+            "reductionPositionId"
           ]
         },
         {
@@ -1866,19 +1884,23 @@
           "capability": "cap.rifretention",
           "measure": "measure.registers",
           "problem": "A veteran with a 40 percent disability is ranked below a colleague because the register was built from an old report that never recorded her preference.",
-          "statement": "The service builds each level’s retention register from the personnel record as of the day the notices are received. It ranks the employees by tenure group, with competitive and excepted service on separate registers. Next comes performance credit: 7 for each of the last three ratings of record in four years at Level 5, 5 at Level 4, 3 at Level 3 and 0 below, plus 5 points for a veteran with a compensable service-connected disability of 30 percent or more and 3 for other preference eligibles. Ties are broken by tenure subgroup and then service computation date. Employees on time-limited appointments, and those with a written removal decision, are listed apart. The specialist checks each entry against the records and confirms the register before notices go.",
+          "statement": "The service builds each level’s retention register from the personnel record as of the day the notices are received. It ranks the employees by tenure group, with competitive and excepted service on separate registers. Next comes performance credit: 7 for each of the last three ratings of record in four years at Level 5, 5 at Level 4, 3 at Level 3 and 0 below, plus 5 points for a veteran with a compensable service-connected disability of 30 percent or more and 3 for other preference eligibles. Ties are broken by tenure subgroup and then service computation date. Employees on time-limited appointments, and those with a written removal decision, are listed apart. The specialist checks each entry against the records and confirms the register before notices go. Each rating that counts shows its credit, so the total can be checked. Those are the federal rules. Another government sets its own order: Washington, for example, ranks its employees by seniority.",
           "story": "As an HR specialist, I want each register built from the records and checked before notices, so no one is released out of order.",
           "rule": "Each register follows the order the rules set as of the notice date, and every entry is confirmed before the notices are issued.",
           "sources": [
             "source.cfr-5-351",
-            "source.fr-2026-15665"
+            "source.fr-2026-15665",
+            "source.wac-357-46"
           ],
           "acceptance": [
             "An employee rated Level 5, 4 and 3 who is a disabled veteran with 30 percent has a credit of 20.",
-            "A register with an entry not yet confirmed can’t be used for notices."
+            "A register with an entry not yet confirmed can’t be used for notices.",
+            "An entry with a credit of 15 shows the ratings of 7, 5 and 3 it comes from."
           ],
           "entities": [
-            "registerId"
+            "registerId",
+            "performanceRatingId",
+            "registerRatingId"
           ]
         },
         {
@@ -2000,7 +2022,7 @@
           "capability": "cap.careertransition",
           "measure": "measure.registered",
           "problem": "A hiring manager fills a job from outside while a displaced employee who was well qualified for it waits on a list no one checked.",
-          "statement": "The specialist confirms each employee’s eligibility, such as a career or career-conditional employee with a separation notice, and places them on the agency’s career transition plan and, for the competitive service, its reemployment priority list, with their commuting area, grades and the date their eligibility ends. Hiring checks the lists before filling a vacancy in that area, and refers a well-qualified eligible before anyone else. A placement, or a decline of a reasonable offer, ends the eligibility.",
+          "statement": "The specialist confirms each employee’s eligibility, such as a career or career-conditional employee with a separation notice, and places them on the agency’s career transition plan and, for the competitive service, its reemployment priority list, with their commuting area, grades and the date their eligibility ends. Hiring reads the same record before filling a vacancy in that area, and refers a well-qualified eligible before anyone else. A placement, or a decline of a reasonable offer, ends the eligibility.",
           "story": "As an HR specialist, I want each eligible employee on the lists Hiring checks, so their priority is used.",
           "rule": "Every eligible employee who asks is registered within 10 working days and stays registered until they are placed or their eligibility ends.",
           "sources": [
@@ -2145,7 +2167,8 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2156,7 +2179,7 @@
           "capability": "cap.retention",
           "measure": "measure.retention",
           "problem": "Retention registers from a reduction ten years ago sit on a shared drive, while the clearance record an appeal needed was destroyed.",
-          "statement": "Each record is kept for the period its schedule sets. An employee’s separation case file, such as the clearance checklist, returned property, the exit survey, the records certification and the notices to payroll, security and IT, is destroyed 1 year after the separation or transfer (General Records Schedule 2.5, item 020). Records of a reduction in force, such as retention registers, notices and reports, are destroyed 2 years after it closes (item 011). Records the Official Personnel Folder needs, such as the reason for separation and the leave record, are filed there (item 040). A record with a hold open can’t be disposed of.",
+          "statement": "Each record is kept for the period its schedule sets. An employee’s separation case file, such as the clearance checklist, returned property, the records certification and the notices to payroll, security and IT, is destroyed 1 year after the separation or transfer (General Records Schedule 2.5, item 020). Records of a reduction in force, such as retention registers, notices and reports, are destroyed 2 years after it closes (item 011). Records the Official Personnel Folder needs, such as the reason for separation and the leave record, are filed there (item 040). A record with a hold open can’t be disposed of. The exit survey’s answers follow the same item, but they’re kept apart, because nothing in them says whose they are.",
           "story": "As an HR specialist, I want each record disposed of when its schedule says, so we keep neither too much nor too little.",
           "rule": "A file is destroyed or transferred only when its schedule allows, no hold is open and an authorized person approves, and each disposal is recorded with the schedule item it followed.",
           "sources": [
@@ -2541,7 +2564,8 @@
           ],
           "entities": [
             "separationId",
-            "handoverId"
+            "handoverId",
+            "handoverItemId"
           ]
         },
         {
@@ -2581,7 +2605,8 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2618,7 +2643,10 @@
             "placementId",
             "severanceId",
             "suggestionId",
-            "serviceId"
+            "serviceId",
+            "reductionPositionId",
+            "performanceRatingId",
+            "registerRatingId"
           ]
         },
         {
@@ -2651,7 +2679,9 @@
           ],
           "entities": [
             "registerId",
-            "suggestionId"
+            "suggestionId",
+            "performanceRatingId",
+            "registerRatingId"
           ],
           "kind": "agent",
           "job": "review",
@@ -2694,7 +2724,7 @@
         {
           "id": "component.separations",
           "title": "Separation service",
-          "description": "Runs each separation from notice to settlement: the clearance checklist, the handover, the requests to security, IT and payroll, the exit survey and survivor claims.",
+          "description": "Runs each separation from notice to settlement: the clearance checklist, the handover, the requests to security, IT and payroll, the exit survey and survivor claims. It keeps the exit survey’s answers apart from the case.",
           "layer": "layer.services",
           "capabilities": [
             "cap.separations",
@@ -2730,7 +2760,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "handoverItemId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2766,7 +2798,10 @@
             "decisionAppealId",
             "placementId",
             "severanceId",
-            "serviceId"
+            "serviceId",
+            "reductionPositionId",
+            "performanceRatingId",
+            "registerRatingId"
           ]
         },
         {
@@ -2835,7 +2870,11 @@
             "suggestionId",
             "retentionId",
             "searchId",
-            "serviceId"
+            "serviceId",
+            "handoverItemId",
+            "serviceAgreementId",
+            "reductionPositionId",
+            "registerRatingId"
           ]
         },
         {
@@ -2874,7 +2913,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "serviceAgreementId",
+            "performanceRatingId"
           ]
         },
         {
@@ -3075,7 +3116,12 @@
             "folderSentAt",
             "folderSentTo",
             "reviewedAt",
-            "status"
+            "status",
+            "withdrawalRequestedAt",
+            "withdrawalResult",
+            "withdrawalRefusedFor",
+            "coverageNoticeDueAt",
+            "surveyOfferedAt"
           ],
           "relationship": "An employee may have many separations over a career, one for each time they leave."
         },
@@ -3101,25 +3147,40 @@
           "fields": [
             "separationId",
             "supervisor",
-            "openWork",
-            "files",
-            "contacts",
             "successor",
             "completedAt"
           ],
           "relationship": "A separation has one handover plan."
         },
         {
+          "title": "Handover item",
+          "key": "handoverItemId",
+          "fields": [
+            "handoverId",
+            "kind",
+            "title",
+            "location",
+            "dueAt",
+            "successor",
+            "status",
+            "completedAt"
+          ],
+          "relationship": "A handover plan has an item for each piece of open work, set of files or contact, with who takes it over."
+        },
+        {
           "title": "Exit survey",
           "key": "surveyId",
           "fields": [
-            "separationId",
             "reasons",
             "wouldReturn",
             "comments",
-            "submittedAt"
+            "organization",
+            "separationKind",
+            "serviceRange",
+            "month",
+            "goingTo"
           ],
-          "relationship": "A separation may have one exit survey, read without the employee’s name."
+          "relationship": "An exit survey stands on its own, with nothing that leads back to the person or their separation."
         },
         {
           "title": "Survivor claim",
@@ -3133,9 +3194,36 @@
             "amount",
             "receivedAt",
             "completeAt",
-            "paidAt"
+            "paidAt",
+            "claimantAddress",
+            "claimantPhone",
+            "claimBasis",
+            "orderOfPrecedence"
           ],
           "relationship": "A deceased employee’s separation may have a claim from each survivor."
+        },
+        {
+          "title": "Service agreement",
+          "key": "serviceAgreementId",
+          "fields": [
+            "employee",
+            "kind",
+            "status",
+            "signedAt",
+            "serviceStartsAt",
+            "startDelayReason",
+            "serviceEndsAt",
+            "requiredArea",
+            "amountCovered",
+            "document",
+            "endedAt",
+            "endReason",
+            "endNoticeAt",
+            "amountEarned",
+            "amountOwed",
+            "separationId"
+          ],
+          "relationship": "A separation lists each service agreement the employee hasn’t finished, so what they owe is settled with the final pay."
         },
         {
           "title": "Reduction in force",
@@ -3143,7 +3231,6 @@
           "fields": [
             "title",
             "reason",
-            "positionsAbolished",
             "approvedBy",
             "approvedAt",
             "ratingsCutoff",
@@ -3157,6 +3244,21 @@
             "status"
           ],
           "relationship": "The agency may run many reductions in force."
+        },
+        {
+          "title": "Position abolished",
+          "key": "reductionPositionId",
+          "fields": [
+            "rifId",
+            "position",
+            "unit",
+            "series",
+            "grade",
+            "employee",
+            "requiredByLaw",
+            "severanceEstimate"
+          ],
+          "relationship": "A reduction in force has a record for each position it abolishes."
         },
         {
           "title": "Competitive area",
@@ -3194,7 +3296,6 @@
             "tenureGroup",
             "tenureSubgroup",
             "veteransSubgroup",
-            "ratings",
             "performanceCredit",
             "serviceDate",
             "standing",
@@ -3204,6 +3305,36 @@
             "exception"
           ],
           "relationship": "A competitive level has an entry for each competing employee."
+        },
+        {
+          "title": "Performance rating",
+          "key": "performanceRatingId",
+          "fields": [
+            "employee",
+            "kind",
+            "periodStart",
+            "periodEnd",
+            "scale",
+            "level",
+            "issuedBy",
+            "issuedAt",
+            "positionTitle",
+            "ratingAgency",
+            "replacesRatingId",
+            "changeReason"
+          ],
+          "relationship": "An employee’s last three ratings of record count toward their place on the register. Performance management issues them."
+        },
+        {
+          "title": "Rating counted",
+          "key": "registerRatingId",
+          "fields": [
+            "registerId",
+            "performanceRatingId",
+            "credit",
+            "leftOutReason"
+          ],
+          "relationship": "A register entry has a record for each rating it counts, with the credit it gives."
         },
         {
           "title": "Reduction in force notice",
@@ -3226,21 +3357,28 @@
           "relationship": "A register entry has a notice for each employee the reduction affects."
         },
         {
-          "title": "Placement eligibility",
+          "title": "Placement priority",
           "key": "placementId",
           "fields": [
-            "noticeId",
-            "employee",
+            "person",
             "program",
-            "commutingArea",
-            "grades",
+            "series",
+            "highestGrade",
+            "area",
+            "organization",
+            "startsAt",
+            "endsAt",
+            "seniorityDate",
+            "status",
+            "removedReason",
+            "noticeId",
+            "lowestGrade",
             "skills",
             "registeredAt",
-            "expiresAt",
             "placedAt",
             "placedIn"
           ],
-          "relationship": "A notice may lead to one placement eligibility for each program."
+          "relationship": "A notice may lead to one placement priority for each program, and Hiring checks it before filling a vacancy."
         },
         {
           "title": "Transition service",
@@ -3365,7 +3503,8 @@
             "transferredAt",
             "closedAt",
             "payOrder",
-            "separationId"
+            "separationId",
+            "serviceAgreementId"
           ],
           "relationship": "A separation may lead to one or more debts."
         },
@@ -3479,11 +3618,6 @@
         },
         {
           "parent": "separationId",
-          "child": "surveyId",
-          "field": "separationId"
-        },
-        {
-          "parent": "separationId",
           "child": "claimId",
           "field": "separationId"
         },
@@ -3561,6 +3695,36 @@
           "parent": "balanceEntryId",
           "child": "balanceEntryId",
           "field": "reversesId"
+        },
+        {
+          "parent": "handoverId",
+          "child": "handoverItemId",
+          "field": "handoverId"
+        },
+        {
+          "parent": "separationId",
+          "child": "serviceAgreementId",
+          "field": "separationId"
+        },
+        {
+          "parent": "serviceAgreementId",
+          "child": "debtId",
+          "field": "serviceAgreementId"
+        },
+        {
+          "parent": "rifId",
+          "child": "reductionPositionId",
+          "field": "rifId"
+        },
+        {
+          "parent": "registerId",
+          "child": "registerRatingId",
+          "field": "registerId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "registerRatingId",
+          "field": "performanceRatingId"
         }
       ],
       "controls": [

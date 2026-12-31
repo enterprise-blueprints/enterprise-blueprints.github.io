@@ -36,7 +36,7 @@ Texas A&M wants one training system for every member of the System, employees an
 
 ## What we left out
 
-- **Occupational certification.** Certifying contracting officer’s representatives, program and project managers and other occupations, with their renewals, follows each certification program’s own rules, which the domain already leaves out. The completions and credits it records are what those programs read (HUD LM-023).
+- **Occupational certification.** Certifying contracting officer’s representatives, program and project managers and other occupations, with their renewals, follows each certification program’s own rules, which the domain already leaves out. The completions and credits it records are what those programs read (HUD LM-023). Since then, in format 0.56.0, the domain tracks each credential a job depends on, who holds it and its renewals. Running a certification program still belongs elsewhere.
 - **Selling training.** Charging other agencies or the public for training, and taking payment for registrations, is a business the domain doesn’t describe (HUD LM-029, Texas A&M 3.2.8.5).
 - **Leadership assessments.** 180- and 360-degree feedback is an assessment a leadership program buys. Input from others on an employee’s work belongs to Performance management (HUD LM-030).
 - **The MD-715 report.** Tables A12 and B12 of an agency’s MD-715 report count who takes part in career development programs by race, ethnicity, sex and disability. The EEO complaints domain leaves the MD-715 report out too, so no domain holds it yet (HUD LM-032).

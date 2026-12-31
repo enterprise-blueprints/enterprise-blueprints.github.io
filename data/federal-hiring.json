@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -411,6 +411,10 @@
             {
               "domain": "learning",
               "step": "step.take-mandatory"
+            },
+            {
+              "domain": "personnel",
+              "step": "step.set-probation"
             }
           ]
         },
@@ -1750,7 +1754,7 @@
           }
         ],
         "includes": "The model starts when a manager asks to fill a funded position. It covers planning the assessment, announcing the job on USAJOBS, receiving and rating applications, conflicts of interest, priority for displaced federal employees, issuing and sharing the certificate, notifying applicants, interviews, selection, pass-over requests, the hiring committee’s approval, the tentative and final offers, the status of pre-employment checks, the new-hire forms, day-one readiness, the PIV card, the oath of office and verifying eligibility to work through E-Verify.",
-        "excludes": "The model leaves out workforce planning, approving a funded position, and classifying it and writing its description, which come before a request and which the federal position management and classification model covers, and vetting the selected person, from the background investigation to the suitability decision and any appeal, which Personnel vetting describes. It also leaves out probation and the personnel and payroll system the appointment goes to. A new employee’s required training continues in Learning and development. The final offer leads into Personnel administration, where HR processes the appointment. A candidate’s request for an accommodation leads there too, to the coordinator who decides it.",
+        "excludes": "The model leaves out workforce planning, approving a funded position, and classifying it and writing its description, which come before a request and which the federal position management and classification model covers, and vetting the selected person, from the background investigation to the suitability decision and any appeal, which Personnel vetting describes. It also leaves out the personnel and payroll system the appointment goes to, and probation, which Personnel administration tracks and decides. A new employee’s required training continues in Learning and development. The final offer leads into Personnel administration, where HR processes the appointment. A candidate’s request for an accommodation leads there too, to the coordinator who decides it.",
         "environment": [
           {
             "title": "One national job board",
@@ -2255,7 +2259,7 @@
           "capability": "cap.examining",
           "measure": "measure.audit",
           "problem": "An applicant who is losing a federal job claims priority in a cover letter, no one notices, and the agency hires someone else and has to undo it.",
-          "statement": "An applicant who is losing, or has lost, a federal job through no fault of their own claims priority in the application and attaches proof, such as a layoff notice. The specialist checks that the job is in the same commuting area and no higher in grade or promotion potential than the one they are losing, and decides whether they are well qualified under the definition in the announcement. A second specialist reviews each decision that someone isn’t. Those who are well qualified go to the manager before anyone else, the agency’s own employees ahead of those from other agencies. Each person gets the result in writing. It says whether they were found well qualified, what the second review found, whether another priority candidate was hired, whether an exception was used and whether the vacancy was cancelled.",
+          "statement": "An applicant who is losing, or has lost, a federal job through no fault of their own claims priority in the application and attaches proof, such as a layoff notice. The specialist checks that the job is in the same commuting area and no higher in grade or promotion potential than the one they are losing, and decides whether they are well qualified under the definition in the announcement. A second specialist reviews each decision that someone isn’t. Those who are well qualified go to the manager before anyone else, the agency’s own employees ahead of those from other agencies. Each person gets the result in writing. It says whether they were found well qualified, what the second review found, whether another priority candidate was hired, whether an exception was used and whether the vacancy was cancelled. For the agency’s own displaced employees, the workspace shows who has priority for the job from the list Separations and reductions in force keeps, before the announcement closes. Someone from another agency still sends proof.",
           "story": "As a human resources specialist, I want to see every priority claim before I issue a certificate, so the agency never hires someone else by mistake.",
           "rule": "A certificate of other applicants can’t be issued, or a selection made, while a well-qualified priority candidate is available, unless the specialist records which exception applies. The announcement defines “well qualified”. A finding that a priority candidate isn’t well qualified needs job-related reasons and a second specialist’s review.",
           "sources": [
@@ -2270,12 +2274,14 @@
             "The same claim for a job with a higher grade than the one the applicant is losing shows that priority doesn’t apply, with the reason.",
             "A finding that a priority candidate isn’t well qualified can’t be sent until a second specialist has reviewed it.",
             "A priority candidate who wasn’t selected gets a notice saying whether another priority candidate was hired.",
-            "A notice can’t be sent until the claim says whether an exception was used or the vacancy was cancelled."
+            "A notice can’t be sent until the claim says whether an exception was used or the vacancy was cancelled.",
+            "An employee on the agency’s list for grade 11 jobs in Denver shows beside a grade 11 vacancy there, even before they apply."
           ],
           "entities": [
             "priorityId",
             "applicationId",
-            "certificateId"
+            "certificateId",
+            "placementId"
           ]
         },
         {
@@ -3281,7 +3287,8 @@
             "onboardingId",
             "verificationId",
             "ratingId",
-            "certificateCandidateId"
+            "certificateCandidateId",
+            "placementId"
           ]
         },
         {
@@ -3544,7 +3551,8 @@
             "certificateId",
             "applicationId",
             "priorityId",
-            "certificateCandidateId"
+            "certificateCandidateId",
+            "placementId"
           ]
         },
         {
@@ -3664,7 +3672,8 @@
             "checkId",
             "onboardingId",
             "verificationId",
-            "certificateCandidateId"
+            "certificateCandidateId",
+            "placementId"
           ]
         },
         {
@@ -4130,9 +4139,28 @@
             "otherPriorityHire",
             "exceptionReason",
             "vacancyCancelled",
-            "noticeSentAt"
+            "noticeSentAt",
+            "placementId"
           ],
           "relationship": "Each claim is one displaced federal employee’s, made with an application and settled before the certificate goes out."
+        },
+        {
+          "title": "Placement priority",
+          "key": "placementId",
+          "fields": [
+            "person",
+            "program",
+            "series",
+            "highestGrade",
+            "area",
+            "organization",
+            "startsAt",
+            "endsAt",
+            "seniorityDate",
+            "status",
+            "removedReason"
+          ],
+          "relationship": "The agency’s own list of displaced employees gives each one a placement priority, which Separations and reductions in force sets and this domain reads."
         },
         {
           "title": "Certificate",
@@ -4644,6 +4672,11 @@
           "parent": "requestId",
           "child": "selectionId",
           "field": "requestId"
+        },
+        {
+          "parent": "placementId",
+          "child": "priorityId",
+          "field": "placementId"
         }
       ],
       "controls": [

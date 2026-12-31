@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "An agency’s benefits office counsels employees about retiring, collects deposits for military service, prepares and certifies each retirement application in OPM’s Online Retirement Application, and sends it with payroll’s closed records to OPM, which pays the annuity.",
   "overview": "An employee asks for counseling, and a retirement counselor checks their service and insurance and gives a written estimate. The employee chooses a date, and the counselor starts the application in OPM’s Online Retirement Application. The employee completes it with their elections and documents while the counselor certifies the summary of service, then the counselor certifies the package to payroll. Payroll closes the Individual Retirement Record and sends the package to OPM, which starts an interim annuity and asks the agency for anything missing.",
   "example": "A program manager who turns 62 in September, with 22 years of civilian service and 4 in the Army, asks in March about retiring at the end of that month. The counselor finds the Army deposit unpaid and her health insurance in place since 2019, and sends estimates with and without the deposit. She pays the deposit through payroll in June. The counselor starts her application in August, finds her spouse’s consent unsigned and sends it back. She signs the finished application on September 15, the counselor certifies the package on September 24, and payroll sends it to OPM on October 14, 29 days after she signed. OPM pays her first interim annuity in November.",
-  "variation": "An agency whose payroll is run by a shared service provider certifies the package to that provider, which closes the record and sends it to OPM. Employees under CSRS, in special categories such as law enforcement or with service at several agencies follow other rules for eligibility and computation, and take longer at OPM.",
+  "variation": "An agency whose payroll is run by a shared service provider certifies the package to that provider, which closes the record and sends it to OPM. Employees under CSRS, in special categories such as law enforcement or with service at several agencies follow other rules for eligibility and computation, and take longer at OPM. The forms, the 32 days, the Individual Retirement Record and the application system are federal. A state or local employer does the same work for its own retirement system: it certifies service and pay, and answers the system’s questions. New York’s, for example, takes the final payments and leave credits through its own website, and California’s gives employers 30 days to certify past employment.",
   "personas": [
     {
       "id": "role.employee",
@@ -533,8 +533,7 @@
       "formula": "Packages sent in the month with no error or request from OPM, divided by packages sent in the month.",
       "records": [
         "retirementId",
-        "errorId",
-        "opmRequestId"
+        "systemRequestId"
       ],
       "sources": [
         "source.unhealthy",
@@ -592,7 +591,7 @@
       "owner": "role.officer",
       "formula": "Requests answered within 10 working days, divided by requests answered.",
       "records": [
-        "opmRequestId"
+        "systemRequestId"
       ],
       "sources": [
         "source.unhealthy"
@@ -712,7 +711,8 @@
       "owner": "role.officer",
       "formula": "Counselors trained in the past 12 months, divided by designated counselors.",
       "records": [
-        "counselorId"
+        "credentialHeldId",
+        "trainingAssignmentId"
       ],
       "sources": [
         "source.usc-5-8350"
@@ -732,7 +732,8 @@
       "formula": "Employees eligible within five years who attended, divided by employees eligible within five years.",
       "frequency": "Annually",
       "records": [
-        "seminarId"
+        "classSessionId",
+        "trainingEnrollmentId"
       ]
     },
     {
@@ -1147,6 +1148,22 @@
       "url": "https://www.ecfr.gov/current/title-5/section-842.306",
       "checked": "2026-12-18",
       "description": "Military service doesn’t count while the employee receives military retired pay for it, unless the retired pay was awarded for a disability incurred in combat or caused by an instrumentality of war, or for reserve service. OPM accepts the military’s determination of when retired pay was waived."
+    },
+    {
+      "id": "source.nyslrs",
+      "kind": "agency-example",
+      "title": "NYSLRS · Processing retirement applications, for employers",
+      "url": "https://www.osc.ny.gov/retirement/employers/when-employees-retire/processing-retirement-applications",
+      "checked": "2026-12-31",
+      "description": "Employers in New York’s state and local retirement system send each retiree’s final payments and leave credits through Retirement Online."
+    },
+    {
+      "id": "source.calpers",
+      "kind": "agency-example",
+      "title": "CalPERS · Employment certification, for employers",
+      "url": "https://www.calpers.ca.gov/employers/policies-and-procedures/employment-certification",
+      "checked": "2026-12-31",
+      "description": "CalPERS asks an employer to certify a member’s past employment within 30 calendar days."
     }
   ],
   "referenceModels": {
@@ -1261,7 +1278,7 @@
             "id": "term.irr",
             "term": "Individual Retirement Record",
             "definition": "Payroll’s record of an employee’s service, pay and retirement deductions, which it closes and sends to OPM when the employee separates.",
-            "record": "irrId"
+            "record": "finalPayId"
           },
           {
             "id": "term.deposit",
@@ -1405,7 +1422,7 @@
           "capability": "cap.retirementcounseling",
           "measure": "measure.estimated",
           "problem": "An employee retires at 57 with 12 years, expecting a full annuity, and learns from OPM that it is reduced by 15 percent.",
-          "statement": "The counselor writes an estimate for each date the employee asks about. Each one says when the employee may retire and under which rule, the creditable service with and without unused sick leave and any unpaid deposit, the high-3 pay, the annuity before and after the survivor reduction and any reduction for age, and the health and life insurance they keep. The employee reads it in self-service and can ask for another date. The employee books a counseling appointment in self-service. When a period of civilian service had no retirement deductions, or the deductions were refunded, the estimate shows the annuity with and without a deposit or redeposit, and the counselor gives the employee OPM’s application, since it is paid to OPM. The counselor also explains the Thrift Savings Plan’s choices at separation and refers the employee to the plan, which pays it.",
+          "statement": "The counselor writes an estimate for each date the employee asks about. Each one says when the employee may retire and under which rule, the creditable service with and without unused sick leave and any unpaid deposit, the high-3 pay, the annuity before and after the survivor reduction and any reduction for age, and the health and life insurance they keep. The employee reads it in self-service and can ask for another date. The employee books a counseling appointment in self-service. When a period of civilian service had no retirement deductions, or the deductions were refunded, the estimate shows the annuity with and without a deposit or redeposit, and the counselor gives the employee OPM’s application, since it is paid to OPM. The counselor also explains the Thrift Savings Plan’s choices at separation and refers the employee to the plan, which pays it. Each estimate follows the rules of the employee’s retirement plan, which the office sets up once.",
           "story": "As an employee thinking about retiring, I want an estimate in writing for the dates I’m considering, so I can choose with my family before I commit.",
           "rule": "An estimate is marked as an estimate, names the date and rule it assumes and is kept with the case, and only a designated retirement counselor sends one.",
           "sources": [
@@ -1423,7 +1440,8 @@
           "entities": [
             "retirementId",
             "estimateId",
-            "servicePeriodId"
+            "servicePeriodId",
+            "retirementPlanId"
           ]
         },
         {
@@ -1480,7 +1498,7 @@
           "capability": "cap.servicecredit",
           "measure": "measure.complete",
           "problem": "An employee retires without paying the deposit for four years in the Army, and the service is lost for good.",
-          "statement": "An employee asks to pay a deposit in self-service and uploads the DD 214 and their service branch’s statement of military earnings. The payroll specialist works out the deposit, 3 percent of the military basic pay with interest after the first two years, and collects it in one payment or by payroll deduction. When it is paid, the employee gets a letter confirming it, which goes in the application. The counselor sees any deposit still unpaid 60 days before the retirement date. When the employee receives military retired pay for the same service, the counselor explains that it counts only if they waive the retired pay, unless the pay was awarded for a disability incurred in combat or caused by an instrumentality of war, or for reserve service, and the case records the waiver.",
+          "statement": "An employee asks to pay a deposit in self-service and uploads the DD 214 and their service branch’s statement of military earnings. The payroll specialist works out the deposit, 3 percent of the military basic pay with interest after the first two years, and collects it in one payment or by payroll deduction. When it is paid, the employee gets a letter confirming it, which goes in the application. The counselor sees any deposit still unpaid 60 days before the retirement date. When the employee receives military retired pay for the same service, the counselor explains that it counts only if they waive the retired pay, unless the pay was awarded for a disability incurred in combat or caused by an instrumentality of war, or for reserve service, and the case records the waiver. Each deposit shows the last day it can be paid.",
           "story": "As an employee with military service, I want to know what my deposit costs and pay it in time, so my service counts.",
           "rule": "A deposit is paid in full before the employee separates, and the service counts toward the annuity only once it is.",
           "sources": [
@@ -1598,7 +1616,7 @@
           "capability": "cap.retirementapplication",
           "measure": "measure.ontime",
           "problem": "The package goes to payroll without the agency’s estimate, and payroll sends it back.",
-          "statement": "The counselor completes the HR checklist with its documents, such as the agency’s annuity estimate, the letter confirming a deposit was paid and the latest personnel action, then certifies the whole package to payroll. The case moves to payroll, and the employee sees where it is. Where the agency requires it, a second counselor who didn’t prepare the package reviews it first, and the case records both names. The dashboard counts packages certified to payroll after the retirement date.",
+          "statement": "The counselor completes the HR checklist with its documents, such as the agency’s annuity estimate, the letter confirming a deposit was paid and the latest personnel action, then certifies the whole package to payroll. The case moves to payroll, and the employee sees where it is. Where the agency requires it, a second counselor who didn’t prepare the package reviews it first, and the case records both names and the date of the second review. The dashboard counts packages certified to payroll after the retirement date.",
           "story": "As a payroll specialist, I want each package certified with everything on the checklist, so I can send it the day I close the record.",
           "rule": "A package goes to payroll only with the checklist complete and the summary of service approved, and recertifying it after a change records who changed what. A second review, where the agency requires one, is by someone who didn’t prepare the package.",
           "sources": [
@@ -1622,18 +1640,20 @@
           "capability": "cap.retirementsubmission",
           "measure": "measure.ontime",
           "problem": "The final pay is processed weeks after the separation, and the retirement record waits for it.",
-          "statement": "When the separation takes effect, the payroll workspace reads the final salary and leave payment from the personnel and payroll system, closes the employee’s Individual Retirement Record with their retirement deductions and certifies it. Retirement records from other payroll offices the employee worked under are asked for at the same time.",
+          "statement": "When the separation takes effect, the payroll workspace reads the final salary and leave payment from the personnel and payroll system, closes the employee’s Individual Retirement Record with their retirement deductions and certifies it. Retirement records from other payroll offices the employee worked under are asked for at the same time. The record also says which final payments count toward the annuity, how much sick leave is left and the reason for anything unusual in the final pay.",
           "story": "As a payroll specialist, I want the record closed as soon as the final pay is done, so the package isn’t waiting on it.",
           "rule": "A record is closed only after the final pay, and each closed record names who certified it.",
           "sources": [
-            "source.cfr-5-841-504"
+            "source.cfr-5-841-504",
+            "source.nyslrs"
           ],
           "acceptance": [
             "An employee who separated September 30 has their record closed with the final pay on October 10.",
-            "An employee with service at another agency shows that agency’s record as requested."
+            "An employee with service at another agency shows that agency’s record as requested.",
+            "A record whose last pay includes a one-time award shows whether it counts, and why."
           ],
           "entities": [
-            "irrId"
+            "finalPayId"
           ]
         },
         {
@@ -1656,7 +1676,7 @@
           ],
           "entities": [
             "retirementId",
-            "irrId"
+            "finalPayId"
           ]
         },
         {
@@ -1671,7 +1691,8 @@
           "rule": "Each OPM request has one owner and a due date, and is closed only when the answer is sent.",
           "sources": [
             "source.unhealthy",
-            "source.annuity"
+            "source.annuity",
+            "source.calpers"
           ],
           "acceptance": [
             "A request for a spouse’s consent received November 3 is due November 17.",
@@ -1679,7 +1700,7 @@
           ],
           "entities": [
             "retirementId",
-            "opmRequestId"
+            "systemRequestId"
           ]
         },
         {
@@ -1746,7 +1767,8 @@
           ],
           "entities": [
             "disabilityId",
-            "documentId"
+            "documentId",
+            "medicalId"
           ]
         },
         {
@@ -1756,7 +1778,7 @@
           "capability": "cap.retirementoversight",
           "measure": "measure.complete",
           "problem": "OPM’s monthly report shows the agency’s error rate climbing, but not which cases or offices the errors came from.",
-          "statement": "Each month the benefits officer loads OPM’s report of errors in the agency’s packages. The workspace matches each error to its case, counselor and payroll office, and the officer records its cause and the change made, or disputes it. The dashboard shows errors by kind, office and cause over time.",
+          "statement": "Each month the benefits officer loads OPM’s report of errors in the agency’s packages. The workspace matches each error to its case, counselor and payroll office, and the officer records its cause and the change made, or disputes it. The dashboard shows errors by kind, office and cause over time. A request and an error are the same kind of record, so the case shows everything the retirement system has asked about in one list.",
           "story": "As a benefits officer, I want each error tied to its case and office, so I can fix the cause and not just the case.",
           "rule": "Every error is matched to a case, or listed as unmatched, and is closed only with a cause and a fix or a dispute.",
           "sources": [
@@ -1768,7 +1790,7 @@
             "The dashboard shows missing consents falling from 9 to 3 after the checklist changed."
           ],
           "entities": [
-            "errorId"
+            "systemRequestId"
           ]
         },
         {
@@ -1778,7 +1800,7 @@
           "capability": "cap.retirementoversight",
           "measure": "measure.trained",
           "problem": "A counselor who hasn’t been trained in three years gives an estimate under a rule that has changed.",
-          "statement": "The benefits officer records each designated retirement counselor, who designated them and each OPM training session they complete. The dashboard lists counselors whose training is due within 60 days, and a counselor whose training lapses can’t send estimates until they complete it.",
+          "statement": "The benefits officer records each designated retirement counselor, who designated them and each OPM training session they complete. The dashboard lists counselors whose training is due within 60 days, and a counselor whose training lapses can’t send estimates until they complete it. The designation is a credential, and the yearly training is an assignment, so Learning and development can track both beside the counselor’s other training.",
           "story": "As a benefits officer, I want to see whose training is due, so every counselor stays current.",
           "rule": "Only a designated counselor trained in the past year sends an estimate.",
           "sources": [
@@ -1789,7 +1811,8 @@
             "A counselor last trained 13 months ago can’t send an estimate."
           ],
           "entities": [
-            "counselorId"
+            "credentialHeldId",
+            "trainingAssignmentId"
           ]
         },
         {
@@ -1821,15 +1844,17 @@
           "capability": "cap.retirementcounseling",
           "measure": "measure.seminar",
           "problem": "Employees first think about retirement a few months before they leave, too late to pay a deposit or keep their health insurance.",
-          "statement": "The benefits officer schedules retirement planning seminars for employees early in their careers, in the middle and within about ten years of retiring. The late-career seminar covers both retirement systems, eligibility, the annuity and survivor elections, creditable service and deposits, insurance into retirement, the Thrift Savings Plan, Social Security and Medicare. The dashboard lists employees who become eligible to retire within five years, from their service and age, and invites them to the next late-career seminar. Each seminar records who attended, in person or remotely, and each attendee’s evaluation, which the officer reads before the next one. Spouses may attend.",
+          "statement": "The benefits officer schedules retirement planning seminars for employees early in their careers, in the middle and within about ten years of retiring. The late-career seminar covers both retirement systems, eligibility, the annuity and survivor elections, creditable service and deposits, insurance into retirement, the Thrift Savings Plan, Social Security and Medicare. The dashboard lists employees who become eligible to retire within five years, from their service and age, and invites them to the next late-career seminar. Each seminar records who attended, in person or remotely, and each attendee’s evaluation, which the officer reads before the next one. Spouses may attend. Employees sign up in self-service, and can say that a spouse is coming.",
           "story": "As an employee ten years from retiring, I want a seminar that explains my choices, so I can plan while there is still time.",
           "rule": "Invitations come only from the service and age the agency holds, and the list of employees nearing retirement is used only to offer help, never in decisions about their work.",
           "acceptance": [
             "An employee who becomes eligible to retire in four years is invited to the next late-career seminar.",
-            "A seminar’s evaluations show on the dashboard after it ends."
+            "A seminar’s evaluations show on the dashboard after it ends.",
+            "A seminar with 40 seats puts the 41st person on a waiting list."
           ],
           "entities": [
-            "seminarId"
+            "classSessionId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -1869,7 +1894,7 @@
           ],
           "entities": [
             "retirementId",
-            "opmRequestId"
+            "systemRequestId"
           ]
         },
         {
@@ -2180,9 +2205,10 @@
             "servicePeriodId",
             "electionId",
             "documentId",
-            "irrId",
+            "finalPayId",
             "messageId",
-            "seminarId"
+            "classSessionId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -2224,13 +2250,15 @@
             "servicePeriodId",
             "documentId",
             "depositId",
-            "opmRequestId",
+            "systemRequestId",
             "disabilityId",
             "suggestionId",
             "contactId",
             "retentionId",
             "searchId",
-            "coverageId"
+            "coverageId",
+            "retirementPlanId",
+            "medicalId"
           ]
         },
         {
@@ -2250,7 +2278,7 @@
           "entities": [
             "depositId",
             "servicePeriodId",
-            "irrId",
+            "finalPayId",
             "retirementId"
           ]
         },
@@ -2285,11 +2313,13 @@
             "req.seminars"
           ],
           "entities": [
-            "errorId",
-            "counselorId",
+            "credentialHeldId",
+            "trainingAssignmentId",
             "retirementId",
-            "opmRequestId",
-            "seminarId"
+            "systemRequestId",
+            "classSessionId",
+            "trainingEnrollmentId",
+            "retirementPlanId"
           ]
         },
         {
@@ -2363,7 +2393,8 @@
           "entities": [
             "retirementId",
             "estimateId",
-            "servicePeriodId"
+            "servicePeriodId",
+            "retirementPlanId"
           ]
         },
         {
@@ -2402,15 +2433,18 @@
             "retirementId",
             "electionId",
             "documentId",
-            "irrId",
-            "opmRequestId",
+            "finalPayId",
+            "systemRequestId",
             "disabilityId",
-            "errorId",
-            "counselorId",
+            "credentialHeldId",
+            "trainingAssignmentId",
             "contactId",
             "coverageId",
             "servicePeriodId",
-            "seminarId"
+            "classSessionId",
+            "trainingEnrollmentId",
+            "retirementPlanId",
+            "medicalId"
           ]
         },
         {
@@ -2487,12 +2521,13 @@
             "servicePeriodId",
             "electionId",
             "documentId",
-            "errorId",
+            "systemRequestId",
             "messageId",
             "suggestionId",
             "retentionId",
             "searchId",
-            "seminarId"
+            "classSessionId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -2516,7 +2551,8 @@
             "documentId",
             "servicePeriodId",
             "depositId",
-            "irrId"
+            "finalPayId",
+            "medicalId"
           ]
         },
         {
@@ -2539,7 +2575,7 @@
             "estimateId",
             "servicePeriodId",
             "depositId",
-            "irrId"
+            "finalPayId"
           ]
         },
         {
@@ -2707,24 +2743,45 @@
           "key": "retirementId",
           "fields": [
             "employee",
-            "retirementSystem",
             "retirementType",
             "plannedDate",
             "separationDate",
-            "counselorId",
             "status",
             "oraApplication",
             "signedAt",
             "certifiedToPayrollAt",
             "submittedAt",
-            "opmClaimNumber",
             "interimPayAt",
             "closedAt",
-            "retirementPlan",
             "retirementScd",
-            "appointmentAt"
+            "appointmentAt",
+            "retirementPlanId",
+            "planCodeOnRecord",
+            "counselor",
+            "claimNumber",
+            "secondReviewer",
+            "secondReviewedAt"
           ],
           "relationship": "An employee has one retirement case for each retirement they apply for."
+        },
+        {
+          "title": "Retirement plan",
+          "key": "retirementPlanId",
+          "fields": [
+            "title",
+            "system",
+            "code",
+            "eligibilityRules",
+            "averagePayMonths",
+            "benefitFormula",
+            "sickLeaveCounts",
+            "survivorChoices",
+            "consentRules",
+            "sendWithinDays",
+            "answerWithinDays",
+            "active"
+          ],
+          "relationship": "A retirement plan holds the rules its cases and estimates follow, such as FERS or a state’s plan for teachers."
         },
         {
           "title": "Annuity estimate",
@@ -2743,7 +2800,8 @@
             "lifeContinues",
             "preparedBy",
             "sentAt",
-            "civilianDeposit"
+            "civilianDeposit",
+            "retirementPlanId"
           ],
           "relationship": "A retirement case may have an estimate for each date the employee asks about."
         },
@@ -2782,7 +2840,8 @@
             "appliedAt",
             "method",
             "paidAt",
-            "confirmedAt"
+            "confirmedAt",
+            "payByAt"
           ],
           "relationship": "A period of military service may have one deposit."
         },
@@ -2814,46 +2873,41 @@
           "relationship": "A retirement case has the documents its application needs, such as a DD 214 or a marriage certificate."
         },
         {
-          "title": "Individual Retirement Record",
-          "key": "irrId",
+          "title": "Final pay record",
+          "key": "finalPayId",
           "fields": [
             "retirementId",
             "payrollOffice",
-            "deductions",
+            "contributions",
+            "finalPayments",
+            "paymentsThatCount",
+            "sickLeaveHours",
+            "payExplanation",
             "closedAt",
             "certifiedBy",
             "certifiedAt",
             "sentAt"
           ],
-          "relationship": "A retirement case has one closed retirement record from each payroll office that served the employee."
+          "relationship": "A retirement case has one record from each payroll office that served the employee. For a federal employee it is the Individual Retirement Record."
         },
         {
-          "title": "OPM request",
-          "key": "opmRequestId",
+          "title": "Retirement system request",
+          "key": "systemRequestId",
           "fields": [
             "retirementId",
+            "kind",
             "receivedAt",
+            "reportMonth",
             "items",
+            "office",
             "owner",
             "dueAt",
-            "answeredAt"
-          ],
-          "relationship": "A retirement case may get several requests from OPM for something missing."
-        },
-        {
-          "title": "OPM error",
-          "key": "errorId",
-          "fields": [
-            "reportMonth",
-            "retirementId",
-            "office",
-            "kind",
-            "detail",
+            "answeredAt",
             "cause",
             "fixedAt",
             "disputed"
           ],
-          "relationship": "A retirement case may have errors in OPM’s monthly report."
+          "relationship": "The retirement system may ask for something missing, or report an error, any number of times in a case."
         },
         {
           "title": "Disability statement",
@@ -2872,32 +2926,97 @@
           "relationship": "A disability retirement case has one set of agency statements."
         },
         {
-          "title": "Retirement counselor",
-          "key": "counselorId",
+          "title": "Medical documentation",
+          "key": "medicalId",
           "fields": [
-            "employee",
-            "designatedAt",
-            "designatedBy",
-            "trainingSession",
-            "trainedAt",
-            "nextDueAt"
+            "person",
+            "purpose",
+            "asked",
+            "requestReason",
+            "requestedAt",
+            "dueAt",
+            "newDueAt",
+            "receivedAt",
+            "document",
+            "reviewer",
+            "reviewedAt",
+            "result",
+            "missing",
+            "validUntil",
+            "disabilityId"
           ],
-          "relationship": "A counselor handles many retirement cases."
+          "relationship": "A disability retirement case may have medical documentation, which travels with the application but stays apart from the rest of the case."
         },
         {
-          "title": "Seminar",
-          "key": "seminarId",
+          "title": "Credential held",
+          "key": "credentialHeldId",
           "fields": [
-            "stage",
-            "title",
-            "heldAt",
-            "delivery",
-            "presenter",
-            "invited",
-            "attended",
-            "evaluations"
+            "person",
+            "credential",
+            "number",
+            "issuedBy",
+            "issuedAt",
+            "expiresAt",
+            "status",
+            "statusAt",
+            "statusReason",
+            "designatedBy"
           ],
-          "relationship": "A seminar has many invited employees and attendees."
+          "relationship": "A counselor holds a designation, with who gave it and until when it’s good."
+        },
+        {
+          "title": "Training assignment",
+          "key": "trainingAssignmentId",
+          "fields": [
+            "person",
+            "requirement",
+            "assignedAt",
+            "dueAt",
+            "status",
+            "completedAt",
+            "statusReason",
+            "credentialHeldId"
+          ],
+          "relationship": "A counselor has an assignment for the retirement system’s training each year."
+        },
+        {
+          "title": "Class session",
+          "key": "classSessionId",
+          "fields": [
+            "title",
+            "startAt",
+            "endAt",
+            "location",
+            "room",
+            "delivery",
+            "instructor",
+            "seats",
+            "status",
+            "changedAt",
+            "cancelledAt",
+            "stage",
+            "presenter"
+          ],
+          "relationship": "A seminar is a class session with an enrollment for each person who signs up."
+        },
+        {
+          "title": "Enrollment",
+          "key": "trainingEnrollmentId",
+          "fields": [
+            "classSessionId",
+            "person",
+            "status",
+            "enrolledAt",
+            "waitlistPosition",
+            "confirmedAt",
+            "withdrawnAt",
+            "withdrawnReason",
+            "attended",
+            "bringsSpouse",
+            "evaluation",
+            "evaluationComments"
+          ],
+          "relationship": "Each employee who signs up for a seminar has an enrollment, with whether they came and what they thought."
         },
         {
           "title": "Coverage review",
@@ -3034,21 +3153,6 @@
         },
         {
           "parent": "retirementId",
-          "child": "irrId",
-          "field": "retirementId"
-        },
-        {
-          "parent": "retirementId",
-          "child": "opmRequestId",
-          "field": "retirementId"
-        },
-        {
-          "parent": "retirementId",
-          "child": "errorId",
-          "field": "retirementId"
-        },
-        {
-          "parent": "retirementId",
           "child": "disabilityId",
           "field": "retirementId"
         },
@@ -3058,14 +3162,44 @@
           "field": "servicePeriodId"
         },
         {
-          "parent": "counselorId",
-          "child": "retirementId",
-          "field": "counselorId"
-        },
-        {
           "parent": "retirementId",
           "child": "coverageId",
           "field": "retirementId"
+        },
+        {
+          "parent": "retirementPlanId",
+          "child": "retirementId",
+          "field": "retirementPlanId"
+        },
+        {
+          "parent": "retirementPlanId",
+          "child": "estimateId",
+          "field": "retirementPlanId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "finalPayId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "retirementId",
+          "child": "systemRequestId",
+          "field": "retirementId"
+        },
+        {
+          "parent": "credentialHeldId",
+          "child": "trainingAssignmentId",
+          "field": "credentialHeldId"
+        },
+        {
+          "parent": "classSessionId",
+          "child": "trainingEnrollmentId",
+          "field": "classSessionId"
+        },
+        {
+          "parent": "disabilityId",
+          "child": "medicalId",
+          "field": "disabilityId"
         }
       ],
       "controls": [

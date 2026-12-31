@@ -1,22 +1,22 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
   "id": "us.federal.learning",
   "topic": "Human resources",
   "title": "Learning and development",
-  "summary": "The agency assesses its training needs each year, employees plan their development with their supervisors and ask for the training they need, everyone completes the training laws require, and the training office records each event with its cost, reports it to OPM and holds employees to their service agreements.",
-  "overview": "Each year the chief learning officer assesses the skill gaps in the agency’s mission-critical occupations and sets the training plan and budget. Employees agree development plans with their supervisors. An employee who needs a course, conference or degree program asks for it on the SF-182: the supervisor approves the need, the training office checks and funds it, the employee signs a continued service agreement when the training is long enough, and the training office enrolls them. After the training it records the completion, its hours and cost, and reports it to OPM each month. The training office also assigns the courses laws require, such as ethics, No FEAR Act, security awareness and supervisor training, and tracks them to their due dates. An employee who leaves early under an agreement may owe the training’s cost.",
+  "summary": "The agency assesses its training needs each year, employees plan their development with their supervisors and ask for the training they need, everyone completes the training laws require, and the training office records each event with its cost, reports it to OPM and holds employees to their service agreements. It also tracks the licenses and certificates that jobs depend on.",
+  "overview": "Each year the chief learning officer assesses the skill gaps in the agency’s mission-critical occupations and sets the training plan and budget. Employees agree development plans with their supervisors. An employee who needs a course, conference or degree program asks for it on the SF-182: the supervisor approves the need, the training office checks and funds it, the employee signs a continued service agreement when the training is long enough, and the training office enrolls them. After the training it records the completion, its hours and cost, and reports it to OPM each month. The training office also assigns the courses laws require, such as ethics, No FEAR Act, security awareness and supervisor training, and tracks them to their due dates. An employee who leaves early under an agreement may owe the training’s cost. When a job depends on a license or certificate, the training office tracks who holds it, and the holder renews it before it runs out.",
   "example": "A contract specialist’s development plan calls for a cost and price analysis course. On February 2, 2027, she asks for a 5-day course costing $2,400. Her supervisor approves the need on February 3, the training office confirms the funds and, because the agency’s minimum is 80 hours, no agreement is needed. She is enrolled on February 5, completes the course on March 12, and the completion goes to OPM with the April report. In the same year she completes her annual ethics and security awareness courses, both assigned and tracked in My learning.",
-  "variation": "Each agency sets its own minimum length of training that needs a service agreement, its approval levels and which employees need a development plan. Some agencies run one training office, and others give each bureau its own. Training for a particular occupation, such as contracting or law enforcement, follows its own certification rules, and some agencies schedule mission training records themselves.",
+  "variation": "Each agency sets its own minimum length of training that needs a service agreement, its approval levels and which employees need a development plan. Some agencies run one training office, and others give each bureau its own. Training for a particular occupation, such as contracting or law enforcement, follows its own certification rules, and some agencies schedule mission training records themselves. The training form SF-182, the monthly reports to OPM and the three-to-one service rule are federal. Needs assessments, development plans, requests, classes, required training and credentials work the same way in a state or a city, with its own rules on what is required: Washington, for example, enrolls new supervisors in training within six months.",
   "personas": [
     {
       "id": "role.employee",
       "title": "Employee",
       "kind": "party",
-      "responsibility": "The employee plans their own development with their supervisor, asks for the training they need, completes it and the courses everyone must take, and keeps any agreement to stay on after training the agency paid for.",
+      "responsibility": "The employee plans their own development with their supervisor, asks for the training they need, completes it and the courses everyone must take, and keeps any agreement to stay on after training the agency paid for. They renew the licenses and certificates their job needs.",
       "need": "The employee needs one place to see what they must take and by when, find and ask for training, follow their request and keep the record of everything they have completed.",
       "goals": [
         "Build the skills for their job and the next one.",
@@ -31,7 +31,7 @@
       "id": "role.supervisor",
       "title": "Supervisor",
       "kind": "staff",
-      "responsibility": "The supervisor agrees each employee’s development plan, approves the need for each training request and makes sure their employees complete required training.",
+      "responsibility": "The supervisor agrees each employee’s development plan, approves the need for each training request and makes sure their employees complete required training. They act when a credential in the team runs out.",
       "need": "The supervisor needs each request with its purpose, cost and the employee’s plan beside it, and a list of who on the team is due or overdue for required training.",
       "goals": [
         "Grow the skills the team will need next year.",
@@ -46,7 +46,7 @@
       "id": "role.specialist",
       "title": "Training specialist",
       "kind": "staff",
-      "responsibility": "An HR specialist in the training office checks and funds training requests, enrolls employees, records completions, assigns required courses, manages continued service agreements and reports training to OPM.",
+      "responsibility": "An HR specialist in the training office checks and funds training requests, enrolls employees, records completions, assigns required courses, manages continued service agreements and reports training to OPM. They list the credentials jobs depend on and check each renewal.",
       "need": "The specialist needs every request in one queue with what is missing, each completion with its cost, and the agreements that end when an employee leaves.",
       "goals": [
         "Every request decided before the training starts.",
@@ -238,6 +238,40 @@
       ]
     },
     {
+      "id": "process.credential",
+      "title": "Keep each job’s credentials current",
+      "description": "The training office lists the licenses and certificates each job depends on, the employee renews them, the office checks the proof, and the supervisor acts when one runs out.",
+      "capabilities": [
+        "cap.credentials"
+      ],
+      "steps": [
+        {
+          "id": "step.list-credentials",
+          "persona": "role.specialist",
+          "title": "List what each job needs",
+          "handoff": "The training specialist records each license or certificate, the jobs that need it, how long it lasts and what renewing it takes."
+        },
+        {
+          "id": "step.renew-credential",
+          "persona": "role.employee",
+          "title": "Renew it in time",
+          "handoff": "The employee completes the hours, renews the credential and sends the proof."
+        },
+        {
+          "id": "step.check-credential",
+          "persona": "role.specialist",
+          "title": "Check the proof",
+          "handoff": "The training specialist checks the proof with whoever gave the credential and records the new date."
+        },
+        {
+          "id": "step.act-on-lapse",
+          "persona": "role.supervisor",
+          "title": "Act when one runs out",
+          "handoff": "When a credential runs out, the supervisor takes the employee off the work that needs it until it’s renewed."
+        }
+      ]
+    },
+    {
       "id": "process.agreement",
       "title": "Settle a service agreement",
       "optional": true,
@@ -405,6 +439,15 @@
       "title": "Records search",
       "description": "Staff identify where records are held, search those locations and document the results.",
       "scope": "A search covers the training requests, completions, assignments, agreements and development plans a records request, an audit or litigation names."
+    },
+    {
+      "id": "cap.credentials",
+      "title": "Credential tracking",
+      "description": "Staff list the licenses and certificates each job depends on, track who holds them and make sure they’re renewed in time.",
+      "scope": "It covers credentials an outside body or the agency itself gives, such as a commercial driver’s license or a counselor’s designation. The body that gives a license decides on it. The agency only records it.",
+      "sources": [
+        "source.ca-post-refresher"
+      ]
     }
   ],
   "outcomes": [
@@ -467,7 +510,8 @@
       "owner": "role.clo",
       "formula": "Gaps closed or narrowed to the target, divided by gaps found in the last assessment.",
       "records": [
-        "needsId"
+        "needsId",
+        "skillGapId"
       ],
       "sources": [
         "source.cfr-5-410-b"
@@ -487,7 +531,8 @@
       "owner": "role.specialist",
       "formula": "Employees with a current agreed plan, divided by employees who need one.",
       "records": [
-        "idpId"
+        "idpId",
+        "idpActivityId"
       ]
     },
     {
@@ -578,7 +623,7 @@
       "owner": "role.specialist",
       "formula": "Assignments completed by the due date, divided by assignments due in the quarter.",
       "records": [
-        "assignmentId"
+        "trainingAssignmentId"
       ],
       "sources": [
         "source.cfr-5-2638-c",
@@ -600,7 +645,7 @@
       "owner": "role.specialist",
       "formula": "New supervisors trained within 12 months, divided by supervisors who reached a year in the quarter.",
       "records": [
-        "assignmentId"
+        "trainingAssignmentId"
       ],
       "sources": [
         "source.cfr-5-412-202",
@@ -642,7 +687,7 @@
       "owner": "role.specialist",
       "formula": "Agreements signed before the start date, divided by training that needed one.",
       "records": [
-        "agreementId"
+        "serviceAgreementId"
       ],
       "sources": [
         "source.usc-5-4108",
@@ -663,7 +708,7 @@
       "owner": "role.specialist",
       "formula": "Broken agreements demanded or waived within 30 days of separation, divided by agreements broken.",
       "records": [
-        "agreementId",
+        "serviceAgreementId",
         "debtId"
       ],
       "sources": [
@@ -684,7 +729,8 @@
       "owner": "role.clo",
       "formula": "Programs evaluated against goals, divided by programs.",
       "records": [
-        "evaluationId"
+        "evaluationId",
+        "trainingProgramId"
       ],
       "sources": [
         "source.cfr-5-410-b",
@@ -727,6 +773,26 @@
       "formula": "Searches returned by their due date, divided by searches due in the quarter.",
       "records": [
         "searchId"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.credentials",
+      "outcome": "outcome.compliant",
+      "kind": "driver",
+      "title": "Credentials that jobs depend on are current.",
+      "measure": "Required credentials that are current at the end of the month",
+      "method": "The training record compares each credential’s last day with the end of the month, for every person whose job needs it.",
+      "process": "process.credential",
+      "owner": "role.specialist",
+      "formula": "Required credentials that are current, divided by required credentials.",
+      "frequency": "Monthly",
+      "records": [
+        "credentialHeldId"
+      ],
+      "sources": [
+        "source.ca-post-refresher"
       ]
     }
   ],
@@ -961,6 +1027,22 @@
       "url": "https://www.opm.gov/policy-data-oversight/training-and-development/career-development/",
       "checked": "2026-12-18",
       "description": "OPM explains what an individual development plan is for and what it should hold, from the employee’s goals to the activities and their dates, and offers a template. No regulation requires one, but many agencies and development programs do."
+    },
+    {
+      "id": "source.wac-357-34",
+      "kind": "guidance",
+      "title": "WAC 357-34 · Washington State: Employee training and development",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-34&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State enrolls a new supervisor or manager in the required training within six months of the appointment."
+    },
+    {
+      "id": "source.ca-post-refresher",
+      "kind": "agency-example",
+      "title": "California POST · Refresher training",
+      "url": "https://post.ca.gov/refresher-training",
+      "checked": "2026-12-31",
+      "description": "California requires peace officers to complete at least 24 hours of continuing training every two years, on top of any set courses."
     }
   ],
   "referenceModels": {
@@ -1027,10 +1109,16 @@
             "sources": [
               "source.gao-26-108218"
             ]
+          },
+          {
+            "text": "Some jobs depend on a license or certificate that runs out. California, for example, has its peace officers complete at least 24 hours of training every two years. ",
+            "sources": [
+              "source.ca-post-refresher"
+            ]
           }
         ],
-        "includes": "The model covers the yearly needs assessment and training plan, individual development plans, requesting, approving, funding and enrolling in training, continued service agreements and the debts that follow a broken one, recording completions with their costs, mandatory training, monthly reporting to OPM, evaluating training programs and keeping training records.",
-        "excludes": "The model leaves out designing and teaching courses, which an agency’s instructors or vendors do, though it schedules the agency’s own classes and records who attended, executive development plans and the Senior Executive Service candidate development program, occupational certification programs such as those for contracting officers, training for military members and the training contractors need for their own work, beyond the agency’s required courses, and buying training under a contract, which Acquisition describes. The content of supervisor training on performance comes from Performance management. It also leaves out selling training to other agencies or the public for a fee, 180- and 360-degree leadership assessments and the agency’s MD-715 report, which counts who takes part in career development programs.",
+        "includes": "The model covers the yearly needs assessment and training plan, individual development plans, requesting, approving, funding and enrolling in training, continued service agreements and the debts that follow a broken one, recording completions with their costs, mandatory training, the credentials jobs depend on and their renewals, monthly reporting to OPM, evaluating training programs and keeping training records.",
+        "excludes": "The model leaves out designing and teaching courses, which an agency’s instructors or vendors do, though it schedules the agency’s own classes and records who attended, executive development plans and the Senior Executive Service candidate development program, running a certification program, such as the one for contracting officers, training for military members and the training contractors need for their own work, beyond the agency’s required courses, and buying training under a contract, which Acquisition describes. The content of supervisor training on performance comes from Performance management. It also leaves out selling training to other agencies or the public for a fee, 180- and 360-degree leadership assessments and the agency’s MD-715 report, which counts who takes part in career development programs.",
         "environment": [
           {
             "title": "A yearly cycle",
@@ -1068,7 +1156,7 @@
             "id": "term.csa",
             "term": "Continued service agreement",
             "definition": "A written promise an employee makes before training longer than the agency’s minimum to stay with the agency for three times its length, or repay its additional costs.",
-            "record": "agreementId"
+            "record": "serviceAgreementId"
           },
           {
             "id": "term.mandatory",
@@ -1092,6 +1180,12 @@
             "id": "term.ehri",
             "term": "EHRI",
             "definition": "OPM’s Enterprise Human Resources Integration, the government-wide data collection to which agencies report training data."
+          },
+          {
+            "id": "term.credential",
+            "term": "Credential",
+            "definition": "A license, certificate or designation a person holds, given by the agency or an outside body, that a job may depend on.",
+            "record": "credentialHeldId"
           }
         ]
       },
@@ -1118,7 +1212,8 @@
           "id": "group.require",
           "title": "Required training",
           "capabilities": [
-            "cap.mandatorytraining"
+            "cap.mandatorytraining",
+            "cap.credentials"
           ]
         },
         {
@@ -1235,6 +1330,20 @@
             "req.retain",
             "req.recordsearch"
           ]
+        },
+        {
+          "id": "challenge.lapsed",
+          "title": "Licenses and certificates run out unnoticed",
+          "description": "Renewal dates sit in personal files, so people keep doing work they are no longer licensed to do.",
+          "causes": [
+            "No one list says which jobs need a credential.",
+            "The employee gets the renewal notice, and the agency doesn’t."
+          ],
+          "requirements": [
+            "req.credentialtypes",
+            "req.renewcredential",
+            "req.lapsedcredential"
+          ]
         }
       ]
     },
@@ -1260,7 +1369,8 @@
             "Next year’s assessment shows whether that gap closed."
           ],
           "entities": [
-            "needsId"
+            "needsId",
+            "skillGapId"
           ]
         },
         {
@@ -1270,7 +1380,7 @@
           "capability": "cap.trainingneeds",
           "measure": "measure.gaps",
           "problem": "Employees in one office get every course they ask for and those in another get none, and no one can say why.",
-          "statement": "From the needs assessment the chief learning officer sets the year’s programs, the budget for each and who approves what, at the lowest level that makes sense. The plan follows the agency’s strategic plan. My learning tells employees how people are chosen for training, which must be on merit and by fair criteria, and what limits apply, such as training for a promotion, which follows the competitive procedures of Part 335, or a degree, which must come from an accredited school.",
+          "statement": "From the needs assessment the chief learning officer sets the year’s programs, the budget for each and who approves what, at the lowest level that makes sense. The plan follows the agency’s strategic plan. My learning tells employees how people are chosen for training, which must be on merit and by fair criteria, and what limits apply, such as training for a promotion, which follows the competitive procedures of Part 335, or a degree, which must come from an accredited school. Each program is on file with its budget, who approves its requests and the gap it serves.",
           "story": "As an employee, I want to know how training is decided and what the limits are, so I know what I can ask for.",
           "rule": "Each program in the plan has a budget, an approver and the gap it serves, and employees can see how people are selected.",
           "sources": [
@@ -1283,7 +1393,9 @@
             "My learning shows the agency’s selection criteria and limits."
           ],
           "entities": [
-            "needsId"
+            "needsId",
+            "trainingProgramId",
+            "skillGapId"
           ]
         },
         {
@@ -1308,7 +1420,9 @@
             "pathId",
             "courseId",
             "idpId",
-            "needsId"
+            "needsId",
+            "pathItemId",
+            "audienceId"
           ]
         },
         {
@@ -1330,7 +1444,8 @@
             "A contract specialist’s plan shows cost and price analysis as a competency to build."
           ],
           "entities": [
-            "idpId"
+            "idpId",
+            "idpActivityId"
           ]
         },
         {
@@ -1348,7 +1463,8 @@
             "A request for an activity in an agreed plan shows the plan beside it."
           ],
           "entities": [
-            "idpId"
+            "idpId",
+            "idpActivityId"
           ]
         },
         {
@@ -1367,7 +1483,8 @@
           ],
           "entities": [
             "idpId",
-            "completionId"
+            "completionId",
+            "idpActivityId"
           ]
         },
         {
@@ -1392,7 +1509,8 @@
           ],
           "entities": [
             "requestId",
-            "courseId"
+            "courseId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -1458,7 +1576,7 @@
             "An agreement for 400 hours of training requires 1,200 hours of service."
           ],
           "entities": [
-            "agreementId",
+            "serviceAgreementId",
             "requestId"
           ]
         },
@@ -1469,7 +1587,7 @@
           "capability": "cap.trainingrequests",
           "measure": "measure.beforestart",
           "problem": "An employee arrives at a course the agency never registered her for, and pays the fee herself.",
-          "statement": "Once a request is approved and any agreement signed, the specialist enrolls the employee, through the learning management service for an agency course or with the provider for an outside one. The cost is obligated in the financial management system, and the provider is paid against the training form or by purchase card. If the employee withdraws, the specialist cancels the enrollment and records any refund.",
+          "statement": "Once a request is approved and any agreement signed, the specialist enrolls the employee, through the learning management service for an agency course or with the provider for an outside one. The cost is obligated in the financial management system, and the provider is paid against the training form or by purchase card. If the employee withdraws, the specialist cancels the enrollment and records any refund. Each enrollment is a record of its own, with any wait for a seat, withdrawal and refund.",
           "story": "As a training specialist, I want enrollment and payment to follow from the approval, so the employee is registered before the training starts.",
           "rule": "No enrollment is made before the request is approved and any agreement is signed, and every enrollment has an obligation.",
           "sources": [
@@ -1480,7 +1598,8 @@
             "A cancelled enrollment records the refund."
           ],
           "entities": [
-            "requestId"
+            "requestId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -1504,7 +1623,8 @@
           ],
           "entities": [
             "completionId",
-            "requestId"
+            "requestId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -1514,7 +1634,7 @@
           "capability": "cap.trainingrecords",
           "measure": "measure.reported",
           "problem": "The agency runs a two-day writing class from a sign-up sheet, and when the room changes on Friday half the class goes to the old one.",
-          "statement": "For a course the agency teaches itself, the specialist schedules each class session with its dates, place or online link, room, instructor and number of seats, and the room and instructor can’t be booked twice. Employees register in My learning, or the specialist registers them from approved requests, and a full class keeps a waiting list in order. When a session changes or is cancelled, the employees registered, their supervisors and the instructor are told the same day. The instructor takes attendance from the roster, and each person who attended gets a completion, with any test score, so a classroom course reaches the record the same way an online one does.",
+          "statement": "For a course the agency teaches itself, the specialist schedules each class session with its dates, place or online link, room, instructor and number of seats, and the room and instructor can’t be booked twice. Employees register in My learning, or the specialist registers them from approved requests, and a full class keeps a waiting list in order. When a session changes or is cancelled, the employees registered, their supervisors and the instructor are told the same day. The instructor takes attendance from the roster, and each person who attended gets a completion, with any test score, so a classroom course reaches the record the same way an online one does. A class sees only what a person needs in the room, such as an interpreter, never why.",
           "story": "As a training specialist, I want classes, rooms and rosters in the same system as the rest of the training, so attendance becomes a record without a sign-up sheet.",
           "rule": "Every session has a roster, every change reaches the people registered, and attendance on the roster is what makes a completion.",
           "sources": [
@@ -1526,10 +1646,11 @@
             "Marking 18 of 20 people present creates 18 completions."
           ],
           "entities": [
-            "sessionId",
+            "classSessionId",
             "courseId",
             "completionId",
-            "messageId"
+            "messageId",
+            "trainingEnrollmentId"
           ]
         },
         {
@@ -1584,7 +1705,7 @@
           "capability": "cap.mandatorytraining",
           "measure": "measure.mandatory",
           "problem": "The agency adds an ethics course for new employees in one spreadsheet and No FEAR Act training in another, and new supervisors are assigned neither.",
-          "statement": "The specialist records each requirement with its authority, the employees it covers, the course that meets it, the time a new employee or new supervisor has to complete it and how often it repeats. Examples are initial ethics training within 3 months and yearly training for financial disclosure filers, No FEAR Act training within 90 days and every 2 years, security awareness every year, and supervisor training within a year of a first supervisory appointment and, from January 8, 2027, at least yearly. Personnel data assigns each requirement to the people it covers, so a new employee or new supervisor is assigned on their first day. A requirement can cover people who aren’t the agency’s employees when its authority does, such as security awareness training, which covers every user of the agency’s systems, including detailees from other agencies, contractors, students and guest researchers. Their accounts come from the agency’s account records. A completion of the same course, or an equivalent one the requirement names, within its interval counts, so no one is assigned a course they just took. An assignment that no longer applies, because the person left or moved out of the group, is removed with its reason, and one for a person on long leave or out of pay status is paused until they return.",
+          "statement": "The specialist records each requirement with its authority, the employees it covers, what meets it, the time a new employee or new supervisor has to complete it and how often it repeats. Examples are initial ethics training within 3 months and yearly training for financial disclosure filers, No FEAR Act training within 90 days and every 2 years, security awareness every year, and supervisor training within a year of a first supervisory appointment and, from January 8, 2027, at least yearly. Personnel data assigns each requirement to the people it covers, so a new employee or new supervisor is assigned on their first day. A requirement can cover people who aren’t the agency’s employees when its authority does, such as security awareness training, which covers every user of the agency’s systems, including detailees from other agencies, contractors, students and guest researchers. Their accounts come from the agency’s account records. A completion of the same course, or an equivalent one the requirement names, within its interval counts, so no one is assigned a course they just took. An assignment that no longer applies, because the person left or moved out of the group, is removed with its reason, and one for a person on long leave or out of pay status is paused until they return. One course can meet a requirement, or any one of several, or a number of hours on a subject. California, for example, has its peace officers complete 24 hours or more every two years. Each requirement also says how old an earlier completion can be and still count.",
           "story": "As a training specialist, I want each requirement assigned by rule from personnel data, so no one who needs it is missed.",
           "rule": "Every requirement names its authority, who it covers, when it is first due and how often it repeats, and assigns itself from personnel data.",
           "sources": [
@@ -1592,20 +1713,26 @@
             "source.cfr-5-724-203",
             "source.cfr-5-930-301",
             "source.cfr-5-412-202",
-            "source.fr-2026-24985"
+            "source.fr-2026-24985",
+            "source.ca-post-refresher",
+            "source.wac-357-34"
           ],
           "acceptance": [
             "An employee who becomes a supervisor on April 6, 2027 is assigned supervisor training due by April 5, 2028.",
             "A new employee is assigned ethics training due within 3 months.",
             "A contractor with an account on the agency’s systems is assigned security awareness training.",
             "An employee who completed an equivalent ethics course two months ago isn’t assigned the course again.",
-            "An employee who leaves the agency has their open assignments removed with the reason “separated.”"
+            "An employee who leaves the agency has their open assignments removed with the reason “separated.”",
+            "A requirement for 24 hours in two years shows 20 hours done and 4 to go.",
+            "A requirement that leaves out one office assigns nobody there."
           ],
           "entities": [
             "mandateId",
-            "assignmentId",
+            "trainingAssignmentId",
             "completionId",
-            "courseId"
+            "courseId",
+            "requirementItemId",
+            "audienceId"
           ]
         },
         {
@@ -1627,7 +1754,7 @@
             "Completing the course marks the assignment done."
           ],
           "entities": [
-            "assignmentId"
+            "trainingAssignmentId"
           ]
         },
         {
@@ -1651,7 +1778,75 @@
             "A division director sees the overdue training of every branch in the division."
           ],
           "entities": [
-            "assignmentId"
+            "trainingAssignmentId"
+          ]
+        },
+        {
+          "id": "req.credentialtypes",
+          "title": "List each credential and the jobs that need it",
+          "step": "step.list-credentials",
+          "capability": "cap.credentials",
+          "measure": "measure.credentials",
+          "problem": "A water plant finds out during an inspection that its night operator’s license ran out in the spring.",
+          "statement": "The specialist records each license or certificate with who gives it, how long it lasts, the hours and fee a renewal takes and who pays. A requirement names the jobs that need it and what a new holder has to do first. Personnel data then shows each person whose job needs one, and whether they have it.",
+          "story": "As a training specialist, I want one list of the credentials our jobs depend on, so I can see who’s missing one before an inspector does.",
+          "rule": "Every credential a job depends on has its jobs, its length and its renewal terms on record.",
+          "sources": [
+            "source.ca-post-refresher"
+          ],
+          "acceptance": [
+            "A commercial driver’s license is listed with the three driver positions that need it.",
+            "A person who moves into one of those positions without the license shows as missing it that day."
+          ],
+          "entities": [
+            "credentialTypeId",
+            "mandateId",
+            "requirementItemId",
+            "audienceId",
+            "credentialHeldId"
+          ]
+        },
+        {
+          "id": "req.renewcredential",
+          "title": "Renew each credential before it runs out",
+          "step": "step.renew-credential",
+          "capability": "cap.credentials",
+          "measure": "measure.credentials",
+          "problem": "An officer has 20 of the 24 hours he needs, and finds out a week after the two years end.",
+          "statement": "My learning shows each credential with its last day, the hours the holder has and the hours still needed. It reminds them at the notice the credential sets, such as 90 days, and again at 30. The holder sends the proof of renewal. The specialist checks it with whoever gave the credential, records the hours accepted and the new last day, or sends it back with the reason. Each renewal stays on file with the dates before and after.",
+          "story": "As an employee, I want to see how many hours I still need and by when, so I renew my license without a scramble.",
+          "rule": "A new last day is recorded only after the specialist has checked the proof, and the earlier one stays on file.",
+          "sources": [
+            "source.ca-post-refresher"
+          ],
+          "acceptance": [
+            "A holder with 20 of 24 hours sees that 4 are left and the date they’re due.",
+            "A renewal without proof can’t be recorded.",
+            "Training the agency already recorded counts toward the hours with nothing to send."
+          ],
+          "entities": [
+            "credentialHeldId",
+            "renewalId",
+            "credentialTypeId",
+            "completionId"
+          ]
+        },
+        {
+          "id": "req.lapsedcredential",
+          "title": "Act the day a credential runs out",
+          "step": "step.act-on-lapse",
+          "capability": "cap.credentials",
+          "measure": "measure.credentials",
+          "problem": "A driver’s license was suspended, and the agency kept giving her a truck.",
+          "statement": "The supervisor sees each credential in the team that runs out in the next 90 days. When one runs out, or is suspended or revoked, the supervisor is told that day and records what changes: other work, leave, or a new date that the issuer has agreed. The specialist sees every lapse that has no answer.",
+          "story": "As a supervisor, I want to know the day someone’s license ends, so nobody does work they aren’t licensed to do.",
+          "rule": "A credential that has run out is never shown as current, and each one has a recorded answer until it is renewed.",
+          "acceptance": [
+            "A license that ends on Friday shows as run out on Saturday, and the supervisor has a task.",
+            "A lapse with no answer after 2 working days goes to the supervisor’s manager."
+          ],
+          "entities": [
+            "credentialHeldId"
           ]
         },
         {
@@ -1673,7 +1868,7 @@
             "An employee who moves to another agency without notice owes nothing."
           ],
           "entities": [
-            "agreementId"
+            "serviceAgreementId"
           ]
         },
         {
@@ -1695,7 +1890,7 @@
             "A partial waiver records the amount left."
           ],
           "entities": [
-            "agreementId",
+            "serviceAgreementId",
             "waiverId",
             "debtId"
           ]
@@ -1744,7 +1939,8 @@
           ],
           "entities": [
             "evaluationId",
-            "needsId"
+            "needsId",
+            "trainingProgramId"
           ]
         },
         {
@@ -1808,7 +2004,7 @@
           ],
           "entities": [
             "debtId",
-            "agreementId",
+            "serviceAgreementId",
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
@@ -2016,7 +2212,7 @@
         {
           "id": "life.agreement",
           "title": "Continued service agreement",
-          "entity": "agreementId",
+          "entity": "serviceAgreementId",
           "description": "A continued service agreement runs from the end of the training until the employee has served its period, or until they leave and the agency releases it, waives it or recovers the cost.",
           "initial": "state.agreement.serving",
           "states": [
@@ -2170,7 +2366,8 @@
             "cap.trainingrecords",
             "cap.mandatorytraining",
             "cap.communication",
-            "cap.debt"
+            "cap.debt",
+            "cap.credentials"
           ],
           "requirements": [
             "req.idp",
@@ -2183,15 +2380,16 @@
             "req.checkservice",
             "req.correspond",
             "req.debt",
-            "req.paths"
+            "req.paths",
+            "req.renewcredential"
           ],
           "entities": [
             "idpId",
             "completionId",
             "requestId",
             "courseId",
-            "agreementId",
-            "assignmentId",
+            "serviceAgreementId",
+            "trainingAssignmentId",
             "messageId",
             "debtId",
             "pathId",
@@ -2199,7 +2397,14 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "trainingEnrollmentId",
+            "pathItemId",
+            "skillGapId",
+            "idpActivityId",
+            "credentialTypeId",
+            "credentialHeldId",
+            "renewalId"
           ]
         },
         {
@@ -2210,17 +2415,21 @@
           "capabilities": [
             "cap.developmentplans",
             "cap.trainingrequests",
-            "cap.mandatorytraining"
+            "cap.mandatorytraining",
+            "cap.credentials"
           ],
           "requirements": [
             "req.agreeidp",
             "req.approveneed",
-            "req.followup"
+            "req.followup",
+            "req.lapsedcredential"
           ],
           "entities": [
             "idpId",
             "requestId",
-            "assignmentId"
+            "trainingAssignmentId",
+            "idpActivityId",
+            "credentialHeldId"
           ]
         },
         {
@@ -2237,7 +2446,8 @@
             "cap.debt",
             "cap.retention",
             "cap.search",
-            "cap.developmentplans"
+            "cap.developmentplans",
+            "cap.credentials"
           ],
           "requirements": [
             "req.needs",
@@ -2256,7 +2466,9 @@
             "req.retain",
             "req.recordsearch",
             "req.paths",
-            "req.classes"
+            "req.classes",
+            "req.credentialtypes",
+            "req.renewcredential"
           ],
           "entities": [
             "needsId",
@@ -2264,8 +2476,8 @@
             "completionId",
             "courseId",
             "mandateId",
-            "assignmentId",
-            "agreementId",
+            "trainingAssignmentId",
+            "serviceAgreementId",
             "evaluationId",
             "suggestionId",
             "debtId",
@@ -2273,12 +2485,22 @@
             "searchId",
             "pathId",
             "idpId",
-            "sessionId",
+            "classSessionId",
             "messageId",
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "trainingEnrollmentId",
+            "requirementItemId",
+            "audienceId",
+            "pathItemId",
+            "skillGapId",
+            "trainingProgramId",
+            "idpActivityId",
+            "credentialTypeId",
+            "credentialHeldId",
+            "renewalId"
           ]
         },
         {
@@ -2344,13 +2566,14 @@
         {
           "id": "component.lms",
           "title": "Learning management",
-          "description": "Holds the course catalog, delivers online courses, assigns required training with due dates and reminders, and records completions.",
+          "description": "Holds the course catalog, delivers online courses, assigns required training with due dates and reminders, and records completions. It also tracks credentials and their renewals.",
           "layer": "layer.services",
           "capabilities": [
             "cap.trainingrequests",
             "cap.trainingrecords",
             "cap.mandatorytraining",
-            "cap.developmentplans"
+            "cap.developmentplans",
+            "cap.credentials"
           ],
           "requirements": [
             "req.enroll",
@@ -2360,19 +2583,31 @@
             "req.takemandatory",
             "req.followup",
             "req.paths",
-            "req.classes"
+            "req.classes",
+            "req.credentialtypes",
+            "req.renewcredential",
+            "req.lapsedcredential"
           ],
           "entities": [
             "requestId",
             "completionId",
             "mandateId",
-            "assignmentId",
+            "trainingAssignmentId",
             "pathId",
             "courseId",
             "idpId",
             "needsId",
-            "sessionId",
-            "messageId"
+            "classSessionId",
+            "messageId",
+            "trainingEnrollmentId",
+            "requirementItemId",
+            "audienceId",
+            "pathItemId",
+            "skillGapId",
+            "idpActivityId",
+            "credentialTypeId",
+            "credentialHeldId",
+            "renewalId"
           ]
         },
         {
@@ -2410,13 +2645,17 @@
             "completionId",
             "requestId",
             "courseId",
-            "agreementId",
+            "serviceAgreementId",
             "evaluationId",
             "debtId",
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "trainingEnrollmentId",
+            "skillGapId",
+            "trainingProgramId",
+            "idpActivityId"
           ]
         },
         {
@@ -2435,8 +2674,8 @@
             "req.correspond"
           ],
           "entities": [
-            "assignmentId",
-            "agreementId",
+            "trainingAssignmentId",
+            "serviceAgreementId",
             "messageId",
             "requestId",
             "waiverId",
@@ -2446,7 +2685,7 @@
         {
           "id": "component.learningrecord",
           "title": "Training record",
-          "description": "Keeps each employee’s development plans, requests, completions, assignments and agreements, and the agency’s needs assessments and program evaluations.",
+          "description": "Keeps each employee’s development plans, requests, completions, assignments and agreements, and the agency’s needs assessments and program evaluations. It keeps each person’s credentials with every renewal.",
           "layer": "layer.records",
           "capabilities": [
             "cap.trainingneeds",
@@ -2456,7 +2695,8 @@
             "cap.communication",
             "cap.assist",
             "cap.retention",
-            "cap.search"
+            "cap.search",
+            "cap.credentials"
           ],
           "requirements": [
             "req.needs",
@@ -2472,7 +2712,8 @@
             "req.correspond",
             "req.assist",
             "req.retain",
-            "req.recordsearch"
+            "req.recordsearch",
+            "req.renewcredential"
           ],
           "entities": [
             "needsId",
@@ -2480,12 +2721,18 @@
             "completionId",
             "requestId",
             "courseId",
-            "agreementId",
+            "serviceAgreementId",
             "evaluationId",
             "messageId",
             "suggestionId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "trainingEnrollmentId",
+            "skillGapId",
+            "trainingProgramId",
+            "idpActivityId",
+            "credentialHeldId",
+            "renewalId"
           ]
         },
         {
@@ -2505,13 +2752,14 @@
           ],
           "entities": [
             "mandateId",
-            "assignmentId",
-            "agreementId",
+            "trainingAssignmentId",
+            "serviceAgreementId",
             "debtId",
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "audienceId"
           ]
         },
         {
@@ -2680,14 +2928,40 @@
             "organization",
             "year",
             "occupations",
-            "competencies",
-            "gaps",
             "priorities",
             "budget",
             "approvedBy",
             "approvedAt"
           ],
           "relationship": "The agency has one needs assessment each year."
+        },
+        {
+          "title": "Skill gap",
+          "key": "skillGapId",
+          "fields": [
+            "needsId",
+            "occupation",
+            "competency",
+            "size",
+            "priority",
+            "previousGapId"
+          ],
+          "relationship": "A needs assessment has a gap for each occupation and competency that falls short, linked to the same gap a year earlier."
+        },
+        {
+          "title": "Training program",
+          "key": "trainingProgramId",
+          "fields": [
+            "needsId",
+            "skillGapId",
+            "title",
+            "budget",
+            "spent",
+            "approver",
+            "approvalLevel",
+            "status"
+          ],
+          "relationship": "A needs assessment leads to the year’s programs, each with its budget and the gap it serves."
         },
         {
           "title": "Development plan",
@@ -2698,7 +2972,6 @@
             "position",
             "careerGoals",
             "objectives",
-            "activities",
             "employeeSignedAt",
             "supervisorSignedAt",
             "updatedAt",
@@ -2706,6 +2979,21 @@
             "pathId"
           ],
           "relationship": "An employee has one current development plan."
+        },
+        {
+          "title": "Plan activity",
+          "key": "idpActivityId",
+          "fields": [
+            "idpId",
+            "objective",
+            "kind",
+            "courseId",
+            "activity",
+            "targetAt",
+            "status",
+            "completedAt"
+          ],
+          "relationship": "A development plan has at least one activity for each objective."
         },
         {
           "title": "Course",
@@ -2733,37 +3021,67 @@
           "key": "pathId",
           "fields": [
             "title",
-            "audience",
-            "positions",
             "competencies",
-            "activities",
-            "order",
             "required",
             "owner",
             "announcedAt",
             "status"
           ],
-          "relationship": "A learning path is a set of courses and activities, in order, for the people in a role, position, occupation or competency, such as new employees or new supervisors."
+          "relationship": "A learning path is a set of items, in order, for the people in its audience, such as new employees or new supervisors."
+        },
+        {
+          "title": "Learning path item",
+          "key": "pathItemId",
+          "fields": [
+            "pathId",
+            "courseId",
+            "activity",
+            "order",
+            "required"
+          ],
+          "relationship": "A learning path has an item for each course or activity, such as a detail or time with a mentor."
         },
         {
           "title": "Class session",
-          "key": "sessionId",
+          "key": "classSessionId",
           "fields": [
-            "courseId",
+            "title",
             "startAt",
             "endAt",
             "location",
             "room",
+            "delivery",
             "instructor",
             "seats",
-            "registered",
-            "waitlist",
-            "attendance",
+            "status",
             "changedAt",
             "cancelledAt",
-            "status"
+            "courseId"
           ],
           "relationship": "A course the agency teaches itself has any number of class sessions, each with its own date, room, instructor and roster."
+        },
+        {
+          "title": "Enrollment",
+          "key": "trainingEnrollmentId",
+          "fields": [
+            "classSessionId",
+            "person",
+            "status",
+            "enrolledAt",
+            "waitlistPosition",
+            "confirmedAt",
+            "withdrawnAt",
+            "withdrawnReason",
+            "attended",
+            "courseId",
+            "requestId",
+            "prerequisiteWaivedBy",
+            "prerequisiteWaiverReason",
+            "roomNeeds",
+            "refundAmount",
+            "refundedAt"
+          ],
+          "relationship": "A class session has an enrollment for each person on its roster or its waiting list. An online or outside course has one with no session."
         },
         {
           "title": "Training request",
@@ -2792,7 +3110,8 @@
             "enrolledAt",
             "obligation",
             "paymentMethod",
-            "status"
+            "status",
+            "idpActivityId"
           ],
           "relationship": "A development plan or a course may have many training requests."
         },
@@ -2802,7 +3121,7 @@
           "fields": [
             "employee",
             "requestId",
-            "assignmentId",
+            "trainingAssignmentId",
             "courseId",
             "completedAt",
             "hours",
@@ -2812,13 +3131,14 @@
             "usedInWork",
             "reportedAt",
             "rejectedReason",
-            "sessionId",
             "score",
             "credits",
             "selfReported",
-            "verifiedBy"
+            "verifiedBy",
+            "trainingEnrollmentId",
+            "idpActivityId"
           ],
-          "relationship": "A training request or an assignment ends in a completion."
+          "relationship": "An enrollment, a request or an assignment ends in a completion."
         },
         {
           "title": "Mandatory requirement",
@@ -2826,59 +3146,98 @@
           "fields": [
             "title",
             "authority",
-            "appliesTo",
-            "courseId",
             "firstDueDays",
             "interval",
             "dutyTime",
-            "status"
+            "status",
+            "daysForCurrentPeople",
+            "earlierTrainingCountsMonths",
+            "credentialTypeId"
           ],
-          "relationship": "A course may meet many mandatory requirements."
+          "relationship": "A requirement has an item for each course or number of hours that meets it, and an audience for each group it covers."
+        },
+        {
+          "title": "Requirement item",
+          "key": "requirementItemId",
+          "fields": [
+            "mandateId",
+            "kind",
+            "alternativeGroup",
+            "courseId",
+            "pathId",
+            "credentialTypeId",
+            "hours",
+            "subject",
+            "minimumScore",
+            "required"
+          ],
+          "relationship": "A requirement has one or more items. Items in the same group are alternatives, so any one of them is enough."
+        },
+        {
+          "title": "Workforce audience",
+          "key": "audienceId",
+          "fields": [
+            "kind",
+            "leavesOut",
+            "organization",
+            "includesUnitsBelow",
+            "position",
+            "series",
+            "grade",
+            "personnelType",
+            "mandateId",
+            "pathId"
+          ],
+          "relationship": "A requirement or a learning path has an audience for each group it covers or leaves out."
         },
         {
           "title": "Training assignment",
-          "key": "assignmentId",
+          "key": "trainingAssignmentId",
           "fields": [
-            "mandateId",
-            "employee",
+            "person",
+            "requirement",
             "assignedAt",
             "dueAt",
+            "status",
             "completedAt",
-            "remindedAt",
-            "exemptReason",
+            "statusReason",
+            "mandateId",
+            "courseId",
             "assignedBy",
-            "pausedAt",
-            "removedAt",
-            "removedReason"
+            "remindedAt",
+            "pausedUntil",
+            "nextDueAt"
           ],
-          "relationship": "A mandatory requirement has an assignment for each employee it covers."
+          "relationship": "A requirement has an assignment for each person it covers, and a supervisor can assign a course directly."
         },
         {
-          "title": "Continued service agreement",
-          "key": "agreementId",
+          "title": "Service agreement",
+          "key": "serviceAgreementId",
           "fields": [
-            "requestId",
             "employee",
-            "trainingHours",
-            "serviceStart",
-            "serviceEnd",
-            "amountCovered",
+            "kind",
+            "status",
             "signedAt",
-            "separatedAt",
-            "separationType",
-            "otherAgency",
-            "noticeBeforeMoveAt",
+            "serviceStartsAt",
+            "startDelayReason",
+            "serviceEndsAt",
+            "requiredArea",
+            "amountCovered",
+            "document",
+            "endedAt",
+            "endReason",
+            "endNoticeAt",
+            "amountEarned",
             "amountOwed",
-            "debtId",
-            "status"
+            "requestId",
+            "trainingHours"
           ],
-          "relationship": "A training request may have one continued service agreement."
+          "relationship": "A training request may have one service agreement, for training longer than the agency’s minimum."
         },
         {
           "title": "Program evaluation",
           "key": "evaluationId",
           "fields": [
-            "program",
             "year",
             "needsId",
             "goals",
@@ -2889,9 +3248,66 @@
             "behavior",
             "results",
             "changes",
-            "completedAt"
+            "completedAt",
+            "trainingProgramId"
           ],
-          "relationship": "A needs assessment may have an evaluation of each program it funds."
+          "relationship": "A training program has an evaluation each year."
+        },
+        {
+          "title": "Credential type",
+          "key": "credentialTypeId",
+          "fields": [
+            "title",
+            "kind",
+            "issuer",
+            "description",
+            "authority",
+            "monthsValid",
+            "hoursToRenew",
+            "renewalWarningDays",
+            "renewalFee",
+            "feePaidBy",
+            "active"
+          ],
+          "relationship": "The agency lists each license or certificate a job depends on, with how it is renewed."
+        },
+        {
+          "title": "Credential held",
+          "key": "credentialHeldId",
+          "fields": [
+            "person",
+            "credential",
+            "number",
+            "issuedBy",
+            "issuedAt",
+            "expiresAt",
+            "status",
+            "statusAt",
+            "statusReason",
+            "credentialTypeId"
+          ],
+          "relationship": "A person holds a credential of one type, and it has a renewal each time it runs out."
+        },
+        {
+          "title": "Credential renewal",
+          "key": "renewalId",
+          "fields": [
+            "credentialHeldId",
+            "method",
+            "submittedAt",
+            "hoursSubmitted",
+            "hoursAccepted",
+            "document",
+            "fee",
+            "paidAt",
+            "decidedBy",
+            "decidedAt",
+            "decision",
+            "reason",
+            "previousExpiresAt",
+            "newExpiresAt"
+          ],
+          "relationship": "A credential has a renewal for each time the holder renews it."
         },
         {
           "title": "Message",
@@ -2943,7 +3359,7 @@
             "transferredAt",
             "closedAt",
             "payOrder",
-            "agreementId"
+            "serviceAgreementId"
           ],
           "relationship": "A broken service agreement may lead to one debt."
         },
@@ -3062,23 +3478,18 @@
         },
         {
           "parent": "requestId",
-          "child": "agreementId",
+          "child": "serviceAgreementId",
           "field": "requestId"
         },
         {
-          "parent": "courseId",
-          "child": "mandateId",
-          "field": "courseId"
-        },
-        {
           "parent": "mandateId",
-          "child": "assignmentId",
+          "child": "trainingAssignmentId",
           "field": "mandateId"
         },
         {
-          "parent": "assignmentId",
+          "parent": "trainingAssignmentId",
           "child": "completionId",
-          "field": "assignmentId"
+          "field": "trainingAssignmentId"
         },
         {
           "parent": "needsId",
@@ -3092,13 +3503,8 @@
         },
         {
           "parent": "courseId",
-          "child": "sessionId",
+          "child": "classSessionId",
           "field": "courseId"
-        },
-        {
-          "parent": "sessionId",
-          "child": "completionId",
-          "field": "sessionId"
         },
         {
           "parent": "debtId",
@@ -3116,9 +3522,9 @@
           "field": "debtId"
         },
         {
-          "parent": "agreementId",
+          "parent": "serviceAgreementId",
           "child": "debtId",
-          "field": "agreementId"
+          "field": "serviceAgreementId"
         },
         {
           "parent": "paymentReceivedId",
@@ -3129,6 +3535,131 @@
           "parent": "balanceEntryId",
           "child": "balanceEntryId",
           "field": "reversesId"
+        },
+        {
+          "parent": "courseId",
+          "child": "trainingAssignmentId",
+          "field": "courseId"
+        },
+        {
+          "parent": "classSessionId",
+          "child": "trainingEnrollmentId",
+          "field": "classSessionId"
+        },
+        {
+          "parent": "courseId",
+          "child": "trainingEnrollmentId",
+          "field": "courseId"
+        },
+        {
+          "parent": "requestId",
+          "child": "trainingEnrollmentId",
+          "field": "requestId"
+        },
+        {
+          "parent": "trainingEnrollmentId",
+          "child": "completionId",
+          "field": "trainingEnrollmentId"
+        },
+        {
+          "parent": "mandateId",
+          "child": "requirementItemId",
+          "field": "mandateId"
+        },
+        {
+          "parent": "courseId",
+          "child": "requirementItemId",
+          "field": "courseId"
+        },
+        {
+          "parent": "pathId",
+          "child": "requirementItemId",
+          "field": "pathId"
+        },
+        {
+          "parent": "mandateId",
+          "child": "audienceId",
+          "field": "mandateId"
+        },
+        {
+          "parent": "pathId",
+          "child": "audienceId",
+          "field": "pathId"
+        },
+        {
+          "parent": "pathId",
+          "child": "pathItemId",
+          "field": "pathId"
+        },
+        {
+          "parent": "courseId",
+          "child": "pathItemId",
+          "field": "courseId"
+        },
+        {
+          "parent": "needsId",
+          "child": "skillGapId",
+          "field": "needsId"
+        },
+        {
+          "parent": "skillGapId",
+          "child": "skillGapId",
+          "field": "previousGapId"
+        },
+        {
+          "parent": "needsId",
+          "child": "trainingProgramId",
+          "field": "needsId"
+        },
+        {
+          "parent": "skillGapId",
+          "child": "trainingProgramId",
+          "field": "skillGapId"
+        },
+        {
+          "parent": "trainingProgramId",
+          "child": "evaluationId",
+          "field": "trainingProgramId"
+        },
+        {
+          "parent": "idpId",
+          "child": "idpActivityId",
+          "field": "idpId"
+        },
+        {
+          "parent": "courseId",
+          "child": "idpActivityId",
+          "field": "courseId"
+        },
+        {
+          "parent": "idpActivityId",
+          "child": "completionId",
+          "field": "idpActivityId"
+        },
+        {
+          "parent": "idpActivityId",
+          "child": "requestId",
+          "field": "idpActivityId"
+        },
+        {
+          "parent": "credentialTypeId",
+          "child": "credentialHeldId",
+          "field": "credentialTypeId"
+        },
+        {
+          "parent": "credentialHeldId",
+          "child": "renewalId",
+          "field": "credentialHeldId"
+        },
+        {
+          "parent": "credentialTypeId",
+          "child": "mandateId",
+          "field": "credentialTypeId"
+        },
+        {
+          "parent": "credentialTypeId",
+          "child": "requirementItemId",
+          "field": "credentialTypeId"
         }
       ],
       "controls": [
@@ -3507,6 +4038,10 @@
                   {
                     "label": "My service agreements",
                     "to": "screen.agreement"
+                  },
+                  {
+                    "label": "My credentials",
+                    "to": "screen.mycredentials"
                   }
                 ]
               }
@@ -3678,6 +4213,61 @@
           }
         },
         {
+          "id": "screen.mycredentials",
+          "title": "My credentials",
+          "component": "component.learnerspace",
+          "type": "detail",
+          "purpose": "Shows an employee each license or certificate they hold, the hours still needed and the last day, and lets them send proof of a renewal.",
+          "personas": [
+            "role.employee"
+          ],
+          "requirements": [
+            "req.renewcredential"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "My credentials"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "What I hold",
+                "items": [
+                  "Peace officer certificate · renew by June 30, 2028 · 20 of 24 hours",
+                  "First aid · good until March 4, 2029"
+                ],
+                "requirement": "req.renewcredential"
+              },
+              {
+                "ui": "form",
+                "label": "Send a renewal",
+                "items": [
+                  "Credential",
+                  "Date renewed",
+                  "Hours",
+                  "Proof"
+                ],
+                "requirement": "req.renewcredential"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  {
+                    "label": "Back to my learning",
+                    "to": "screen.mylearning"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.team",
           "title": "My team’s learning",
           "component": "component.supervisorspace",
@@ -3688,7 +4278,8 @@
           ],
           "requirements": [
             "req.approveneed",
-            "req.followup"
+            "req.followup",
+            "req.lapsedcredential"
           ],
           "layout": {
             "header": [
@@ -3725,6 +4316,15 @@
                   "Assign a course"
                 ],
                 "requirement": "req.followup"
+              },
+              {
+                "ui": "list",
+                "label": "Credentials running out",
+                "items": [
+                  "J. Ortiz · commercial driver’s license · May 14",
+                  "R. Patel · first aid · ran out April 1 · record what changes"
+                ],
+                "requirement": "req.lapsedcredential"
               }
             ],
             "footer": [
@@ -3980,6 +4580,17 @@
                   "Completed on time"
                 ],
                 "requirement": "req.mandate"
+              },
+              {
+                "ui": "form",
+                "label": "What meets it",
+                "items": [
+                  "Courses, any one or all of them",
+                  "Hours and subject",
+                  "How old earlier training can be",
+                  "Who it covers, and who it leaves out"
+                ],
+                "requirement": "req.mandate"
               }
             ],
             "footer": [
@@ -3990,6 +4601,69 @@
                   {
                     "label": "Back to requests",
                     "to": "screen.requests"
+                  },
+                  {
+                    "label": "Credentials",
+                    "to": "screen.credentials"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.credentials",
+          "title": "Credentials",
+          "component": "component.trainingspace",
+          "type": "queue",
+          "purpose": "Lets the training specialist list the credentials jobs depend on, check renewals and see who is missing one.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.credentialtypes",
+            "req.renewcredential"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Credentials · 214 held · 6 missing"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "What jobs need",
+                "items": [
+                  "Credential",
+                  "Positions",
+                  "Given by",
+                  "Lasts",
+                  "To renew"
+                ],
+                "requirement": "req.credentialtypes"
+              },
+              {
+                "ui": "list",
+                "label": "Renewals to check",
+                "items": [
+                  "J. Ortiz · commercial driver’s license · sent April 2",
+                  "M. Chen · first aid · 8 hours · sent April 5"
+                ],
+                "requirement": "req.renewcredential"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Add a credential",
+                  "Accept",
+                  "Send back",
+                  {
+                    "label": "Required training",
+                    "to": "screen.mandatory"
                   }
                 ]
               }

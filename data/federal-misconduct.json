@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "An agency takes reports of harassment and other workplace misconduct, has an impartial fact-finder look into them, and takes corrective action, including discipline that the employee can answer and appeal.",
   "overview": "An employee reports harassment or other misconduct to a supervisor, another manager or the anti-harassment coordinator, and supervisors pass every report to the coordinator within 10 days. The supervisor protects the people involved while an impartial fact-finder interviews them and reports findings for each allegation. A manager chooses corrective action within 60 days. When the action is discipline, the employee relations specialist drafts a proposal with specific charges, the employee sees the evidence and replies, and a deciding official decides in writing. The employee may appeal to the Merit Systems Protection Board or file a grievance.",
   "example": "A program analyst in the Denver regional office reports that a senior analyst has made comments about her religion at team meetings. Her supervisor passes the report to the coordinator, who assigns a fact-finder from another region. Three witnesses confirm the comments, so the regional administrator proposes a 10-day suspension. The senior analyst replies with his union steward, and the deciding official reduces it to 7 days. The team is trained in May, and the program analyst is told action was taken.",
-  "variation": "Some agencies run inquiries through the anti-harassment coordinator’s own staff, and others hire contract fact-finders or use their employee relations office. Misconduct that isn’t harassment, such as misuse of a government vehicle, usually goes straight to the supervisor and employee relations, and the steps from corrective action onward are the same. Allegations of crimes or of misconduct by senior officials go to the Inspector General, who may refer them back for the agency to look into.",
+  "variation": "Some agencies run inquiries through the anti-harassment coordinator’s own staff, and others hire contract fact-finders or use their employee relations office. Misconduct that isn’t harassment, such as misuse of a government vehicle, usually goes straight to the supervisor and employee relations, and the steps from corrective action onward are the same. Allegations of crimes or of misconduct by senior officials go to the Inspector General, who may refer them back for the agency to look into. The notice, the time to reply and the right to appeal come from federal law. A state or a city disciplines employees in much the same steps, with its own times: Washington, for example, gives 15 days’ notice of a dismissal or pays the employee for them, and it can cut base salary as well as suspend or demote.",
   "personas": [
     {
       "id": "role.reporter",
@@ -634,7 +634,7 @@
       "frequency": "Annually",
       "records": [
         "decisionAppealId",
-        "actionId"
+        "adverseActionId"
       ],
       "sources": [
         "source.usc-7513",
@@ -677,7 +677,7 @@
       "direction": "higher",
       "frequency": "Annually",
       "records": [
-        "actionId"
+        "adverseActionId"
       ],
       "sources": [
         "source.douglas",
@@ -721,7 +721,7 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "trainingId"
+        "trainingAssignmentId"
       ],
       "sources": [
         "source.md-715-g",
@@ -1231,6 +1231,14 @@
       "url": "https://www.ecfr.gov/current/title-5/section-731.103",
       "checked": "2026-12-16",
       "description": "Only OPM takes a suitability action against an employee over conduct after they were appointed. An agency that acts on such conduct under its own disciplinary authority tells OPM when it intends to."
+    },
+    {
+      "id": "source.wac-357-40",
+      "kind": "guidance",
+      "title": "WAC 357-40 · Washington State: Discipline",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-40&full=true",
+      "checked": "2026-12-31",
+      "description": "In Washington State, discipline can also be a cut in base salary, and an employer can dismiss someone at once by paying them in place of the notice period."
     }
   ],
   "referenceModels": {
@@ -1337,31 +1345,31 @@
             "id": "term.proposing",
             "term": "Proposing official",
             "definition": "The manager, usually the employee’s supervisor, who proposes a disciplinary action in writing.",
-            "record": "actionId"
+            "record": "adverseActionId"
           },
           {
             "id": "term.deciding",
             "term": "Deciding official",
             "definition": "The manager, usually above the proposing official, who hears the employee’s reply and decides the action.",
-            "record": "actionId"
+            "record": "adverseActionId"
           },
           {
             "id": "term.adverse",
             "term": "Adverse action",
             "definition": "A removal, suspension of more than 14 days, reduction in grade or pay, or furlough of 30 days or less, which the employee may appeal to the Merit Systems Protection Board.",
-            "record": "actionId"
+            "record": "adverseActionId"
           },
           {
             "id": "term.charge",
             "term": "Charge and specification",
             "definition": "A charge names the misconduct, such as inappropriate conduct, and each specification states one act that supports it, with the date and what happened.",
-            "record": "actionId"
+            "record": "groundId"
           },
           {
             "id": "term.douglas",
             "term": "Douglas factors",
             "definition": "The twelve factors, from a 1981 Board decision, for weighing a penalty, such as the seriousness of the offense and the employee’s record. Since October 2026 the Board no longer requires all of them in every case.",
-            "record": "actionId"
+            "record": "adverseActionId"
           },
           {
             "id": "term.material",
@@ -1557,7 +1565,8 @@
           ],
           "entities": [
             "reportId",
-            "partyId"
+            "partyId",
+            "allegationId"
           ]
         },
         {
@@ -1687,7 +1696,7 @@
           "capability": "cap.inquiryassignment",
           "measure": "measure.started",
           "problem": "Inquiries are run by the accused employee’s own supervisor or by someone with no experience of the kind of conduct reported, start weeks after the report, and take as long as the most serious case whatever their size.",
-          "statement": "The coordinator separates the report into allegations, sees any earlier reports and inquiries that name the same accused employee, and decides how to respond: a management inquiry for most reports, a formal misconduct investigation for serious or complex ones, a referral to the Inspector General or the police for possible crimes, or another response such as mediation when both employees agree and the conduct isn’t serious. The coordinator marks a report as significant when it involves a senior official, sexual assault or likely public attention. The workspace lists fact-finders outside the chain of command of everyone involved whose recorded training and experience suit the report, such as experience with sexual harassment cases, with their open cases. The coordinator assigns one with a due date the agency sets for the depth chosen, such as 21 days for an inquiry and 30 for an investigation. An inquiry that finds serious misconduct can be escalated to an investigation with an investigator assigned. A fact-finder may ask for more time, and the coordinator approves or refuses and records the new date. The coordinator is told when an EEO complaint, grievance or Special Counsel complaint about the same conduct is filed.",
+          "statement": "The coordinator separates the report into allegations, sees any earlier reports and inquiries that name the same accused employee, and decides how to respond: a management inquiry for most reports, a formal misconduct investigation for serious or complex ones, a referral to the Inspector General or the police for possible crimes, or another response such as mediation when both employees agree and the conduct isn’t serious. The coordinator marks a report as significant when it involves a senior official, sexual assault or likely public attention. The workspace lists fact-finders outside the chain of command of everyone involved whose recorded training and experience suit the report, such as experience with sexual harassment cases, with their open cases. The coordinator assigns one with a due date the agency sets for the depth chosen, such as 21 days for an inquiry and 30 for an investigation. An inquiry that finds serious misconduct can be escalated to an investigation with an investigator assigned. A fact-finder may ask for more time, and the coordinator approves or refuses and records the new date. The coordinator is told when an EEO complaint, grievance or Special Counsel complaint about the same conduct is filed. Each allegation names one person, says what happened and when, and keeps its number through the inquiry, the findings and any charge.",
           "story": "As a coordinator, I want to see which fact-finders are impartial, qualified and free, and how deep each report needs to go, so every review starts promptly and fits the case.",
           "rule": "Every report gets a decision on how it will be handled, with a reason. A review starts within 10 calendar days of the report and is done by someone outside the chain of command of everyone involved whose qualifications suit the report.",
           "sources": [
@@ -1699,12 +1708,14 @@
             "A fact-finder in the accused employee’s division isn’t offered for the inquiry.",
             "A report of sexual harassment offers only fact-finders recorded as experienced with such cases.",
             "Escalating an inquiry to an investigation records the date and asks for an investigator.",
-            "Deciding to refer a report of assault to the police records the referral and its date."
+            "Deciding to refer a report of assault to the police records the referral and its date.",
+            "A report that names two people for the same remark holds two allegations, one for each."
           ],
           "entities": [
             "reportId",
             "inquiryId",
-            "factFinderId"
+            "factFinderId",
+            "allegationId"
           ]
         },
         {
@@ -1795,11 +1806,13 @@
           ],
           "acceptance": [
             "A finding with no supporting statement is flagged before the report is submitted.",
-            "A report finding policy violated but not unlawful harassment says so in each finding."
+            "A report finding policy violated but not unlawful harassment says so in each finding.",
+            "One report ends with allegation 1 substantiated and allegation 2 not, each with its own facts."
           ],
           "entities": [
             "inquiryId",
-            "statementId"
+            "statementId",
+            "allegationId"
           ]
         },
         {
@@ -1821,7 +1834,8 @@
           ],
           "entities": [
             "inquiryId",
-            "reportId"
+            "reportId",
+            "allegationId"
           ]
         },
         {
@@ -1849,7 +1863,8 @@
             "correctiveId",
             "inquiryId",
             "reportId",
-            "actionId"
+            "adverseActionId",
+            "allegationId"
           ]
         },
         {
@@ -1859,7 +1874,7 @@
           "capability": "cap.discipline",
           "measure": "measure.upheld",
           "problem": "Proposals use vague charges and omit the evidence, and the action falls on appeal.",
-          "statement": "The specialist drafts the notice of proposed action from the findings: each charge with its specifications, the proposed penalty, the penalty factors the deciding official will consider, the deciding official’s name, the deadline to reply in writing and to ask for an oral reply, the right to a representative, how to review the material relied on, and any right to appeal or grieve, with where to file and what choosing one rules out. The material relied on is assembled into one file the employee can see. The workspace sets the notice and reply periods by the kind of action. A removal, a suspension over 14 days, a reduction in grade or pay or a furlough takes 30 days’ notice, unless the employee may have committed a crime punishable by imprisonment, and the specialist tells OPM when the notice is longer. When the conduct could also make the employee unsuitable for federal employment, the specialist tells OPM that the agency intends to act and records the date.",
+          "statement": "The specialist drafts the notice of proposed action from the findings: each charge with its specifications, the proposed penalty, the penalty factors the deciding official will consider, the deciding official’s name, the deadline to reply in writing and to ask for an oral reply, the right to a representative, how to review the material relied on, and any right to appeal or grieve, with where to file and what choosing one rules out. The material relied on is assembled into one file the employee can see. The workspace sets the notice and reply periods by the kind of action. A removal, a suspension over 14 days, a reduction in grade or pay or a furlough takes 30 days’ notice, unless the employee may have committed a crime punishable by imprisonment, and the specialist tells OPM when the notice is longer. When the conduct could also make the employee unsuitable for federal employment, the specialist tells OPM that the agency intends to act and records the date. The notice also says what the employee does until the decision: the regular job, as in most cases, other duties or paid leave, with the reason. Some governments can also cut base salary for a time or dismiss someone at once by paying them for the notice period, as Washington does, and the action records either one.",
           "story": "As an employee relations specialist, I want proposals drafted with every required element and the material assembled, so the action holds up on appeal.",
           "rule": "A notice of proposed action states the specific reasons, names the deciding official and the penalty factors, gives the employee the material relied on and explains any right to appeal. It allows the time to reply that the law sets for the kind of action.",
           "sources": [
@@ -1868,17 +1883,21 @@
             "source.cfr-752",
             "source.mspb-process",
             "source.rule-accountability",
-            "source.cfr-5-731-103"
+            "source.cfr-5-731-103",
+            "source.wac-357-40"
           ],
           "acceptance": [
             "A proposal to remove sets the earliest effective date 30 days after delivery.",
             "A proposal can’t be issued while a document it relies on is missing from the material file.",
             "A removal proposed with 45 days’ notice asks the specialist to report the longer notice to OPM.",
-            "A proposal over a falsified time record asks the specialist to tell OPM, and can’t close until the date is recorded."
+            "A proposal over a falsified time record asks the specialist to tell OPM, and can’t close until the date is recorded.",
+            "A charge that comes from allegation 1 links to its finding."
           ],
           "entities": [
-            "actionId",
-            "materialId"
+            "adverseActionId",
+            "materialId",
+            "groundId",
+            "allegationId"
           ]
         },
         {
@@ -1900,7 +1919,7 @@
             "The notice to a supervisor under this law shows 14 days to answer."
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "partyId",
             "reportId"
           ]
@@ -1912,7 +1931,7 @@
           "capability": "cap.discipline",
           "measure": "measure.upheld",
           "problem": "Employees miss the reply deadline because they didn’t understand it, or reply to an official who can’t change the decision.",
-          "statement": "The accused employee opens the proposal and the material relied on in the employee portal, names a representative in writing, and replies in writing, asks for an oral reply or both, attaching affidavits and other documents. They may submit medical documentation if a medical condition contributed to the conduct. An oral reply is heard by an official who can decide or recommend the decision, and a summary is added to the file. The employee may ask for more time. The agency can add up to 10 calendar days, or 5 business days for a short suspension, and more only when the law requires it or it clearly serves the government.",
+          "statement": "The accused employee opens the proposal and the material relied on in the employee portal, names a representative in writing, and replies in writing, asks for an oral reply or both, attaching affidavits and other documents. They may submit medical documentation if a medical condition contributed to the conduct, and it is kept apart from the action’s file. An oral reply is heard by an official who can decide or recommend the decision, and a summary is added to the file. The employee may ask for more time. The agency can add up to 10 calendar days, or 5 business days for a short suspension, and more only when the law requires it or it clearly serves the government.",
           "story": "As an accused employee, I want to see the evidence and reply in one place with my representative, so my side is heard before anything is decided.",
           "rule": "The employee has 7 to 10 calendar days to reply to a removal, a suspension over 14 days, a reduction in grade or pay or a furlough, and 1 to 5 business days to a suspension of 14 days or less. A supervisor facing action for retaliation has 14 days. Every reply, written or oral, goes into the file. The agency can refuse a representative who works for it and has a conflict of interest, and a federal employee represents others only on their own time.",
           "sources": [
@@ -1929,7 +1948,8 @@
           ],
           "entities": [
             "replyId",
-            "actionId"
+            "adverseActionId",
+            "medicalId"
           ]
         },
         {
@@ -1953,12 +1973,15 @@
           "acceptance": [
             "Adding a document to the record after the reply sends it to the employee before the decision can be signed.",
             "A decision without appeal rights can’t be issued.",
-            "A 10-day suspension whose reply period ended on May 7, 2027 shows a decision target of May 14."
+            "A 10-day suspension whose reply period ended on May 7, 2027 shows a decision target of May 14.",
+            "A decision that sustains two of three charges records a result for each one."
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "replyId",
-            "materialId"
+            "materialId",
+            "groundId",
+            "medicalId"
           ]
         },
         {
@@ -1983,7 +2006,7 @@
             "A suspension on a report the Inspector General referred is sent back with the Inspector General’s reference number."
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "materialId",
             "replyId",
             "reportId"
@@ -2012,7 +2035,7 @@
           ],
           "entities": [
             "decisionAppealId",
-            "actionId"
+            "adverseActionId"
           ]
         },
         {
@@ -2036,7 +2059,7 @@
           ],
           "entities": [
             "settlementId",
-            "actionId",
+            "adverseActionId",
             "decisionAppealId",
             "reviewRequestId"
           ]
@@ -2086,7 +2109,7 @@
             "An overdue supervisor appears on their manager’s list."
           ],
           "entities": [
-            "trainingId"
+            "trainingAssignmentId"
           ]
         },
         {
@@ -2113,8 +2136,9 @@
             "reportId",
             "inquiryId",
             "correctiveId",
-            "trainingId",
-            "factFinderId"
+            "trainingAssignmentId",
+            "factFinderId",
+            "allegationId"
           ]
         },
         {
@@ -2266,7 +2290,7 @@
         {
           "id": "life.action",
           "title": "Disciplinary action",
-          "entity": "actionId",
+          "entity": "adverseActionId",
           "description": "A disciplinary action is proposed, answered and decided. A decided action takes effect, may be appealed or grieved, and closes when any appeal ends.",
           "initial": "state.action.proposed",
           "states": [
@@ -2448,9 +2472,11 @@
             "reportId",
             "partyId",
             "messageId",
-            "actionId",
+            "adverseActionId",
             "materialId",
-            "replyId"
+            "replyId",
+            "groundId",
+            "medicalId"
           ]
         },
         {
@@ -2475,7 +2501,8 @@
             "correctiveId",
             "inquiryId",
             "leaveId",
-            "partyId"
+            "partyId",
+            "allegationId"
           ]
         },
         {
@@ -2506,8 +2533,9 @@
             "accessId",
             "inquiryId",
             "messageId",
-            "trainingId",
-            "factFinderId"
+            "trainingAssignmentId",
+            "factFinderId",
+            "allegationId"
           ]
         },
         {
@@ -2531,7 +2559,8 @@
             "statementId",
             "taskId",
             "declarationId",
-            "partyId"
+            "partyId",
+            "allegationId"
           ]
         },
         {
@@ -2557,7 +2586,7 @@
             "req.retaliation"
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "materialId",
             "replyId",
             "decisionAppealId",
@@ -2567,7 +2596,10 @@
             "settlementId",
             "notationId",
             "partyId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "allegationId",
+            "groundId",
+            "medicalId"
           ]
         },
         {
@@ -2594,7 +2626,8 @@
             "reportId",
             "partyId",
             "interimId",
-            "suggestionId"
+            "suggestionId",
+            "allegationId"
           ],
           "limits": [
             "Never dismisses a report or decides whether harassment happened.",
@@ -2669,11 +2702,13 @@
             "req.assist"
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "materialId",
             "correctiveId",
             "decisionAppealId",
-            "suggestionId"
+            "suggestionId",
+            "allegationId",
+            "groundId"
           ],
           "limits": [
             "Never proposes, decides or recommends a penalty, or a range of penalties.",
@@ -2766,7 +2801,8 @@
             "reportId",
             "inquiryId",
             "leaveId",
-            "partyId"
+            "partyId",
+            "allegationId"
           ]
         },
         {
@@ -2789,7 +2825,8 @@
             "taskId",
             "declarationId",
             "correctiveId",
-            "actionId"
+            "adverseActionId",
+            "groundId"
           ]
         },
         {
@@ -2808,7 +2845,7 @@
           ],
           "entities": [
             "messageId",
-            "actionId"
+            "adverseActionId"
           ]
         },
         {
@@ -2829,8 +2866,9 @@
             "inquiryId",
             "correctiveId",
             "decisionAppealId",
-            "trainingId",
-            "factFinderId"
+            "trainingAssignmentId",
+            "factFinderId",
+            "allegationId"
           ]
         },
         {
@@ -2871,7 +2909,8 @@
             "suggestionId",
             "retentionId",
             "searchId",
-            "leaveId"
+            "leaveId",
+            "allegationId"
           ]
         },
         {
@@ -2897,7 +2936,7 @@
             "req.retaliation"
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "materialId",
             "replyId",
             "decisionAppealId",
@@ -2907,7 +2946,9 @@
             "settlementId",
             "notationId",
             "partyId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "groundId",
+            "medicalId"
           ]
         },
         {
@@ -2926,7 +2967,7 @@
             "req.resign"
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "partyId",
             "notationId",
             "reportId",
@@ -2945,7 +2986,7 @@
             "req.training"
           ],
           "entities": [
-            "trainingId"
+            "trainingAssignmentId"
           ]
         },
         {
@@ -3078,7 +3119,6 @@
             "receivedBy",
             "forwardedAt",
             "kind",
-            "allegations",
             "office",
             "handling",
             "reason",
@@ -3104,6 +3144,24 @@
             "bargainingUnit"
           ],
           "relationship": "Each person is the reporting employee, the accused employee or a witness in one report."
+        },
+        {
+          "title": "Allegation",
+          "key": "allegationId",
+          "fields": [
+            "reportId",
+            "partyId",
+            "number",
+            "allegation",
+            "happenedAt",
+            "place",
+            "inquiryId",
+            "finding",
+            "facts",
+            "policyViolated",
+            "evidenceForAccused"
+          ],
+          "relationship": "A report has one or more allegations, each about one person, and the inquiry gives each its own finding."
         },
         {
           "title": "Access grant",
@@ -3170,9 +3228,6 @@
             "factFinderId",
             "startedAt",
             "dueAt",
-            "findings",
-            "substantiated",
-            "policyViolated",
             "reportedAt",
             "reviewedBy",
             "sentTo",
@@ -3180,7 +3235,8 @@
             "depth",
             "escalatedAt",
             "extendedTo",
-            "checkInAt"
+            "checkInAt",
+            "summary"
           ],
           "relationship": "Each inquiry looks into one report and holds its statements and findings."
         },
@@ -3215,28 +3271,44 @@
           "relationship": "Each decision answers the findings of one inquiry, and may lead to a disciplinary action."
         },
         {
-          "title": "Disciplinary action",
-          "key": "actionId",
+          "title": "Adverse action",
+          "key": "adverseActionId",
           "fields": [
+            "number",
+            "basis",
+            "employee",
+            "position",
+            "bargainingUnit",
+            "status",
+            "proposedPenalty",
+            "proposedBy",
+            "proposedAt",
+            "authority",
+            "deliveredAt",
+            "deliveryMethod",
+            "shortNoticeReason",
+            "workDuringNotice",
+            "replyDueAt",
+            "newReplyDueAt",
+            "decisionDueAt",
+            "decidedBy",
+            "concurredBy",
+            "decidedAt",
+            "decidedPenalty",
+            "suspensionDays",
+            "salaryReduction",
+            "salaryReductionEndsAt",
+            "paidInsteadOfNotice",
+            "penaltyFactors",
+            "reasons",
+            "effectiveAt",
+            "reprimandRemoveAt",
+            "appealRights",
+            "withdrawnReason",
+            "closedAt",
             "correctiveId",
             "partyId",
-            "kind",
-            "charges",
-            "specifications",
-            "proposedPenalty",
-            "penaltyFactors",
-            "proposingOfficial",
-            "decidingOfficial",
-            "proposedAt",
-            "replyDueAt",
-            "decision",
-            "decidedAt",
-            "effectiveAt",
-            "expiresAt",
-            "status",
-            "appealInformation",
             "longerNoticeReportedAt",
-            "decisionTargetAt",
             "retaliationFoundBy",
             "priorRetaliationFinding",
             "opmNotifiedAt"
@@ -3244,10 +3316,25 @@
           "relationship": "Each action disciplines one employee and keeps its own file."
         },
         {
+          "title": "Charge or reason",
+          "key": "groundId",
+          "fields": [
+            "adverseActionId",
+            "number",
+            "summary",
+            "details",
+            "firstEventAt",
+            "lastEventAt",
+            "result",
+            "allegationId"
+          ],
+          "relationship": "An action has a record for each charge, with its specifications and whether the decision upheld it."
+        },
+        {
           "title": "Material relied on",
           "key": "materialId",
           "fields": [
-            "actionId",
+            "adverseActionId",
             "document",
             "addedAt",
             "disclosedAt"
@@ -3258,24 +3345,46 @@
           "title": "Reply",
           "key": "replyId",
           "fields": [
-            "actionId",
-            "representative",
+            "adverseActionId",
+            "receivedAt",
             "written",
+            "oralReplyAt",
             "oralSummary",
             "heardBy",
-            "medicalDocumentation",
-            "receivedAt",
+            "representative",
             "designatedAt",
             "representativeRefusedFor",
-            "extendedTo"
+            "medicalConditionRaised"
           ],
           "relationship": "Each reply answers one proposed action."
+        },
+        {
+          "title": "Medical documentation",
+          "key": "medicalId",
+          "fields": [
+            "person",
+            "purpose",
+            "asked",
+            "requestReason",
+            "requestedAt",
+            "dueAt",
+            "newDueAt",
+            "receivedAt",
+            "document",
+            "reviewer",
+            "reviewedAt",
+            "result",
+            "missing",
+            "validUntil",
+            "replyId"
+          ],
+          "relationship": "A reply may come with medical documentation, which is kept apart from the action’s file."
         },
         {
           "title": "Decision appeal",
           "key": "decisionAppealId",
           "fields": [
-            "actionId",
+            "adverseActionId",
             "notationId",
             "forum",
             "caseNumber",
@@ -3296,7 +3405,7 @@
           "title": "Settlement",
           "key": "settlementId",
           "fields": [
-            "actionId",
+            "adverseActionId",
             "terms",
             "correction",
             "approvedBy",
@@ -3343,16 +3452,18 @@
           "relationship": "A person who resigned before an adverse finding may have one note in their personnel file."
         },
         {
-          "title": "Training completion",
-          "key": "trainingId",
+          "title": "Training assignment",
+          "key": "trainingAssignmentId",
           "fields": [
-            "employeeId",
-            "office",
-            "module",
+            "person",
+            "requirement",
+            "assignedAt",
             "dueAt",
-            "completedAt"
+            "status",
+            "completedAt",
+            "statusReason"
           ],
-          "relationship": "Each record is one employee’s training due date and completion."
+          "relationship": "Each employee has an assignment for each training on the policy, which Learning and development assigns and tracks."
         },
         {
           "title": "Task",
@@ -3487,28 +3598,28 @@
         },
         {
           "parent": "correctiveId",
-          "child": "actionId",
+          "child": "adverseActionId",
           "field": "correctiveId"
         },
         {
           "parent": "partyId",
-          "child": "actionId",
+          "child": "adverseActionId",
           "field": "partyId"
         },
         {
-          "parent": "actionId",
+          "parent": "adverseActionId",
           "child": "materialId",
-          "field": "actionId"
+          "field": "adverseActionId"
         },
         {
-          "parent": "actionId",
+          "parent": "adverseActionId",
           "child": "replyId",
-          "field": "actionId"
+          "field": "adverseActionId"
         },
         {
-          "parent": "actionId",
+          "parent": "adverseActionId",
           "child": "decisionAppealId",
-          "field": "actionId"
+          "field": "adverseActionId"
         },
         {
           "parent": "inquiryId",
@@ -3546,9 +3657,9 @@
           "field": "reportId"
         },
         {
-          "parent": "actionId",
+          "parent": "adverseActionId",
           "child": "settlementId",
-          "field": "actionId"
+          "field": "adverseActionId"
         },
         {
           "parent": "reportId",
@@ -3579,6 +3690,36 @@
           "parent": "settlementId",
           "child": "reviewRequestId",
           "field": "settlementId"
+        },
+        {
+          "parent": "reportId",
+          "child": "allegationId",
+          "field": "reportId"
+        },
+        {
+          "parent": "partyId",
+          "child": "allegationId",
+          "field": "partyId"
+        },
+        {
+          "parent": "inquiryId",
+          "child": "allegationId",
+          "field": "inquiryId"
+        },
+        {
+          "parent": "adverseActionId",
+          "child": "groundId",
+          "field": "adverseActionId"
+        },
+        {
+          "parent": "allegationId",
+          "child": "groundId",
+          "field": "allegationId"
+        },
+        {
+          "parent": "replyId",
+          "child": "medicalId",
+          "field": "replyId"
         }
       ],
       "controls": [

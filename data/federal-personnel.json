@@ -1,16 +1,16 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
   "id": "us.federal.personnel",
   "topic": "Human resources",
   "title": "Federal personnel administration",
-  "summary": "An agency’s human resources office handles employees’ requests and the actions that change their jobs: reasonable accommodations, telework agreements, awards, incentives to recruit, relocate and retain people, step increases, details and temporary promotions, donated leave, family and medical leave, and requesting, approving, recording and correcting personnel actions.",
-  "overview": "An employee asks for an accommodation in their own words, the supervisor passes it on with the date, and the coordinator works it out in confidence and decides within the agency’s time limit. An eligible employee takes the telework training and signs a written agreement with their supervisor, who reviews it each year. A supervisor nominates an award with its basis, and the approving official approves it within the limits and the funds. A supervisor justifies an incentive to fill a hard job or keep an essential employee, an official approves it, and the employee agrees to a period of service in return. Supervisors and other offices request personnel actions on the SF-52, an HR specialist prepares each one, an appointing officer approves it by its effective date, and the specialist notifies the employee, files the SF-50 and reports it to OPM.",
+  "summary": "An agency’s human resources office handles employees’ requests and the actions that change their jobs: reasonable accommodations, telework agreements, awards, incentives to recruit, relocate and retain people, step increases, probation, details and temporary promotions, donated leave, family and medical leave, and requesting, approving, recording and correcting personnel actions.",
+  "overview": "An employee asks for an accommodation in their own words, the supervisor passes it on with the date, and the coordinator works it out in confidence and decides within the agency’s time limit. An eligible employee takes the telework training and signs a written agreement with their supervisor, who reviews it each year. A supervisor nominates an award with its basis, and the approving official approves it within the limits and the funds. A supervisor justifies an incentive to fill a hard job or keep an essential employee, an official approves it, and the employee agrees to a period of service in return. Supervisors and other offices request personnel actions on the SF-52, an HR specialist prepares each one, an appointing officer approves it by its effective date, and the specialist notifies the employee, files the SF-50 and reports it to OPM. When someone starts a job with a probationary period, a designated official meets with them well before it ends and decides in writing whether they stay.",
   "example": "A program analyst tells her supervisor in March that migraines make the office lighting hard to work under. The supervisor logs the request with the date, and the coordinator talks with her, asks for a doctor’s note, which goes only to the medical file, and arranges an adjusted schedule while they look for a fix. When no workspace change works, the coordinator approves reassignment to a vacant analyst position in a quieter office. The reassignment goes to HR as a personnel action, the coding assistant proposes its codes and effective date, and the HR specialist checks them. The appointing officer approves it before the effective date, and the analyst gets the notice and starts in her new office in April.",
-  "variation": "Agencies whose personnel actions are processed by a shared service provider send the approved SF-52 to the provider’s system, which produces the SF-50. Large departments often have a central accommodation office with coordinators in each component, and some send awards to a board.",
+  "variation": "Agencies whose personnel actions are processed by a shared service provider send the approved SF-52 to the provider’s system, which produces the SF-50. Large departments often have a central accommodation office with coordinators in each component, and some send awards to a board. The SF-52, the SF-50, the action codes, the reports to OPM and the General Schedule’s step rules are federal, and so is the rule that a job ends unless the agency certifies otherwise. States and cities do the rest of this work too, under their own limits: Washington, for example, can extend probation to twelve months in all, and lets employees share leave for more than medical needs.",
   "personas": [
     {
       "id": "role.employee",
@@ -31,7 +31,7 @@
       "id": "role.supervisor",
       "title": "Supervisor",
       "kind": "staff",
-      "responsibility": "The supervisor recognizes an accommodation request and passes it on, puts an approved accommodation in place, approves and reviews telework agreements, nominates employees for awards and requests personnel actions for their team. They also decide whether a step increase is earned, and request, extend and end details and temporary promotions. They agree the schedule for family and medical leave and return the employee to the same or an equivalent position. They justify incentives to recruit, relocate or retain people.",
+      "responsibility": "The supervisor recognizes an accommodation request and passes it on, puts an approved accommodation in place, approves and reviews telework agreements, nominates employees for awards and requests personnel actions for their team. They also decide whether a step increase is earned, and request, extend and end details and temporary promotions. They agree the schedule for family and medical leave and return the employee to the same or an equivalent position. They justify incentives to recruit, relocate or retain people. They say how each employee on probation is doing.",
       "need": "The supervisor needs each request from their team with what they must do and by when, without seeing medical information.",
       "goals": [
         "Keep the team working well.",
@@ -61,7 +61,7 @@
       "id": "role.approver",
       "title": "Approving official",
       "kind": "staff",
-      "responsibility": "The approving official, a second-level manager or an awards board, approves award nominations within their delegated limit, checks the justification and the funds, and sends larger awards for OPM’s approval. They also decide an employee’s request to reconsider a withheld step increase. They approve incentives, certify each year that a retention incentive is still needed and end those that aren’t.",
+      "responsibility": "The approving official, a second-level manager or an awards board, approves award nominations within their delegated limit, checks the justification and the funds, and sends larger awards for OPM’s approval. They also decide an employee’s request to reconsider a withheld step increase. They approve incentives, certify each year that a retention incentive is still needed and end those that aren’t. When the agency head names them to, they meet with employees on probation and decide whether to keep them.",
       "need": "The approving official needs each nomination with its basis, justification, amount and the funds left in the budget.",
       "goals": [
         "Approve awards that recognize real contribution.",
@@ -76,7 +76,7 @@
       "id": "role.specialist",
       "title": "HR specialist",
       "kind": "staff",
-      "responsibility": "The HR specialist prepares each personnel action from its request, choosing the nature of action, the legal authority and the effective date, processes awards, notifies the employee, files the action and reports it to OPM, and prepares corrections and retroactive actions. They also send supervisors the step increases coming due, decide applications to receive donated leave and restore unused leave to donors. They also confirm family and medical leave entitlements and handle the medical certifications. They pay incentives as they fall due and settle those that end early.",
+      "responsibility": "The HR specialist prepares each personnel action from its request, choosing the nature of action, the legal authority and the effective date, processes awards, notifies the employee, files the action and reports it to OPM, and prepares corrections and retroactive actions. They also send supervisors the step increases coming due, decide applications to receive donated leave and restore unused leave to donors. They also confirm family and medical leave entitlements and handle the medical certifications. They pay incentives as they fall due and settle those that end early. They track when each probation ends and record the result.",
       "need": "The HR specialist needs each request complete, the coding rules at hand and every action’s status from request to notice.",
       "goals": [
         "Process every action correctly the first time.",
@@ -306,6 +306,52 @@
           "persona": "role.specialist",
           "title": "Correct or cancel an action",
           "handoff": "The HR specialist prepares the correction, cancellation or retroactive action that an error, a settlement or a decision requires."
+        }
+      ]
+    },
+    {
+      "id": "process.probation",
+      "title": "Decide whether an employee passes probation",
+      "description": "HR sets the date each probation ends, the supervisor says how the employee is doing, a designated official meets with the employee and decides, and HR records the result before the last day.",
+      "capabilities": [
+        "cap.probation"
+      ],
+      "steps": [
+        {
+          "id": "step.set-probation",
+          "persona": "role.specialist",
+          "title": "Set the dates",
+          "handoff": "The HR specialist sets the date probation ends, less any time that counts from an earlier job, and the dates for the meeting and the decision."
+        },
+        {
+          "id": "step.probation-view",
+          "persona": "role.supervisor",
+          "title": "Say how it is going",
+          "handoff": "The supervisor writes what the employee does well and where they fall short, before the meeting."
+        },
+        {
+          "id": "step.meet-probation",
+          "persona": "role.approver",
+          "title": "Meet with the employee",
+          "handoff": "The designated official meets with the employee at least 60 days before probation ends and tells them where they stand."
+        },
+        {
+          "id": "step.decide-probation",
+          "persona": "role.approver",
+          "title": "Decide in time",
+          "handoff": "In the last 30 days the official certifies in writing that the employee should stay, or decides to end the job."
+        },
+        {
+          "id": "step.finish-probation",
+          "persona": "role.specialist",
+          "title": "Record it and tell the employee",
+          "handoff": "The HR specialist tells the employee in writing, and requests the personnel action when they leave or move back.",
+          "leadsTo": [
+            {
+              "domain": "separations",
+              "step": "step.start-separation"
+            }
+          ]
         }
       ]
     },
@@ -599,6 +645,15 @@
         "source.cfr-5-550-k",
         "source.cfr-31-901-2"
       ]
+    },
+    {
+      "id": "cap.probation",
+      "title": "Probation",
+      "description": "Staff track when each employee’s probation ends, meet with them and decide in time whether to keep them.",
+      "scope": "For a new federal employee, no decision means the job ends: the agency has to certify, in the last 30 days, that keeping them serves the public interest. A new supervisor’s probation follows other rules, and someone who doesn’t pass it goes back to a job like their old one.",
+      "sources": [
+        "source.cfr-5-11-5"
+      ]
     }
   ],
   "outcomes": [
@@ -777,7 +832,8 @@
       "formula": "Awards with a complete basis, divided by awards approved.",
       "frequency": "Annually",
       "records": [
-        "awardId"
+        "awardId",
+        "awardRecipientId"
       ],
       "sources": [
         "source.cfr-5-451"
@@ -797,7 +853,8 @@
       "formula": "Awards paid within two pay periods, divided by cash awards approved.",
       "frequency": "Quarterly",
       "records": [
-        "awardId"
+        "awardId",
+        "awardRecipientId"
       ]
     },
     {
@@ -1033,7 +1090,8 @@
       "formula": "Agreements completed, divided by agreements that closed in the period.",
       "frequency": "Annually",
       "records": [
-        "incentiveId"
+        "incentiveId",
+        "serviceAgreementId"
       ],
       "sources": [
         "source.cfr-5-575-ab",
@@ -1081,6 +1139,26 @@
       "sources": [
         "source.cfr-5-575-ab",
         "source.cfr-31-901-2"
+      ]
+    },
+    {
+      "unit": "percent",
+      "direction": "higher",
+      "id": "measure.probation",
+      "outcome": "outcome.accurate",
+      "kind": "driver",
+      "title": "Probation is decided before it ends.",
+      "measure": "Probationary periods with a written decision on or before their last day",
+      "method": "The probation file compares each decision date with the last day of the probationary period, and counts a period that ended with no decision as missed.",
+      "process": "process.probation",
+      "owner": "role.approver",
+      "formula": "Periods decided by their last day, divided by periods that ended.",
+      "frequency": "Monthly",
+      "records": [
+        "probationId"
+      ],
+      "sources": [
+        "source.cfr-5-11-5"
       ]
     }
   ],
@@ -1371,6 +1449,46 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.wac-357-19",
+      "kind": "guidance",
+      "title": "WAC 357-19 · Washington State: Appointments and probation",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-19&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State lets an employer extend an employee’s first probation, to twelve months in all, and has a trial period for a permanent employee in a new job."
+    },
+    {
+      "id": "source.wac-357-26",
+      "kind": "guidance",
+      "title": "WAC 357-26 · Washington State: Reasonable accommodation and reasonable safety accommodation",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-26&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State’s employers accommodate disability and pregnancy, and make safety accommodations for someone facing domestic violence, sexual assault, stalking or a hate crime."
+    },
+    {
+      "id": "source.wac-357-31",
+      "kind": "guidance",
+      "title": "WAC 357-31 · Washington State: Leave",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-31&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State’s shared leave covers more than medical needs, such as military service, and one employee can generally receive no more than 522 days of it over their state employment."
+    },
+    {
+      "id": "source.cfr-5-11-5",
+      "kind": "guidance",
+      "title": "5 CFR 11.5 · Completion of a probationary or trial period",
+      "url": "https://www.law.cornell.edu/cfr/text/5/11.5",
+      "checked": "2026-12-31",
+      "description": "A new federal employee’s service ends on the last day of probation unless the agency certifies in writing, in the last 30 days, that keeping them serves the public interest. A designated official meets with them at least 60 days before the end."
+    },
+    {
+      "id": "source.cfr-29-1636-3",
+      "kind": "guidance",
+      "title": "29 CFR 1636.3 · Pregnant Workers Fairness Act definitions",
+      "url": "https://www.ecfr.gov/current/title-29/section-1636.3",
+      "checked": "2026-12-31",
+      "description": "A reasonable accommodation for pregnancy can set a main duty of the job aside for a time."
     }
   ],
   "referenceModels": {
@@ -1454,9 +1572,15 @@
               "source.gppa",
               "source.grs-2-4"
             ]
+          },
+          {
+            "text": "A new federal employee’s service ends on the last day of probation unless the agency certifies in writing, within the 30 days before, that keeping them serves the public interest. An official the agency head names meets with the employee at least 60 days before the end. The rule doesn’t cover the probation of a new supervisor, who goes back to an earlier job instead of leaving.",
+            "sources": [
+              "source.cfr-5-11-5"
+            ]
           }
         ],
-        "includes": "The model covers reasonable accommodation for disability, pregnancy and religious practice, from the first request through the interactive process, medical documentation, interim accommodation, the decision and putting it in place; telework eligibility, training, agreements and their review; award nominations, approval, payment and notice; recruitment, relocation and retention incentives, from the justification to the service agreement, the payments, the yearly review and repayment; within-grade increases, with determinations, reconsideration and appeal rights; details and temporary promotions within their time limits; voluntary leave transfer, from the application through donations to restoring unused leave; family and medical leave, including paid parental leave, from invoking it to returning to work; and requesting, preparing, approving, notifying, filing, reporting and correcting personnel actions, including those other offices start, such as appointments, adverse actions, reclassifications and actions that carry out EEO decisions and settlements.",
+        "includes": "The model covers reasonable accommodation for disability, pregnancy and religious practice, from the first request through the interactive process, medical documentation, interim accommodation, the decision and putting it in place; telework eligibility, training, agreements and their review; award nominations, approval, payment and notice; recruitment, relocation and retention incentives, from the justification to the service agreement, the payments, the yearly review and repayment; within-grade increases, with determinations, reconsideration and appeal rights; details and temporary promotions within their time limits; probation, from its dates to the written decision; voluntary leave transfer, from the application through donations to restoring unused leave; family and medical leave, including paid parental leave, from invoking it to returning to work; and requesting, preparing, approving, notifying, filing, reporting and correcting personnel actions, including those other offices start, such as appointments, adverse actions, reclassifications and actions that carry out EEO decisions and settlements.",
         "excludes": "The model leaves out computing pay, time and attendance and benefits, which the personnel and payroll system handles, and training other than telework training, leave programs other than voluntary leave transfer and family and medical leave, such as leave banks and ordinary annual and sick leave, and reassignments requested for other reasons. Filling a position is in Hiring, classification in Position management, retirement in Federal retirement, clearing departing employees and reductions in force in Separations and reductions in force, performance appraisals in Performance management, discipline in Workplace misconduct and EEO complaints in EEO complaints. Applicants ask for accommodation in the hiring process through the same coordinator.",
         "environment": [
           {
@@ -1585,7 +1709,19 @@
             "id": "term.serviceagreement",
             "term": "Service agreement",
             "definition": "A written promise to work for the agency for a set period in return for an incentive, with what happens if the service ends early.",
-            "record": "incentiveId"
+            "record": "serviceAgreementId"
+          },
+          {
+            "id": "term.probation",
+            "term": "Probation",
+            "definition": "The first part of a new job, when the agency decides whether to keep the employee. It is also called a trial period.",
+            "record": "probationId"
+          },
+          {
+            "id": "term.ratingofrecord",
+            "term": "Rating of record",
+            "definition": "The final rating for an appraisal period, which step increases, awards and probation decisions read.",
+            "record": "performanceRatingId"
           }
         ]
       },
@@ -1615,6 +1751,7 @@
           "title": "Personnel actions",
           "capabilities": [
             "cap.personnelactions",
+            "cap.probation",
             "cap.tracking",
             "cap.assist",
             "cap.retention",
@@ -1766,6 +1903,21 @@
             "req.incentivesettle",
             "req.debt"
           ]
+        },
+        {
+          "id": "challenge.probation",
+          "title": "Probation ends before anyone decides",
+          "description": "The end date sits in a personnel system no supervisor opens, so good employees lose their jobs by accident and poor ones pass by default.",
+          "causes": [
+            "No one is told that the end is near.",
+            "The meeting and the decision aren’t recorded anywhere."
+          ],
+          "requirements": [
+            "req.probationtrack",
+            "req.probationmeet",
+            "req.probationdecide",
+            "req.probationend"
+          ]
         }
       ]
     },
@@ -1778,7 +1930,7 @@
           "capability": "cap.accommodation",
           "measure": "measure.passed",
           "problem": "An employee mentions their need to their supervisor in January, and the request is logged in March.",
-          "statement": "An employee can ask in self-service, by email or in conversation, in their own words, without naming a disability or a particular accommodation, and without a form. Self-service explains the agency’s procedures and time limit, offers expedited handling for an urgent need, and lets the employee follow the request. Whoever receives the request records the date it was first made, which starts the time limit.",
+          "statement": "An employee can ask in self-service, by email or in conversation, in their own words, without naming a disability or a particular accommodation, and without a form. Self-service explains the agency’s procedures and time limit, offers expedited handling for an urgent need, and lets the employee follow the request. Whoever receives the request records the date it was first made, which starts the time limit. The employee can withdraw the request at any time before a decision, and can ask again later.",
           "story": "As an employee, I want to ask in my own words and see that my request was received, so I know the clock has started.",
           "rule": "A request is recorded with the date the employee first asked, whoever they asked, and no form is required.",
           "sources": [
@@ -1786,7 +1938,8 @@
           ],
           "acceptance": [
             "A request entered by a supervisor keeps the date the employee first asked.",
-            "Self-service shows the request’s time limit and status."
+            "Self-service shows the request’s time limit and status.",
+            "A withdrawn request stays on file with its date, and a new one starts its own time limit."
           ],
           "entities": [
             "accommodationId"
@@ -1821,12 +1974,14 @@
           "capability": "cap.accommodation",
           "measure": "measure.radecided",
           "problem": "A doctor’s note sent by email to the supervisor ends up in the employee’s performance file.",
-          "statement": "The coordinator contacts the employee early and keeps in touch throughout. Where the need isn’t obvious, the coordinator asks for medical information sufficient to explain the limitation and the need, may ask for more if it falls short and may have it reviewed by the agency’s medical expert. Medical documents go only to the confidential medical file. The coordinator asks the supervisor about the job’s essential functions, provides an interim accommodation where the outcome is likely, and considers reassignment to a vacant position for which the employee qualifies when nothing else works, with a search of vacancies. The coordinator first records which law covers the request, since each has its own test: a disability under the Rehabilitation Act, a known limitation from pregnancy, childbirth or a related medical condition under the Pregnant Workers Fairness Act, which need not be a disability, or a religious practice under Title VII, which needs no medical information. The supervisor’s description of the essential functions goes into the file, and so does each contact with the employee and the supervisor and each document reviewed. The coordinator weighs whether an accommodation would let the person do those functions, take part in the hiring process or enjoy the same benefits and privileges of employment as others. For an applicant, the HR specialist running the hiring takes the supervisor’s place, and the request is expedited when the interview or assessment comes before the time limit.",
+          "statement": "The coordinator contacts the employee early and keeps in touch throughout. Where the need isn’t obvious, the coordinator asks for medical information sufficient to explain the limitation and the need, may ask for more if it falls short and may have it reviewed by the agency’s medical expert. Medical documents go only to the confidential medical file. The coordinator asks the supervisor about the job’s essential functions, provides an interim accommodation where the outcome is likely, and considers reassignment to a vacant position for which the employee qualifies when nothing else works, with a search of vacancies. The coordinator first records which law covers the request, since each has its own test: a disability under the Rehabilitation Act, a known limitation from pregnancy, childbirth or a related medical condition under the Pregnant Workers Fairness Act, which need not be a disability, or a religious practice under Title VII, which needs no medical information. The supervisor’s description of the essential functions goes into the file, and so does each contact with the employee and the supervisor and each document reviewed. The coordinator weighs whether an accommodation would let the person do those functions, take part in the hiring process or enjoy the same benefits and privileges of employment as others. For an applicant, the HR specialist running the hiring takes the supervisor’s place, and the request is expedited when the interview or assessment comes before the time limit. A state can add another reason. Washington, for example, has its employers make a safety accommodation for someone facing domestic violence, sexual assault, stalking or a hate crime. For a pregnancy, a main duty of the job can be set aside for a time, and the file says which duty and until when.",
           "story": "As a coordinator, I want the conversation, the medical documents and the time limit in one confidential case, so I can decide quickly without exposing anything.",
           "rule": "Medical information is kept only in the confidential medical file, and the time limit pauses only while a health professional’s documents are late.",
           "sources": [
             "source.cfr-29-1614-203",
-            "source.fr-2026-24991"
+            "source.fr-2026-24991",
+            "source.wac-357-26",
+            "source.cfr-29-1636-3"
           ],
           "acceptance": [
             "Uploading a medical document saves it only to the medical file.",
@@ -1867,7 +2022,7 @@
           "capability": "cap.accommodation",
           "measure": "measure.provided",
           "problem": "An approved screen reader is never ordered, and the employee is told it was approved months ago.",
-          "statement": "Once a request is approved, the supervisor sees what to arrange, such as equipment, a changed schedule or telework, without the medical details. The supervisor confirms when it is in place and checks with the employee that it works. A reassignment as an accommodation goes to HR as a personnel action. The coordinator follows up on anything not in place within 30 days. For an applicant, the HR specialist running the hiring arranges it and confirms it in the supervisor’s place.",
+          "statement": "Once a request is approved, the supervisor sees what to arrange, such as equipment, a changed schedule or telework, without the medical details. The supervisor confirms when it is in place and checks with the employee that it works. A reassignment as an accommodation goes to HR as a personnel action. The coordinator follows up on anything not in place within 30 days. For an applicant, the HR specialist running the hiring arranges it and confirms it in the supervisor’s place. The file keeps both confirmations, each with its own date.",
           "story": "As a supervisor, I want to know what to arrange and to record when it’s done, so the employee isn’t left waiting.",
           "rule": "An accommodation is closed only when the person who arranged it confirms it is in place and the person who asked confirms it works.",
           "sources": [
@@ -1875,7 +2030,8 @@
           ],
           "acceptance": [
             "An approved reassignment creates a personnel action request.",
-            "An accommodation not in place after 30 days alerts the coordinator."
+            "An accommodation not in place after 30 days alerts the coordinator.",
+            "An accommodation the supervisor confirmed on April 6 stays open until the employee confirms that it works."
           ],
           "entities": [
             "accommodationId",
@@ -1975,7 +2131,7 @@
           "capability": "cap.recognition",
           "measure": "measure.justified",
           "problem": "An award for “great work” can’t be defended when other employees ask why they weren’t chosen.",
-          "statement": "The supervisor nominates an employee or a group for a cash, time-off or honorary award, naming the basis: a contribution such as a suggestion or a productivity gain, a special act, or a rating of record at fully successful or above. A nomination not based on a rating includes a written justification of what was achieved and its value. The workspace shows the agency’s guidelines for amounts.",
+          "statement": "The supervisor nominates an employee or a group for a cash, time-off or honorary award, naming the basis: a contribution such as a suggestion or a productivity gain, a special act, or a rating of record at fully successful or above. A nomination not based on a rating includes a written justification of what was achieved and its value. The workspace shows the agency’s guidelines for amounts. Each person who shares an award is named with their own amount or hours.",
           "story": "As a supervisor, I want the basis and guideline amounts in front of me, so my nomination is complete and fair.",
           "rule": "Every nomination names its basis, and one not based on a rating includes a written justification.",
           "sources": [
@@ -1986,7 +2142,9 @@
             "A performance award requires a rating of fully successful or above."
           ],
           "entities": [
-            "awardId"
+            "awardId",
+            "awardRecipientId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2005,12 +2163,15 @@
           ],
           "acceptance": [
             "A $12,000 award is routed to OPM before payment.",
-            "Approving with no funds left in the budget is refused."
+            "Approving with no funds left in the budget is refused.",
+            "A $9,000 award shared by three people checks each one’s share, and what each has received this year, on its own."
           ],
           "entities": [
             "awardId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "awardRecipientId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2029,10 +2190,12 @@
           ],
           "acceptance": [
             "A time-off award appears in the employee’s leave balance, not their pay.",
-            "Each award is included in the next report to OPM."
+            "Each award is included in the next report to OPM.",
+            "One team award of $9,000 for three people makes three payments and three reports."
           ],
           "entities": [
-            "awardId"
+            "awardId",
+            "awardRecipientId"
           ]
         },
         {
@@ -2143,6 +2306,98 @@
           ]
         },
         {
+          "id": "req.probationtrack",
+          "title": "Know when each probation ends",
+          "step": "step.set-probation",
+          "capability": "cap.probation",
+          "measure": "measure.probation",
+          "problem": "A new analyst’s probation ended on Tuesday, and her supervisor found out on Thursday.",
+          "statement": "When an appointment or a promotion starts a probationary period, the workspace opens a record with its kind, its first day and its last. The specialist takes off time that counts from an earlier job, and adds any days the agency’s rules add, such as for a long unpaid absence, each with its reason. A federal period ends when the employee finishes work on the day before the anniversary of the appointment. The workspace sets the dates for the meeting and the decision, and gives each one an owner. When the rules allow an extension, it records why and the new last day.",
+          "story": "As an HR specialist, I want every probation’s last day worked out and assigned, so no one loses a job because a date was missed.",
+          "rule": "Every probationary period has a last day, a meeting date and a decision date, and each has an owner. An extension is recorded only where the rules allow one. Washington State, for example, allows no more than twelve months in all.",
+          "sources": [
+            "source.cfr-5-11-5",
+            "source.wac-357-19"
+          ],
+          "acceptance": [
+            "A one-year period for an employee appointed March 8, 2027 ends March 7, 2028, with a meeting due by January 7, 2028.",
+            "Adding 14 days for an unpaid absence asks for the reason and moves every later date.",
+            "The list shows the periods that end in the next 90 days first."
+          ],
+          "entities": [
+            "probationId",
+            "actionId",
+            "taskId"
+          ]
+        },
+        {
+          "id": "req.probationmeet",
+          "title": "Meet with the employee at least 60 days ahead",
+          "step": "step.meet-probation",
+          "capability": "cap.probation",
+          "measure": "measure.probation",
+          "problem": "An employee hears on his last day that his work wasn’t good enough, and no one had said so before.",
+          "statement": "Ninety days before the end, the supervisor is asked how the employee is doing, with the notes and any rating at hand. The designated official reads that, meets with the employee at least 60 days before the end, and records the date and what they discussed: the employee’s performance and conduct, the agency’s needs and whether keeping them would serve the public.",
+          "story": "As an official who decides, I want the supervisor’s view before I meet the employee, so the meeting is honest and there’s still time to improve.",
+          "rule": "An official the agency head has named in writing holds the meeting, and it takes place at least 60 days before probation ends.",
+          "sources": [
+            "source.cfr-5-11-5"
+          ],
+          "acceptance": [
+            "A period ending March 7, 2028 with no meeting by January 7 shows as late to the official and their manager.",
+            "The meeting can’t be recorded by someone the agency hasn’t named to hold it."
+          ],
+          "entities": [
+            "probationId",
+            "performanceRatingId"
+          ]
+        },
+        {
+          "id": "req.probationdecide",
+          "title": "Decide in writing before the last day",
+          "step": "step.decide-probation",
+          "capability": "cap.probation",
+          "measure": "measure.probation",
+          "problem": "No one signed the certification, so a good employee’s job ended by law.",
+          "statement": "In the last 30 days the official sees the supervisor’s view, the meeting and any rating, and decides. To keep a new federal employee, they certify in writing that it serves the public interest. To end the job, they record the reasons. A new supervisor who doesn’t pass goes back to a job like the one they left. The official and their manager are reminded each week, then each day in the last week. A certification missed because of an error is reported at once, since the agency has 30 days to ask OPM to bring the employee back.",
+          "story": "As an official who decides, I want the decision in front of me while there’s still time to make it, so silence never decides for me.",
+          "rule": "A new federal employee stays only if the agency certifies it within the 30 days before the last day. That rule doesn’t cover a new supervisor’s probation.",
+          "sources": [
+            "source.cfr-5-11-5"
+          ],
+          "acceptance": [
+            "A certification for a period ending March 7, 2028 can be signed from February 6.",
+            "A decision to end the job can’t be saved without its reasons.",
+            "A period with two days left and no decision goes to the official’s manager."
+          ],
+          "entities": [
+            "probationId",
+            "performanceRatingId"
+          ]
+        },
+        {
+          "id": "req.probationend",
+          "title": "Tell the employee and record the result",
+          "step": "step.finish-probation",
+          "capability": "cap.probation",
+          "measure": "measure.probation",
+          "problem": "An employee was let go at the end of probation, and payroll kept paying her for two weeks.",
+          "statement": "The specialist sends the employee the result in writing. When the job ends, the notice gives the date it takes effect, and the workspace requests the personnel action and opens the separation. When a new supervisor goes back to an earlier job, it requests that change instead. When the employee passes, the certification goes in their personnel folder.",
+          "story": "As an HR specialist, I want the notice, the action and the separation to start from one decision, so nothing waits for someone to remember it.",
+          "rule": "An employee whose job ends in probation is told in writing, with the date, before it ends.",
+          "sources": [
+            "source.cfr-5-11-5"
+          ],
+          "acceptance": [
+            "Ending a job on March 7 creates the notice, the personnel action and the separation the same day.",
+            "A personnel action that ends a job in probation can’t be processed before the notice is sent."
+          ],
+          "entities": [
+            "probationId",
+            "actionId"
+          ]
+        },
+        {
           "id": "req.correspond",
           "pattern": "pattern.letters",
           "title": "Send letters from templates and keep each one",
@@ -2175,7 +2430,7 @@
           "capability": "cap.tracking",
           "measure": "measure.radecided",
           "problem": "An accommodation’s time limit passes because the date was in the coordinator’s notes.",
-          "statement": "Each deadline becomes a task with one owner and a due date: an accommodation decision counted from the first request, a requested medical document, an accommodation to put in place, a telework agreement’s review, an award approval, an incentive’s approval before the start date and its yearly review, and each personnel action’s effective date. The owner is reminded three working days before it is due, and their manager sees each late task.",
+          "statement": "Each deadline becomes a task with one owner and a due date: an accommodation decision counted from the first request, a requested medical document, an accommodation to put in place, a telework agreement’s review, an award approval, an incentive’s approval before the start date and its yearly review, a probation’s meeting and decision, and each personnel action’s effective date. The owner is reminded three working days before it is due, and their manager sees each late task.",
           "story": "As a coordinator, I want each request’s time limit as a task with its date, so I decide before it passes.",
           "rule": "Every open task has one owner and a due date. The owner is reminded before the due date, and their supervisor is told when it passes. An accommodation’s task is due on the agency’s time limit counted from the first request, not from when the coordinator received it.",
           "sources": [
@@ -2188,7 +2443,8 @@
           "entities": [
             "taskId",
             "accommodationId",
-            "actionId"
+            "actionId",
+            "probationId"
           ]
         },
         {
@@ -2266,7 +2522,7 @@
           "capability": "cap.personnelactions",
           "measure": "measure.wgiontime",
           "problem": "A supervisor learns an employee’s step increase was due two months ago, and the back pay has to be calculated.",
-          "statement": "Each pay period, the workspace lists the employees whose waiting period ends in the next two pay periods, from the personnel and payroll system, with their current step and their most recent rating of record. The supervisor gets a task for each one. Employees whose determination is delayed or waived under the rules, such as those on long-term training or paid leave for most of the period, are marked with the reason. Time in a nonpay status beyond 2 workweeks in the waiting period for an employee below step 4, 4 workweeks from step 4 to below step 7, or 6 workweeks at step 7 and above extends the waiting period by the excess, so the list shows the new due date.",
+          "statement": "Each pay period, the workspace lists the employees whose waiting period ends in the next two pay periods, from the personnel and payroll system, with their current step and their most recent rating of record. The supervisor gets a task for each one. Employees whose determination is delayed or waived under the rules, such as those on long-term training or paid leave for most of the period, are marked with the reason. Time in a nonpay status beyond 2 workweeks in the waiting period for an employee below step 4, 4 workweeks from step 4 to below step 7, or 6 workweeks at step 7 and above extends the waiting period by the excess, so the list shows the new due date. The record says whether the decision is delayed or waived, and why.",
           "story": "As an HR specialist, I want each increase coming due sent to the supervisor with the rating, so no one is late.",
           "rule": "Every step increase is sent to the supervisor before the waiting period ends.",
           "sources": [
@@ -2277,7 +2533,8 @@
             "An employee with no rating because of long-term training is marked for a waiver."
           ],
           "entities": [
-            "wgiId"
+            "wgiId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2299,7 +2556,8 @@
           ],
           "entities": [
             "wgiId",
-            "actionId"
+            "actionId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2421,11 +2679,12 @@
           "capability": "cap.leavetransfer",
           "measure": "measure.leavedecided",
           "problem": "An employee recovering from surgery has to ask HR by phone what to send, and the application waits for a form.",
-          "statement": "An employee, or a personal representative when the employee can’t apply, applies in self-service with their name, position and grade, and the nature, severity and expected length of the medical emergency affecting them or a family member, and how often it recurs. A medical certification goes only to the confidential medical file, and the agency pays for any certification beyond the first it requires. The employee says whether the agency may tell coworkers they can donate.",
+          "statement": "An employee, or a personal representative when the employee can’t apply, applies in self-service with their name, position and grade, and the nature, severity and expected length of the medical emergency affecting them or a family member, and how often it recurs. A medical certification goes only to the confidential medical file, and the agency pays for any certification beyond the first it requires. The employee says whether the agency may tell coworkers they can donate. Other governments accept more reasons. Washington’s shared leave also covers military service, for example, and there the record names only the reason, never the details.",
           "story": "As an employee, I want to apply once, online, with a representative if I can’t, so help starts quickly.",
           "rule": "An application records when it was received and keeps its medical certification only in the medical file.",
           "sources": [
-            "source.cfr-5-630-i"
+            "source.cfr-5-630-i",
+            "source.wac-357-31"
           ],
           "acceptance": [
             "A representative can apply for an employee in the hospital.",
@@ -2443,15 +2702,17 @@
           "capability": "cap.leavetransfer",
           "measure": "measure.leavedecided",
           "problem": "An application waits a month while HR debates whether the employee’s loss of income is large enough.",
-          "statement": "The HR specialist confirms the employee is affected by a medical emergency and judges the loss of income only by whether the absence without paid leave is, or will be, at least 24 hours, or 30 percent of the biweekly tour for a part-time employee. The applicant is told within 10 working days of receipt: of the approval and that coworkers may now donate, or of the reasons for denial. With the recipient’s consent, coworkers are told they can donate, without the medical condition.",
+          "statement": "The HR specialist confirms the employee is affected by a medical emergency and judges the loss of income only by whether the absence without paid leave is, or will be, at least 24 hours, or 30 percent of the biweekly tour for a part-time employee. The applicant is told within 10 working days of receipt: of the approval and that coworkers may now donate, or of the reasons for denial. With the recipient’s consent, coworkers are told they can donate, without the medical condition. Where the law sets a limit on how much someone can receive over their career, the workspace shows how much they’ve used.",
           "story": "As an HR specialist, I want the 24-hour test and the 10-day deadline in front of me, so I decide on the rule and on time.",
           "rule": "Every application is decided within 10 working days, and the loss of income is judged only by the 24-hour test.",
           "sources": [
-            "source.cfr-5-630-i"
+            "source.cfr-5-630-i",
+            "source.wac-357-31"
           ],
           "acceptance": [
             "An application received Monday March 2 is due Monday March 16.",
-            "A denial can’t be sent without the reasons."
+            "A denial can’t be sent without the reasons.",
+            "In Washington, an employee who has received 500 of the 522 days is shown 22 days left."
           ],
           "entities": [
             "leaveCaseId"
@@ -2486,7 +2747,7 @@
           "capability": "cap.leavetransfer",
           "measure": "measure.leavedecided",
           "problem": "A recipient returns to work, and the donated leave left over stays in their account.",
-          "statement": "The case ends at the end of the pay period in which the recipient tells the agency in writing the emergency is over, the agency decides it is over after written notice and a chance to answer, or OPM approves disability retirement, and at once when the recipient leaves federal service. The HR specialist then restores unused donated leave to the donors still in federal service, in proportion to what each gave, as far as is practical, and records each restoration.",
+          "statement": "The case ends at the end of the pay period in which the recipient tells the agency in writing the emergency is over, the agency decides it is over after written notice and a chance to answer, or OPM approves disability retirement, and at once when the recipient leaves federal service. The HR specialist then restores unused donated leave to the donors still in federal service, in proportion to what each gave, as far as is practical, and records each restoration. Each donor chooses how to get their share back: this leave year, the next one, or by giving it to another recipient.",
           "story": "As an HR specialist, I want the case to end on the rule’s event and the restoration worked out, so leftover leave goes back to the donors.",
           "rule": "Every case ends on one of the rule’s events, and unused leave is restored to the donors.",
           "sources": [
@@ -2494,7 +2755,8 @@
           ],
           "acceptance": [
             "A recipient’s written notice on Wednesday ends the case at the end of that pay period.",
-            "Leave left over is divided among donors in proportion to their donations."
+            "Leave left over is divided among donors in proportion to their donations.",
+            "A donor who picks next leave year sees the hours in their account on its first day."
           ],
           "entities": [
             "leaveCaseId",
@@ -2543,7 +2805,8 @@
           ],
           "entities": [
             "fmlaId",
-            "medicalId"
+            "medicalId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2641,7 +2904,7 @@
           "capability": "cap.incentives",
           "measure": "measure.incentiveservice",
           "problem": "An employee leaves after eight months and says no one told them they would have to repay anything.",
-          "statement": "Before any payment, the employee reads and signs a written service agreement in self-service. It gives the start and end dates of the service, the amount or rate, when each payment comes, what ends it and what they keep or repay if it does. For a relocation, it defines the new area, where the employee must live throughout the service. The service starts on the first day of a pay period and ends on the last day of one, and for recruitment and relocation lasts no more than 4 years. A new hire with a written offer can sign before their first day. Only a retention incentive paid every two weeks at its full rate needs no agreement.",
+          "statement": "Before any payment, the employee reads and signs a written service agreement in self-service. It gives the start and end dates of the service, the amount or rate, when each payment comes, what ends it and what they keep or repay if it does. For a relocation, it defines the new area, where the employee must live throughout the service. The service starts on the first day of a pay period and ends on the last day of one, and for recruitment and relocation lasts no more than 4 years. A new hire with a written offer can sign before their first day. Only a retention incentive paid every two weeks at its full rate needs no agreement. The agreement is a record of its own, so the same rules follow it whether it came with an incentive, training or paid parental leave. When service can’t start yet, such as during training or probation, it says why.",
           "story": "As a new employee, I want to see exactly what I’m promising and what I’d owe, so I can decide before I sign.",
           "rule": "No incentive that needs a service agreement is paid before the employee signs it.",
           "sources": [
@@ -2653,7 +2916,8 @@
             "Service for an employee who starts on a Wednesday begins on the first day of the next pay period."
           ],
           "entities": [
-            "incentiveId"
+            "incentiveId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2721,7 +2985,8 @@
             "The same incentive ended by a reduction in force leaves nothing to repay."
           ],
           "entities": [
-            "incentiveId"
+            "incentiveId",
+            "serviceAgreementId"
           ]
         },
         {
@@ -2751,7 +3016,8 @@
             "balanceEntryId",
             "repaymentPlanId",
             "waiverId",
-            "paymentReceivedId"
+            "paymentReceivedId",
+            "serviceAgreementId"
           ]
         }
       ],
@@ -2760,7 +3026,7 @@
           "id": "life.accommodation",
           "title": "Accommodation request",
           "entity": "accommodationId",
-          "description": "A request is made, worked out with the employee, then approved and put in place or denied with a notice of rights.",
+          "description": "A request is made, worked out with the employee, then approved and put in place, denied with a notice of rights, or withdrawn.",
           "initial": "state.accommodation.requested",
           "states": [
             {
@@ -2788,6 +3054,12 @@
               "id": "state.accommodation.denied",
               "title": "Denied",
               "description": "The request was denied with a notice of the reasons and rights.",
+              "final": true
+            },
+            {
+              "id": "state.accommodation.withdrawn",
+              "title": "Withdrawn",
+              "description": "The employee took the request back before a decision.",
               "final": true
             }
           ],
@@ -2835,6 +3107,28 @@
               "condition": "The employee confirms it works.",
               "result": "The request closes.",
               "requirement": "req.provide"
+            },
+            {
+              "id": "move.accommodation.withdraw-requested",
+              "from": "state.accommodation.requested",
+              "to": "state.accommodation.withdrawn",
+              "label": "Withdraw",
+              "event": "The employee withdraws the request.",
+              "actor": "role.employee",
+              "condition": "No decision has been made.",
+              "result": "The request closes, and the employee can ask again.",
+              "requirement": "req.raask"
+            },
+            {
+              "id": "move.accommodation.withdraw-interactive",
+              "from": "state.accommodation.interactive",
+              "to": "state.accommodation.withdrawn",
+              "label": "Withdraw",
+              "event": "The employee withdraws the request.",
+              "actor": "role.employee",
+              "condition": "No decision has been made.",
+              "result": "The request closes, and the employee can ask again.",
+              "requirement": "req.raask"
             }
           ]
         },
@@ -3044,6 +3338,100 @@
               "requirement": "req.incentivesettle"
             }
           ]
+        },
+        {
+          "id": "life.probation",
+          "title": "Probationary period",
+          "entity": "probationId",
+          "description": "A probationary period runs until its last 30 days, when an official decides whether the employee stays, leaves or goes back to an earlier job.",
+          "initial": "state.probation.underway",
+          "states": [
+            {
+              "id": "state.probation.underway",
+              "title": "Under way",
+              "description": "The employee is working, and the last day is known."
+            },
+            {
+              "id": "state.probation.due",
+              "title": "Decision due",
+              "description": "The last 30 days have begun, and the official has to decide."
+            },
+            {
+              "id": "state.probation.passed",
+              "title": "Passed",
+              "description": "The agency kept the employee.",
+              "final": true
+            },
+            {
+              "id": "state.probation.ended",
+              "title": "Ended",
+              "description": "The job ended.",
+              "final": true
+            },
+            {
+              "id": "state.probation.movedback",
+              "title": "Moved back",
+              "description": "A new supervisor went back to a job like the earlier one.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.probation.open",
+              "from": "state.probation.underway",
+              "to": "state.probation.due",
+              "label": "Open the decision",
+              "event": "The last 30 days begin.",
+              "actor": "role.approver",
+              "condition": "The meeting was held, or is marked as missed.",
+              "result": "The official is asked to decide.",
+              "requirement": "req.probationdecide"
+            },
+            {
+              "id": "move.probation.endearly",
+              "from": "state.probation.underway",
+              "to": "state.probation.ended",
+              "label": "End early",
+              "event": "The official ends the job before the last 30 days.",
+              "actor": "role.approver",
+              "condition": "The reasons are recorded.",
+              "result": "The employee gets a written notice with the date.",
+              "requirement": "req.probationend"
+            },
+            {
+              "id": "move.probation.keep",
+              "from": "state.probation.due",
+              "to": "state.probation.passed",
+              "label": "Keep",
+              "event": "The official certifies that the employee should stay.",
+              "actor": "role.approver",
+              "condition": "It is signed in the 30 days before the last day.",
+              "result": "The certification goes in the personnel folder.",
+              "requirement": "req.probationdecide"
+            },
+            {
+              "id": "move.probation.end",
+              "from": "state.probation.due",
+              "to": "state.probation.ended",
+              "label": "End",
+              "event": "The official decides to end the job, or the last day passes with no certification.",
+              "actor": "role.approver",
+              "condition": "The employee is told in writing, with the date.",
+              "result": "A personnel action and a separation start.",
+              "requirement": "req.probationend"
+            },
+            {
+              "id": "move.probation.back",
+              "from": "state.probation.due",
+              "to": "state.probation.movedback",
+              "label": "Move back",
+              "event": "The official decides that a new supervisor doesn’t pass.",
+              "actor": "role.approver",
+              "condition": "There is an earlier job, or one like it, to go back to.",
+              "result": "A personnel action moves the employee.",
+              "requirement": "req.probationend"
+            }
+          ]
         }
       ]
     },
@@ -3126,14 +3514,15 @@
             "medicalId",
             "donationId",
             "fmlaId",
-            "incentiveId"
+            "incentiveId",
+            "serviceAgreementId"
           ]
         },
         {
           "id": "component.managerspace",
           "layer": "layer.experience",
           "title": "Manager workspace",
-          "description": "Supervisors and approving officials log accommodation requests, arrange accommodations, sign telework agreements, nominate and approve awards, request and review incentives, and request personnel actions.",
+          "description": "Supervisors and approving officials log accommodation requests, arrange accommodations, sign telework agreements, nominate and approve awards, request and review incentives, decide on probation, and request personnel actions.",
           "capabilities": [
             "cap.accommodation",
             "cap.tracking",
@@ -3141,7 +3530,8 @@
             "cap.recognition",
             "cap.personnelactions",
             "cap.familyleave",
-            "cap.incentives"
+            "cap.incentives",
+            "cap.probation"
           ],
           "requirements": [
             "req.recognize",
@@ -3160,7 +3550,9 @@
             "req.fmlareturn",
             "req.incentiverequest",
             "req.incentiveapprove",
-            "req.incentivereview"
+            "req.incentivereview",
+            "req.probationmeet",
+            "req.probationdecide"
           ],
           "entities": [
             "accommodationId",
@@ -3173,7 +3565,10 @@
             "fmlaId",
             "incentiveId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "performanceRatingId",
+            "awardRecipientId",
+            "probationId"
           ]
         },
         {
@@ -3192,7 +3587,8 @@
             "cap.leavetransfer",
             "cap.familyleave",
             "cap.incentives",
-            "cap.debt"
+            "cap.debt",
+            "cap.probation"
           ],
           "requirements": [
             "req.interactive",
@@ -3213,7 +3609,9 @@
             "req.fmlacertify",
             "req.incentivepay",
             "req.incentivesettle",
-            "req.debt"
+            "req.debt",
+            "req.probationtrack",
+            "req.probationend"
           ],
           "entities": [
             "accommodationId",
@@ -3236,7 +3634,11 @@
             "repaymentPlanId",
             "waiverId",
             "paymentReceivedId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "performanceRatingId",
+            "awardRecipientId",
+            "serviceAgreementId",
+            "probationId"
           ]
         },
         {
@@ -3371,20 +3773,24 @@
             "waiverId",
             "paymentReceivedId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "performanceRatingId",
+            "awardRecipientId",
+            "serviceAgreementId"
           ]
         },
         {
           "id": "component.actions",
           "layer": "layer.services",
           "title": "Personnel action service",
-          "description": "The service takes SF-52 requests from supervisors and other offices, routes them for preparation and approval and produces notices, SF-50s and corrections. It also tracks step increases and temporary assignments.",
+          "description": "The service takes SF-52 requests from supervisors and other offices, routes them for preparation and approval and produces notices, SF-50s and corrections. It also tracks step increases and temporary assignments. It tracks each probation to its last day and asks for the decision in time.",
           "capabilities": [
             "cap.personnelactions",
             "cap.accommodation",
             "cap.communication",
             "cap.tracking",
-            "cap.incentives"
+            "cap.incentives",
+            "cap.probation"
           ],
           "requirements": [
             "req.sf52",
@@ -3402,7 +3808,11 @@
             "req.temprequest",
             "req.tempnotice",
             "req.tempend",
-            "req.incentivepay"
+            "req.incentivepay",
+            "req.probationtrack",
+            "req.probationmeet",
+            "req.probationdecide",
+            "req.probationend"
           ],
           "entities": [
             "actionId",
@@ -3412,7 +3822,9 @@
             "wgiId",
             "assignmentId",
             "incentiveId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "performanceRatingId",
+            "probationId"
           ]
         },
         {
@@ -3444,14 +3856,15 @@
             "accommodationId",
             "teleworkId",
             "fmlaId",
-            "actionId"
+            "actionId",
+            "serviceAgreementId"
           ]
         },
         {
           "id": "component.personnelfile",
           "layer": "layer.records",
           "title": "Personnel request file",
-          "description": "The file keeps accommodation requests without medical documents, telework agreements, awards and personnel actions, with every version.",
+          "description": "The file keeps accommodation requests without medical documents, telework agreements, awards, probation decisions and personnel actions, with every version.",
           "capabilities": [
             "cap.accommodation",
             "cap.telework",
@@ -3465,7 +3878,8 @@
             "cap.leavetransfer",
             "cap.familyleave",
             "cap.incentives",
-            "cap.debt"
+            "cap.debt",
+            "cap.probation"
           ],
           "requirements": [
             "req.raask",
@@ -3501,7 +3915,11 @@
             "req.incentivepay",
             "req.incentivereview",
             "req.incentivesettle",
-            "req.debt"
+            "req.debt",
+            "req.probationtrack",
+            "req.probationmeet",
+            "req.probationdecide",
+            "req.probationend"
           ],
           "entities": [
             "accommodationId",
@@ -3526,7 +3944,11 @@
             "waiverId",
             "paymentReceivedId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "performanceRatingId",
+            "awardRecipientId",
+            "serviceAgreementId",
+            "probationId"
           ]
         },
         {
@@ -3570,7 +3992,8 @@
           ],
           "entities": [
             "actionId",
-            "awardId"
+            "awardId",
+            "awardRecipientId"
           ]
         },
         {
@@ -3586,7 +4009,8 @@
             "req.correct"
           ],
           "entities": [
-            "actionId"
+            "actionId",
+            "awardRecipientId"
           ]
         },
         {
@@ -3636,7 +4060,7 @@
           "id": "integration.sf52",
           "fromComponent": "component.managerspace",
           "toComponent": "component.actions",
-          "exchange": "SF-52 requests."
+          "exchange": "SF-52 requests, each supervisor’s view of an employee on probation, and probation decisions."
         },
         {
           "id": "integration.hrra",
@@ -3690,7 +4114,7 @@
           "id": "integration.actionfile",
           "fromComponent": "component.actions",
           "toComponent": "component.personnelfile",
-          "exchange": "Personnel actions and their history."
+          "exchange": "Personnel actions and probation decisions, with their history."
         },
         {
           "id": "integration.ehri",
@@ -3779,7 +4203,13 @@
             "accommodation",
             "reason",
             "decidedAt",
-            "providedAt"
+            "providedAt",
+            "delayReason",
+            "dutiesPaused",
+            "dutiesPausedUntil",
+            "supervisorConfirmedAt",
+            "employeeConfirmedAt",
+            "withdrawnAt"
           ],
           "relationship": "An employee or an applicant may have many accommodation requests."
         },
@@ -3787,14 +4217,25 @@
           "title": "Medical documentation",
           "key": "medicalId",
           "fields": [
+            "person",
+            "purpose",
+            "asked",
+            "requestReason",
+            "requestedAt",
+            "dueAt",
+            "newDueAt",
+            "receivedAt",
+            "document",
+            "reviewer",
+            "reviewedAt",
+            "result",
+            "missing",
+            "validUntil",
             "accommodationId",
             "fmlaId",
-            "requestedAt",
-            "receivedAt",
-            "reviewer",
-            "sufficient"
+            "leaveCaseId"
           ],
-          "relationship": "An accommodation request or a family and medical leave case may need medical documentation, kept in a separate confidential file."
+          "relationship": "An accommodation request, a family and medical leave case or a leave transfer case may need medical documentation, kept in a separate confidential file."
         },
         {
           "title": "Telework agreement",
@@ -3821,21 +4262,35 @@
           "title": "Award",
           "key": "awardId",
           "fields": [
-            "nominees",
             "kind",
             "basis",
-            "ratingOfRecord",
             "justification",
-            "amount",
-            "hours",
             "nominatedBy",
             "approvedBy",
             "opmApprovalAt",
-            "paidAt",
-            "notifiedAt",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "groupName",
+            "totalAmount",
+            "totalHours"
           ],
-          "relationship": "A nomination becomes an award for one employee or a group."
+          "relationship": "A nomination becomes one award, for one employee or a group, with a recipient record for each person."
+        },
+        {
+          "title": "Award recipient",
+          "key": "awardRecipientId",
+          "fields": [
+            "awardId",
+            "employee",
+            "performanceRatingId",
+            "amount",
+            "hours",
+            "useBy",
+            "actionId",
+            "notifiedAt",
+            "paidAt",
+            "reportedAt"
+          ],
+          "relationship": "An award has a recipient for each person who shares it, and each one is paid and reported on its own."
         },
         {
           "title": "Funding confirmation",
@@ -3865,7 +4320,6 @@
             "position",
             "basis",
             "factors",
-            "ratingOfRecord",
             "worksiteBefore",
             "worksiteAfter",
             "residenceEstablishedAt",
@@ -3878,19 +4332,41 @@
             "requestedAt",
             "approvedBy",
             "approvedAt",
-            "agreementSignedAt",
-            "serviceStartsAt",
-            "serviceEndsAt",
             "paidToDate",
             "reviewDueAt",
             "reviewedAt",
             "endedAt",
             "endReason",
-            "earned",
             "actionId",
-            "status"
+            "status",
+            "performanceRatingId",
+            "startsAt"
           ],
           "relationship": "An employee may have an incentive to join, to relocate or to stay, each with its own period of service."
+        },
+        {
+          "title": "Service agreement",
+          "key": "serviceAgreementId",
+          "fields": [
+            "employee",
+            "kind",
+            "status",
+            "signedAt",
+            "serviceStartsAt",
+            "startDelayReason",
+            "serviceEndsAt",
+            "requiredArea",
+            "amountCovered",
+            "document",
+            "endedAt",
+            "endReason",
+            "endNoticeAt",
+            "amountEarned",
+            "amountOwed",
+            "incentiveId",
+            "fmlaId"
+          ],
+          "relationship": "An incentive that needs one has a service agreement, and so does paid parental leave."
         },
         {
           "title": "Debt",
@@ -3911,10 +4387,10 @@
             "transferredAt",
             "closedAt",
             "payOrder",
-            "incentiveId",
-            "hearingRequestedAt"
+            "hearingRequestedAt",
+            "serviceAgreementId"
           ],
-          "relationship": "An incentive that ends early can leave a debt the employee owes."
+          "relationship": "A service agreement that ends early can leave a debt the employee owes."
         },
         {
           "title": "Balance entry",
@@ -4042,7 +4518,8 @@
             "remindedAt",
             "accommodationId",
             "actionId",
-            "kind"
+            "kind",
+            "probationId"
           ],
           "relationship": "A request or action has a task for each deadline someone owns."
         },
@@ -4112,7 +4589,6 @@
             "employee",
             "nextStep",
             "waitingPeriodEndsAt",
-            "ratingOfRecord",
             "determination",
             "determinedBy",
             "noticeAt",
@@ -4120,9 +4596,31 @@
             "reconsiderationDecidedAt",
             "outcome",
             "nextReviewAt",
-            "actionId"
+            "actionId",
+            "performanceRatingId",
+            "delayedOrWaived",
+            "delayReason"
           ],
           "relationship": "Each step increase due to an employee has a determination, and a granted increase becomes a personnel action."
+        },
+        {
+          "title": "Performance rating",
+          "key": "performanceRatingId",
+          "fields": [
+            "employee",
+            "kind",
+            "periodStart",
+            "periodEnd",
+            "scale",
+            "level",
+            "issuedBy",
+            "issuedAt",
+            "positionTitle",
+            "ratingAgency",
+            "replacesRatingId",
+            "changeReason"
+          ],
+          "relationship": "An employee has a rating of record for each appraisal period. Performance management issues it, and this domain reads it."
         },
         {
           "title": "Temporary assignment",
@@ -4147,13 +4645,45 @@
           "relationship": "A detail or temporary promotion is a temporary assignment, documented by personnel actions when the rules require."
         },
         {
+          "title": "Probationary period",
+          "key": "probationId",
+          "fields": [
+            "employee",
+            "kind",
+            "positionTitle",
+            "startsAt",
+            "plannedEndAt",
+            "daysCredited",
+            "daysAdded",
+            "extensionReason",
+            "endsAt",
+            "supervisorView",
+            "supervisorViewAt",
+            "meetingDueAt",
+            "meetingAt",
+            "metBy",
+            "decisionDueAt",
+            "performanceRatingId",
+            "decision",
+            "decidedBy",
+            "decidedAt",
+            "reasons",
+            "certifiedAt",
+            "noticeAt",
+            "formerPosition",
+            "actionId",
+            "status"
+          ],
+          "relationship": "An employee has a probationary period for each appointment or promotion that calls for one, and the decision at its end becomes a personnel action when they leave or move back."
+        },
+        {
           "title": "Leave transfer case",
           "key": "leaveCaseId",
           "fields": [
             "recipient",
             "representative",
             "familyMember",
-            "emergency",
+            "leaveReason",
             "expectedHours",
             "certificationRequired",
             "receivedAt",
@@ -4162,7 +4692,9 @@
             "reason",
             "announcementConsent",
             "endedAt",
-            "endReason"
+            "endReason",
+            "lifetimeDaysUsed",
+            "lifetimeLimitDays"
           ],
           "relationship": "An employee approved to receive donated leave has a leave transfer case."
         },
@@ -4177,7 +4709,9 @@
             "limitHours",
             "waiver",
             "transferredAt",
-            "restoredHours"
+            "restoredHours",
+            "restoreChoice",
+            "restoredAt"
           ],
           "relationship": "A leave transfer case receives many donations, each from one donor."
         },
@@ -4198,8 +4732,6 @@
             "schedule",
             "substitution",
             "paidParental",
-            "workAgreementAt",
-            "workObligationEndsAt",
             "certificationRequestedAt",
             "certificationDueAt",
             "certificationReceivedAt",
@@ -4287,11 +4819,6 @@
         },
         {
           "parent": "incentiveId",
-          "child": "debtId",
-          "field": "incentiveId"
-        },
-        {
-          "parent": "incentiveId",
           "child": "retentionId",
           "field": "incentiveId"
         },
@@ -4334,6 +4861,66 @@
           "parent": "signingAuthorityId",
           "child": "actionId",
           "field": "signingAuthorityId"
+        },
+        {
+          "parent": "awardId",
+          "child": "awardRecipientId",
+          "field": "awardId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "awardRecipientId",
+          "field": "performanceRatingId"
+        },
+        {
+          "parent": "actionId",
+          "child": "awardRecipientId",
+          "field": "actionId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "incentiveId",
+          "field": "performanceRatingId"
+        },
+        {
+          "parent": "incentiveId",
+          "child": "serviceAgreementId",
+          "field": "incentiveId"
+        },
+        {
+          "parent": "fmlaId",
+          "child": "serviceAgreementId",
+          "field": "fmlaId"
+        },
+        {
+          "parent": "serviceAgreementId",
+          "child": "debtId",
+          "field": "serviceAgreementId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "wgiId",
+          "field": "performanceRatingId"
+        },
+        {
+          "parent": "leaveCaseId",
+          "child": "medicalId",
+          "field": "leaveCaseId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "probationId",
+          "field": "performanceRatingId"
+        },
+        {
+          "parent": "actionId",
+          "child": "probationId",
+          "field": "actionId"
+        },
+        {
+          "parent": "probationId",
+          "child": "taskId",
+          "field": "probationId"
         }
       ],
       "controls": [
@@ -5149,7 +5736,7 @@
             "header": [
               {
                 "ui": "heading",
-                "label": "My team · 14 people · 7 things due"
+                "label": "My team · 14 people · 8 things due"
               }
             ],
             "main": [
@@ -5160,6 +5747,7 @@
                 "items": [
                   "Arrange an ergonomic chair · J. Rivera · approved March 20",
                   "Decide a step increase · A. Lee · waiting period ends April 5",
+                  "Meet with S. Kim about probation · by January 7",
                   "Review a telework agreement · K. Osei · April 1",
                   "Agree a leave schedule · K. Osei · starts April 8",
                   "Extend or end a detail · R. Park · ends May 30",
@@ -5183,6 +5771,10 @@
                   {
                     "label": "Step increases and assignments",
                     "to": "screen.steps"
+                  },
+                  {
+                    "label": "Probation",
+                    "to": "screen.probation"
                   },
                   {
                     "label": "Team leave",
@@ -5382,6 +5974,76 @@
           }
         },
         {
+          "id": "screen.probation",
+          "title": "Probation",
+          "component": "component.managerspace",
+          "type": "review",
+          "purpose": "Lets the supervisor say how an employee on probation is doing, and lets the designated official record the meeting and decide in time.",
+          "personas": [
+            "role.supervisor",
+            "role.approver"
+          ],
+          "requirements": [
+            "req.probationmeet",
+            "req.probationdecide"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Probation · S. Kim · last day March 7, 2028"
+              },
+              {
+                "ui": "notice",
+                "label": "If no one certifies by the last day, this job ends by law."
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "How it is going, for the supervisor",
+                "items": [
+                  "What they do well",
+                  "Where they fall short"
+                ],
+                "requirement": "req.probationmeet"
+              },
+              {
+                "ui": "form",
+                "label": "Meeting · due by January 7",
+                "items": [
+                  "Date held",
+                  "What you discussed"
+                ],
+                "requirement": "req.probationmeet"
+              },
+              {
+                "ui": "form",
+                "label": "Decision · from February 6 to March 7",
+                "items": [
+                  "Keep, end or move back",
+                  "Reasons",
+                  "Signature"
+                ],
+                "requirement": "req.probationdecide"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Certify",
+                  {
+                    "label": "Back to my team",
+                    "to": "screen.team"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.teamleave",
           "title": "Team leave",
           "component": "component.managerspace",
@@ -5471,10 +6133,10 @@
                 "ui": "form",
                 "label": "Award nomination",
                 "items": [
-                  "Employee or group",
+                  "Each person, with their amount or hours",
                   "Basis: contribution, special act or rating",
                   "What was achieved and its value",
-                  "Amount, within the guidelines"
+                  "Total, within the guidelines"
                 ],
                 "requirement": "req.nominate"
               }
@@ -5884,6 +6546,10 @@
                     "to": "screen.process"
                   },
                   {
+                    "label": "Probation ending",
+                    "to": "screen.probations"
+                  },
+                  {
                     "label": "Leave cases",
                     "to": "screen.leave"
                   }
@@ -5965,6 +6631,74 @@
                   {
                     "label": "Records",
                     "to": "screen.records"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.probations",
+          "title": "Probation ending",
+          "component": "component.hrspace",
+          "type": "queue",
+          "purpose": "Lets the HR specialist see every probation by its last day, set its dates and record the result.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.probationtrack",
+            "req.probationend"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Probation · 9 end in the next 90 days"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "By last day",
+                "items": [
+                  "Employee",
+                  "Kind",
+                  "Last day",
+                  "Meeting",
+                  "Decision"
+                ],
+                "requirement": "req.probationtrack"
+              },
+              {
+                "ui": "form",
+                "label": "Change the last day",
+                "items": [
+                  "Days that count from an earlier job",
+                  "Days added",
+                  "Reason"
+                ],
+                "requirement": "req.probationtrack"
+              },
+              {
+                "ui": "list",
+                "label": "To finish",
+                "items": [
+                  "S. Kim · certified February 14 · to the personnel folder",
+                  "B. Ruiz · job ends March 7 · send the notice"
+                ],
+                "requirement": "req.probationend"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "Send the notice",
+                  {
+                    "label": "Personnel actions",
+                    "to": "screen.actions"
                   }
                 ]
               }

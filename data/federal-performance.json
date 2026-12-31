@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "Supervisors give each employee a written performance plan, review their progress and rate them at the end of each appraisal period, and act when an employee’s performance is unacceptable, while HR runs the appraisal program and reports ratings to OPM.",
   "overview": "At the start of each appraisal period the supervisor writes each employee’s plan, with critical elements and standards, and issues it within 30 days. During the year they hold progress reviews. After the period ends the employee reports their accomplishments, the supervisor rates each element, the reviewing official compares the unit’s ratings with OPM’s distribution, and the supervisor issues the rating of record, which goes to the personnel system for within-grade increases and awards. When an employee’s performance in a critical element is unacceptable, the supervisor gives notice and up to 30 days to improve, and proposes removal if they don’t, which a higher official decides.",
   "example": "A program analyst’s period runs from October 1, 2026, to September 30, 2027. Her supervisor issues her plan on October 22, with three critical elements and one non-critical, and holds a progress review on April 8. On October 6 she reports her accomplishments. Her supervisor rates two critical elements Fully Successful and one Outstanding, the reviewing official approves the unit’s 24 ratings on October 15, and she receives her Level 4 rating on October 20. The personnel system uses it for her within-grade increase in January and for a performance award.",
-  "variation": "Each agency sets its own appraisal programs within OPM’s rules: the pattern of summary levels, the minimum period, often 90 days, and the deadline for ratings. Seasonal employees, teachers, General Schedule grades 1 to 4 and wage employees may be rated on two levels. A collective bargaining agreement in force before July 2026 may still let a union employee grieve a rating. Senior executives and senior professionals have their own systems.",
+  "variation": "Each agency sets its own appraisal programs within OPM’s rules: the pattern of summary levels, the minimum period, often 90 days, and the deadline for ratings. Seasonal employees, teachers, General Schedule grades 1 to 4 and wage employees may be rated on two levels. A collective bargaining agreement in force before July 2026 may still let a union employee grieve a rating. Senior executives and senior professionals have their own systems. The opportunity to improve, the removal it can lead to and the reports to OPM are federal. A state or a city writes plans, reviews the work and rates it in much the same way, under rules of its own. Washington, for example, has each permanent employee’s work evaluated every year.",
   "personas": [
     {
       "id": "role.employee",
@@ -61,7 +61,7 @@
       "id": "role.specialist",
       "title": "Performance management specialist",
       "kind": "staff",
-      "responsibility": "An HR specialist runs the appraisal program: they open each cycle, track plans, reviews and ratings, report ratings to OPM, train supervisors, advise supervisors on unacceptable performance, draft proposals and carry out decisions.",
+      "responsibility": "An HR specialist runs the appraisal program: they open each cycle, track plans, reviews and ratings, report ratings to OPM, train supervisors, advise supervisors on unacceptable performance, draft proposals and carry out decisions. They set each appraisal program’s rules.",
       "need": "The specialist needs to see where every plan, rating and performance case stands, and the rules and templates for each notice.",
       "goals": [
         "Every rating reported to OPM on time.",
@@ -556,7 +556,8 @@
       "owner": "role.specialist",
       "formula": "Ratings issued by the deadline, divided by ratings due in the quarter.",
       "records": [
-        "appraisalId"
+        "appraisalId",
+        "performanceRatingId"
       ],
       "sources": [
         "source.cfr-5-430-b"
@@ -596,7 +597,8 @@
       "owner": "role.specialist",
       "formula": "Ratings reported in the next submission, divided by ratings issued.",
       "records": [
-        "appraisalId"
+        "appraisalId",
+        "performanceRatingId"
       ],
       "sources": [
         "source.cfr-5-430-b",
@@ -636,7 +638,7 @@
       "formula": "Cases resolved within 120 days of the notice, divided by cases resolved.",
       "records": [
         "opportunityId",
-        "actionId"
+        "adverseActionId"
       ],
       "sources": [
         "source.gao-15-191"
@@ -656,7 +658,7 @@
       "owner": "role.specialist",
       "formula": "Decisions issued within 30 days after the notice period, divided by decisions issued.",
       "records": [
-        "actionId"
+        "adverseActionId"
       ],
       "sources": [
         "source.usc-5-4303",
@@ -677,7 +679,7 @@
       "owner": "role.specialist",
       "formula": "Appeals decided in the agency’s favor or settled with the removal standing, divided by appeals decided or settled.",
       "records": [
-        "actionId"
+        "adverseActionId"
       ],
       "sources": [
         "source.usc-5-4303"
@@ -697,7 +699,7 @@
       "owner": "role.specialist",
       "formula": "Supervisors trained in the past 12 months, divided by supervisors.",
       "records": [
-        "trainingId"
+        "trainingAssignmentId"
       ],
       "sources": [
         "source.fr-2026-24985",
@@ -934,6 +936,14 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.wac-357-37",
+      "kind": "guidance",
+      "title": "WAC 357-37 · Washington State: Performance management",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=357-37&full=true",
+      "checked": "2026-12-31",
+      "description": "Washington State’s employers evaluate each employee, and an employee can ask the state to review whether the procedure was followed."
     }
   ],
   "referenceModels": {
@@ -993,8 +1003,8 @@
             ]
           }
         ],
-        "includes": "The model covers performance plans and progress reviews, ratings of record and their review across a unit, requests to change a rating, opportunities to show acceptable performance, removals for unacceptable performance under 5 U.S.C. chapter 43, reporting ratings to OPM, training supervisors and keeping the employee performance file.",
-        "excludes": "The model leaves out within-grade increases and awards, which Personnel administration grants from the rating, appraisal systems for senior executives and senior professionals, actions for misconduct under chapter 75, which Workplace misconduct describes, terminations during a probationary period, and the Merit Systems Protection Board’s handling of appeals, which the Board of Appeals domain describes in general, and individual development plans and the tracking of training, which Learning and development describes.",
+        "includes": "The model covers each appraisal program’s rules, performance plans and progress reviews, ratings of record and their review across a unit, requests to change a rating, opportunities to show acceptable performance, removals for unacceptable performance under 5 U.S.C. chapter 43, reporting ratings to OPM, training supervisors and keeping the employee performance file.",
+        "excludes": "The model leaves out within-grade increases and awards, which Personnel administration grants from the rating, appraisal systems for senior executives and senior professionals, actions for misconduct under chapter 75, which Workplace misconduct describes, probation, which Personnel administration tracks and decides, and the Merit Systems Protection Board’s handling of appeals, which the Board of Appeals domain describes in general, and individual development plans and the tracking of training, which Learning and development describes.",
         "environment": [
           {
             "title": "A yearly cycle",
@@ -1038,19 +1048,19 @@
             "id": "term.rating",
             "term": "Rating of record",
             "definition": "The rating given at the end of an appraisal period, with its summary level, on which within-grade increases, awards and reductions in force rest.",
-            "record": "appraisalId"
+            "record": "performanceRatingId"
           },
           {
             "id": "term.level",
             "term": "Summary level",
             "definition": "The overall rating, from Level 1, Unacceptable, through Level 3, Fully Successful, to Level 5, Outstanding. Level 2 was removed in 2026.",
-            "record": "appraisalId"
+            "record": "performanceRatingId"
           },
           {
             "id": "term.minimum",
             "term": "Minimum period",
             "definition": "The time, which each program sets, an employee must work under a plan before they can be rated.",
-            "record": "appraisalId"
+            "record": "appraisalProgramId"
           },
           {
             "id": "term.distribution",
@@ -1134,7 +1144,8 @@
             "req.issuerating",
             "req.reportratings",
             "req.ratebeforechange",
-            "req.reminders"
+            "req.reminders",
+            "req.programrules"
           ]
         },
         {
@@ -1325,7 +1336,8 @@
           "entities": [
             "appraisalId",
             "reviewId",
-            "elementId"
+            "elementId",
+            "elementRatingId"
           ]
         },
         {
@@ -1335,7 +1347,7 @@
           "capability": "cap.performancerating",
           "measure": "measure.ontime",
           "problem": "A supervisor gives an employee who joined in August the same rating as last year’s, without any performance to rate.",
-          "statement": "After the period ends the supervisor rates each element against its standard, with the employee’s accomplishments, the year’s notes, any rating given before a change and the progress reviews beside it, and the summary level follows from the program’s pattern: Level 1 if and only if a critical element is unacceptable. The workspace refuses a rating when the employee hasn’t worked under the plan for the program’s minimum period, and extends the period instead. It never lowers a disabled veteran’s rating for absence to seek medical treatment. Before rating, the supervisor may ask people who saw the work, such as a team leader, a peer or a customer, for input on an element. Their input is kept as a note on the appraisal, and the rating stays the supervisor’s.",
+          "statement": "After the period ends the supervisor rates each element against its standard, with the employee’s accomplishments, the year’s notes, any rating given before a change and the progress reviews beside it, and the summary level follows from the program’s rules: Level 1 if and only if a critical element is unacceptable. The workspace refuses a rating when the employee hasn’t worked under the plan for the program’s minimum period, and extends the period instead. It never lowers a disabled veteran’s rating for absence to seek medical treatment. Before rating, the supervisor may ask people who saw the work, such as a team leader, a peer or a customer, for input on an element. Their input is kept as a note on the appraisal, and the rating stays the supervisor’s. Each rating of an element is kept with who gave it and when, so a level that changes later shows what it was.",
           "story": "As a supervisor, I want the rating to follow from the elements I rate, so the summary level is consistent and I can explain it.",
           "rule": "A rating rests only on performance in the period, after the minimum period, and the summary level is Level 1 if and only if a critical element is rated unacceptable.",
           "sources": [
@@ -1348,7 +1360,9 @@
           "entities": [
             "appraisalId",
             "elementId",
-            "noteId"
+            "noteId",
+            "elementRatingId",
+            "appraisalProgramId"
           ]
         },
         {
@@ -1367,11 +1381,14 @@
           ],
           "acceptance": [
             "A unit of 24 whose proposed ratings put 6 at Level 5 and 9 at Level 4 shows how that compares with OPM’s distribution.",
-            "A rating sent back returns to the supervisor with the reason."
+            "A rating sent back returns to the supervisor with the reason.",
+            "A rating sent back at Level 5 and returned at Level 4 shows both levels, the reason and the dates."
           ],
           "entities": [
             "appraisalId",
-            "unitReviewId"
+            "unitReviewId",
+            "sentBackId",
+            "elementRatingId"
           ]
         },
         {
@@ -1381,7 +1398,7 @@
           "capability": "cap.performancerating",
           "measure": "measure.ontime",
           "problem": "A rating sits in a supervisor’s email for two months, and the employee’s within-grade increase is held up.",
-          "statement": "Once the unit review is complete, the supervisor issues the rating of record with all its signatures. It goes to the employee in My performance, to the performance file, to the personnel and payroll system the same day for within-grade increases, awards and OPM’s data, and to the employee’s eOPF with its plan. When an employee transfers, their latest ratings go with them. An issued rating changes only on a decided change request, a formal decision or a recorded error.",
+          "statement": "Once the unit review is complete, the supervisor issues the rating of record with all its signatures. It goes to the employee in My performance, to the performance file, to the personnel and payroll system the same day for within-grade increases, awards and OPM’s data, and to the employee’s eOPF with its plan. When an employee transfers, their latest ratings go with them. An issued rating changes only on a decided change request, a formal decision or a recorded error. An unacceptable rating is issued only after a higher official has approved it.",
           "story": "As an employee, I want my rating as soon as it is final, so my step increase and any award aren’t delayed.",
           "rule": "A rating of record is final when issued with all its reviews and signatures, and it reaches the personnel system the day it is issued.",
           "sources": [
@@ -1391,10 +1408,12 @@
           ],
           "acceptance": [
             "A rating issued October 20 shows in the personnel system on October 20.",
-            "A Level 4 rating appears in My performance with the date and both signatures."
+            "A Level 4 rating appears in My performance with the date and both signatures.",
+            "A Level 1 rating without a higher official’s approval can’t be issued."
           ],
           "entities": [
-            "appraisalId"
+            "appraisalId",
+            "performanceRatingId"
           ]
         },
         {
@@ -1404,7 +1423,7 @@
           "capability": "cap.performancerating",
           "measure": "measure.changes",
           "problem": "An employee emails her second-line manager about a rating she thinks is wrong, the email is lost, and the 60 days pass.",
-          "statement": "Within 60 days of the rating, the employee asks for a change in My performance, with their reasons. The request goes to the reviewing official, who decides it and tells the employee in writing. A changed rating is issued again and sent wherever the first one went. Ratings of record can’t be grieved under a negotiated procedure, except under a collective bargaining agreement in force before July 2026 that allows it.",
+          "statement": "Within 60 days of the rating, the employee asks for a change in My performance, with their reasons. The request goes to the reviewing official, who decides it and tells the employee in writing. A changed rating is issued again and sent wherever the first one went. Ratings of record can’t be grieved under a negotiated procedure, except under a collective bargaining agreement in force before July 2026 that allows it. The earlier rating stays on file, marked as replaced.",
           "story": "As an employee who thinks my rating is wrong, I want one place to ask for it to be changed, so my request isn’t lost.",
           "rule": "A request is accepted only within 60 days of the rating, and a rating changes after that only through a formal decision or to correct an error.",
           "sources": [
@@ -1417,7 +1436,8 @@
           ],
           "entities": [
             "appraisalId",
-            "changeId"
+            "changeId",
+            "performanceRatingId"
           ]
         },
         {
@@ -1438,7 +1458,8 @@
             "The list is empty once every rating has been reported."
           ],
           "entities": [
-            "appraisalId"
+            "appraisalId",
+            "performanceRatingId"
           ]
         },
         {
@@ -1461,7 +1482,7 @@
             "A new supervisor appears on the list on their first day."
           ],
           "entities": [
-            "trainingId"
+            "trainingAssignmentId"
           ]
         },
         {
@@ -1486,7 +1507,8 @@
           "entities": [
             "standardId",
             "elementId",
-            "appraisalId"
+            "appraisalId",
+            "audienceId"
           ]
         },
         {
@@ -1508,7 +1530,33 @@
             "An employee’s report of what they achieved tells the supervisor it is ready."
           ],
           "entities": [
-            "appraisalId"
+            "appraisalId",
+            "appraisalCycleId"
+          ]
+        },
+        {
+          "id": "req.programrules",
+          "title": "Set the program’s rules once",
+          "step": "step.open-cycle",
+          "capability": "cap.appraisaladmin",
+          "measure": "measure.ontime",
+          "problem": "One office allows 90 days before a rating, another thinks it’s 120, and both cite the same policy.",
+          "statement": "The specialist records each appraisal program with its rating levels, the minimum time an employee has to work under a plan, the days to issue a plan, how many progress reviews it needs and who approves the lowest rating. It names the groups the program covers and those it leaves out. Every appraisal takes its rules from the program, so no one types them again. A program can rate everyone on the same dates, or count each period from the employee’s own start, as many governments do during probation. A change to the rules starts with the next period.",
+          "story": "As an HR specialist, I want the program’s rules in one place, so every plan and rating follows them without anyone looking them up.",
+          "rule": "Every appraisal follows one program, and each employee is covered by one program at a time.",
+          "sources": [
+            "source.cfr-5-430-b",
+            "source.wac-357-37"
+          ],
+          "acceptance": [
+            "A program with five levels and a 90-day minimum refuses a rating after 60 days.",
+            "An employee whom two programs would cover is listed for the specialist to settle.",
+            "A change made in June to the minimum time applies from October 1."
+          ],
+          "entities": [
+            "appraisalProgramId",
+            "appraisalCycleId",
+            "audienceId"
           ]
         },
         {
@@ -1531,7 +1579,8 @@
             "An opportunity extended for a reasonable accommodation records the reason and its new end."
           ],
           "entities": [
-            "opportunityId"
+            "opportunityId",
+            "elementResultId"
           ]
         },
         {
@@ -1550,10 +1599,13 @@
           ],
           "acceptance": [
             "An opportunity ending March 5 with the element still unacceptable lets the specialist draft a proposal.",
-            "An employee who performed acceptably from February 3, 2027 and falls short in March 2028 gets a new opportunity."
+            "An employee who performed acceptably from February 3, 2027 and falls short in March 2028 gets a new opportunity.",
+            "An opportunity on two elements records a result for each, and a proposal can name only the one that is still unacceptable."
           ],
           "entities": [
-            "opportunityId"
+            "opportunityId",
+            "elementResultId",
+            "checkInId"
           ]
         },
         {
@@ -1563,7 +1615,7 @@
           "capability": "cap.poorperformance",
           "measure": "measure.decided",
           "problem": "A proposal says only that an employee’s work was poor, and the Board reverses the removal because it named no instances.",
-          "statement": "The specialist drafts the proposal from the case: each instance of unacceptable performance in the year before the notice, with the critical element it falls under. The supervisor signs and issues it. It says the removal may take effect no earlier than 30 days after the notice, gives the date the answer is due, 7 to 10 calendar days after the employee receives it, says the employee may have a representative, and says they must raise any medical issue in their answer.",
+          "statement": "The specialist drafts the proposal from the case: each instance of unacceptable performance in the year before the notice, with the critical element it falls under. The supervisor signs and issues it. It says the removal may take effect no earlier than 30 days after the notice, gives the date the answer is due, 7 to 10 calendar days after the employee receives it, says the employee may have a representative, and says they must raise any medical issue in their answer. The proposal also says what the employee does until the decision. That is usually the regular job, and otherwise other duties or paid leave, with the reason.",
           "story": "As a supervisor, I want the proposal drafted from the record with the dates counted for me, so it meets every requirement.",
           "rule": "A proposal names each instance and its critical element, rests only on instances in the year before the notice, and gives the employee 7 to 10 days to answer.",
           "sources": [
@@ -1572,11 +1624,15 @@
           ],
           "acceptance": [
             "A proposal issued March 15, 2027 shows a removal date no earlier than April 14 and an answer due March 25.",
-            "An instance from February 2026 can’t be included in a proposal of March 15, 2027."
+            "An instance from February 2026 can’t be included in a proposal of March 15, 2027.",
+            "A proposal shows each document it relies on and the date the employee received it."
           ],
           "entities": [
-            "actionId",
-            "opportunityId"
+            "adverseActionId",
+            "opportunityId",
+            "groundId",
+            "materialId",
+            "elementId"
           ]
         },
         {
@@ -1586,7 +1642,7 @@
           "capability": "cap.poorperformance",
           "measure": "measure.decided",
           "problem": "An employee’s written answer goes to the wrong office, and the decision is made without it.",
-          "statement": "The employee answers in My performance, in writing, by asking for an oral reply or both, and may name a representative in writing. Any medical issue must be raised in the answer, with medical documentation, and the agency may require or offer an examination. The deciding official may give up to 10 more days. When the employee is eligible to retire, the answer screen tells them about disability retirement.",
+          "statement": "The employee answers in My performance, in writing, by asking for an oral reply or both, and may name a representative in writing. Any medical issue must be raised in the answer, with medical documentation, which is kept apart from the case, and the agency may require or offer an examination. The deciding official may give up to 10 more days. When the employee is eligible to retire, the answer screen tells them about disability retirement.",
           "story": "As an employee answering a proposal, I want to send my answer and my evidence to the person who decides, so they consider it.",
           "rule": "Every answer received by its due date reaches the deciding official, and a medical issue not raised in the answer can’t be raised before the decision.",
           "sources": [
@@ -1598,7 +1654,9 @@
             "An employee given 10 more days has an answer due April 4."
           ],
           "entities": [
-            "actionId"
+            "adverseActionId",
+            "replyId",
+            "medicalId"
           ]
         },
         {
@@ -1617,10 +1675,13 @@
           ],
           "acceptance": [
             "A notice period ending April 14 shows a decision due by May 14.",
-            "A decision can’t be signed by the official who proposed the removal."
+            "A decision can’t be signed by the official who proposed the removal.",
+            "A decision that upholds four of five instances records a result for each."
           ],
           "entities": [
-            "actionId"
+            "adverseActionId",
+            "groundId",
+            "replyId"
           ]
         },
         {
@@ -1642,7 +1703,7 @@
             "A settlement that would remove an accurate rating can’t be recorded."
           ],
           "entities": [
-            "actionId",
+            "adverseActionId",
             "decisionAppealId"
           ]
         },
@@ -1683,7 +1744,7 @@
           ],
           "entities": [
             "opportunityId",
-            "actionId"
+            "adverseActionId"
           ]
         },
         {
@@ -1963,10 +2024,16 @@
           "entities": [
             "appraisalId",
             "changeId",
-            "actionId",
+            "adverseActionId",
             "messageId",
             "elementId",
-            "noteId"
+            "noteId",
+            "elementRatingId",
+            "performanceRatingId",
+            "groundId",
+            "materialId",
+            "replyId",
+            "medicalId"
           ]
         },
         {
@@ -1999,10 +2066,19 @@
             "elementId",
             "reviewId",
             "opportunityId",
-            "actionId",
+            "adverseActionId",
             "suggestionId",
             "noteId",
-            "standardId"
+            "standardId",
+            "appraisalProgramId",
+            "audienceId",
+            "elementRatingId",
+            "performanceRatingId",
+            "sentBackId",
+            "elementResultId",
+            "checkInId",
+            "groundId",
+            "materialId"
           ]
         },
         {
@@ -2024,7 +2100,14 @@
             "appraisalId",
             "unitReviewId",
             "changeId",
-            "actionId"
+            "adverseActionId",
+            "elementRatingId",
+            "performanceRatingId",
+            "sentBackId",
+            "groundId",
+            "materialId",
+            "replyId",
+            "medicalId"
           ]
         },
         {
@@ -2047,18 +2130,26 @@
             "req.retain",
             "req.recordsearch",
             "req.library",
-            "req.reminders"
+            "req.reminders",
+            "req.programrules"
           ],
           "entities": [
             "appraisalId",
-            "trainingId",
-            "actionId",
+            "trainingAssignmentId",
+            "adverseActionId",
             "opportunityId",
             "retentionId",
             "searchId",
             "standardId",
             "elementId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "appraisalProgramId",
+            "appraisalCycleId",
+            "audienceId",
+            "performanceRatingId",
+            "elementResultId",
+            "groundId",
+            "materialId"
           ]
         },
         {
@@ -2120,7 +2211,7 @@
         {
           "id": "component.appraisals",
           "title": "Appraisal cycle",
-          "description": "Runs each appraisal period: plans, progress reviews, ratings, unit reviews and change requests, with their due dates and reminders.",
+          "description": "Runs each appraisal period: plans, progress reviews, ratings, unit reviews and change requests, with their due dates and reminders. It applies each program’s rules.",
           "layer": "layer.services",
           "capabilities": [
             "cap.performanceplanning",
@@ -2140,7 +2231,8 @@
             "req.notes",
             "req.ratebeforechange",
             "req.library",
-            "req.reminders"
+            "req.reminders",
+            "req.programrules"
           ],
           "entities": [
             "appraisalId",
@@ -2148,9 +2240,15 @@
             "reviewId",
             "unitReviewId",
             "changeId",
-            "trainingId",
+            "trainingAssignmentId",
             "noteId",
-            "standardId"
+            "standardId",
+            "appraisalProgramId",
+            "appraisalCycleId",
+            "audienceId",
+            "elementRatingId",
+            "performanceRatingId",
+            "sentBackId"
           ]
         },
         {
@@ -2173,8 +2271,14 @@
           ],
           "entities": [
             "opportunityId",
-            "actionId",
-            "decisionAppealId"
+            "adverseActionId",
+            "decisionAppealId",
+            "elementResultId",
+            "checkInId",
+            "groundId",
+            "materialId",
+            "replyId",
+            "medicalId"
           ]
         },
         {
@@ -2202,8 +2306,9 @@
             "appraisalId",
             "changeId",
             "opportunityId",
-            "actionId",
-            "messageId"
+            "adverseActionId",
+            "messageId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2236,11 +2341,19 @@
             "elementId",
             "reviewId",
             "opportunityId",
-            "actionId",
+            "adverseActionId",
             "messageId",
             "suggestionId",
             "retentionId",
-            "searchId"
+            "searchId",
+            "elementRatingId",
+            "performanceRatingId",
+            "sentBackId",
+            "elementResultId",
+            "checkInId",
+            "groundId",
+            "materialId",
+            "replyId"
           ]
         },
         {
@@ -2261,10 +2374,11 @@
           ],
           "entities": [
             "appraisalId",
-            "actionId",
+            "adverseActionId",
             "reviewId",
             "elementId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2279,7 +2393,8 @@
             "req.issuerating"
           ],
           "entities": [
-            "appraisalId"
+            "appraisalId",
+            "performanceRatingId"
           ]
         },
         {
@@ -2400,8 +2515,6 @@
             "employee",
             "supervisor",
             "reviewer",
-            "program",
-            "pattern",
             "periodStart",
             "periodEnd",
             "extendedTo",
@@ -2412,8 +2525,11 @@
             "ratedAt",
             "issuedAt",
             "status",
-            "reportedAt",
-            "unitReviewId"
+            "unitReviewId",
+            "position",
+            "kind",
+            "appraisalProgramId",
+            "appraisalCycleId"
           ],
           "relationship": "An employee has one appraisal for each appraisal period."
         },
@@ -2426,11 +2542,46 @@
             "title",
             "standard",
             "goal",
-            "level",
-            "narrative",
-            "standardId"
+            "standardId",
+            "countsTowardRating"
           ],
           "relationship": "An appraisal has at least one critical element, and may have non-critical and additional elements."
+        },
+        {
+          "title": "Element rating",
+          "key": "elementRatingId",
+          "fields": [
+            "elementId",
+            "reviewId",
+            "stage",
+            "level",
+            "narrative",
+            "ratedBy",
+            "ratedAt"
+          ],
+          "relationship": "An element has a rating for each time someone rates it: before a change, at the end of the period, or again after the unit’s review."
+        },
+        {
+          "title": "Performance rating",
+          "key": "performanceRatingId",
+          "fields": [
+            "employee",
+            "kind",
+            "periodStart",
+            "periodEnd",
+            "scale",
+            "level",
+            "issuedBy",
+            "issuedAt",
+            "positionTitle",
+            "ratingAgency",
+            "replacesRatingId",
+            "changeReason",
+            "appraisalId",
+            "sentAt",
+            "reportedAt"
+          ],
+          "relationship": "An appraisal ends in one issued rating. A changed rating is a new record that points to the one it replaces."
         },
         {
           "title": "Standard element",
@@ -2440,14 +2591,67 @@
             "kind",
             "standard",
             "goal",
-            "organization",
-            "occupation",
-            "grade",
             "approvedBy",
             "effectiveAt",
             "retiredAt"
           ],
           "relationship": "A standard element is copied into any number of plans, and each copy remembers where it came from."
+        },
+        {
+          "title": "Appraisal program",
+          "key": "appraisalProgramId",
+          "fields": [
+            "title",
+            "owner",
+            "levels",
+            "periodBasis",
+            "minimumDays",
+            "planDueDays",
+            "reviewsRequired",
+            "nonCriticalAllowed",
+            "ratingsDueDays",
+            "lowestLevelApprover",
+            "approvedAt",
+            "startsAt",
+            "endsAt",
+            "status"
+          ],
+          "relationship": "An appraisal program sets the rules for the groups it covers, and it has a cycle for each period."
+        },
+        {
+          "title": "Appraisal cycle",
+          "key": "appraisalCycleId",
+          "fields": [
+            "appraisalProgramId",
+            "organization",
+            "periodStart",
+            "periodEnd",
+            "plansDueAt",
+            "reviewsDueAt",
+            "accomplishmentsDueAt",
+            "ratingsDueAt",
+            "unitReviewsDueAt",
+            "remindEvery",
+            "status"
+          ],
+          "relationship": "A program has a cycle for each period, and one organization can have dates of its own."
+        },
+        {
+          "title": "Workforce audience",
+          "key": "audienceId",
+          "fields": [
+            "kind",
+            "leavesOut",
+            "organization",
+            "includesUnitsBelow",
+            "position",
+            "series",
+            "grade",
+            "personnelType",
+            "appraisalProgramId",
+            "standardId"
+          ],
+          "relationship": "A program or a standard element has an audience for each group it covers or leaves out."
         },
         {
           "title": "Progress review",
@@ -2462,7 +2666,6 @@
             "employeeComments",
             "kind",
             "reason",
-            "levels",
             "newSupervisor"
           ],
           "relationship": "An appraisal has at least one progress review, and a rating given before a change is kept the same way."
@@ -2493,10 +2696,23 @@
             "guidance",
             "proposedLevels",
             "issuedLevels",
-            "sentBack",
             "completedAt"
           ],
           "relationship": "A unit’s review covers every appraisal in the unit for the period."
+        },
+        {
+          "title": "Rating sent back",
+          "key": "sentBackId",
+          "fields": [
+            "unitReviewId",
+            "appraisalId",
+            "levelBefore",
+            "reason",
+            "sentAt",
+            "returnedAt",
+            "levelAfter"
+          ],
+          "relationship": "A unit review has a record for each rating the reviewing official sent back."
         },
         {
           "title": "Rating change request",
@@ -2508,7 +2724,8 @@
             "decidedBy",
             "decision",
             "newLevel",
-            "decidedAt"
+            "decidedAt",
+            "performanceRatingId"
           ],
           "relationship": "An appraisal may have a request to change its rating."
         },
@@ -2517,48 +2734,169 @@
           "key": "opportunityId",
           "fields": [
             "appraisalId",
-            "elements",
-            "reasons",
-            "standards",
             "noticeAt",
             "startsAt",
             "endsAt",
             "extendedTo",
             "extensionReason",
             "assistance",
-            "checkIns",
             "result",
             "resultAt"
           ],
           "relationship": "An appraisal may have one or more opportunities to improve."
         },
         {
-          "title": "Performance-based removal",
-          "key": "actionId",
+          "title": "Element to improve",
+          "key": "elementResultId",
           "fields": [
             "opportunityId",
-            "instances",
-            "elements",
+            "elementId",
+            "reasons",
+            "standardToReach",
+            "result",
+            "resultAt"
+          ],
+          "relationship": "An opportunity names each critical element that fell short, and ends with a result for each."
+        },
+        {
+          "title": "Check-in",
+          "key": "checkInId",
+          "fields": [
+            "opportunityId",
+            "heldAt",
+            "discussed",
+            "helpGiven",
+            "employeeComments",
+            "recordedBy"
+          ],
+          "relationship": "An opportunity has a check-in for each time the supervisor and the employee went over the work."
+        },
+        {
+          "title": "Adverse action",
+          "key": "adverseActionId",
+          "fields": [
+            "number",
+            "basis",
+            "employee",
+            "position",
+            "bargainingUnit",
+            "status",
+            "proposedPenalty",
             "proposedBy",
             "proposedAt",
-            "effectiveNoEarlierThan",
-            "answerDueAt",
-            "representative",
-            "answer",
-            "medicalIssue",
-            "decidingOfficial",
+            "authority",
+            "deliveredAt",
+            "deliveryMethod",
+            "shortNoticeReason",
+            "workDuringNotice",
+            "replyDueAt",
+            "newReplyDueAt",
+            "decisionDueAt",
+            "decidedBy",
+            "concurredBy",
             "decidedAt",
-            "decision",
+            "decidedPenalty",
+            "suspensionDays",
+            "salaryReduction",
+            "salaryReductionEndsAt",
+            "paidInsteadOfNotice",
+            "penaltyFactors",
+            "reasons",
             "effectiveAt",
-            "appealRights"
+            "reprimandRemoveAt",
+            "appealRights",
+            "withdrawnReason",
+            "closedAt",
+            "opportunityId",
+            "earliestEffectiveAt"
           ],
-          "relationship": "An opportunity that fails may lead to a proposed removal."
+          "relationship": "An opportunity that fails may lead to an adverse action, usually a removal."
+        },
+        {
+          "title": "Charge or reason",
+          "key": "groundId",
+          "fields": [
+            "adverseActionId",
+            "number",
+            "summary",
+            "details",
+            "firstEventAt",
+            "lastEventAt",
+            "result",
+            "elementId",
+            "noteId"
+          ],
+          "relationship": "An adverse action has a record for each instance of poor performance it rests on, tied to its critical element."
+        },
+        {
+          "title": "Material relied on",
+          "key": "materialId",
+          "fields": [
+            "adverseActionId",
+            "document",
+            "addedAt",
+            "disclosedAt"
+          ],
+          "relationship": "An adverse action lists each document it relies on."
+        },
+        {
+          "title": "Reply",
+          "key": "replyId",
+          "fields": [
+            "adverseActionId",
+            "receivedAt",
+            "written",
+            "oralReplyAt",
+            "oralSummary",
+            "heardBy",
+            "representative",
+            "designatedAt",
+            "representativeRefusedFor",
+            "medicalConditionRaised"
+          ],
+          "relationship": "The employee may answer a proposal in writing, in person or both."
+        },
+        {
+          "title": "Medical documentation",
+          "key": "medicalId",
+          "fields": [
+            "person",
+            "purpose",
+            "asked",
+            "requestReason",
+            "requestedAt",
+            "dueAt",
+            "newDueAt",
+            "receivedAt",
+            "document",
+            "reviewer",
+            "reviewedAt",
+            "result",
+            "missing",
+            "validUntil",
+            "replyId"
+          ],
+          "relationship": "An answer that raises a medical issue may come with medical documentation, which is kept apart from the case."
+        },
+        {
+          "title": "Training assignment",
+          "key": "trainingAssignmentId",
+          "fields": [
+            "person",
+            "requirement",
+            "assignedAt",
+            "dueAt",
+            "status",
+            "completedAt",
+            "statusReason"
+          ],
+          "relationship": "A supervisor has an assignment for each training on the program, which Learning and development assigns and tracks."
         },
         {
           "title": "Decision appeal",
           "key": "decisionAppealId",
           "fields": [
-            "actionId",
+            "adverseActionId",
             "forum",
             "caseNumber",
             "noticeAt",
@@ -2572,17 +2910,6 @@
             "remedyDoneAt"
           ],
           "relationship": "Each appeal or grievance challenges one removal."
-        },
-        {
-          "title": "Supervisor training",
-          "key": "trainingId",
-          "fields": [
-            "supervisor",
-            "course",
-            "completedAt",
-            "nextDueAt"
-          ],
-          "relationship": "A supervisor has a training record for each course completed."
         },
         {
           "title": "Message",
@@ -2676,7 +3003,7 @@
         },
         {
           "parent": "opportunityId",
-          "child": "actionId",
+          "child": "adverseActionId",
           "field": "opportunityId"
         },
         {
@@ -2695,9 +3022,114 @@
           "field": "standardId"
         },
         {
-          "parent": "actionId",
+          "parent": "adverseActionId",
           "child": "decisionAppealId",
-          "field": "actionId"
+          "field": "adverseActionId"
+        },
+        {
+          "parent": "appraisalProgramId",
+          "child": "appraisalId",
+          "field": "appraisalProgramId"
+        },
+        {
+          "parent": "appraisalProgramId",
+          "child": "appraisalCycleId",
+          "field": "appraisalProgramId"
+        },
+        {
+          "parent": "appraisalCycleId",
+          "child": "appraisalId",
+          "field": "appraisalCycleId"
+        },
+        {
+          "parent": "appraisalProgramId",
+          "child": "audienceId",
+          "field": "appraisalProgramId"
+        },
+        {
+          "parent": "standardId",
+          "child": "audienceId",
+          "field": "standardId"
+        },
+        {
+          "parent": "elementId",
+          "child": "elementRatingId",
+          "field": "elementId"
+        },
+        {
+          "parent": "reviewId",
+          "child": "elementRatingId",
+          "field": "reviewId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "performanceRatingId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "performanceRatingId",
+          "field": "replacesRatingId"
+        },
+        {
+          "parent": "unitReviewId",
+          "child": "sentBackId",
+          "field": "unitReviewId"
+        },
+        {
+          "parent": "appraisalId",
+          "child": "sentBackId",
+          "field": "appraisalId"
+        },
+        {
+          "parent": "performanceRatingId",
+          "child": "changeId",
+          "field": "performanceRatingId"
+        },
+        {
+          "parent": "opportunityId",
+          "child": "elementResultId",
+          "field": "opportunityId"
+        },
+        {
+          "parent": "elementId",
+          "child": "elementResultId",
+          "field": "elementId"
+        },
+        {
+          "parent": "opportunityId",
+          "child": "checkInId",
+          "field": "opportunityId"
+        },
+        {
+          "parent": "adverseActionId",
+          "child": "groundId",
+          "field": "adverseActionId"
+        },
+        {
+          "parent": "elementId",
+          "child": "groundId",
+          "field": "elementId"
+        },
+        {
+          "parent": "noteId",
+          "child": "groundId",
+          "field": "noteId"
+        },
+        {
+          "parent": "adverseActionId",
+          "child": "materialId",
+          "field": "adverseActionId"
+        },
+        {
+          "parent": "adverseActionId",
+          "child": "replyId",
+          "field": "adverseActionId"
+        },
+        {
+          "parent": "replyId",
+          "child": "medicalId",
+          "field": "replyId"
         }
       ],
       "controls": [
@@ -3602,7 +4034,8 @@
             "req.reportratings",
             "req.supervisortraining",
             "req.library",
-            "req.reminders"
+            "req.reminders",
+            "req.programrules"
           ],
           "layout": {
             "header": [
@@ -3658,6 +4091,17 @@
                   "Remind every"
                 ],
                 "requirement": "req.reminders"
+              },
+              {
+                "ui": "form",
+                "label": "The program’s rules",
+                "items": [
+                  "Levels",
+                  "Minimum days under a plan",
+                  "Who it covers, and who it leaves out",
+                  "Who approves the lowest rating"
+                ],
+                "requirement": "req.programrules"
               }
             ],
             "footer": [

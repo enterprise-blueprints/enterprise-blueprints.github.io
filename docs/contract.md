@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.55.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.56.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,37 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### Shared records for the Workforce domains, in 0.56.0
+
+The six domains that follow an employee’s career described the same things in their own words. Three of them had a service agreement, three copied the final rating, and two disciplined employees with different records. Thirteen records are now shared, and several lists that sat in one field are records of their own.
+
+| Record | What it holds |
+| --- | --- |
+| **Service agreement** (`record.serviceagreement`) | A promise to stay in return for an incentive, training or paid parental leave, with what is owed if it ends early. |
+| **Performance rating** (`record.performancerating`) | One final rating for one period. Performance management issues it, and Personnel administration and Separations read it. |
+| **Adverse action** (`record.adverseaction`), **Charge or reason** (`record.adverseactionground`), **Material relied on** (`record.adverseactionmaterial`) and **Reply** (`record.adverseactionreply`) | One proposed penalty, whether for conduct or for poor performance, with what it rests on and the employee’s answer. |
+| **Medical documentation** (`record.medicaldocumentation`) | Medical papers for one purpose, kept in a file of their own. |
+| **Workforce audience** (`record.workforceaudience`) | One group that a requirement, a path or an appraisal program covers or leaves out. |
+| **Placement priority** (`record.placementpriority`) | One person’s right to be considered first after a layoff. Separations sets it, and Hiring reads it. |
+| **Training assignment** (`record.trainingassignment`) | One person’s duty to complete one training. Learning and development tracks it for every other domain. |
+| **Class session** (`record.classsession`) and **Enrollment** (`record.trainingenrollment`) | One date on which a class or a retirement seminar is held, and each person’s place in it. |
+| **Credential held** (`record.credentialheld`) | A license, certificate or designation, and until when it’s good. |
+
+**The exit survey has no link to the separation.** Its answers are read without a name, so nothing on the record says whose they are.
+
+**A personnel action keeps `actionId`,** and an adverse action is `adverseActionId`, so the two can’t be confused.
+
+**Records can’t refer to each other in a circle.** The diagram of a whole data model puts each record to the right of those it refers to, so `scripts/verify-viewer.mjs` fails when a set of relationships leads back to where it started. A record may still refer to another of its own kind.
+
+To convert a 0.55.0 domain:
+
+- In Workplace misconduct and Performance management, rename `actionId` to `adverseActionId`, and move charges, specifications and instances into `groundId` records.
+- In Learning and development, rename `agreementId` to `serviceAgreementId`, `assignmentId` to `trainingAssignmentId` and `sessionId` to `classSessionId`.
+- In Workplace misconduct and Performance management, replace `trainingId` with `trainingAssignmentId`.
+- In Retirement, replace `opmRequestId` and `errorId` with `systemRequestId`, `irrId` with `finalPayId`, `counselorId` with `credentialHeldId`, and `seminarId` with `classSessionId`.
+- In Separations, rename the fields of `placementId` to the shared ones, such as `employee` to `person`.
+- Set `formatVersion` to 0.56.0.
 
 ### Shared records for permits, licenses and cases, in 0.55.0
 
@@ -415,6 +446,19 @@ Some records are held by several domains that do different work with them. A pos
 | `record.sanction` | `sanctionId` | enforcementCaseId, kind, howWorkedOut, amount, amountHeldBack, heldBackUntil, terms, startsAt, endsAt, status | Inspections and enforcement, Professional and business licensing |
 | `record.dailycloseout` | `closeoutId` | counter, businessDate, cashCounted, recordedTotal, processorTotal, bankTotal, difference, explanation, countedBy, checkedBy, checkedAt | Inspections and enforcement, Permits and plan review, Professional and business licensing |
 | `record.staffnote` | `staffNoteId` | text, writtenBy, writtenAt | Inspections and enforcement, Permits and plan review, Professional and business licensing |
+| `record.serviceagreement` | `serviceAgreementId` | employee, kind, status, signedAt, serviceStartsAt, startDelayReason, serviceEndsAt, requiredArea, amountCovered, document, endedAt, endReason, endNoticeAt, amountEarned, amountOwed | Learning and development, Personnel administration, Separations and reductions in force |
+| `record.performancerating` | `performanceRatingId` | employee, kind, periodStart, periodEnd, scale, level, issuedBy, issuedAt, positionTitle, ratingAgency, replacesRatingId, changeReason | Performance management, Personnel administration, Separations and reductions in force |
+| `record.adverseaction` | `adverseActionId` | number, basis, employee, position, bargainingUnit, status, proposedPenalty, proposedBy, proposedAt, authority, deliveredAt, deliveryMethod, shortNoticeReason, workDuringNotice, replyDueAt, newReplyDueAt, decisionDueAt, decidedBy, concurredBy, decidedAt, decidedPenalty, suspensionDays, salaryReduction, salaryReductionEndsAt, paidInsteadOfNotice, penaltyFactors, reasons, effectiveAt, reprimandRemoveAt, appealRights, withdrawnReason, closedAt | Performance management, Workplace misconduct |
+| `record.adverseactionground` | `groundId` | adverseActionId, number, summary, details, firstEventAt, lastEventAt, result | Performance management, Workplace misconduct |
+| `record.adverseactionmaterial` | `materialId` | adverseActionId, document, addedAt, disclosedAt | Performance management, Workplace misconduct |
+| `record.adverseactionreply` | `replyId` | adverseActionId, receivedAt, written, oralReplyAt, oralSummary, heardBy, representative, designatedAt, representativeRefusedFor, medicalConditionRaised | Performance management, Workplace misconduct |
+| `record.medicaldocumentation` | `medicalId` | person, purpose, asked, requestReason, requestedAt, dueAt, newDueAt, receivedAt, document, reviewer, reviewedAt, result, missing, validUntil | Performance management, Personnel administration, Retirement, Workplace misconduct |
+| `record.workforceaudience` | `audienceId` | kind, leavesOut, organization, includesUnitsBelow, position, series, grade, personnelType | Learning and development, Performance management |
+| `record.placementpriority` | `placementId` | person, program, series, highestGrade, area, organization, startsAt, endsAt, seniorityDate, status, removedReason | Hiring, Separations and reductions in force |
+| `record.trainingassignment` | `trainingAssignmentId` | person, requirement, assignedAt, dueAt, status, completedAt, statusReason | Learning and development, Performance management, Retirement, Workplace misconduct |
+| `record.classsession` | `classSessionId` | title, startAt, endAt, location, room, delivery, instructor, seats, status, changedAt, cancelledAt | Learning and development, Retirement |
+| `record.trainingenrollment` | `trainingEnrollmentId` | classSessionId, person, status, enrolledAt, waitlistPosition, confirmedAt, withdrawnAt, withdrawnReason, attended | Learning and development, Retirement |
+| `record.credentialheld` | `credentialHeldId` | person, credential, number, issuedBy, issuedAt, expiresAt, status, statusAt, statusReason | Learning and development, Retirement |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 

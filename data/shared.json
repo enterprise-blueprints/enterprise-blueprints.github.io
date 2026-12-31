@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.55.0",
+  "formatVersion": "0.56.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -1221,6 +1221,259 @@
         "writtenAt"
       ],
       "description": "A note that staff leave for each other. It says who wrote it and when, and it can be asked for in a records request."
+    },
+    {
+      "id": "record.serviceagreement",
+      "key": "serviceAgreementId",
+      "title": "Service agreement",
+      "description": "An employee’s written promise to stay for a set time in return for something the agency paid for, such as an incentive, training or paid parental leave, with what they owe if they leave early.",
+      "fields": [
+        "employee",
+        "kind",
+        "status",
+        "signedAt",
+        "serviceStartsAt",
+        "startDelayReason",
+        "serviceEndsAt",
+        "requiredArea",
+        "amountCovered",
+        "document",
+        "endedAt",
+        "endReason",
+        "endNoticeAt",
+        "amountEarned",
+        "amountOwed"
+      ]
+    },
+    {
+      "id": "record.performancerating",
+      "key": "performanceRatingId",
+      "title": "Performance rating",
+      "description": "One final rating of an employee’s work for one period, as it was issued. Step increases, awards, probation and layoffs all read it, and a changed rating replaces it with a new one.",
+      "fields": [
+        "employee",
+        "kind",
+        "periodStart",
+        "periodEnd",
+        "scale",
+        "level",
+        "issuedBy",
+        "issuedAt",
+        "positionTitle",
+        "ratingAgency",
+        "replacesRatingId",
+        "changeReason"
+      ]
+    },
+    {
+      "id": "record.adverseaction",
+      "key": "adverseActionId",
+      "title": "Adverse action",
+      "description": "A penalty the agency proposes for one employee, for misconduct, poor performance or both, from the notice through the decision. It covers everything from a reprimand to a removal.",
+      "fields": [
+        "number",
+        "basis",
+        "employee",
+        "position",
+        "bargainingUnit",
+        "status",
+        "proposedPenalty",
+        "proposedBy",
+        "proposedAt",
+        "authority",
+        "deliveredAt",
+        "deliveryMethod",
+        "shortNoticeReason",
+        "workDuringNotice",
+        "replyDueAt",
+        "newReplyDueAt",
+        "decisionDueAt",
+        "decidedBy",
+        "concurredBy",
+        "decidedAt",
+        "decidedPenalty",
+        "suspensionDays",
+        "salaryReduction",
+        "salaryReductionEndsAt",
+        "paidInsteadOfNotice",
+        "penaltyFactors",
+        "reasons",
+        "effectiveAt",
+        "reprimandRemoveAt",
+        "appealRights",
+        "withdrawnReason",
+        "closedAt"
+      ]
+    },
+    {
+      "id": "record.adverseactionground",
+      "key": "groundId",
+      "title": "Charge or reason",
+      "description": "One charge, or one instance of poor performance, that an adverse action rests on, with whether the decision upheld it.",
+      "fields": [
+        "adverseActionId",
+        "number",
+        "summary",
+        "details",
+        "firstEventAt",
+        "lastEventAt",
+        "result"
+      ]
+    },
+    {
+      "id": "record.adverseactionmaterial",
+      "key": "materialId",
+      "title": "Material relied on",
+      "description": "One document an adverse action relies on, with the date the employee received it.",
+      "fields": [
+        "adverseActionId",
+        "document",
+        "addedAt",
+        "disclosedAt"
+      ]
+    },
+    {
+      "id": "record.adverseactionreply",
+      "key": "replyId",
+      "title": "Reply",
+      "description": "An employee’s answer to a proposed adverse action, in writing, in person or both, with who represented them.",
+      "fields": [
+        "adverseActionId",
+        "receivedAt",
+        "written",
+        "oralReplyAt",
+        "oralSummary",
+        "heardBy",
+        "representative",
+        "designatedAt",
+        "representativeRefusedFor",
+        "medicalConditionRaised"
+      ]
+    },
+    {
+      "id": "record.medicaldocumentation",
+      "key": "medicalId",
+      "title": "Medical documentation",
+      "description": "Medical papers the agency asked for, or was given, for one purpose. They stay in a file of their own, and the case learns only whether they are enough.",
+      "fields": [
+        "person",
+        "purpose",
+        "asked",
+        "requestReason",
+        "requestedAt",
+        "dueAt",
+        "newDueAt",
+        "receivedAt",
+        "document",
+        "reviewer",
+        "reviewedAt",
+        "result",
+        "missing",
+        "validUntil"
+      ]
+    },
+    {
+      "id": "record.workforceaudience",
+      "key": "audienceId",
+      "title": "Workforce audience",
+      "description": "One group of people that a rule, a program or a learning path covers or leaves out, such as an office, a job series or new supervisors.",
+      "fields": [
+        "kind",
+        "leavesOut",
+        "organization",
+        "includesUnitsBelow",
+        "position",
+        "series",
+        "grade",
+        "personnelType"
+      ]
+    },
+    {
+      "id": "record.placementpriority",
+      "key": "placementId",
+      "title": "Placement priority",
+      "description": "One person’s right to be considered first for certain jobs, such as after a layoff, with where, up to what grade and until when.",
+      "fields": [
+        "person",
+        "program",
+        "series",
+        "highestGrade",
+        "area",
+        "organization",
+        "startsAt",
+        "endsAt",
+        "seniorityDate",
+        "status",
+        "removedReason"
+      ]
+    },
+    {
+      "id": "record.trainingassignment",
+      "key": "trainingAssignmentId",
+      "title": "Training assignment",
+      "description": "One person’s duty to complete one required training by a date. Learning and development assigns and tracks it, and the program that needs the training reads it.",
+      "fields": [
+        "person",
+        "requirement",
+        "assignedAt",
+        "dueAt",
+        "status",
+        "completedAt",
+        "statusReason"
+      ]
+    },
+    {
+      "id": "record.classsession",
+      "key": "classSessionId",
+      "title": "Class session",
+      "description": "One date on which a class or a seminar is held, with its place, instructor and number of seats.",
+      "fields": [
+        "title",
+        "startAt",
+        "endAt",
+        "location",
+        "room",
+        "delivery",
+        "instructor",
+        "seats",
+        "status",
+        "changedAt",
+        "cancelledAt"
+      ]
+    },
+    {
+      "id": "record.trainingenrollment",
+      "key": "trainingEnrollmentId",
+      "title": "Enrollment",
+      "description": "One person’s place in one class session, from signing up or waiting for a seat to whether they came.",
+      "fields": [
+        "classSessionId",
+        "person",
+        "status",
+        "enrolledAt",
+        "waitlistPosition",
+        "confirmedAt",
+        "withdrawnAt",
+        "withdrawnReason",
+        "attended"
+      ]
+    },
+    {
+      "id": "record.credentialheld",
+      "key": "credentialHeldId",
+      "title": "Credential held",
+      "description": "A license, certificate or designation one person holds, with who gave it and until when it’s good.",
+      "fields": [
+        "person",
+        "credential",
+        "number",
+        "issuedBy",
+        "issuedAt",
+        "expiresAt",
+        "status",
+        "statusAt",
+        "statusReason"
+      ]
     }
   ],
   "components": [
