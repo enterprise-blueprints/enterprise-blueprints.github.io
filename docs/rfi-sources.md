@@ -129,7 +129,7 @@ Civil rights complaints became a core domain in December 2026, and we tested it 
 
 ## Benefit claims
 
-Benefit claims became a core domain in December 2026, and we tested it against the first two documents in [rfi-analysis-claims.md](rfi-analysis-claims.md). Social Security’s RFI followed as the federal test, and Tennessee’s RFI showed the representative’s side.
+Benefit claims became a core domain in December 2026, and we tested it against the first two documents in [rfi-analysis-claims.md](rfi-analysis-claims.md). Social Security’s RFI followed as the federal test, and Tennessee’s RFI showed the representative’s side. The last six documents are about benefits based on need, and we tested the first four of them in [rfi-analysis-needs.md](rfi-analysis-needs.md).
 
 | Document | Issuer and date | What it holds | Verdict |
 | --- | --- | --- | --- |
@@ -138,6 +138,12 @@ Benefit claims became a core domain in December 2026, and we tested it against t
 | [AI-Powered Solution to Enhance Disability Benefits Applications, RFI 28321324RI0000044](https://sam.gov/opp/1a1ebbb894534ce4bd8b8089fb5ac375/view) | Social Security Administration, July 2024 | 34 technical requirements for taking in disability applications, gathering medical evidence from health information networks, summarizing it with AI and supporting the five-step decision. The notice on SAM.gov is one sentence; the RFI document is on [FedConnect](https://www.fedconnect.net/FedConnect/?doc=28321324RI0000044&agency=SSA). | Federal. Done. |
 | [Veteran Services Coordination and Claims Management System, RFI 32300-01001](https://www.tn.gov/content/dam/tn/veteranservices/learning/vetraspec-24-1-update/rfi-claims-management-system/RFI_32300-01001.pdf) | Tennessee Department of Veterans Services, July 2023 | How the state’s field offices prepare and file VA claims and follow them through appeal, plus a veteran services coordination platform and the work of five state veterans cemeteries. | The representative’s side. Done. The 2024 RFP 32300-72501 has been taken down from tn.gov. The cemetery sections could start a burial domain. |
 | [VA Services Platform RFQ 36C10B19Q0176](https://www.fai.gov/sites/fai/files/periodic_table/VA_Services_Platform_RFQ.pdf) | VA Technology Acquisition Center, 2019 | Administration and improvement of a VA platform. | No claims work. Not useful. |
+| [Example system business requirements](https://liheappm.ncat.org/assessment/docs/Example_System_Business_Requirements_MO.docx) | Missouri, undated, on the federal energy assistance performance site | 314 numbered requirements for deciding help with energy bills and paying suppliers. | Energy help run by a state. Done. |
+| [Appendix F, Functional Requirements](https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-F-Functional-Requirements.pdf) | Alabama Department of Human Resources, April 2022 | A long list for a food and family assistance system, from a first check to fraud and hearings. | Food and cash assistance. Eligibility and program integrity done. |
+| [Energy assistance services, HSS-25-025](https://bidcondocs.delaware.gov/HSS/HSS25025-LIHEAPDEAP-rfp.docx) | Delaware Health and Social Services, proposals due March 2025 | What partner agencies must do to take applications and pay suppliers. | The partner agency’s side. Done. |
+| [Energy assistance software](https://secure.in.gov/ihcda/files/IHCDA-RFP-for-EAP-Software.pdf) | Indiana Housing and Community Development Authority, June 2024 | A list of features and a set of questions for sellers of ready-made software. | Short. Appendix E done. |
+| [Child care management system, RFP 2022-200-02](https://dhr.alabama.gov/wp-content/uploads/2023/04/FINAL-2022-200-02-CHILDCARE-SYSTEM-RFP-08-10-2022.pdf) | Alabama Department of Human Resources, August 2022 | Portals for families and providers, eligibility, enrollment, attendance and payment. | The best next test: it pays a provider for each child. |
+| [Weatherization management software, RFP 3837](https://rfps.its.ms.gov/Procurement/rfps/3837/3837rfp.pdf) | Mississippi, 2016 | Energy audits of homes, and the repairs they recommend. | Little about deciding who qualifies. Not used. |
 
 ## Contact center
 
@@ -349,3 +355,4 @@ Professional and business licensing became a core domain in December 2026, and w
 24. New Jersey, Kitsap County, Malibu, Louisiana, Interior, the Army Corps and Sherwood against permits and plan review. Done: see [rfi-analysis-permits.md](rfi-analysis-permits.md). Boston moved to Inspections.
 25. Boston, Malibu’s code officers, the Texas Railroad Commission, HUD, FDA and Hawaii against inspections and enforcement. Done: see [rfi-analysis-inspections.md](rfi-analysis-inspections.md). Next, Clark County, Washington.
 26. Nebraska, Delaware, Texas’s court certification commission and Vermont against professional and business licensing. Done: see [rfi-analysis-licensing.md](rfi-analysis-licensing.md). Next, New Hampshire.
+27. Missouri, Alabama, Delaware and Indiana against benefits based on need. Done: see [rfi-analysis-needs.md](rfi-analysis-needs.md). Next, Alabama’s child care request.
