@@ -392,7 +392,7 @@ Some records are held by several domains that do different work with them. A pos
 | `record.oversightreferral` | `oversightReferralId` | kind, sentTo, details, sentBy, sentAt, neededBy, answer, checkAgainAt, answeredBy, answeredAt | Audits, Investigations |
 | `record.recusal` | `recusalId` | recusedPerson, conflictsWith, subject, startsAt, endsAt | Ethics, State court case management |
 | `record.eligibilitycheck` | `eligibilityCheckId` | checked, kind, source, result, details, checkedBy, checkedAt, validUntil | Acquisition, Contract administration, Grants |
-| `record.site` | `siteId` | address, parcelNumber, mapPoint, use, description, parentSiteId | Inspections and enforcement, Permits and plan review |
+| `record.site` | `siteId` | address, parcelNumber, mapPoint, use, description, parentSiteId | Inspections and enforcement, Permits and plan review, Professional and business licensing |
 | `record.inspectiontype` | `inspectionTypeId` | code, title, office, description, authority, usualMinutes, effectiveAt, endsAt | Inspections and enforcement, Permits and plan review |
 | `record.checklistitem` | `checklistItemId` | inspectionTypeId, number, section, whatToCheck, rule, usualSeverity, usualDaysToFix, isRequired, effectiveAt, endsAt | Inspections and enforcement, Permits and plan review |
 | `record.inspection` | `inspectionId` | inspectionTypeId, siteId, followsInspectionId, reason, scheduledFor, inspectorId, otherInspectors, entryResult, startedAt, finishedAt, result, summary, personMet, reportGivenAt | Inspections and enforcement, Permits and plan review |

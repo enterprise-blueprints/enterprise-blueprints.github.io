@@ -209,6 +209,12 @@
           "handoff": "The school or the supervisor confirms the person’s degree, courses or hours of work."
         },
         {
+          "id": "step.hold-exam",
+          "persona": "role.specialist",
+          "title": "Hold the office’s exam",
+          "handoff": "When the office gives an exam itself, the specialist sets the day, gives out the seats and records who came."
+        },
+        {
           "id": "step.take-exam",
           "persona": "role.holder",
           "title": "Take the exam",
@@ -283,6 +289,12 @@
         "cap.licenseties"
       ],
       "steps": [
+        {
+          "id": "step.approve-course",
+          "persona": "role.specialist",
+          "title": "Approve courses",
+          "handoff": "The specialist takes requests from providers and holders, and keeps the list of courses that count."
+        },
         {
           "id": "step.record-courses",
           "persona": "role.holder",
@@ -492,12 +504,13 @@
     {
       "id": "process.run",
       "title": "Run the office",
-      "description": "The office answers questions, shows every license to the public, keeps each board’s rules current, checks its own work, reports each year and looks after its files.",
+      "description": "The office answers questions, shows every license to the public, sends proof where it’s needed, keeps each board’s rules current, checks its own work, reports each year and looks after its files.",
       "capabilities": [
         "cap.licenselookup",
         "cap.contact",
         "cap.tracking",
         "cap.assist",
+        "cap.communication",
         "cap.fees",
         "cap.assurance",
         "cap.reporting",
@@ -511,6 +524,18 @@
           "persona": "role.public",
           "title": "Look up a license",
           "handoff": "Anyone can check whether a person or business is licensed today, and read any final discipline."
+        },
+        {
+          "id": "step.send-proof",
+          "persona": "role.holder",
+          "title": "Send proof of a license",
+          "handoff": "The holder asks for proof to go to another state or an employer, pays for it and follows it."
+        },
+        {
+          "id": "step.follow-list",
+          "persona": "role.public",
+          "title": "Follow a list",
+          "handoff": "An employer, a school or a mailing company picks a list of license holders and how often to get it."
         },
         {
           "id": "step.answer",
@@ -1263,6 +1288,26 @@
       ]
     },
     {
+      "id": "measure.prooftime",
+      "outcome": "outcome.ready",
+      "kind": "driver",
+      "title": "Proof of a license goes out quickly.",
+      "measure": "Median days to send proof",
+      "method": "The system counts from the day a paid request arrives to the day the proof is sent. A request for the wrong license counts until the right one goes out.",
+      "process": "process.run",
+      "owner": "role.specialist",
+      "formula": "The middle value of days from request to sending, for all proof sent in the month.",
+      "unit": "days",
+      "direction": "lower",
+      "frequency": "Monthly",
+      "records": [
+        "licenseProofId"
+      ],
+      "sources": [
+        "source.de-dpr-requirements"
+      ]
+    },
+    {
       "id": "measure.questions",
       "outcome": "outcome.ready",
       "kind": "driver",
@@ -1795,6 +1840,30 @@
       "description": "The department runs nearly 200 kinds of license with 919,000 active ones. It tracks who works for whom, supervised hours, courses, exams and bonds, and gives a business 45 days to replace a person in charge."
     },
     {
+      "id": "source.ne-licensure-request",
+      "kind": "agency-example",
+      "title": "Nebraska Department of Health and Human Services · Licensing system request, 2020",
+      "url": "https://das.nebraska.gov/materiel/purchasing/6249/6249%20Z1%20Attachment%202%20Business%20Requirements%20Traceability.pdf",
+      "checked": "2026-12-30",
+      "description": "Nebraska’s public health licensing unit lists what it needs for people and businesses, from proof of a license to the office’s own exams."
+    },
+    {
+      "id": "source.de-dpr-requirements",
+      "kind": "agency-example",
+      "title": "Delaware Division of Professional Regulation · Detailed requirements, 2015",
+      "url": "https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf",
+      "checked": "2026-12-30",
+      "description": "Delaware describes 248 things a licensing system must do for 39 professions, including linked licenses, approved courses and lists that hospitals can follow."
+    },
+    {
+      "id": "source.tx-jbcc-request",
+      "kind": "agency-example",
+      "title": "Texas Judicial Branch Certification Commission · Licensing system request, 2016",
+      "url": "https://www.txcourts.gov/media/1361487/RFP-212-6-0611-JBCC-Licensing-and-Compliance-System.pdf",
+      "checked": "2026-12-30",
+      "description": "Texas certifies court reporters, guardians, process servers and court interpreters. It runs exams in parts, with a list of who sits each one."
+    },
+    {
       "id": "source.usc-5-558",
       "kind": "guidance",
       "title": "5 U.S.C. 558 · Federal licenses",
@@ -1913,8 +1982,8 @@
             ]
           }
         ],
-        "includes": "The model covers finding the right license, written answers about a past record, applications from people and businesses, fees, time limits, degrees, exams and changes for a disability, supervised hours, background checks, temporary permits, decisions and conditions, refusals, licenses from other states, military families, compacts, courses and checks of courses, renewals, inactive and expired licenses, changes of name, ties to supervisors and businesses, bonds and insurance, holds from other agencies, complaints, reports by employers, priorities, investigations, fitness exams, people working without a license, emergency orders, agreements, charges, hearings, sanctions, reports to other states and data banks, probation, returning after a suspension, what follows an appeal, public lookup, the yearly report and records.",
-        "excludes": "The model leaves out permits for work at a place, which are in Permits and plan review, and visits to licensed places, which are in Inspections and enforcement. It doesn’t cover how exams are written, how schools are approved, treatment programs for license holders with an illness or addiction, criminal cases, or driver’s licenses. It leaves out how a court hears an appeal, and a board’s own meetings and votes on rules. Licenses to hunt, fish or marry are simpler and aren’t covered.",
+        "includes": "The model covers finding the right license, written answers about a past record, applications from people and businesses, fees, time limits, degrees, exams and changes for a disability, supervised hours, background checks, temporary permits, decisions and conditions, refusals, licenses from other states, military families, compacts, courses and checks of courses, renewals, inactive and expired licenses, changes of name, ties to supervisors and businesses, bonds and insurance, holds from other agencies, complaints, reports by employers, priorities, investigations, fitness exams, people working without a license, emergency orders, agreements, charges, hearings, sanctions, reports to other states and data banks, probation, returning after a suspension, what follows an appeal, public lookup, the yearly report and records. It also covers exams the office gives itself, approved courses, licenses that rest on each other, businesses that move or are sold, employers that renew or pay for their staff, proof of a license, lists of license holders, messages to a whole profession, and payments that fail.",
+        "excludes": "The model leaves out permits for work at a place, which are in Permits and plan review, and visits to licensed places, which are in Inspections and enforcement. It doesn’t cover how exams are written, how schools are approved, treatment programs for license holders with an illness or addiction, criminal cases, loans to students, studies of whether a line of work needs a license, or driver’s licenses. It leaves out how a court hears an appeal, and a board’s own meetings and votes on rules. Licenses to hunt, fish or marry are simpler and aren’t covered.",
         "environment": [
           {
             "title": "Someone’s living is at stake",
@@ -2030,7 +2099,9 @@
             "req.apply",
             "req.complete",
             "req.contact",
-            "req.correspond"
+            "req.correspond",
+            "req.tellall",
+            "req.officeexam"
           ]
         },
         {
@@ -2052,7 +2123,9 @@
             "req.elsewhere",
             "req.military",
             "req.compact",
-            "req.assist"
+            "req.assist",
+            "req.close",
+            "req.proof"
           ]
         },
         {
@@ -2090,7 +2163,11 @@
             "req.renew",
             "req.renewcheck",
             "req.comeback",
-            "req.rules"
+            "req.rules",
+            "req.approvecourse",
+            "req.reston",
+            "req.place",
+            "req.helper"
           ]
         },
         {
@@ -2115,7 +2192,8 @@
             "req.path",
             "req.stopnow",
             "req.task",
-            "req.caseload"
+            "req.caseload",
+            "req.people"
           ]
         },
         {
@@ -2191,7 +2269,9 @@
             "req.again",
             "req.yearly",
             "req.fee",
-            "req.closeout"
+            "req.closeout",
+            "req.lists",
+            "req.returned"
           ]
         }
       ],
@@ -2322,9 +2402,9 @@
           "capability": "cap.intake",
           "measure": "measure.decided",
           "problem": "An applicant types the same address into four forms.",
-          "statement": "The application asks only what this license needs, and fills in what the office already has. The person can save it, add papers and name who will send the rest, such as a school. A business names its owners and the person in charge. The applicant signs, sends it and sees the list of what is still to come.",
+          "statement": "The application asks only what this license needs, and fills in what the office already has. The person can save it, add papers and name who will send the rest, such as a school. A business names its owners and the person in charge. The applicant signs, sends it and sees the list of what is still to come. They can ask for the license to start on a later day.",
           "story": "As an applicant, I want to see each item with a check mark or a question, so I don’t have to call.",
-          "rule": "The office records the day it received the application, and nobody can change that day. An answer of “yes” to a question about discipline or a conviction asks for the facts, and never ends the application by itself.",
+          "rule": "The office records the day it received the application, and nobody can change that day. An answer of “yes” to a question about discipline or a conviction asks for the facts, and never ends the application by itself. The system looks for an earlier license and for orders under the same name, even from before the person had a license. Someone who should come back, and not apply again, is shown that way. An exam company can send the application and the fee together.",
           "sources": [
             "source.ars-41-1073"
           ],
@@ -2346,7 +2426,7 @@
           "capability": "cap.intake",
           "measure": "measure.source",
           "problem": "A Social Security number appears in a file that the office sends to a reporter.",
-          "statement": "The law makes the office ask for some private facts, such as a Social Security number and, for many licenses, immigration status. The application says why it asks for each one and who can see it. The numbers go to a store of their own. The file shows only that the check was done and its result.",
+          "statement": "The law makes the office ask for some private facts, such as a Social Security number and, for many licenses, immigration status. The application says why it asks for each one and who can see it. The numbers go to a store of their own. The file shows only that the check was done and its result. Each past offense a person tells the office about is kept there too, with its date and how it ended.",
           "story": "As an applicant, I want to know who can see my Social Security number, so I feel safe giving it.",
           "rule": "Only the staff and the interfaces that need a private number can open it, and each look is recorded. It never appears in a search, a letter, an export or the public lookup.",
           "sources": [
@@ -2359,7 +2439,8 @@
           ],
           "entities": [
             "identityDetailsId",
-            "licenseHolderId"
+            "licenseHolderId",
+            "pastOffenseId"
           ]
         },
         {
@@ -2370,7 +2451,7 @@
           "capability": "cap.fees",
           "measure": "measure.feeright",
           "problem": "Staff charge the late fee to someone whose renewal was on time.",
-          "statement": "The fee schedule works out each fee from the license, the kind of request and the date: applying, renewing, being late, or coming back. The person pays through the payment service and gets a receipt. They can ask for a waiver, such as for a military family. A specialist can correct a fee, with a reason.",
+          "statement": "The fee schedule works out each fee from the license, the kind of request and the date: applying, renewing, being late, or coming back. The person pays through the payment service and gets a receipt. They can ask for a waiver, such as for a military family. A specialist can correct a fee, with a reason. The schedule can charge for part of a term, and refund what isn’t used. A license with no end date can have a yearly fee. Someone with no license can be charged too, such as a company that buys a list.",
           "story": "As an applicant, I want to see each fee and why it applies, so I can check it.",
           "rule": "A fee, or a request to waive it, never changes the date of receipt. The agency keeps the payment service’s reference, never card or bank details. Each charge, payment, refund and write-off is a dated entry of its own, and a second entry reverses a mistake. One payment can cover several fees.",
           "sources": [
@@ -2397,9 +2478,9 @@
           "capability": "cap.tracking",
           "measure": "measure.decided",
           "problem": "An applicant sends a transcript, and then hears that a form was missing, too.",
-          "statement": "The specialist checks the application against its list within days and marks each item received, missing, or on its way from someone else. The person gets one message with every missing item, who has to send it and what counts. Each new paper is checked when it comes.",
+          "statement": "The specialist checks the application against its list within days and marks each item received, missing, or on its way from someone else. The person gets one message with every missing item, who has to send it and what counts. Each new paper is checked when it comes. The specialist can add an item or waive one for this person. When the person chose the wrong path, the specialist changes it, and the list is built again.",
           "story": "As a licensing specialist, I want to check the whole list at once, so I write to each person only one time.",
-          "rule": "If the office doesn’t name an item in its first message, it can’t later count that item against the applicant’s time. The office records the day the last item arrived as the day the application became complete.",
+          "rule": "If the office doesn’t name an item in its first message, it can’t later count that item against the applicant’s time. The office records the day the last item arrived as the day the application became complete. Every added or waived item has a reason and a name. A new path doesn’t change the day the application arrived.",
           "sources": [
             "source.ars-41-1073",
             "source.az-respiratory-audit"
@@ -2436,6 +2517,30 @@
             "regulatoryDeadlineId",
             "applicationPauseId",
             "regulatoryApplicationId"
+          ]
+        },
+        {
+          "id": "req.close",
+          "title": "Close an application nobody finished",
+          "step": "step.check-complete",
+          "capability": "cap.tracking",
+          "measure": "measure.decided",
+          "problem": "Hundreds of old applications stay open, and nobody knows which people still want a license.",
+          "statement": "Each kind of license says how long an application can wait for the person. The system warns them before that date, with what is still missing. If nothing comes, it closes the application and says so. A specialist can also close one that was sent twice, or that the person takes back.",
+          "story": "As a specialist, I want old applications to close by themselves, so my list shows only real work.",
+          "rule": "Every closed application has a reason, and it isn’t a refusal. Nothing closes while the office is the one who is late. What was already confirmed can be used again.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "An application waits for a transcript for 150 days. The person gets a warning, and it closes on day 180.",
+            "One is waiting for the board, so it stays open past day 180."
+          ],
+          "entities": [
+            "regulatoryApplicationId",
+            "applicationRequirementId",
+            "messageId"
           ]
         },
         {
@@ -2490,9 +2595,9 @@
           "capability": "cap.qualifications",
           "measure": "measure.source",
           "problem": "An applicant passes in March, and the office finds the score in May.",
-          "statement": "When a person is ready for an exam, the system tells the exam company, which sets the date with them. The score comes back by itself and goes to the right application. The person sees whether they passed, how many tries they have left and when they can try again.",
+          "statement": "When a person is ready for an exam, the system tells the exam company, which sets the date with them. The score comes back by itself and goes to the right application. The person sees whether they passed, how many tries they have left and when they can try again. An exam can have parts, and each has its own form number and score.",
           "story": "As an applicant, I want my score to reach the office without my help, so I can start work.",
-          "rule": "Only the exam company can enter or change a score. A score that the rule says is too old no longer counts.",
+          "rule": "Only whoever gave the exam can enter or change a score. A score that the rule says is too old no longer counts. The score is compared with the passing score in force on the day of the exam.",
           "sources": [
             "source.tx-tdlr-request"
           ],
@@ -2502,7 +2607,8 @@
           ],
           "entities": [
             "qualificationId",
-            "applicationRequirementId"
+            "applicationRequirementId",
+            "authorizationRequirementId"
           ]
         },
         {
@@ -2525,6 +2631,31 @@
           "entities": [
             "examChangeId",
             "qualificationId"
+          ]
+        },
+        {
+          "id": "req.officeexam",
+          "title": "Run the office’s own exams",
+          "step": "step.hold-exam",
+          "capability": "cap.qualifications",
+          "measure": "measure.source",
+          "problem": "A sign-in sheet gets lost, and nobody can say who took the exam.",
+          "statement": "Some boards give an exam themselves. The specialist sets the day, the place, the part and the number of seats. People who are ready pick a seat, move it or give it up. On the day, each one signs in. The scores go in afterward, and the system works out who passed.",
+          "story": "As a specialist, I want one list of who has a seat, who came and how they did.",
+          "rule": "Nobody gets a seat after using up their tries. The passing score is set before the exam. When an exam has parts, each part keeps its own score, and the person repeats only what the rule says.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.tx-jbcc-request"
+          ],
+          "acceptance": [
+            "Twelve people have seats for the court reporters’ exam on May 8, 2027, and eleven sign in.",
+            "Someone passes two of three sections, and sees when they can take the third one again."
+          ],
+          "entities": [
+            "examSittingId",
+            "examSeatId",
+            "qualificationId",
+            "authorizationRequirementId"
           ]
         },
         {
@@ -2833,15 +2964,40 @@
           ]
         },
         {
+          "id": "req.approvecourse",
+          "title": "Keep a list of courses that count",
+          "step": "step.approve-course",
+          "capability": "cap.licenserenewal",
+          "measure": "measure.coursesok",
+          "problem": "A holder takes an eight-hour course, and learns at renewal that the board never approved it.",
+          "statement": "A provider or a holder asks for a course to be approved, with its hours, topic and outline. The specialist approves it or sends it to the board. Each approved course gets a number, its hours and an end date. A board can also accept a provider, and then all of its courses count. Anyone can search the list.",
+          "story": "As a course provider, I want to know that my course counts before I sell it.",
+          "rule": "A course that was approved on the day someone took it still counts after the approval ends. Every refusal has a reason. A provider pays a fee where the rule sets one, and a holder doesn’t.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A provider asks about a four-hour ethics course, and gets number 27-0318, good until March 31, 2029.",
+            "A national medical association is named in the rule, so nobody has to ask about its courses."
+          ],
+          "entities": [
+            "approvedCourseId",
+            "courseProviderId",
+            "authorizationTypeId",
+            "feeId"
+          ]
+        },
+        {
           "id": "req.courses",
           "title": "Record courses as people take them",
           "step": "step.record-courses",
           "capability": "cap.licenserenewal",
           "measure": "measure.coursesok",
           "problem": "A license holder looks for two years of certificates the night before a renewal.",
-          "statement": "A holder adds each course with its date, hours, topic and certificate. A course provider can send the list for a whole class. The system adds up the hours, checks the topics the rule names, such as ethics, and shows what is left.",
+          "statement": "A holder adds each course with its date, hours, topic and certificate. A course provider can send the list for a whole class. The system adds up the hours, checks the topics the rule names, such as ethics, and shows what is left. Typing the number of an approved course fills in the rest.",
           "story": "As a license holder, I want to see how many hours I still need, so I can plan the year.",
-          "rule": "A course counts once, for the period when it was taken. A course from a provider that the board doesn’t accept is shown as not counted, with the reason.",
+          "rule": "A course counts once, for the period when it was taken. A course from a provider that the board doesn’t accept is shown as not counted, with the reason. A first term that is shorter than usual can ask for fewer hours, and the letter with the license says how many.",
           "sources": [
             "source.wac-246-12-190",
             "source.tx-tdlr-request"
@@ -2853,7 +3009,9 @@
           "entities": [
             "qualificationId",
             "authorizationRequirementId",
-            "authorizationId"
+            "authorizationId",
+            "approvedCourseId",
+            "courseProviderId"
           ]
         },
         {
@@ -2877,6 +3035,31 @@
             "licenseHolderId",
             "authorizationId",
             "licenseTieId"
+          ]
+        },
+        {
+          "id": "req.place",
+          "title": "Follow a business when it moves or is sold",
+          "step": "step.report-change",
+          "capability": "cap.licenseties",
+          "measure": "measure.covered",
+          "problem": "A pharmacy is sold, and the new owner works under the old owner’s license.",
+          "statement": "A business reports a new owner, a new manager, a move or a rebuilt shop before it happens. The office sees who owns it, who runs it, what it offers and how large it is, now and earlier. The rule says whether the license moves with the change or the business applies again. The Inspections domain checks the place when the rule asks for it.",
+          "story": "As a business owner, I want to know before I move whether my license comes with me.",
+          "rule": "Earlier owners and places stay in the history with their dates. A license that moves keeps its number. An order against a place shows when someone new applies there, and it doesn’t count against them by itself.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A pharmacy rebuilds its shop, passes a visit and keeps its license number.",
+            "A nursing home’s page shows its three owners since 2009."
+          ],
+          "entities": [
+            "authorizationId",
+            "siteId",
+            "businessOwnerId",
+            "regulatoryApplicationId"
           ]
         },
         {
@@ -2927,13 +3110,37 @@
           ]
         },
         {
+          "id": "req.reston",
+          "title": "Join licenses that rest on each other",
+          "step": "step.watch-ties",
+          "capability": "cap.licenseties",
+          "measure": "measure.covered",
+          "problem": "A nurse’s main license ends, and the advanced one that depends on it still looks good.",
+          "statement": "Some licenses rest on another license the same person holds, such as an advanced nurse’s on a nurse’s. Others end when a higher one starts, such as an aide’s when they become a nurse. The rule for each license type says which. The system checks the link when it issues or renews a license, and acts on it when either license changes.",
+          "story": "As a specialist, I want the system to follow the link, so no license stands on one that ended.",
+          "rule": "A license never starts or renews before the one it rests on. When both are due, the main one goes first, and one payment can cover both. A specialist can make an exception, such as for a main license held in a compact state, with the reason.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "Priya renews both of her licenses in one visit. The nurse’s license is renewed first.",
+            "When an aide becomes a licensed nurse, the aide’s license ends the same day, and it isn’t a mark against them."
+          ],
+          "entities": [
+            "authorizationId",
+            "authorizationTypeId",
+            "regulatoryApplicationId"
+          ]
+        },
+        {
           "id": "req.stops",
           "title": "Carry out a stop from another agency",
           "step": "step.watch-ties",
           "capability": "cap.licenseties",
           "measure": "measure.covered",
           "problem": "The child support office asked for a suspension in January, and it is still in someone’s email.",
-          "statement": "When another agency orders a stop, such as for overdue child support, the office places a hold and tells the person which agency to call. It suspends the license, or refuses the renewal, on the date the law sets. When the release comes, it lifts the hold the same day.",
+          "statement": "Staff can hold a license or a renewal for a reason in the rule, or add a note that only warns. When another agency orders a stop, such as for overdue child support, the office places a hold and tells the person which agency to call. It suspends the license, or refuses the renewal, on the date the law sets. When the release comes, it lifts the hold the same day.",
           "story": "As a license holder, I want my license back the day I settle with the other agency.",
           "rule": "The office carries out the stop and doesn’t judge the debt. It never says why in public. A stop of this kind isn’t discipline, and never appears as discipline.",
           "sources": [
@@ -2958,9 +3165,9 @@
           "capability": "cap.licenserenewal",
           "measure": "measure.renewed",
           "problem": "A nurse misses one email, and works for a month on an expired license.",
-          "statement": "The holder gets reminders before the license ends, by email or text. They check their details, answer a few questions, confirm their courses and pay. When nothing raises a question, the new license is ready at once. An employer can follow the end dates of its staff.",
+          "statement": "The holder gets reminders before the license ends, by email or text. They check their details, answer a few questions, confirm their courses and pay. When nothing raises a question, the new license is ready at once. An employer can follow the end dates of its staff. A board can give someone more time, with a reason.",
           "story": "As a license holder, I want to renew on my phone in five minutes.",
-          "rule": "Renewals open on the day the rule sets, such as 90 days before the end. Not getting a reminder doesn’t change the end date. The signed answers are kept as they were given.",
+          "rule": "Renewals open on the day the rule sets, such as 90 days before the end. Not getting a reminder doesn’t change the end date. The signed answers are kept as they were given. More time for one person doesn’t change when their next term ends.",
           "sources": [
             "source.wac-246-12-030"
           ],
@@ -2972,6 +3179,31 @@
             "regulatoryApplicationId",
             "authorizationId",
             "feeId"
+          ]
+        },
+        {
+          "id": "req.helper",
+          "title": "Let an employer renew or pay",
+          "step": "step.renew",
+          "capability": "cap.licenserenewal",
+          "measure": "measure.renewed",
+          "problem": "A hospital writes 200 checks for its nurses’ renewals, and one goes to the wrong person.",
+          "statement": "A holder can let an employer renew a license, pay for it, or both. The employer sends the list of its staff, sees who gave permission and when each license ends, and pays for many people at once. Where the rule asks for it, someone at the employer signs a part of the form, such as the head of a training program.",
+          "story": "As a hospital manager, I want to pay for all my nurses at once, so nobody misses a shift.",
+          "rule": "The holder answers the questions about conduct and health themselves, and the employer never sees the answers. The holder can take the permission back at any time. Every renewal and payment says who did it.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A hospital pays for ten training licenses with one payment, and each doctor gets a receipt.",
+            "A nurse leaves the hospital and ends the permission the same day."
+          ],
+          "entities": [
+            "renewalPermissionId",
+            "authorizationId",
+            "paymentReceivedId",
+            "licenseTieId"
           ]
         },
         {
@@ -3000,14 +3232,14 @@
         },
         {
           "id": "req.coursecheck",
-          "title": "Check the courses of a random sample",
+          "title": "Check courses after each renewal",
           "step": "step.check-courses",
           "capability": "cap.licenserenewal",
           "measure": "measure.coursesok",
           "problem": "Everyone signs that they took the courses, and nobody ever asks.",
-          "statement": "After each renewal period, the system picks people at random. Each one gets a list of what is already on file and what to send, with a due date. The specialist checks the papers and closes the check, allows time to make up hours or sends it on as a complaint.",
+          "statement": "After each renewal period, the system picks people at random. It adds everyone who renewed late, where the rule says so, and anyone whose hours on file fall short or whom an order names. Each one gets a list of what is already on file and what to send, with a due date. The specialist checks the papers and closes the check, allows time to make up hours or sends it on as a complaint.",
           "story": "As a license holder, I want to be asked only for what you don’t have.",
-          "rule": "The system picks the sample, and staff can’t take a name off it. An honest gap can be made up. A false statement goes to the people who handle complaints.",
+          "rule": "The system picks the sample, and staff can add a name with a reason but can’t take one off. An honest gap can be made up. A false statement goes to the people who handle complaints.",
           "sources": [
             "source.wac-246-12-190"
           ],
@@ -3051,7 +3283,7 @@
           "capability": "cap.conductcomplaints",
           "measure": "measure.screened",
           "problem": "A patient gives up on a form that asks for the license number.",
-          "statement": "Anyone can complain online, by phone, by mail or in person, in their own words. The form helps them find the license holder, and asks what happened, when, who was hurt and who else saw it. They can add photos and papers, and get a number at once.",
+          "statement": "Anyone can complain online, by phone, by mail or in person, in their own words. The form helps them find the license holder, and asks what happened, when, who was hurt and who else saw it. They can add photos and papers, and get a number at once. When the problem is one for another office, such as a dispute about a bill, the page says which one, and the person can still send it.",
           "story": "As a homeowner, I want to say what happened without knowing which rule it broke.",
           "rule": "The time the complaint arrived is recorded and can’t be changed. A complaint is never turned away because the name, the license or the rule is wrong.",
           "sources": [
@@ -3095,7 +3327,7 @@
           "capability": "cap.conductcomplaints",
           "measure": "measure.told",
           "problem": "A license holder learns a patient’s address from the complaint file, and goes there.",
-          "statement": "The person’s contact details are kept apart from the complaint. They choose whether the license holder may know who they are, and the office explains when it might have to say. The file for the board shows their words, without the address or phone number.",
+          "statement": "The person’s contact details are kept apart from the complaint. They choose whether the license holder may know who they are, and the office explains when it might have to say. The file for the board shows their words, without the address or phone number. The license holder gets a copy with those details covered, and the first copy stays as it was.",
           "story": "As a patient, I want to know who will see my name before I send this.",
           "rule": "The person’s name goes to the license holder only with their agreement or when the law requires it, such as at a hearing. The agreement is on file.",
           "sources": [
@@ -3192,7 +3424,7 @@
           "problem": "Complaints are closed in batches, and nobody can say why.",
           "statement": "A small panel or a trained reviewer asks one question: if this is true, does it break a rule we enforce? They see the complaint, the history and the person’s record. They open an investigation, ask for one more fact or close it, and choose a reason in plain words.",
           "story": "As a board member, I want to see how we decided similar complaints, so we’re consistent.",
-          "rule": "A complaint stays private until the panel decides to investigate. The panel’s members take no part in deciding the case later. A closed complaint is kept, with its reason.",
+          "rule": "A complaint stays private until the panel decides to investigate. The panel’s members take no part in deciding the case later. A closed complaint is kept, with its reason. When staff close a complaint before the panel sees it, a second person has to agree.",
           "sources": [
             "source.rcw-18-130-095",
             "source.wac-246-14",
@@ -3239,7 +3471,7 @@
           "capability": "cap.conductinvestigation",
           "measure": "measure.investigated",
           "problem": "The report has everything that went wrong, and nothing that the license holder said.",
-          "statement": "The investigator writes a short plan: what has to be shown, who to talk to and which records to get. They record each interview, ask for records with a due date and send a formal order when someone refuses. The report sets out the facts for each possible violation, for and against.",
+          "statement": "The investigator writes a short plan: what has to be shown, who to talk to and which records to get. They record each interview, ask for records with a due date and send a formal order when someone refuses. The report sets out the facts for each possible violation, for and against. An interview can be written up on the spot, with or without a signal.",
           "story": "As an investigator, I want my plan, my requests and my notes in one place, so I can pick up where I left off.",
           "rule": "The report gives facts and leaves the decision to the board. What helps the license holder is in it, too. An investigator with a tie to anyone in the case is replaced.",
           "sources": [
@@ -3277,6 +3509,31 @@
           "entities": [
             "evidenceId",
             "regulatoryComplaintId"
+          ]
+        },
+        {
+          "id": "req.people",
+          "title": "Keep everyone in a case together",
+          "step": "step.investigate",
+          "capability": "cap.conductinvestigation",
+          "measure": "measure.told",
+          "problem": "A complaint names two electricians, and the file has room for one.",
+          "statement": "A complaint can be about several people, or about several licenses of one person. The investigator lists each one, along with the witnesses and lawyers, and says who speaks for whom. When someone in the list changes their address, the investigator hears about it. Each person gets their own result.",
+          "story": "As an investigator, I want to see everyone in the case in one place, so no letter goes to the wrong person.",
+          "rule": "A result for one person never appears on another person’s license. A business’s violation counts against its manager only when the order says so. Someone who isn’t accused never shows up in the public lookup because of a case.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "Dana’s complaint names Cole and his helper. Cole’s part goes on, and the helper’s part is closed.",
+            "A doctor’s case covers both the medical license and the permit to prescribe controlled drugs."
+          ],
+          "entities": [
+            "casePartyId",
+            "regulatoryComplaintId",
+            "enforcementCaseId",
+            "licenseHolderId"
           ]
         },
         {
@@ -3358,7 +3615,7 @@
           "capability": "cap.conductinvestigation",
           "measure": "measure.investigated",
           "problem": "Finished reports wait four months for a panel to read them.",
-          "statement": "The panel reads the report with the attorney and chooses: close it, close it with advice, offer an agreement, or bring charges. The system shows how similar cases ended. The reason is recorded in words that can go into a letter.",
+          "statement": "The panel reads the report with the attorney and chooses: close it, close it with advice, offer an agreement, or bring charges. The system shows how similar cases ended. The reason is recorded in words that can go into a letter. The panel sees how many times the person was given private advice before.",
           "story": "As a board member, I want the evidence for each rule side by side, so I can choose in one sitting.",
           "rule": "Charges need evidence for each part of the rule. Advice isn’t discipline and isn’t public. The members who choose the path don’t decide the case.",
           "sources": [
@@ -3480,7 +3737,7 @@
           "problem": "A late form costs the same year of hearings as a serious injury.",
           "statement": "The attorney can offer an agreement before or after charges. The letter gives the concern, a summary of the evidence, the terms and what signing means: whether it is a finding, whether it is public and where it will be reported. The board approves the terms before they count.",
           "story": "As a license holder, I want to know what I’m signing and who will see it.",
-          "rule": "No one is told that they have to sign, and saying no is never held against them. An informal agreement isn’t a finding and has no fine.",
+          "rule": "No one is told that they have to sign, and saying no is never held against them. An informal agreement isn’t a finding and has no fine. Giving up a license to end a case counts as discipline, and the person can’t simply renew or apply again.",
           "sources": [
             "source.rcw-18-130-172",
             "source.rcw-18-130-160"
@@ -3502,7 +3759,7 @@
           "capability": "cap.licensediscipline",
           "measure": "measure.casetime",
           "problem": "The charges cite a rule that had been changed a year before.",
-          "statement": "The attorney writes one charge for each rule, with the facts behind it and the rule as it stood on that day. The papers explain the right to a hearing, the last day to ask and what happens if the person doesn’t answer. The system follows the delivery.",
+          "statement": "The attorney writes one charge for each rule, with the facts behind it and the rule as it stood on that day. The papers explain the right to a hearing, the last day to ask and what happens if the person doesn’t answer. The system follows the delivery. The attorney picks each rule from the list for that profession.",
           "story": "As a board attorney, I want the facts and the rule beside each charge, so nothing is missing.",
           "rule": "The time to answer starts when the charges are delivered. Charges are public where the law says so, and only after they are delivered. A charge that is added later starts its own time to answer.",
           "sources": [
@@ -3516,7 +3773,8 @@
           "entities": [
             "chargeId",
             "enforcementCaseId",
-            "messageId"
+            "messageId",
+            "citableRuleId"
           ]
         },
         {
@@ -3622,7 +3880,7 @@
           "problem": "The order says “violated the act,” and a court sends it back.",
           "statement": "The board decides each charge: proved, not proved or withdrawn. For each one, it says what it found, what it relied on and why. The order gives the sanctions, the dates and how to appeal. Someone who is cleared gets an order that says so.",
           "story": "As a board member, I want to write the reasons while the hearing is fresh.",
-          "rule": "Every charge has a finding and a reason. The order is ready within the set number of days, and it can’t be sent while a charge is undecided.",
+          "rule": "Every charge has a finding and a reason. The order is ready within the set number of days, and it can’t be sent while a charge is undecided. One order can cover several people, and each has findings of their own.",
           "sources": [
             "source.rcw-18-130-110",
             "source.wac-246-14"
@@ -3646,7 +3904,7 @@
           "problem": "Two nurses make the same mistake. One gets a letter, and the other loses a career.",
           "statement": "The board has a published guide with a range for each kind of violation, and what makes it more or less serious. The system shows the range and how similar cases ended. The board can choose several sanctions, and hold part of one back while the person keeps the terms.",
           "story": "As a board member, I want to see what we did last time, so I can be fair.",
-          "rule": "The public’s safety comes first, and then what would help the person do better. A sanction outside the guide needs written reasons.",
+          "rule": "The public’s safety comes first, and then what would help the person do better. A sanction outside the guide needs written reasons. The license’s status always matches the dates in the order, and the system warns when the two don’t agree.",
           "sources": [
             "source.rcw-18-130-160"
           ],
@@ -3817,9 +4075,9 @@
           "capability": "cap.licenselookup",
           "measure": "measure.published",
           "problem": "A family hires a contractor whose license ended last year, because the site was hard to read.",
-          "statement": "Anyone can search by name, business, place or number, with no account. The page says in plain words whether the person may work today, what they may do, any limits, and their insurance or person in charge, where it matters. It shows final discipline with the order. Employers can check a whole list at once.",
+          "statement": "Anyone can search by name, business, place or number, with no account. The page says in plain words whether the person may work today, what they may do, any limits, and their insurance or person in charge, where it matters. It shows final discipline with the order. Employers can check a whole list at once. People can search near an address, read the page in the languages the office offers and print it with the date.",
           "story": "As a homeowner, I want a clear yes or no before I let someone touch the wiring.",
-          "rule": "The page comes straight from the license record, so it is never a day behind. It never shows a complaint that is still being assessed, a health fact, or a home address that the holder didn’t choose to show.",
+          "rule": "The page comes straight from the license record, so it is never a day behind. It never shows a complaint that is still being assessed, a health fact, or a home address that the holder didn’t choose to show. Staff choose each other paper that the public can open, such as proof of who owns a business.",
           "sources": [
             "source.rcw-18-130-110",
             "source.rcw-18-130-095"
@@ -3832,7 +4090,58 @@
             "authorizationId",
             "sanctionId",
             "authorizationConditionId",
-            "financialAssuranceId"
+            "financialAssuranceId",
+            "publicPaperId",
+            "siteId"
+          ]
+        },
+        {
+          "id": "req.proof",
+          "title": "Send proof of a license",
+          "step": "step.send-proof",
+          "capability": "cap.licenselookup",
+          "measure": "measure.prooftime",
+          "problem": "A nurse can’t start work in the next state, because a letter waits in a pile for three weeks.",
+          "statement": "A holder asks for proof of a license, says where it should go and pays the fee. The system makes the letter from the record and sends it to the other state or employer the same day. The holder sees when it went and whether it was accepted. They can print the license at no cost, or order another copy of the card.",
+          "story": "As a license holder, I want to see that my proof was sent, so I can start my new job.",
+          "rule": "The letter shows every license, its dates and all public discipline, and nobody can leave part of it out. A letter that needs a seal or a full history goes to a specialist. The file keeps each one, with who asked and where it went.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "Priya asks for proof on a Sunday evening, and the next state has it a minute later.",
+            "A state that wants a paper letter with a seal gets one, and Priya can see the day it was mailed."
+          ],
+          "entities": [
+            "licenseProofId",
+            "authorizationId",
+            "feeId"
+          ]
+        },
+        {
+          "id": "req.lists",
+          "title": "Share lists of license holders",
+          "step": "step.follow-list",
+          "capability": "cap.licenselookup",
+          "measure": "measure.published",
+          "problem": "A hospital checks 900 licenses by hand each month, and misses the one that was suspended.",
+          "statement": "Anyone can build a list by license type, status and place, and download it. An employer can follow the licenses of its staff, and hears the same day when one ends or changes. National systems and other agencies get the licenses they need on the schedule agreed with them. A list with a fee starts once it’s paid.",
+          "story": "As a hospital manager, I want to hear at once when a nurse’s license changes.",
+          "rule": "A public list holds only what the public lookup shows. A home address is never in it, unless the holder chose to show it. What goes to another agency follows a written agreement, and the file keeps what was sent.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A hospital follows 900 nurses, and gets an email when two licenses expire.",
+            "Every nurse’s license goes to the national nursing system each night."
+          ],
+          "entities": [
+            "licenseListId",
+            "authorizationId",
+            "authorizationTypeId",
+            "feeId"
           ]
         },
         {
@@ -3961,6 +4270,29 @@
           ]
         },
         {
+          "id": "req.tellall",
+          "title": "Write to a whole profession",
+          "step": "step.set-rules",
+          "capability": "cap.communication",
+          "measure": "measure.questions",
+          "problem": "A course rule changes, and most license holders find out when they renew.",
+          "statement": "The manager writes one message to everyone with a kind of license, or to a part of them, such as those in one county. Someone else approves it. It goes out the way each person chose. In an emergency, it can go out at once, such as to ask for nurses who can help.",
+          "story": "As a licensing manager, I want to tell every electrician about a new rule on the same day.",
+          "rule": "The file keeps the words, who got the message and which ones came back. A message like this never starts a deadline for one person. That takes a letter of its own.",
+          "sources": [
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A message about the new ethics course goes to 14,200 electricians, and 310 come back.",
+            "After a flood, the office asks nurses in three counties to volunteer."
+          ],
+          "entities": [
+            "groupMessageId",
+            "authorizationTypeId",
+            "messageId"
+          ]
+        },
+        {
           "id": "req.closeout",
           "title": "Match each day’s money",
           "step": "step.match-money",
@@ -3978,6 +4310,31 @@
             "closeoutId",
             "paymentReceivedId",
             "balanceEntryId"
+          ]
+        },
+        {
+          "id": "req.returned",
+          "title": "Handle a payment that fails or comes back",
+          "step": "step.match-money",
+          "capability": "cap.fees",
+          "measure": "measure.quality",
+          "problem": "A check bounces, and the license it paid for stays active for two years.",
+          "statement": "When a check bounces or a card payment is disputed, the system reopens each fee it covered and tells the person. They get a set time to pay again. If they don’t, a specialist stops what the fee paid for. When someone pays too much, or a refund check comes back in the mail, the file shows what the office still owes them.",
+          "story": "As a specialist, I want a failed payment to reach the right license by itself.",
+          "rule": "A license never stops over a failed payment without a notice and time to pay. That isn’t discipline, and it never appears as discipline. The office keeps a small overpayment only where a rule says so, and gives it back to anyone who asks.",
+          "sources": [
+            "source.ne-licensure-request",
+            "source.de-dpr-requirements"
+          ],
+          "acceptance": [
+            "A $48 check bounces on April 2. The holder pays by card on April 9, and the license never stops.",
+            "A $120 refund check comes back, and the specialist sends it to the new address."
+          ],
+          "entities": [
+            "paymentReceivedId",
+            "balanceEntryId",
+            "feeId",
+            "authorizationId"
           ]
         },
         {
@@ -4401,12 +4758,12 @@
               "id": "move.application.withdraw",
               "from": "state.application.waiting",
               "to": "state.application.withdrawn",
-              "label": "Withdraw",
-              "event": "The person withdraws, or doesn’t answer in time.",
-              "actor": "role.holder",
+              "label": "Close",
+              "event": "The person takes it back, or doesn’t answer in time.",
+              "actor": "role.specialist",
               "condition": "The office warned them first.",
               "result": "A new application can use what was already confirmed.",
-              "requirement": "req.clock"
+              "requirement": "req.close"
             }
           ]
         },
@@ -4632,6 +4989,7 @@
           ],
           "requirements": [
             "req.lookup",
+            "req.lists",
             "req.whichlicense",
             "req.complain",
             "req.protectreporter",
@@ -4643,7 +5001,11 @@
             "sanctionId",
             "authorizationConditionId",
             "financialAssuranceId",
+            "publicPaperId",
+            "siteId",
+            "licenseListId",
             "authorizationTypeId",
+            "feeId",
             "authorizationRequirementId",
             "feeScheduleItemId",
             "regulatoryComplaintId",
@@ -4667,11 +5029,12 @@
             "cap.tracking",
             "cap.licensedecision",
             "cap.qualifications",
+            "cap.licenselookup",
+            "cap.licenseties",
             "cap.licensediscipline",
             "cap.disciplinefollowup",
             "cap.fees",
             "cap.debt",
-            "cap.licenseties",
             "cap.conductcomplaints"
           ],
           "requirements": [
@@ -4689,7 +5052,10 @@
             "req.examchange",
             "req.courses",
             "req.coursecheck",
+            "req.proof",
+            "req.place",
             "req.renew",
+            "req.helper",
             "req.comeback",
             "req.answer",
             "req.charges",
@@ -4700,7 +5066,8 @@
             "req.training",
             "req.hours",
             "req.ties",
-            "req.employer"
+            "req.employer",
+            "req.approvecourse"
           ],
           "entities": [
             "licenseHolderId",
@@ -4712,6 +5079,7 @@
             "applicationPartyId",
             "applicationRequirementId",
             "identityDetailsId",
+            "pastOffenseId",
             "outsideLicenseId",
             "authorizationRequirementId",
             "regulatoryDeadlineId",
@@ -4720,10 +5088,18 @@
             "decisionAppealId",
             "qualificationId",
             "examChangeId",
+            "approvedCourseId",
+            "courseProviderId",
             "courseCheckId",
+            "licenseProofId",
             "feeId",
+            "siteId",
+            "businessOwnerId",
+            "renewalPermissionId",
+            "paymentReceivedId",
             "chargeId",
             "statementId",
+            "citableRuleId",
             "authorizationConditionId",
             "conditionCheckId",
             "taskId",
@@ -4731,12 +5107,12 @@
             "boardDecisionId",
             "feeScheduleItemId",
             "balanceEntryId",
-            "paymentReceivedId",
             "waiverId",
             "debtId",
             "sanctionId",
             "repaymentPlanId",
-            "regulatoryComplaintId"
+            "regulatoryComplaintId",
+            "authorizationTypeId"
           ]
         },
         {
@@ -4769,6 +5145,7 @@
             "req.complete",
             "req.training",
             "req.assist",
+            "req.close",
             "req.confirm",
             "req.compact",
             "req.elsewherediscipline",
@@ -4777,10 +5154,13 @@
             "req.review",
             "req.temporary",
             "req.issue",
+            "req.officeexam",
             "req.correspond",
             "req.tellboth",
             "req.renewcheck",
             "req.coursecheck",
+            "req.reston",
+            "req.approvecourse",
             "req.insurance",
             "req.ties",
             "req.stops",
@@ -4790,12 +5170,14 @@
             "req.fee",
             "req.debt",
             "req.closeout",
+            "req.returned",
             "req.recordsearch",
             "req.retain",
             "req.caseload",
             "req.priority",
             "req.sendon",
             "req.rules",
+            "req.tellall",
             "req.sample",
             "req.yearly"
           ],
@@ -4816,7 +5198,14 @@
             "backgroundCheckId",
             "authorizationConditionId",
             "regulatoryHoldId",
+            "examSittingId",
+            "examSeatId",
+            "authorizationRequirementId",
             "courseCheckId",
+            "authorizationTypeId",
+            "approvedCourseId",
+            "courseProviderId",
+            "feeId",
             "financialAssuranceId",
             "licenseTieId",
             "enforcementCaseId",
@@ -4824,7 +5213,6 @@
             "staffNoteId",
             "disciplineReportId",
             "sanctionId",
-            "feeId",
             "feeScheduleItemId",
             "balanceEntryId",
             "paymentReceivedId",
@@ -4835,9 +5223,8 @@
             "searchId",
             "retentionId",
             "caseStageId",
-            "authorizationTypeId",
-            "authorizationRequirementId",
             "sanctionGuideId",
+            "groupMessageId",
             "qualityId",
             "qualityErrorId",
             "requiredReportId"
@@ -4862,6 +5249,7 @@
             "req.tellholder",
             "req.investigate",
             "req.assist",
+            "req.people",
             "req.evidence",
             "req.fitness",
             "req.unlicensed",
@@ -4881,11 +5269,14 @@
             "statementId",
             "evidenceId",
             "suggestionId",
+            "casePartyId",
+            "enforcementCaseId",
+            "licenseHolderId",
             "fitnessExamId",
             "boardDecisionId",
-            "enforcementCaseId",
             "sanctionId",
             "chargeId",
+            "citableRuleId",
             "authorizationConditionId",
             "conditionCheckId",
             "licenseTieId",
@@ -5086,7 +5477,8 @@
             "cap.licenseties",
             "cap.licensediscipline",
             "cap.disciplinefollowup",
-            "cap.licenserecognition"
+            "cap.licenserecognition",
+            "cap.licenselookup"
           ],
           "requirements": [
             "req.clock",
@@ -5099,7 +5491,10 @@
             "req.task",
             "req.caseload",
             "req.coursecheck",
-            "req.compact"
+            "req.compact",
+            "req.close",
+            "req.reston",
+            "req.lists"
           ],
           "entities": [
             "regulatoryDeadlineId",
@@ -5111,6 +5506,8 @@
             "feeId",
             "qualificationId",
             "authorizationRequirementId",
+            "approvedCourseId",
+            "courseProviderId",
             "licenseTieId",
             "taskId",
             "hearingId",
@@ -5120,7 +5517,11 @@
             "conditionCheckId",
             "courseCheckId",
             "outsideLicenseId",
-            "licenseHolderId"
+            "licenseHolderId",
+            "applicationRequirementId",
+            "messageId",
+            "authorizationTypeId",
+            "licenseListId"
           ]
         },
         {
@@ -5134,7 +5535,9 @@
             "cap.conductinvestigation",
             "cap.conductcomplaints",
             "cap.licensediscipline",
-            "cap.qualifications"
+            "cap.qualifications",
+            "cap.licenselookup",
+            "cap.fees"
           ],
           "requirements": [
             "req.correspond",
@@ -5142,7 +5545,11 @@
             "req.tellholder",
             "req.tellboth",
             "req.charges",
-            "req.recordfix"
+            "req.recordfix",
+            "req.close",
+            "req.proof",
+            "req.tellall",
+            "req.returned"
           ],
           "entities": [
             "messageId",
@@ -5154,8 +5561,16 @@
             "boardDecisionId",
             "chargeId",
             "enforcementCaseId",
+            "citableRuleId",
             "backgroundCheckId",
-            "applicationPauseId"
+            "applicationPauseId",
+            "licenseProofId",
+            "authorizationId",
+            "feeId",
+            "groupMessageId",
+            "authorizationTypeId",
+            "paymentReceivedId",
+            "balanceEntryId"
           ]
         },
         {
@@ -5199,7 +5614,8 @@
             "cap.licenserecognition",
             "cap.licenserenewal",
             "cap.licensediscipline",
-            "cap.fees"
+            "cap.fees",
+            "cap.licenseties"
           ],
           "requirements": [
             "req.rules",
@@ -5208,7 +5624,10 @@
             "req.elsewhere",
             "req.comeback",
             "req.sanctions",
-            "req.fee"
+            "req.fee",
+            "req.approvecourse",
+            "req.reston",
+            "req.charges"
           ],
           "entities": [
             "authorizationTypeId",
@@ -5225,7 +5644,13 @@
             "feeId",
             "balanceEntryId",
             "paymentReceivedId",
-            "waiverId"
+            "waiverId",
+            "approvedCourseId",
+            "courseProviderId",
+            "chargeId",
+            "enforcementCaseId",
+            "messageId",
+            "citableRuleId"
           ]
         },
         {
@@ -5248,7 +5673,8 @@
             "cap.assurance",
             "cap.search",
             "cap.retention",
-            "cap.assist"
+            "cap.assist",
+            "cap.communication"
           ],
           "requirements": [
             "req.pastrecord",
@@ -5283,7 +5709,17 @@
             "req.recordsearch",
             "req.retain",
             "req.assist",
-            "req.closeout"
+            "req.closeout",
+            "req.close",
+            "req.officeexam",
+            "req.approvecourse",
+            "req.reston",
+            "req.place",
+            "req.helper",
+            "req.proof",
+            "req.lists",
+            "req.returned",
+            "req.tellall"
           ],
           "entities": [
             "pastRecordRequestId",
@@ -5295,14 +5731,16 @@
             "messageId",
             "qualificationId",
             "licenseTieId",
+            "authorizationRequirementId",
             "authorizationId",
             "backgroundCheckId",
             "authorizationConditionId",
             "regulatoryHoldId",
             "outsideLicenseId",
-            "authorizationRequirementId",
             "taskId",
             "applicationPauseId",
+            "approvedCourseId",
+            "courseProviderId",
             "financialAssuranceId",
             "feeId",
             "courseCheckId",
@@ -5311,6 +5749,8 @@
             "paymentReceivedId",
             "waiverId",
             "sanctionId",
+            "publicPaperId",
+            "siteId",
             "contactId",
             "staffNoteId",
             "qualityId",
@@ -5320,7 +5760,15 @@
             "searchId",
             "retentionId",
             "suggestionId",
-            "closeoutId"
+            "closeoutId",
+            "examSittingId",
+            "examSeatId",
+            "authorizationTypeId",
+            "businessOwnerId",
+            "renewalPermissionId",
+            "licenseProofId",
+            "licenseListId",
+            "groupMessageId"
           ]
         },
         {
@@ -5370,7 +5818,8 @@
             "req.appeal",
             "req.challenge",
             "req.retain",
-            "req.assist"
+            "req.assist",
+            "req.people"
           ],
           "entities": [
             "regulatoryComplaintId",
@@ -5388,6 +5837,7 @@
             "hearingId",
             "authorizationConditionId",
             "chargeId",
+            "citableRuleId",
             "declarationId",
             "sanctionGuideId",
             "reviewRequestId",
@@ -5405,7 +5855,8 @@
             "regulatoryApplicationId",
             "retentionId",
             "backgroundCheckId",
-            "suggestionId"
+            "suggestionId",
+            "casePartyId"
           ]
         },
         {
@@ -5432,6 +5883,7 @@
           "entities": [
             "identityDetailsId",
             "licenseHolderId",
+            "pastOffenseId",
             "backgroundCheckId",
             "applicationRequirementId",
             "applicationPauseId",
@@ -5471,13 +5923,14 @@
         {
           "id": "component.prooflink",
           "title": "Proof interface",
-          "description": "The interface brings in transcripts, scores and course lists, asks other states about a license and sends them news of discipline.",
+          "description": "The interface brings in transcripts, scores and course lists, asks other states about a license and sends them proof, lists and news of discipline.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.qualifications",
             "cap.licenserenewal",
             "cap.licenserecognition",
-            "cap.disciplinefollowup"
+            "cap.disciplinefollowup",
+            "cap.licenselookup"
           ],
           "requirements": [
             "req.training",
@@ -5487,13 +5940,17 @@
             "req.elsewherediscipline",
             "req.compact",
             "req.report",
-            "req.hours"
+            "req.hours",
+            "req.proof",
+            "req.lists"
           ],
           "entities": [
             "qualificationId",
             "applicationRequirementId",
             "authorizationRequirementId",
             "authorizationId",
+            "approvedCourseId",
+            "courseProviderId",
             "outsideLicenseId",
             "taskId",
             "applicationPauseId",
@@ -5501,7 +5958,11 @@
             "licenseHolderId",
             "disciplineReportId",
             "sanctionId",
-            "licenseTieId"
+            "licenseTieId",
+            "licenseProofId",
+            "feeId",
+            "licenseListId",
+            "authorizationTypeId"
           ]
         },
         {
@@ -5546,12 +6007,15 @@
           "layer": "layer.exchange",
           "capabilities": [
             "cap.fees",
-            "cap.debt"
+            "cap.debt",
+            "cap.licenserenewal"
           ],
           "requirements": [
             "req.fee",
             "req.debt",
-            "req.closeout"
+            "req.closeout",
+            "req.returned",
+            "req.helper"
           ],
           "entities": [
             "feeId",
@@ -5563,7 +6027,10 @@
             "debtId",
             "sanctionId",
             "repaymentPlanId",
-            "closeoutId"
+            "closeoutId",
+            "authorizationId",
+            "renewalPermissionId",
+            "licenseTieId"
           ]
         },
         {
@@ -5798,7 +6265,7 @@
           "id": "integration.states",
           "fromComponent": "component.prooflink",
           "toComponent": "component.otherstates",
-          "exchange": "The interface asks about a license and any discipline, and answers the same questions from other states."
+          "exchange": "The interface asks about a license and any discipline, answers the same questions from other states, and sends proof and the lists agreed with them."
         },
         {
           "id": "integration.databank",
@@ -5872,6 +6339,24 @@
           "relationship": "The numbers that the law makes the office ask for are kept apart from the license holder’s record, and only a few staff and interfaces can read them."
         },
         {
+          "title": "Past offense",
+          "key": "pastOffenseId",
+          "fields": [
+            "licenseHolderId",
+            "regulatoryApplicationId",
+            "pastRecordRequestId",
+            "offense",
+            "place",
+            "happenedAt",
+            "result",
+            "resultAt",
+            "sentenceEndedAt",
+            "toldAt",
+            "document"
+          ],
+          "relationship": "A person lists each offense they tell the office about. What a background check finds stays in the check."
+        },
+        {
           "title": "Permit or license type",
           "key": "authorizationTypeId",
           "fields": [
@@ -5892,7 +6377,11 @@
             "daysToReplace",
             "inPublicLookup",
             "effectiveAt",
-            "endsAt"
+            "endsAt",
+            "restsOnType",
+            "replacesType",
+            "yearlyFee",
+            "abandonedAfterDays"
           ],
           "relationship": "Each kind of license has its own requirements, fees, time limits and sanction guide."
         },
@@ -5914,7 +6403,9 @@
             "goodForMonths",
             "authority",
             "effectiveAt",
-            "endsAt"
+            "endsAt",
+            "firstTermAmount",
+            "passingScore"
           ],
           "relationship": "A license type has a requirement for each thing it takes, and can ask for less from someone licensed elsewhere, or for more from someone coming back."
         },
@@ -5990,7 +6481,11 @@
             "decidedBy",
             "decidedAt",
             "decisionReasons",
-            "decisionSentAt"
+            "decisionSentAt",
+            "startWanted",
+            "firstPath",
+            "closingWarnedAt",
+            "closedReason"
           ],
           "relationship": "A new license, a renewal and a return are each an application by one holder. The name and address stay as they were on the day."
         },
@@ -6032,7 +6527,10 @@
             "checkedBy",
             "checkedAt",
             "notes",
-            "goodUntil"
+            "goodUntil",
+            "whyAdded",
+            "whyWaived",
+            "waivedBy"
           ],
           "relationship": "An application has one item for each requirement, with a link to the proof that meets it."
         },
@@ -6072,9 +6570,80 @@
             "confirmedAt",
             "notCountedReason",
             "goodUntil",
-            "document"
+            "document",
+            "approvedCourseId",
+            "examForm",
+            "examPart",
+            "passingScore"
           ],
           "relationship": "A holder has one for each degree, exam, course or period of supervised work."
+        },
+        {
+          "title": "Course provider",
+          "key": "courseProviderId",
+          "fields": [
+            "authorizationTypeId",
+            "name",
+            "kind",
+            "email",
+            "howAccepted",
+            "coversAllCourses",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "A school or company that a board accepts, because a rule names it or because the board said yes."
+        },
+        {
+          "title": "Approved course",
+          "key": "approvedCourseId",
+          "fields": [
+            "courseProviderId",
+            "authorizationTypeId",
+            "number",
+            "title",
+            "topic",
+            "hours",
+            "askedBy",
+            "askedAt",
+            "decision",
+            "decisionReason",
+            "decidedBy",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "A provider can have many. A request that is refused stays, with its reason."
+        },
+        {
+          "title": "Exam sitting",
+          "key": "examSittingId",
+          "fields": [
+            "authorizationTypeId",
+            "exam",
+            "part",
+            "form",
+            "heldAt",
+            "place",
+            "seats",
+            "ledBy",
+            "closedAt"
+          ],
+          "relationship": "The office has one for each day and part of an exam that it gives itself."
+        },
+        {
+          "title": "Exam seat",
+          "key": "examSeatId",
+          "fields": [
+            "examSittingId",
+            "licenseHolderId",
+            "regulatoryApplicationId",
+            "seat",
+            "givenAt",
+            "givenUpAt",
+            "signedInAt",
+            "leftAt",
+            "note"
+          ],
+          "relationship": "Each person who will sit the exam has one, and it shows whether they came."
         },
         {
           "title": "Exam change request",
@@ -6162,7 +6731,8 @@
             "decision",
             "reasons",
             "similarDecisions",
-            "document"
+            "document",
+            "privateAdviceCount"
           ],
           "relationship": "Each question the board, its panel or its reviewer decides has a record of its own, with who took part."
         },
@@ -6183,9 +6753,107 @@
             "certificateAt",
             "status",
             "statusReason",
-            "statusAt"
+            "statusAt",
+            "siteId",
+            "restsOnLicense",
+            "replacedByLicense",
+            "extendedUntil",
+            "extendedReason"
           ],
           "relationship": "A holder has one for each kind of license, and it keeps its number when it is renewed or comes back."
+        },
+        {
+          "title": "Proof of a license",
+          "key": "licenseProofId",
+          "fields": [
+            "authorizationId",
+            "feeId",
+            "kind",
+            "askedBy",
+            "askedAt",
+            "reason",
+            "sendTo",
+            "sentAt",
+            "acceptedAt",
+            "document"
+          ],
+          "relationship": "A license can have many: a letter to another state, a full history or another copy of the card."
+        },
+        {
+          "title": "License list",
+          "key": "licenseListId",
+          "fields": [
+            "authorizationTypeId",
+            "feeId",
+            "askedBy",
+            "kind",
+            "whichLicenses",
+            "facts",
+            "fileType",
+            "howOften",
+            "sendTo",
+            "lastSentAt",
+            "endsAt"
+          ],
+          "relationship": "An employer can follow its own staff. A national system can get every license of one kind each day."
+        },
+        {
+          "title": "Public paper",
+          "key": "publicPaperId",
+          "fields": [
+            "authorizationId",
+            "siteId",
+            "kind",
+            "title",
+            "document",
+            "chosenBy",
+            "publicAt",
+            "takenDownAt",
+            "takenDownReason"
+          ],
+          "relationship": "Someone chooses each paper that the public can open, such as an order or proof of who owns a business."
+        },
+        {
+          "title": "Site",
+          "key": "siteId",
+          "fields": [
+            "address",
+            "parcelNumber",
+            "mapPoint",
+            "use",
+            "description",
+            "parentSiteId"
+          ],
+          "relationship": "A business’s license is for one place. A later owner’s license can point to the same place, so its history stays together."
+        },
+        {
+          "title": "Business owner",
+          "key": "businessOwnerId",
+          "fields": [
+            "authorizationId",
+            "name",
+            "role",
+            "share",
+            "startsAt",
+            "endsAt",
+            "proof"
+          ],
+          "relationship": "A business’s license has one for each owner, and earlier owners stay with their dates."
+        },
+        {
+          "title": "Permission to renew",
+          "key": "renewalPermissionId",
+          "fields": [
+            "licenseHolderId",
+            "authorizationId",
+            "organization",
+            "mayRenew",
+            "mayPay",
+            "agreedAt",
+            "endsAt",
+            "endedBy"
+          ],
+          "relationship": "A holder gives one to each employer they choose, for one license or for all of them."
         },
         {
           "title": "Permit or license condition",
@@ -6261,7 +6929,9 @@
             "placedBy",
             "startsAt",
             "liftedBy",
-            "liftedAt"
+            "liftedAt",
+            "reason",
+            "onlyWarns"
           ],
           "relationship": "Another agency, or a case here, can hold a license or a renewal. The holder sees whom to call."
         },
@@ -6281,7 +6951,9 @@
             "result",
             "makeUpBy",
             "checkedBy",
-            "closedAt"
+            "closedAt",
+            "whyPicked",
+            "askedForBy"
           ],
           "relationship": "Each holder picked at random has one for the period, and it reads the courses on file."
         },
@@ -6319,7 +6991,8 @@
             "personToldAt",
             "askAgainBy",
             "askedAgainAt",
-            "status"
+            "status",
+            "closingAgreedBy"
           ],
           "relationship": "Each person’s complaint is its own record. One about the same event points to the first, and one about someone with no license keeps the name given."
         },
@@ -6338,6 +7011,25 @@
             "preferredLanguage"
           ],
           "relationship": "The person’s name and contact details are kept apart from the complaint, and only a few staff can open them."
+        },
+        {
+          "title": "Person in a case",
+          "key": "casePartyId",
+          "fields": [
+            "regulatoryComplaintId",
+            "enforcementCaseId",
+            "licenseHolderId",
+            "authorizationId",
+            "name",
+            "role",
+            "speaksFor",
+            "isStaff",
+            "email",
+            "phone",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "A complaint or a case has one for each license holder, witness and lawyer in it. The person who complained stays in a record of their own."
         },
         {
           "title": "Case stage",
@@ -6458,9 +7150,23 @@
             "answer",
             "finding",
             "findingReasons",
-            "reliedOn"
+            "reliedOn",
+            "citableRuleId"
           ],
           "relationship": "A case has a charge for each rule, and the order has a finding for each charge."
+        },
+        {
+          "title": "Rule that can be cited",
+          "key": "citableRuleId",
+          "fields": [
+            "authorizationTypeId",
+            "section",
+            "text",
+            "authority",
+            "effectiveAt",
+            "endsAt"
+          ],
+          "relationship": "Each profession has its own list. A charge keeps a copy of the words as they stood that day."
         },
         {
           "title": "Conflict declaration",
@@ -6510,7 +7216,8 @@
             "terms",
             "startsAt",
             "endsAt",
-            "status"
+            "status",
+            "authorizationId"
           ],
           "relationship": "A case can end in several, such as supervised work and a fine. An emergency order is one, too."
         },
@@ -6630,7 +7337,11 @@
             "amount",
             "status",
             "howWorkedOut",
-            "dueAt"
+            "dueAt",
+            "chargedTo",
+            "kind",
+            "periodStart",
+            "periodEnd"
           ],
           "relationship": "Applying, renewing, being late and coming back each have their own fee."
         },
@@ -6686,7 +7397,9 @@
             "recordedAt",
             "paymentReceivedId",
             "reversesId",
-            "reason"
+            "reason",
+            "refundCheck",
+            "refundCameBackAt"
           ],
           "relationship": "Each charge, payment, refund or write-off is one entry on a fee or a debt."
         },
@@ -6701,7 +7414,8 @@
             "serviceRef",
             "unapplied",
             "status",
-            "returnedAt"
+            "returnedAt",
+            "returnedReason"
           ],
           "relationship": "One payment can cover several fees, such as an employer’s payment for ten renewals."
         },
@@ -6825,6 +7539,23 @@
           "relationship": "Each letter belongs to an application, a license, a complaint or a case."
         },
         {
+          "title": "Group message",
+          "key": "groupMessageId",
+          "fields": [
+            "authorizationTypeId",
+            "whoGetsIt",
+            "title",
+            "text",
+            "isUrgent",
+            "writtenBy",
+            "approvedBy",
+            "sentAt",
+            "sentCount",
+            "cameBackCount"
+          ],
+          "relationship": "One message to everyone with a kind of license, or to a part of them, such as one county."
+        },
+        {
           "title": "Contact",
           "key": "contactId",
           "fields": [
@@ -6940,6 +7671,21 @@
           "field": "licenseHolderId"
         },
         {
+          "parent": "licenseHolderId",
+          "child": "pastOffenseId",
+          "field": "licenseHolderId"
+        },
+        {
+          "parent": "regulatoryApplicationId",
+          "child": "pastOffenseId",
+          "field": "regulatoryApplicationId"
+        },
+        {
+          "parent": "pastRecordRequestId",
+          "child": "pastOffenseId",
+          "field": "pastRecordRequestId"
+        },
+        {
           "parent": "authorizationTypeId",
           "child": "authorizationRequirementId",
           "field": "authorizationTypeId"
@@ -7035,6 +7781,46 @@
           "field": "authorizationId"
         },
         {
+          "parent": "approvedCourseId",
+          "child": "qualificationId",
+          "field": "approvedCourseId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "courseProviderId",
+          "field": "authorizationTypeId"
+        },
+        {
+          "parent": "courseProviderId",
+          "child": "approvedCourseId",
+          "field": "courseProviderId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "approvedCourseId",
+          "field": "authorizationTypeId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "examSittingId",
+          "field": "authorizationTypeId"
+        },
+        {
+          "parent": "examSittingId",
+          "child": "examSeatId",
+          "field": "examSittingId"
+        },
+        {
+          "parent": "licenseHolderId",
+          "child": "examSeatId",
+          "field": "licenseHolderId"
+        },
+        {
+          "parent": "regulatoryApplicationId",
+          "child": "examSeatId",
+          "field": "regulatoryApplicationId"
+        },
+        {
           "parent": "licenseHolderId",
           "child": "examChangeId",
           "field": "licenseHolderId"
@@ -7095,6 +7881,56 @@
           "field": "authorizationTypeId"
         },
         {
+          "parent": "siteId",
+          "child": "authorizationId",
+          "field": "siteId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "licenseProofId",
+          "field": "authorizationId"
+        },
+        {
+          "parent": "feeId",
+          "child": "licenseProofId",
+          "field": "feeId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "licenseListId",
+          "field": "authorizationTypeId"
+        },
+        {
+          "parent": "feeId",
+          "child": "licenseListId",
+          "field": "feeId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "publicPaperId",
+          "field": "authorizationId"
+        },
+        {
+          "parent": "siteId",
+          "child": "publicPaperId",
+          "field": "siteId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "businessOwnerId",
+          "field": "authorizationId"
+        },
+        {
+          "parent": "licenseHolderId",
+          "child": "renewalPermissionId",
+          "field": "licenseHolderId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "renewalPermissionId",
+          "field": "authorizationId"
+        },
+        {
           "parent": "regulatoryApplicationId",
           "child": "authorizationConditionId",
           "field": "regulatoryApplicationId"
@@ -7153,6 +7989,26 @@
           "parent": "regulatoryComplaintId",
           "child": "reporterDetailsId",
           "field": "regulatoryComplaintId"
+        },
+        {
+          "parent": "regulatoryComplaintId",
+          "child": "casePartyId",
+          "field": "regulatoryComplaintId"
+        },
+        {
+          "parent": "enforcementCaseId",
+          "child": "casePartyId",
+          "field": "enforcementCaseId"
+        },
+        {
+          "parent": "licenseHolderId",
+          "child": "casePartyId",
+          "field": "licenseHolderId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "casePartyId",
+          "field": "authorizationId"
         },
         {
           "parent": "regulatoryComplaintId",
@@ -7225,6 +8081,16 @@
           "field": "regulatoryComplaintId"
         },
         {
+          "parent": "citableRuleId",
+          "child": "chargeId",
+          "field": "citableRuleId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "citableRuleId",
+          "field": "authorizationTypeId"
+        },
+        {
           "parent": "enforcementCaseId",
           "child": "declarationId",
           "field": "enforcementCaseId"
@@ -7243,6 +8109,11 @@
           "parent": "sanctionGuideId",
           "child": "sanctionId",
           "field": "sanctionGuideId"
+        },
+        {
+          "parent": "authorizationId",
+          "child": "sanctionId",
+          "field": "authorizationId"
         },
         {
           "parent": "authorizationTypeId",
@@ -7393,6 +8264,11 @@
           "parent": "enforcementCaseId",
           "child": "messageId",
           "field": "enforcementCaseId"
+        },
+        {
+          "parent": "authorizationTypeId",
+          "child": "groupMessageId",
+          "field": "authorizationTypeId"
         },
         {
           "parent": "licenseHolderId",
@@ -8178,7 +9054,7 @@
               {
                 "ui": "buttons",
                 "items": [
-                  "Check a whole list",
+                  "Print this page",
                   {
                     "label": "Make a complaint",
                     "to": "screen.complain"
@@ -8186,6 +9062,83 @@
                   {
                     "label": "What a license takes",
                     "to": "screen.guide"
+                  },
+                  {
+                    "label": "License lists",
+                    "to": "screen.lists"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.lists",
+          "title": "License lists",
+          "component": "component.publicpage",
+          "type": "search",
+          "purpose": "Builds a list of license holders, once or on a schedule, from what the public may see.",
+          "personas": [
+            "role.public"
+          ],
+          "requirements": [
+            "req.lists"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Build a list"
+              },
+              {
+                "ui": "search",
+                "label": "Which licenses?",
+                "items": [
+                  "License type",
+                  "Status",
+                  "City or county"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Registered nurses in Easton",
+                "items": [
+                  "Name",
+                  "License",
+                  "Status",
+                  "Ends"
+                ],
+                "requirement": "req.lists"
+              },
+              {
+                "ui": "form",
+                "label": "Follow this list",
+                "items": [
+                  "Send it to",
+                  "How often?",
+                  "File type"
+                ],
+                "requirement": "req.lists"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "A home address is here only when the person chose to show it.",
+                "requirement": "req.lists"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Download",
+                  "Upload my staff list",
+                  {
+                    "label": "Look up a license",
+                    "to": "screen.lookup"
                   }
                 ]
               }
@@ -8516,6 +9469,14 @@
                   {
                     "label": "Come back to work",
                     "to": "screen.comeback"
+                  },
+                  {
+                    "label": "Send proof",
+                    "to": "screen.sendproof"
+                  },
+                  {
+                    "label": "Change my business",
+                    "to": "screen.business"
                   },
                   {
                     "label": "Answer charges",
@@ -8937,6 +9898,142 @@
           }
         },
         {
+          "id": "screen.sendproof",
+          "title": "Send proof of my license",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Sends proof of a license to another state or an employer, and shows when it arrived.",
+          "personas": [
+            "role.holder"
+          ],
+          "requirements": [
+            "req.proof"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Where should it go?"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "New request",
+                "items": [
+                  "Which license?",
+                  "State or employer",
+                  "What do they need?"
+                ],
+                "requirement": "req.proof"
+              },
+              {
+                "ui": "table",
+                "label": "Sent before",
+                "items": [
+                  "To",
+                  "Asked",
+                  "Sent",
+                  "Accepted"
+                ],
+                "requirement": "req.proof"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Proof costs $20 for each place. Printing your own license is free."
+              },
+              {
+                "ui": "notice",
+                "label": "The letter shows any public discipline.",
+                "requirement": "req.proof"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Pay and send",
+                  "Print my license",
+                  "Order a new card",
+                  {
+                    "label": "My licenses",
+                    "to": "screen.home"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.business",
+          "title": "Change my business",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Tells a business what a move, a sale or a rebuilt shop means for its license.",
+          "personas": [
+            "role.holder"
+          ],
+          "requirements": [
+            "req.place"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "What is changing?"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "The change",
+                "items": [
+                  "New owner, new place or rebuilt shop?",
+                  "From what day?",
+                  "New address"
+                ],
+                "requirement": "req.place"
+              },
+              {
+                "ui": "table",
+                "label": "Owners",
+                "items": [
+                  "Name",
+                  "Share",
+                  "From",
+                  "Until"
+                ],
+                "requirement": "req.place"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "A rebuilt shop keeps its license number. A new owner has to apply.",
+                "requirement": "req.place"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  {
+                    "label": "Apply",
+                    "to": "screen.apply"
+                  },
+                  {
+                    "label": "My licenses",
+                    "to": "screen.home"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.renew",
           "title": "Renew",
           "component": "component.portal",
@@ -9004,6 +10101,74 @@
                   {
                     "label": "My licenses",
                     "to": "screen.home"
+                  },
+                  {
+                    "label": "Who may renew for me",
+                    "to": "screen.helpers"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.helpers",
+          "title": "Who may renew for me",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Lets a holder choose an employer that may renew or pay, and take that back.",
+          "personas": [
+            "role.holder"
+          ],
+          "requirements": [
+            "req.helper"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Who may renew for me"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Employers",
+                "items": [
+                  "Employer",
+                  "May renew",
+                  "May pay",
+                  "Until"
+                ],
+                "requirement": "req.helper"
+              },
+              {
+                "ui": "form",
+                "label": "Add an employer",
+                "items": [
+                  "Name",
+                  "What may they do?",
+                  "Until when?"
+                ],
+                "requirement": "req.helper"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "You answer the questions about conduct and health yourself. Your employer never sees them.",
+                "requirement": "req.helper"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  "End a permission",
+                  {
+                    "label": "Renew",
+                    "to": "screen.renew"
                   }
                 ]
               }
@@ -9386,6 +10551,10 @@
                   {
                     "label": "Report an employee",
                     "to": "screen.employer"
+                  },
+                  {
+                    "label": "Ask for a course to count",
+                    "to": "screen.askcourse"
                   }
                 ]
               }
@@ -9520,6 +10689,144 @@
                   {
                     "label": "Confirm training",
                     "to": "screen.confirmtraining"
+                  },
+                  {
+                    "label": "My staff’s licenses",
+                    "to": "screen.staff"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.staff",
+          "title": "My staff’s licenses",
+          "component": "component.portal",
+          "type": "queue",
+          "purpose": "Lets an employer renew and pay for the people who allowed it.",
+          "personas": [
+            "role.confirmer"
+          ],
+          "requirements": [
+            "req.helper"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Easton Hospital"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "212 · Staff",
+                  "10 · Due this month",
+                  "3 · No permission yet"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Due this month",
+                "items": [
+                  "Name",
+                  "License",
+                  "Ends",
+                  "You may"
+                ],
+                "requirement": "req.helper"
+              },
+              {
+                "ui": "upload",
+                "label": "Send a new staff list",
+                "requirement": "req.helper"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "One payment can cover everyone you pick."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Pay for these",
+                  "Ask for permission",
+                  {
+                    "label": "Report an employee",
+                    "to": "screen.employer"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.askcourse",
+          "title": "Ask for a course to count",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Takes a course provider’s request, and shows which courses are approved.",
+          "personas": [
+            "role.confirmer"
+          ],
+          "requirements": [
+            "req.approvecourse"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Your courses"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "New course",
+                "items": [
+                  "Title",
+                  "Topic",
+                  "Hours",
+                  "Which licenses?"
+                ],
+                "requirement": "req.approvecourse"
+              },
+              {
+                "ui": "upload",
+                "label": "Add the outline",
+                "requirement": "req.approvecourse"
+              },
+              {
+                "ui": "table",
+                "label": "Approved",
+                "items": [
+                  "Number",
+                  "Course",
+                  "Hours",
+                  "Until"
+                ],
+                "requirement": "req.approvecourse"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Each request costs $25."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Pay and send",
+                  {
+                    "label": "Confirm training",
+                    "to": "screen.confirmtraining"
                   }
                 ]
               }
@@ -9619,6 +10926,10 @@
                   {
                     "label": "Files",
                     "to": "screen.files"
+                  },
+                  {
+                    "label": "Exam day",
+                    "to": "screen.examday"
                   }
                 ]
               }
@@ -9637,7 +10948,8 @@
           "requirements": [
             "req.complete",
             "req.training",
-            "req.assist"
+            "req.assist",
+            "req.close"
           ],
           "layout": {
             "header": [
@@ -9673,6 +10985,17 @@
                   "your old state’s confirmation, and your fingerprint result."
                 ],
                 "requirement": "req.complete"
+              },
+              {
+                "ui": "table",
+                "label": "Close soon",
+                "items": [
+                  "Application",
+                  "Waiting for",
+                  "Warned",
+                  "Closes"
+                ],
+                "requirement": "req.close"
               }
             ],
             "aside": [
@@ -9915,6 +11238,78 @@
           }
         },
         {
+          "id": "screen.examday",
+          "title": "Exam day",
+          "component": "component.workspace",
+          "type": "detail",
+          "purpose": "Runs an exam that the office gives itself, from the seats to the scores.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.officeexam"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Court reporters · May 8, 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "12 of 20 · Seats taken",
+                  "11 · Signed in"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "People",
+                "items": [
+                  "Name",
+                  "Part",
+                  "Signed in",
+                  "Score"
+                ],
+                "requirement": "req.officeexam"
+              },
+              {
+                "ui": "form",
+                "label": "New exam day",
+                "items": [
+                  "Exam and part",
+                  "Day and place",
+                  "Seats",
+                  "Who leads it"
+                ],
+                "requirement": "req.officeexam"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Passing score: 75. It was set on January 4 and can’t change now.",
+                "requirement": "req.officeexam"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Give a seat",
+                  "Enter the scores",
+                  {
+                    "label": "My work",
+                    "to": "screen.mywork"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "screen.letters",
           "title": "Letters",
           "component": "component.workspace",
@@ -9995,7 +11390,8 @@
           ],
           "requirements": [
             "req.renewcheck",
-            "req.coursecheck"
+            "req.coursecheck",
+            "req.reston"
           ],
           "layout": {
             "header": [
@@ -10033,6 +11429,17 @@
                   "Due"
                 ],
                 "requirement": "req.coursecheck"
+              },
+              {
+                "ui": "table",
+                "label": "Waiting for another license",
+                "items": [
+                  "Holder",
+                  "License",
+                  "Rests on",
+                  "Status"
+                ],
+                "requirement": "req.reston"
               }
             ],
             "aside": [
@@ -10057,6 +11464,82 @@
                   {
                     "label": "My work",
                     "to": "screen.mywork"
+                  },
+                  {
+                    "label": "Approve courses",
+                    "to": "screen.approvecourses"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.approvecourses",
+          "title": "Approve courses",
+          "component": "component.workspace",
+          "type": "queue",
+          "purpose": "Lists the courses and providers that ask to be approved, with what the rule needs.",
+          "personas": [
+            "role.specialist"
+          ],
+          "requirements": [
+            "req.approvecourse"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Courses to decide"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "14 · Waiting",
+                  "3 · For the board"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Waiting",
+                "items": [
+                  "Course",
+                  "Provider",
+                  "Hours",
+                  "Asked on"
+                ],
+                "requirement": "req.approvecourse"
+              },
+              {
+                "ui": "form",
+                "label": "Your decision",
+                "items": [
+                  "Hours that count",
+                  "Topic",
+                  "Good until",
+                  "Reason, if you refuse"
+                ],
+                "requirement": "req.approvecourse"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "This provider is named in the rule. All of its courses count already."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Approve",
+                  "Refuse",
+                  "Send to the board",
+                  {
+                    "label": "Renewals",
+                    "to": "screen.renewals"
                   }
                 ]
               }
@@ -10380,7 +11863,8 @@
           "requirements": [
             "req.fee",
             "req.debt",
-            "req.closeout"
+            "req.closeout",
+            "req.returned"
           ],
           "layout": {
             "header": [
@@ -10430,6 +11914,17 @@
                   "Decision"
                 ],
                 "requirement": "req.fee"
+              },
+              {
+                "ui": "table",
+                "label": "Failed or came back",
+                "items": [
+                  "Who",
+                  "What happened",
+                  "Amount",
+                  "Pay by"
+                ],
+                "requirement": "req.returned"
               }
             ],
             "aside": [
@@ -10795,6 +12290,75 @@
                   {
                     "label": "Office overview",
                     "to": "screen.overview"
+                  },
+                  {
+                    "label": "Write to a profession",
+                    "to": "screen.tellall"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.tellall",
+          "title": "Write to a profession",
+          "component": "component.workspace",
+          "type": "form",
+          "purpose": "Sends one message to everyone with a kind of license, after someone else approves it.",
+          "personas": [
+            "role.manager"
+          ],
+          "requirements": [
+            "req.tellall"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "New message"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Message",
+                "items": [
+                  "Who gets it?",
+                  "Subject",
+                  "Message",
+                  "Is it urgent?"
+                ],
+                "requirement": "req.tellall"
+              },
+              {
+                "ui": "table",
+                "label": "Sent",
+                "items": [
+                  "Subject",
+                  "Sent on",
+                  "People",
+                  "Came back"
+                ],
+                "requirement": "req.tellall"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "14,200 electricians will get this.",
+                "requirement": "req.tellall"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Ask for approval",
+                  "Send a test to me",
+                  {
+                    "label": "Rules",
+                    "to": "screen.rules"
                   }
                 ]
               }
@@ -11065,7 +12629,8 @@
           "requirements": [
             "req.tellholder",
             "req.investigate",
-            "req.assist"
+            "req.assist",
+            "req.people"
           ],
           "layout": {
             "header": [
@@ -11111,6 +12676,17 @@
                   "Reason for waiting"
                 ],
                 "requirement": "req.tellholder"
+              },
+              {
+                "ui": "table",
+                "label": "People in this case",
+                "items": [
+                  "Name",
+                  "Role",
+                  "Spoken for by",
+                  "Result"
+                ],
+                "requirement": "req.people"
               }
             ],
             "aside": [

@@ -309,6 +309,18 @@ Inspections and enforcement became a core domain in December 2026, and we tested
 | [Food establishment inspection system](https://hiepro.ehawaii.gov/resources/6621/Specifications-RFQ%20Inspection%20System-SANfinal2nbpo%20(3).pdf) | Hawaii Department of Health, undated | Short specifications for a food inspection system, with a colored sign at each door. | Probably about ten years old. Done. |
 | [Permitting system for environmental health, RFP 834](https://clark.wa.gov/sites/default/files/2022-08/_RFP%20834%20Software%20and%20Implementation%20Svcs%20for%20a%20Permitting%20Solution%20for%20EHF.pdf) | Clark County, Washington | About 180 items for health inspections and code enforcement. | The best next test. |
 
+## Professional and business licensing
+
+Professional and business licensing became a core domain in December 2026, and we tested it against the first four documents below in [rfi-analysis-licensing.md](rfi-analysis-licensing.md).
+
+| Document | Issuer and date | What it holds | Verdict |
+| --- | --- | --- | --- |
+| [Licensing system, detailed requirements](https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf) | Delaware Division of Professional Regulation, January 2016 | 248 requirements for 39 professions, each explained at length. | The most detailed one. Done. |
+| [Licensing system, RFP 6249 Z1, Attachment 2](https://das.nebraska.gov/materiel/purchasing/6249/6249%20Z1%20Attachment%202%20Business%20Requirements%20Traceability.pdf) | Nebraska Department of Health and Human Services, 2020 | 135 requirements for people and places in health care, and 12 instructions to vendors. | The health test. Done: the requirements. |
+| [Licensing and compliance system, RFP 212-6-0611](https://www.txcourts.gov/media/1361487/RFP-212-6-0611-JBCC-Licensing-and-Compliance-System.pdf) | Texas Judicial Branch Certification Commission, April 2016 | 164 short requirements for court reporters, guardians, process servers and interpreters. | A small office that runs its own exams. Done: sections 1.5 and 2.2. |
+| [Licensing system, request for information](https://www.governmentcontracts.us/government-contracts/opportunity-details/84798899299814408.htm?searchText=Safety) | Vermont Office of Professional Regulation, December 2025 | Seven pages of goals, with a prosecutor’s case system and a docket. | The newest one. Done. |
+| [Licensing system, RFP 2026-ADMIN-01](https://apps.das.nh.gov/NHProcurement/File/rfp-2026-admin-01.pdf) | New Hampshire, 2026 | Not read. The site refuses automated reading. | The best next test, once someone downloads it. |
+
 ## Suggested order
 
 1. North Carolina's hearings RFP against Appeals, our deepest domain. Done: see [rfi-analysis-appeals.md](rfi-analysis-appeals.md).
@@ -336,3 +348,4 @@ Inspections and enforcement became a core domain in December 2026, and we tested
 23. HUD, AmeriCorps, Justice, the Office of the National Coordinator for Health IT, the National Library of Medicine, San Diego, California State Parks and HUD’s Inspector General against ethics and financial disclosure. Done: see [rfi-analysis-ethics.md](rfi-analysis-ethics.md).
 24. New Jersey, Kitsap County, Malibu, Louisiana, Interior, the Army Corps and Sherwood against permits and plan review. Done: see [rfi-analysis-permits.md](rfi-analysis-permits.md). Boston moved to Inspections.
 25. Boston, Malibu’s code officers, the Texas Railroad Commission, HUD, FDA and Hawaii against inspections and enforcement. Done: see [rfi-analysis-inspections.md](rfi-analysis-inspections.md). Next, Clark County, Washington.
+26. Nebraska, Delaware, Texas’s court certification commission and Vermont against professional and business licensing. Done: see [rfi-analysis-licensing.md](rfi-analysis-licensing.md). Next, New Hampshire.
