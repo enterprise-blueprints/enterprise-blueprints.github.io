@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -137,7 +137,7 @@
     {
       "id": "pattern.contact",
       "title": "Public contact",
-      "description": "People reach an agency by phone, chat, email, mail or in person to ask a general question, ask about their own case, change something on it or report a problem. Each contact is recorded with its channel, how the person’s identity was checked, what they wanted, who or what answered and how it ended. The answers come from the same rules and records, so every channel gives the same answer, and a problem that can’t be resolved at once becomes a task with an owner. The Contact center domain takes contacts for all the agency’s programs. A program domain that uses the pattern names its own step, measure, the requests only its staff can resolve and the record each contact concerns.",
+      "description": "People reach an agency by phone, chat, email, mail or in person to ask a general question, ask about their own case, change something on it or report a problem. Each contact is recorded with its channel, how the person’s identity was checked, what they wanted, who or what answered and how it ended. The answers come from the same rules and records, so every channel gives the same answer, and a problem that can’t be resolved at once becomes a task with an owner, and the contact keeps the date the person was told to expect an answer. The Contact center domain takes contacts for all the agency’s programs. A program domain that uses the pattern names its own step, measure, the requests only its staff can resolve and the record each contact concerns.",
       "home": "contact",
       "capability": "cap.contact",
       "requirement": {
@@ -157,6 +157,7 @@
           "handledBy",
           "assistant",
           "resolution",
+          "responseDueAt",
           "resolvedAt",
           "handedOffTo"
         ]
@@ -229,7 +230,7 @@
     {
       "id": "pattern.debt",
       "title": "Debts owed to the agency",
-      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A state or a city follows its own law instead, which can let it record a lien, use a collection agency or go to court. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. A partial payment to a federal agency covers collection agencies’ fees first, then penalties, other administrative costs, interest and last the debt itself. A debt can be owed to someone other than the agency, such as a victim a court orders someone to repay, and the record says who. When someone owes several debts, each one says where it stands in the order they are paid. Payments, entries, a repayment plan and a request to waive the debt are records of their own. A fee uses the same payments, entries and waiver request.",
+      "description": "When someone owes the agency money, such as a benefit overpaid, a grant cost disallowed or a contract cost repaid, the agency sets up the debt with its amount and its basis and demands it promptly in writing. The demand says when to pay, generally within 30 days, the interest, penalty and administrative costs that apply if the debtor doesn’t, and the debtor’s rights: to dispute the debt, to seek review, to ask for a payment plan and, where a law allows, to ask for a waiver. Interest runs from the date of delinquency and is waived on what is paid within 30 days, and a penalty of up to six percent a year applies after 90 days. A debt still unpaid is offset against later payments, and the agency transfers it to Treasury’s Cross-Servicing program by 120 days delinquent, or by 180 days if it doesn’t rely on Treasury for offset. A state or a city follows its own law instead, which can let it record a lien, use a collection agency or go to court. A domain that uses the pattern names its own step, measure, who owes the debt and what the debtor may ask for. A partial payment to a federal agency covers collection agencies’ fees first, then penalties, other administrative costs, interest and last the debt itself. A debt can be owed to someone other than the agency, such as a victim a court orders someone to repay, and the record says who. When someone owes several debts, each one says where it stands in the order they are paid. Payments, entries, a repayment plan and a request to waive the debt are records of their own. A fee uses the same payments, entries and waiver request. Several people can owe the same debt, such as every adult in a household that was overpaid. It keeps one balance, whoever pays. A debt can be on hold, such as while an appeal or a waiver request is open, and it says why and since when, so staff know which dates and charges wait.",
       "capability": "cap.debt",
       "requirement": {
         "id": "req.debt",
@@ -254,7 +255,9 @@
           "delinquentAt",
           "transferredAt",
           "closedAt",
-          "payOrder"
+          "payOrder",
+          "holdReason",
+          "heldAt"
         ]
       }
     },
@@ -303,6 +306,21 @@
         "payPlan",
         "grade",
         "status"
+      ]
+    },
+    {
+      "id": "record.caseparty",
+      "key": "casePartyId",
+      "title": "Person in a case",
+      "description": "One person or company with a part in a case: someone who complains, the person or company it’s about, a witness, or someone who speaks for one of them. The record keeps their name, their part, whom they speak for, how to reach them, and from when to when. A case can have any number of them, so nobody has to choose one name for each side. The domain adds what its own process needs, such as consent to share who a complainant is.",
+      "fields": [
+        "name",
+        "role",
+        "speaksFor",
+        "email",
+        "phone",
+        "startsAt",
+        "endsAt"
       ]
     },
     {

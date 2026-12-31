@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -3359,6 +3359,8 @@
             "transferredAt",
             "closedAt",
             "payOrder",
+            "holdReason",
+            "heldAt",
             "serviceAgreementId"
           ],
           "relationship": "A broken service agreement may lead to one debt."

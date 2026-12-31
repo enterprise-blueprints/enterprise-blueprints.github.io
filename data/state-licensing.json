@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -7379,7 +7379,9 @@
             "delinquentAt",
             "transferredAt",
             "closedAt",
-            "payOrder"
+            "payOrder",
+            "holdReason",
+            "heldAt"
           ],
           "relationship": "A final fine, or the cost of a case, becomes one debt."
         },
@@ -7568,6 +7570,7 @@
             "handledBy",
             "assistant",
             "resolution",
+            "responseDueAt",
             "resolvedAt",
             "handedOffTo"
           ],

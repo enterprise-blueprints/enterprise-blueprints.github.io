@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1615,7 +1615,7 @@
           "capability": "cap.crevaluation",
           "measure": "measure.evaluated",
           "problem": "A parent’s complaint is dismissed because it didn’t say when the discrimination happened, which the form never asked.",
-          "statement": "The complaint portal asks in plain words, and in the complainant’s language, for what the office needs to evaluate the complaint: who was affected, the recipient or the agency’s own program, what happened and when, and why they believe it was discrimination, such as race, sex, disability or age. It asks for a characteristic, such as the person’s age or national origin, only where the complaint turns on it. It asks whether someone is filing for them, such as a parent or a lawyer, and whether they already used the recipient’s own grievance process and what it decided. It explains the 180 days for filing, which start when the complainant learned of it in an age complaint and on the day of the act in others, and lets a late complainant ask for a waiver with the reason. It shows the consent form with the complaint, and accepts a complaint by mail, email or in person as well, which staff enter. The complainant gets the case number at once. No one needs an account to file. A complainant who wants to follow the case and answer letters online signs in with Login.gov.",
+          "statement": "The complaint portal asks in plain words, and in the complainant’s language, for what the office needs to evaluate the complaint: who was affected, the recipient or the agency’s own program, what happened and when, and why they believe it was discrimination, such as race, sex, disability or age. It asks for a characteristic, such as the person’s age or national origin, only where the complaint turns on it. It asks whether someone is filing for them, such as a parent or a lawyer, and whether they already used the recipient’s own grievance process and what it decided. It explains the 180 days for filing, which start when the complainant learned of it in an age complaint and on the day of the act in others, and lets a late complainant ask for a waiver with the reason. It shows the consent form with the complaint, and accepts a complaint by mail, email or in person as well, which staff enter. The complainant gets the case number at once. No one needs an account to file. A complainant who wants to follow the case and answer letters online signs in with Login.gov. The case keeps each person as a record of their own: the complainant, anyone else who was harmed, and whoever speaks for them. Each one can say how to reach them safely and whether the office may share who they are.",
           "story": "As a complainant, I want the form to ask for everything the office needs, so my complaint isn’t dismissed for a missing detail.",
           "rule": "A complaint records the date of each act it describes and, for age discrimination, the date the complainant learned of it. One filed more than 180 days after the date that counts asks whether the complainant wants a waiver.",
           "sources": [
@@ -1635,12 +1635,15 @@
             "An age complaint about an act eight months ago that the complainant learned of last month needs no waiver.",
             "A person files without signing in and gets their letters by mail or email.",
             "A lawyer who files for a student is recorded as the student’s representative.",
-            "A complainant who already filed a grievance with the school is asked for the school’s answer."
+            "A complainant who already filed a grievance with the school is asked for the school’s answer.",
+            "Two parents who complain together are two people in one case, and each gets the letters.",
+            "A complainant who asks for no calls has that shown on every task to contact them."
           ],
           "entities": [
             "caseId",
             "allegationId",
-            "recipientId"
+            "recipientId",
+            "casePartyId"
           ]
         },
         {
@@ -1650,7 +1653,7 @@
           "capability": "cap.crevaluation",
           "measure": "measure.evaluated",
           "problem": "A complaint with three allegations is dismissed whole because one of them was late.",
-          "statement": "The intake specialist splits the complaint into allegations and checks each one: whether the recipient gets the agency’s funds or is otherwise covered, or the agency runs the program itself, whether a law the office enforces covers the basis and the issue, whether it was filed within 180 days or a waiver should be granted, and whether it has enough detail to suggest discrimination. The 180 days run from the act, or from the day the complainant learned of it in an age complaint. A disability complaint against a state or local government counts as filed on the day any federal agency first received it. The rules for an agency’s own programs can cover more than those for recipients, such as marital status or income from public assistance. Where the recipient has already decided a grievance about the same thing, the specialist reads its investigation and its answer, and can let a grievance that is still open finish first. Missing detail is asked for once, with 14 days to answer, and a consent form, where the complainant’s identity must be disclosed, with 20 days. A complaint about a recipient the office doesn’t cover goes to the agency that does.",
+          "statement": "The intake specialist splits the complaint into allegations and checks each one: whether the recipient gets the agency’s funds or is otherwise covered, or the agency runs the program itself, whether a law the office enforces covers the basis and the issue, whether it was filed within 180 days or a waiver should be granted, and whether it has enough detail to suggest discrimination. The 180 days run from the act, or from the day the complainant learned of it in an age complaint. A disability complaint against a state or local government counts as filed on the day any federal agency first received it. The rules for an agency’s own programs can cover more than those for recipients, such as marital status or income from public assistance. Where the recipient has already decided a grievance about the same thing, the specialist reads its investigation and its answer, and can let a grievance that is still open finish first. Missing detail is asked for once, with 14 days to answer, and a consent form, where the complainant’s identity must be disclosed, with 20 days. A complaint about a recipient the office doesn’t cover goes to the agency that does. Each law’s time limit, the day it counts from and whether mediation comes first are kept as data with their dates. The workspace works out the last day to file from them. An allegation names one basis, so a complaint about race and sex has two.",
           "story": "As an intake specialist, I want each allegation laid out with its checks, so I decide each one on its own merits.",
           "rule": "Each allegation is evaluated on its own, and one waits for a complainant’s answer no longer than 14 days unless the complainant asks for more time.",
           "sources": [
@@ -1667,11 +1670,15 @@
             "A complaint with three allegations shows three evaluations.",
             "An information request sent March 1 with no answer shows the allegation ready to dismiss on March 15.",
             "A disability complaint against a city that another agency received June 2 and passed on June 20 shows June 2 as its filing date.",
-            "A complaint with a grievance decision attached shows the recipient’s own findings beside the allegation."
+            "A complaint with a grievance decision attached shows the recipient’s own findings beside the allegation.",
+            "A complaint about race and sex shows two allegations, and each can end differently.",
+            "A change to a time limit applies from its date, and earlier complaints keep the old one."
           ],
           "entities": [
             "allegationId",
-            "caseId"
+            "caseId",
+            "complaintRuleId",
+            "casePartyId"
           ]
         },
         {
@@ -1913,7 +1920,7 @@
           "capability": "cap.agreements",
           "measure": "measure.implemented",
           "problem": "An agreement says the district will “improve its procedures”, and no one can tell whether it did.",
-          "statement": "The recipient’s coordinator reviews the final agreement in the recipient portal, and an official who can bind the recipient signs it. The agreement lists each step, its date and each report with its date, and states that the office may visit, interview staff and ask for more data while monitoring, that the case closes when the terms are met, and that the office will give 60 days’ notice to cure a breach before enforcing.",
+          "statement": "The recipient’s coordinator reviews the final agreement in the recipient portal, and an official who can bind the recipient signs it. The agreement lists each step, its date and each report with its date, and states that the office may visit, interview staff and ask for more data while monitoring, that the case closes when the terms are met, and that the office will give 60 days’ notice to cure a breach before enforcing. Each step is a term of its own, with its date, the proof the office wants and whether the office must approve something first.",
           "story": "As a civil rights coordinator, I want every step and date in the agreement, so the district knows exactly what it has promised.",
           "rule": "An agreement takes effect only when signed by an official who can bind the recipient, and every step in it has a date.",
           "sources": [
@@ -1923,11 +1930,13 @@
           ],
           "acceptance": [
             "An agreement with a step that has no date can’t be sent for signature.",
-            "The signer’s authority is recorded with the signature."
+            "The signer’s authority is recorded with the signature.",
+            "An agreement with six steps shows six terms, and each can be done on its own."
           ],
           "entities": [
             "agreementId",
-            "caseId"
+            "caseId",
+            "agreementTermId"
           ]
         },
         {
@@ -1986,7 +1995,7 @@
           "capability": "cap.agreementmonitoring",
           "measure": "measure.implemented",
           "problem": "The district sends its report to an old email address, and the office calls it late.",
-          "statement": "The recipient portal lists each report the agreement calls for with its date. The coordinator uploads each report with its documents, such as a revised policy, training records or the remedy given to the complainant, and asks for any change to a term or a date with the reason. A recipient with corrective actions from a compliance review sees and answers each one the same way. The coordinator sees the office’s response to each report.",
+          "statement": "The recipient portal lists each report the agreement calls for with its date. The coordinator uploads each report with its documents, such as a revised policy, training records or the remedy given to the complainant, and asks for any change to a term or a date with the reason. A recipient with corrective actions from a compliance review sees and answers each one the same way. The coordinator sees the office’s response to each report. One report can cover several terms.",
           "story": "As a civil rights coordinator, I want every report and its date in one list, with the office’s answer to each, so we finish the agreement and the case closes.",
           "rule": "Each report is sent against the term or the review finding it covers, and any change to a term or a date is asked for in writing.",
           "sources": [
@@ -1995,12 +2004,14 @@
           ],
           "acceptance": [
             "A report uploaded against step 3 shows under step 3 with its date received.",
-            "Asking for a later date records the reason."
+            "Asking for a later date records the reason.",
+            "A report on training that covers terms 2 and 3 shows under both."
           ],
           "entities": [
             "monitorReportId",
             "agreementId",
-            "findingId"
+            "findingId",
+            "agreementTermId"
           ]
         },
         {
@@ -2010,7 +2021,7 @@
           "capability": "cap.agreementmonitoring",
           "measure": "measure.reviewed",
           "problem": "Reports sit unread for months, and a district that did nothing is treated the same as one that did everything.",
-          "statement": "The investigator acknowledges each monitoring report, checks it against the agreement, through documents, interviews or a site visit where needed, and answers whether it is enough. A shortfall is put to the recipient in writing. A change to the agreement is approved in writing, added to it and sent to the complainant. Findings from a compliance review close one at a time, each when its corrective action is shown to be done, and one still open after its date goes to negotiation. When every term or corrective action is carried out, the office tells both parties that monitoring has ended and closes the case. A breach without a reason that justifies a change goes to enforcement.",
+          "statement": "The investigator acknowledges each monitoring report, checks it against the agreement, through documents, interviews or a site visit where needed, and answers whether it is enough. A shortfall is put to the recipient in writing. A change to the agreement is approved in writing, added to it and sent to the complainant. Findings from a compliance review close one at a time, each when its corrective action is shown to be done, and one still open after its date goes to negotiation. When every term or corrective action is carried out, the office tells both parties that monitoring has ended and closes the case. A breach without a reason that justifies a change goes to enforcement. The office records how it checked each term. An approved change keeps the date first agreed beside the new one, and a breach names the term and the last day to cure it.",
           "story": "As an investigator, I want each report checked against the term it covers, so I can close the case or act on a breach.",
           "rule": "A case closes only when the office has verified that every term, as approved, and every corrective action was carried out, and both parties are told.",
           "sources": [
@@ -2019,13 +2030,15 @@
           "acceptance": [
             "Closing a case with a term not verified is refused.",
             "Approving a later date adds it to the agreement and notifies the complainant.",
-            "Accepting the new policy closes that finding and leaves the one on training open."
+            "Accepting the new policy closes that finding and leaves the one on training open.",
+            "A term given a later date shows both dates."
           ],
           "entities": [
             "monitorReportId",
             "agreementId",
             "caseId",
-            "findingId"
+            "findingId",
+            "agreementTermId"
           ]
         },
         {
@@ -2261,7 +2274,7 @@
           "capability": "cap.compliancereview",
           "measure": "measure.corrected",
           "problem": "Two investigators review two school districts. One asks for the training records and the other doesn’t, so only one district is found short.",
-          "statement": "The investigator reviews each recipient with the office’s review guide. The guide lists each requirement, the standard for meeting it and the evidence to look for, such as the nondiscrimination policy, the notice to students and families, the grievance procedure and the coordinator’s training. The investigator starts from what the office already knows: the recipient’s website, its last review and the complaints about it. The notification letter gives the scope and the schedule, asks for the documents and says the recipient may answer in writing. A visit, in person or by video, opens with a meeting on its purpose and schedule and ends with one on what the reviewers saw, and the notes of both stay in the file. For each requirement the investigator records whether it is met, not met or can’t be decided yet, with the evidence.",
+          "statement": "The investigator reviews each recipient with the office’s review guide. The guide lists each requirement, the standard for meeting it and the evidence to look for, such as the nondiscrimination policy, the notice to students and families, the grievance procedure and the coordinator’s training. The investigator starts from what the office already knows: the recipient’s website, its last review and the complaints about it. The notification letter gives the scope and the schedule, asks for the documents and says the recipient may answer in writing. A visit, in person or by video, opens with a meeting on its purpose and schedule and ends with one on what the reviewers saw, and the notes of both stay in the file. For each requirement the investigator records whether it is met, not met or can’t be decided yet, with the evidence. The guide is kept as data, so a requirement that changes gets a new version and earlier reviews keep the one they used.",
           "story": "As an investigator, I want one guide with the standard for each requirement, so every recipient is held to the same test.",
           "rule": "Every requirement in the guide gets a finding of met, not met or undecided that names its evidence. No draft goes to the recipient while a finding is undecided.",
           "sources": [
@@ -2272,13 +2285,15 @@
           "acceptance": [
             "A new review lists every requirement in the guide.",
             "A finding of not met can’t be saved without its evidence.",
-            "Draft findings with one still undecided can’t be sent to the recipient."
+            "Draft findings with one still undecided can’t be sent to the recipient.",
+            "Changing a requirement in July leaves a review done in May as it was."
           ],
           "entities": [
             "findingId",
             "caseId",
             "evidenceId",
-            "recipientId"
+            "recipientId",
+            "reviewRequirementId"
           ]
         },
         {
@@ -2288,7 +2303,7 @@
           "capability": "cap.compliancereview",
           "measure": "measure.corrected",
           "problem": "A report says a district never trained its coordinator. The training was recorded in another system, and the district first sees the finding when the report is final.",
-          "statement": "Before a report is final, the office sends the draft findings through the recipient portal with a date to answer. The coordinator reads each finding and its evidence, points out an error of fact and adds the record that shows it. The investigator answers each comment and changes the finding where the evidence supports it. The comments and the answers stay with the report.",
+          "statement": "Before a report is final, the office sends the draft findings through the recipient portal with a date to answer. The coordinator reads each finding and its evidence, points out an error of fact and adds the record that shows it. The investigator answers each comment and changes the finding where the evidence supports it. The comments and the answers stay with the report. Each comment is a record of its own, with its answer and whether the finding changed.",
           "story": "As a civil rights coordinator, I want to see the draft findings with their evidence, so a mistake of fact is fixed before the report is final.",
           "rule": "No finding of not met is final until the recipient has had its chance to answer, and every comment gets a written answer.",
           "sources": [
@@ -2297,11 +2312,13 @@
           "acceptance": [
             "A comment on the training finding shows beside it with the district’s record.",
             "A report can’t be issued while a comment has no answer.",
-            "A recipient that doesn’t answer by the date is noted, and the report goes ahead."
+            "A recipient that doesn’t answer by the date is noted, and the report goes ahead.",
+            "Two comments on one finding have two answers."
           ],
           "entities": [
             "findingId",
-            "caseId"
+            "caseId",
+            "findingCommentId"
           ]
         },
         {
@@ -2917,7 +2934,11 @@
             "recipientId",
             "findingId",
             "decisionId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "complaintRuleId",
+            "casePartyId",
+            "agreementTermId",
+            "reviewRequirementId"
           ]
         },
         {
@@ -2941,7 +2962,8 @@
             "recipientId",
             "messageId",
             "decisionId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "casePartyId"
           ]
         },
         {
@@ -2966,7 +2988,9 @@
             "agreementId",
             "caseId",
             "monitorReportId",
-            "findingId"
+            "findingId",
+            "agreementTermId",
+            "findingCommentId"
           ]
         },
         {
@@ -2989,7 +3013,9 @@
             "allegationId",
             "caseId",
             "suggestionId",
-            "evidenceId"
+            "evidenceId",
+            "complaintRuleId",
+            "casePartyId"
           ],
           "limits": [
             "Never opens, dismisses or refers an allegation; only the intake specialist does.",
@@ -3118,7 +3144,9 @@
             "contactId",
             "mediationId",
             "decisionId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "casePartyId",
+            "complaintRuleId"
           ]
         },
         {
@@ -3157,7 +3185,9 @@
             "declarationId",
             "messageId",
             "findingId",
-            "recipientId"
+            "recipientId",
+            "reviewRequirementId",
+            "findingCommentId"
           ]
         },
         {
@@ -3189,7 +3219,8 @@
             "messageId",
             "findingId",
             "decisionId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "agreementTermId"
           ]
         },
         {
@@ -3218,7 +3249,8 @@
             "enforcementId",
             "justiceNoticeId",
             "allegationId",
-            "findingId"
+            "findingId",
+            "agreementTermId"
           ]
         },
         {
@@ -3290,7 +3322,12 @@
             "findingId",
             "recipientId",
             "decisionId",
-            "decisionAppealId"
+            "decisionAppealId",
+            "complaintRuleId",
+            "casePartyId",
+            "agreementTermId",
+            "reviewRequirementId",
+            "findingCommentId"
           ]
         },
         {
@@ -3339,7 +3376,9 @@
             "mediationId",
             "justiceNoticeId",
             "agreementId",
-            "findingId"
+            "findingId",
+            "complaintRuleId",
+            "casePartyId"
           ]
         },
         {
@@ -3523,6 +3562,26 @@
           "relationship": "A recipient can be the subject of many cases."
         },
         {
+          "title": "Filing rule",
+          "key": "complaintRuleId",
+          "fields": [
+            "law",
+            "basis",
+            "appliesTo",
+            "legalStandard",
+            "timeToFile",
+            "timeUnit",
+            "clockStart",
+            "canBeExtended",
+            "mediationFirst",
+            "mediationDays",
+            "findingDays",
+            "effectiveFrom",
+            "effectiveTo"
+          ],
+          "relationship": "Each rule is one law’s deadlines for one kind of complaint, with the dates it applies."
+        },
+        {
           "title": "Case",
           "key": "caseId",
           "fields": [
@@ -3530,13 +3589,9 @@
             "origin",
             "recipientId",
             "ownProgram",
-            "complainant",
-            "representative",
             "loginRef",
             "receivedAt",
             "firstFiledAt",
-            "consentRequestedAt",
-            "consentReceivedAt",
             "route",
             "status",
             "regionalOffice",
@@ -3553,13 +3608,34 @@
           "relationship": "A case begins with a complaint, a compliance review or a directed investigation of one recipient, or with a complaint about one of the agency’s own programs."
         },
         {
+          "title": "Person in a case",
+          "key": "casePartyId",
+          "fields": [
+            "caseId",
+            "name",
+            "role",
+            "speaksFor",
+            "email",
+            "phone",
+            "startsAt",
+            "endsAt",
+            "safeContact",
+            "language",
+            "mayShareIdentity",
+            "consentAskedAt",
+            "consentDueAt",
+            "consentAt"
+          ],
+          "relationship": "A case has one for the complainant, each person harmed, each representative and each witness. Each representative names whom they speak for."
+        },
+        {
           "title": "Allegation",
           "key": "allegationId",
           "fields": [
             "caseId",
             "basis",
             "characteristic",
-            "law",
+            "complaintRuleId",
             "issue",
             "dateOfAct",
             "learnedAt",
@@ -3568,7 +3644,9 @@
             "waiverDecision",
             "informationRequestedAt",
             "disposition",
-            "reason"
+            "reason",
+            "fileBy",
+            "lateReason"
           ],
           "relationship": "A case holds one or more allegations, each decided on its own."
         },
@@ -3661,19 +3739,40 @@
             "impasseLetterAt",
             "signedAt",
             "signedBy",
-            "terms",
             "reportDates",
-            "modifications",
-            "breachNoticeAt",
             "implementedAt"
           ],
           "relationship": "A case resolved by agreement has one agreement, with any approved changes."
+        },
+        {
+          "title": "Agreement term",
+          "key": "agreementTermId",
+          "fields": [
+            "agreementId",
+            "allegationId",
+            "number",
+            "action",
+            "dueAt",
+            "firstDueAt",
+            "needsApproval",
+            "proof",
+            "status",
+            "verifiedBy",
+            "verifiedAt",
+            "changeAskedAt",
+            "changeReason",
+            "changeDecision",
+            "breachNoticeAt",
+            "cureBy"
+          ],
+          "relationship": "An agreement has one for each thing the recipient will do."
         },
         {
           "title": "Monitoring report",
           "key": "monitorReportId",
           "fields": [
             "agreementId",
+            "termIds",
             "findingId",
             "dueAt",
             "receivedAt",
@@ -3682,7 +3781,7 @@
             "sufficient",
             "respondedAt"
           ],
-          "relationship": "An agreement, or a review finding with a corrective action, calls for monitoring reports by set dates."
+          "relationship": "An agreement, or a review finding with a corrective action, calls for monitoring reports by set dates. One report can cover several terms."
         },
         {
           "title": "Enforcement action",
@@ -3765,21 +3864,47 @@
           "relationship": "The office’s priorities for compliance reviews and directed investigations each lead to cases."
         },
         {
+          "title": "Review requirement",
+          "key": "reviewRequirementId",
+          "fields": [
+            "title",
+            "standard",
+            "evidenceToLookFor",
+            "complaintRuleId",
+            "effectiveFrom",
+            "effectiveTo"
+          ],
+          "relationship": "The review guide is the list of these, and each finding answers one."
+        },
+        {
           "title": "Review finding",
           "key": "findingId",
           "fields": [
             "caseId",
-            "requirement",
+            "reviewRequirementId",
             "standard",
             "result",
             "draftSentAt",
-            "recipientComment",
-            "commentAnswer",
             "correctiveAction",
             "dueAt",
             "closedAt"
           ],
           "relationship": "A compliance review has one finding for each requirement the office’s review guide lists."
+        },
+        {
+          "title": "Comment on a finding",
+          "key": "findingCommentId",
+          "fields": [
+            "findingId",
+            "text",
+            "documents",
+            "receivedAt",
+            "answer",
+            "answeredBy",
+            "answeredAt",
+            "findingChanged"
+          ],
+          "relationship": "A draft finding can have several comments from the recipient, each with its answer."
         },
         {
           "title": "Message",
@@ -3864,6 +3989,7 @@
             "handledBy",
             "assistant",
             "resolution",
+            "responseDueAt",
             "resolvedAt",
             "handedOffTo",
             "caseId"
@@ -4033,6 +4159,51 @@
           "parent": "decisionId",
           "child": "decisionAppealId",
           "field": "decisionId"
+        },
+        {
+          "parent": "caseId",
+          "child": "casePartyId",
+          "field": "caseId"
+        },
+        {
+          "parent": "casePartyId",
+          "child": "casePartyId",
+          "field": "speaksFor"
+        },
+        {
+          "parent": "complaintRuleId",
+          "child": "allegationId",
+          "field": "complaintRuleId"
+        },
+        {
+          "parent": "agreementId",
+          "child": "agreementTermId",
+          "field": "agreementId"
+        },
+        {
+          "parent": "allegationId",
+          "child": "agreementTermId",
+          "field": "allegationId"
+        },
+        {
+          "parent": "agreementTermId",
+          "child": "monitorReportId",
+          "field": "termIds"
+        },
+        {
+          "parent": "findingId",
+          "child": "findingCommentId",
+          "field": "findingId"
+        },
+        {
+          "parent": "reviewRequirementId",
+          "child": "findingId",
+          "field": "reviewRequirementId"
+        },
+        {
+          "parent": "complaintRuleId",
+          "child": "reviewRequirementId",
+          "field": "complaintRuleId"
         }
       ],
       "controls": [
@@ -5470,6 +5641,7 @@
                   "What happened, when, and when you learned of it",
                   "Why you think it was discrimination",
                   "Whether you used its grievance process, and what it decided",
+                  "How to reach you safely",
                   "Consent"
                 ],
                 "requirement": "req.file"

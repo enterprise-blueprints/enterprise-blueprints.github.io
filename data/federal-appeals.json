@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -6553,6 +6553,7 @@
             "handledBy",
             "assistant",
             "resolution",
+            "responseDueAt",
             "resolvedAt",
             "handedOffTo",
             "appealId",
@@ -6562,7 +6563,6 @@
             "deliveryId",
             "aboutMerits",
             "disclosedAt",
-            "responseDueAt",
             "filingId"
           ],
           "relationship": "An appeal can receive many contacts, such as a party’s status question or a member of Congress’s inquiry, each answered and, when by letter, delivered once. A contact about the merits also becomes a filing, so it is on the record."

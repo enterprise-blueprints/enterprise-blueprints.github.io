@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.57.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.58.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,27 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### People in a case, contact dates and debts on hold, in 0.58.0
+
+Three domains keep the people in a case as records of their own, so that record is now shared. Two patterns gained the fields that programs kept asking for.
+
+| What changed | Why |
+| --- | --- |
+| **Person in a case** (`record.caseparty`) is shared by Civil rights, Inspections and Licensing. | A case can have two complainants, a lawyer for each and any number of witnesses. One field for each side couldn’t hold them. |
+| A **contact** keeps `responseDueAt`. | It’s the date the person was told to expect an answer, and anyone who takes a later call needs it. |
+| A **debt** keeps `holdReason` and `heldAt`. | Some dates and charges wait while an appeal or a waiver request is open. |
+
+**Several people can owe one debt.** Benefit claims lists them in `debtPersonId`, because every adult in a household can owe the same overpayment. The debt keeps one balance. That record isn’t shared yet, because no other domain has it.
+
+To convert a 0.57.0 domain:
+
+- Add `responseDueAt` to `contactId`, before `resolvedAt`. The Board of Appeals had it in another place.
+- Add `holdReason` and `heldAt` to `debtId`, after `payOrder`.
+- In Civil rights, take `complainant`, `representative`, `consentRequestedAt` and `consentReceivedAt` off the case, and add `casePartyId` records.
+- In Civil rights, replace the allegation’s `law` with `complaintRuleId`. Move the agreement’s `terms`, `modifications` and `breachNoticeAt` into `agreementTermId` records.
+- In Civil rights, replace the finding’s `requirement` with `reviewRequirementId`, and move `recipientComment` and `commentAnswer` into `findingCommentId` records.
+- Set `formatVersion` to 0.58.0.
 
 ### A shared record for bargaining units, in 0.57.0
 

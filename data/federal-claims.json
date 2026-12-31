@@ -1,16 +1,16 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
   "id": "us.federal.claims",
   "topic": "Benefits",
   "title": "Federal benefit claims",
-  "summary": "An agency receives a claim for a benefit, helps gather the evidence, decides each issue, pays any award and explains the decision and how to seek review.",
-  "overview": "A claimant, often with an accredited representative, files a claim for a benefit, sometimes after an intent to file that keeps the date. The agency establishes the claim with each condition claimed and routes it to a claims processor, who tells the claimant what evidence is needed, requests records and orders any medical examination. A rating specialist decides each issue, a claims processor prepares the award and the decision letter, and a senior reviewer authorizes them before payment. A claimant who disagrees chooses a supplemental claim, a higher-level review or a Board appeal for each issue.",
+  "summary": "An agency receives a claim or an application for a benefit, helps gather the evidence, decides each issue, pays any award and explains the decision and how to seek review.",
+  "overview": "A claimant, often with an accredited representative, files a claim for a benefit, sometimes after an intent to file that keeps the date. The agency establishes the claim with each condition claimed and routes it to a claims processor, who tells the claimant what evidence is needed, requests records and orders any medical examination. A rating specialist decides each issue, a claims processor prepares the award and the decision letter, and a senior reviewer authorizes them before payment. A claimant who disagrees chooses a supplemental claim, a higher-level review or a Board appeal for each issue. A benefit based on need follows the same path with different questions. A household applies, an eligibility worker looks for an urgent need, interviews the household and checks its facts, and each rule is tested before a person decides. The household renews on time, and hears before its benefit changes.",
   "example": "A Marine Corps veteran in Dayton records an intent to file in March, then files in May for ringing in her ears and pain in both knees. The intake specialist establishes three issues, and the claims processor requests her service treatment records and private orthopedic records and orders an exam. A contract examiner completes hearing and knee questionnaires, and the rating specialist grants tinnitus and the left knee at a combined 30 percent, from the date of her intent. The right knee is denied for lack of a current diagnosis, so she asks for a higher-level review, which finds that no exam was requested for it and returns the issue to be developed.",
-  "variation": "VA decides its own disability claims with its own claims processors and raters. Social Security sends disability claims to a state Disability Determination Services office, where a disability examiner and a medical consultant decide them. Other benefits, such as pensions, education and survivors’ benefits, follow the same steps with different evidence.",
+  "variation": "VA decides its own disability claims with its own claims processors and raters. Social Security sends disability claims to a state Disability Determination Services office, where a disability examiner and a medical consultant decide them. Other benefits, such as pensions, education and survivors’ benefits, follow the same steps with different evidence. States and cities decide benefits based on need, such as food assistance, help with energy bills or property tax relief. They look at who lives in a home and what comes in and goes out, not at a disability, and each program counts the household its own way.",
   "personas": [
     {
       "id": "role.claimant",
@@ -70,6 +70,21 @@
       "painPoints": [
         "Follow-ups for records are tracked by hand.",
         "An exam report comes back without what the rating needs."
+      ]
+    },
+    {
+      "id": "role.eligibility",
+      "title": "Eligibility worker",
+      "kind": "staff",
+      "responsibility": "The eligibility worker interviews households that apply for a benefit based on need, checks their facts, tests each rule and decides, and proposes any later change.",
+      "need": "The eligibility worker needs to see what is still unproved, what is due today and how each rule counts this household.",
+      "goals": [
+        "Decide every application on time, and urgent ones first.",
+        "Never deny a household for a paper it could still send."
+      ],
+      "painPoints": [
+        "The same income is typed again for each program.",
+        "Letters that ask for proof go out late, and the household loses days it was owed."
       ]
     },
     {
@@ -280,6 +295,62 @@
               "step": "step.report-a-concern"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "process.household",
+      "title": "Decide a benefit based on need",
+      "description": "A household applies once for the help it needs. An eligibility worker looks for an urgent need, interviews the household, checks its facts and tests each rule for each benefit. A senior reviewer releases the decision, as with any award. The household then renews and reports changes, and hears before its benefit drops.",
+      "capabilities": [
+        "cap.intake",
+        "cap.eligibility",
+        "cap.development",
+        "cap.continuing",
+        "cap.debt"
+      ],
+      "steps": [
+        {
+          "id": "step.apply",
+          "persona": "role.claimant",
+          "title": "Apply for the household",
+          "handoff": "The claimant applies for their household, for one benefit or several. A name, an address and a signature are enough to start."
+        },
+        {
+          "id": "step.screen",
+          "persona": "role.eligibility",
+          "title": "Look for an urgent need",
+          "handoff": "The eligibility worker checks each application the day it arrives for a need that can’t wait, and sets when each benefit must be decided."
+        },
+        {
+          "id": "step.interview",
+          "persona": "role.eligibility",
+          "title": "Interview the household",
+          "handoff": "The eligibility worker talks with the household by phone or in person, goes through what they wrote and says what proof is still needed."
+        },
+        {
+          "id": "step.facts",
+          "persona": "role.eligibility",
+          "title": "Check the facts",
+          "handoff": "The eligibility worker checks each fact that matters, with a paper, a data match or a call, and lets the household explain a mismatch."
+        },
+        {
+          "id": "step.test",
+          "persona": "role.eligibility",
+          "title": "Test each rule and decide",
+          "handoff": "The eligibility worker records who counts for each benefit, confirms each rule’s result and sends the decision to a senior reviewer to release."
+        },
+        {
+          "id": "step.renew",
+          "persona": "role.claimant",
+          "title": "Renew or report a change",
+          "handoff": "The claimant renews before the benefit runs out, and reports a change in who lives there or what comes in."
+        },
+        {
+          "id": "step.change",
+          "persona": "role.eligibility",
+          "title": "Change a benefit with notice",
+          "handoff": "The eligibility worker proposes a cut or a stop, gives the household time to answer and carries it out only when the notice has run."
         }
       ]
     },
@@ -585,6 +656,17 @@
       "title": "Records search",
       "description": "Staff identify where records are held, search those locations and document the results.",
       "scope": "A search covers the claim file and the systems that hold its evidence and payments, for a records request, an audit or litigation, and holds what it finds."
+    },
+    {
+      "id": "cap.eligibility",
+      "title": "Eligibility determination",
+      "description": "Staff compare what a person or household has shown with each rule of a benefit, and record the numbers used and who confirmed the result.",
+      "scope": "A household can ask for several benefits at once, and each one has its own rules, limits and deadline. The rules are data with dates, so a decision can show the limit in force that day.",
+      "sources": [
+        "source.cfr-7-273-2",
+        "source.usc-42-8624",
+        "source.wac-458-16a"
+      ]
     }
   ],
   "outcomes": [
@@ -1058,6 +1140,90 @@
       "frequency": "Quarterly",
       "records": [
         "searchId"
+      ]
+    },
+    {
+      "id": "measure.needtime",
+      "outcome": "outcome.timely",
+      "kind": "result",
+      "title": "Households get a decision on time.",
+      "measure": "Issues decided by their due date",
+      "method": "The work queue compares the release of each decision with the due date its kind of benefit sets, urgent or not.",
+      "process": "process.household",
+      "owner": "role.manager",
+      "formula": "Issues for benefits based on need decided by their due date, divided by those due in the month.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "records": [
+        "issueId",
+        "benefitTypeId",
+        "decisionId"
+      ],
+      "sources": [
+        "source.cfr-7-273-2"
+      ]
+    },
+    {
+      "id": "measure.urgent",
+      "outcome": "outcome.timely",
+      "kind": "driver",
+      "title": "Urgent needs are found the first day.",
+      "measure": "Urgent issues marked on the day the application arrived",
+      "method": "The work queue compares the day each urgent need was marked with the day its application arrived.",
+      "process": "process.household",
+      "owner": "role.manager",
+      "formula": "Urgent issues marked the day the application arrived, divided by all urgent issues in the month.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "records": [
+        "issueId",
+        "claimId"
+      ],
+      "sources": [
+        "source.cfr-7-273-2",
+        "source.usc-42-8623"
+      ]
+    },
+    {
+      "id": "measure.paperwork",
+      "outcome": "outcome.accurate",
+      "kind": "result",
+      "title": "Few households are denied over paperwork.",
+      "measure": "Denials for a missing paper or interview",
+      "method": "The reports count the denials whose reason is missing proof or a missed interview, not a rule the household failed.",
+      "process": "process.household",
+      "owner": "role.manager",
+      "formula": "Denials for missing proof or a missed interview, divided by all decisions on benefits based on need in the month.",
+      "unit": "percent",
+      "direction": "lower",
+      "frequency": "Monthly",
+      "records": [
+        "decisionId",
+        "factId",
+        "eligibilityInterviewId"
+      ]
+    },
+    {
+      "id": "measure.notice",
+      "outcome": "outcome.understood",
+      "kind": "driver",
+      "title": "No benefit drops before its notice ends.",
+      "measure": "Cuts and stops that waited for their notice",
+      "method": "The claim system compares the day each change took effect with the day its notice ended.",
+      "process": "process.household",
+      "owner": "role.manager",
+      "formula": "Cuts and stops that took effect after their notice ended, or needed none by law, divided by all cuts and stops in the month.",
+      "unit": "percent",
+      "direction": "higher",
+      "frequency": "Monthly",
+      "records": [
+        "proposedChangeId",
+        "awardId"
+      ],
+      "sources": [
+        "source.cfr-7-273-13"
       ]
     }
   ],
@@ -1876,6 +2042,102 @@
       "description": "Agencies offer Login.gov on every public website where people sign in for themselves, by August 31, 2027 for high impact services and August 31, 2028 for the rest, or send OMB a notice certified by the agency head. They use its identity verification unless it doesn’t meet a service’s needs. Another sign-in may stay beside it only for a need Login.gov can’t meet or to spare many people a burden. Sites used only by organizations or by people acting for someone else are exempt."
     },
     {
+      "id": "source.cfr-7-273-1",
+      "kind": "guidance",
+      "title": "7 CFR 273.1 · Household concept",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-1.xml",
+      "checked": "2026-12-31",
+      "description": "People who live together and buy and prepare food together are one food assistance household. Spouses, and parents with their children under 22, count together even when they buy food apart."
+    },
+    {
+      "id": "source.cfr-7-273-2",
+      "kind": "guidance",
+      "title": "7 CFR 273.2 · Application processing",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-2.xml",
+      "checked": "2026-12-31",
+      "description": "A food assistance application needs only a name, an address and a signature to be filed. The agency interviews the household, gives it at least 10 days to send proof, and decides within 30 days, or seven when the need is urgent. Who caused a delay sets what is paid for the first month."
+    },
+    {
+      "id": "source.cfr-7-273-12",
+      "kind": "guidance",
+      "title": "7 CFR 273.12 · Requirements for change reporting",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-12.xml",
+      "checked": "2026-12-31",
+      "description": "A household reports certain changes, generally within 10 days, and the agency acts on them."
+    },
+    {
+      "id": "source.cfr-7-273-13",
+      "kind": "guidance",
+      "title": "7 CFR 273.13 · Notice of adverse action",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-13.xml",
+      "checked": "2026-12-31",
+      "description": "A household gets at least 10 days’ notice before its benefits are cut or stopped, with the reason, its right to a hearing and whether benefits can continue meanwhile. Some changes need no notice of their own."
+    },
+    {
+      "id": "source.cfr-7-273-14",
+      "kind": "guidance",
+      "title": "7 CFR 273.14 · Recertification",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-14.xml",
+      "checked": "2026-12-31",
+      "description": "The agency tells a household before its certification period ends how to renew. A household that applies by the 15th of the last month has applied on time."
+    },
+    {
+      "id": "source.cfr-7-273-15",
+      "kind": "guidance",
+      "title": "7 CFR 273.15 · Fair hearings",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-15.xml",
+      "checked": "2026-12-31",
+      "description": "A household has 90 days to ask for a hearing. One that asks before a cut takes effect generally keeps its benefits until the hearing is decided."
+    },
+    {
+      "id": "source.cfr-7-273-16",
+      "kind": "guidance",
+      "title": "7 CFR 273.16 · Disqualification for intentional Program violation",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-16.xml",
+      "checked": "2026-12-31",
+      "description": "A person found to have broken the program’s rules on purpose can’t take part for 12 months the first time, 24 months the second and permanently the third. Some violations bring longer periods."
+    },
+    {
+      "id": "source.cfr-7-273-18",
+      "kind": "guidance",
+      "title": "7 CFR 273.18 · Claims against households",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol4/xml/CFR-2025-title7-vol4-sec273-18.xml",
+      "checked": "2026-12-31",
+      "description": "Each adult in the household when benefits were overpaid owes the whole amount, and so can a representative who caused it. The cause can be the household’s mistake, the agency’s mistake or a deliberate violation."
+    },
+    {
+      "id": "source.usc-42-8622",
+      "kind": "guidance",
+      "title": "42 U.S.C. 8622 · Definitions for home energy assistance",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8622.htm",
+      "checked": "2026-12-31",
+      "description": "For help with energy, a household is people who live together as one economic unit and buy their home energy in common."
+    },
+    {
+      "id": "source.usc-42-8623",
+      "kind": "guidance",
+      "title": "42 U.S.C. 8623 · State allotments and energy crisis programs",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8623.htm",
+      "checked": "2026-12-31",
+      "description": "A household in an energy crisis gets some help within 48 hours of applying, or within 18 hours when life is at risk."
+    },
+    {
+      "id": "source.usc-42-8624",
+      "kind": "guidance",
+      "title": "42 U.S.C. 8624 · Applications and requirements for home energy assistance",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm",
+      "checked": "2026-12-31",
+      "description": "A state can help households below an income limit, and those already getting certain other benefits."
+    },
+    {
+      "id": "source.wac-458-16a",
+      "kind": "guidance",
+      "title": "WAC 458-16A · Washington property tax exemptions for senior citizens and people with disabilities",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=458-16A&full=true",
+      "checked": "2026-12-31",
+      "description": "A homeowner’s relief depends on the combined income of the owner, a spouse or partner and any co-owner who lives there, against three limits set by county. Each past year needs its own application, and the assessor asks for a renewal at least every six years."
+    },
+    {
       "id": "source.learn-benefit-finder",
       "kind": "learning",
       "title": "USAGov · Benefit finder",
@@ -1976,10 +2238,17 @@
               "source.oig-nwq",
               "source.va-after"
             ]
+          },
+          {
+            "text": "Benefits based on need turn on the household. A state decides food assistance within 30 days, or seven when the need is urgent, after an interview and at least 10 days to send proof. Help in an energy crisis is due within 48 hours, or 18 when life is at risk.",
+            "sources": [
+              "source.cfr-7-273-2",
+              "source.usc-42-8623"
+            ]
           }
         ],
-        "includes": "The model covers intents to file, filing, establishing claims and their issues, routing, evidence notices, records requests and follow-ups, medical examinations, readiness, rating, awards and payment, decision letters, authorization, choosing a review, higher-level review, correcting duty to assist errors, workload and quality review, and accredited representatives.",
-        "excludes": "The model leaves out Board appeals, which the Board of Appeals domain covers, the medical care itself, fee and accreditation proceedings for representatives, the collection of overpayments after the debt and its notice are set up, which the agency’s debt management center carries out, choosing and overseeing fiduciaries, which the agency’s fiduciary office does, and benefits such as education and home loans that need no disability decision.",
+        "includes": "The model covers intents to file, filing, establishing claims and their issues, routing, evidence notices, records requests and follow-ups, medical examinations, readiness, rating, awards and payment, decision letters, authorization, choosing a review, higher-level review, correcting duty to assist errors, workload and quality review, and accredited representatives. It also covers benefits based on need, such as food, energy or property tax relief. That runs from applying for a household, urgent needs and the interview to checking facts, who counts and testing each rule. It includes renewals, changes with notice and overpayments that several people owe.",
+        "excludes": "The model leaves out Board appeals, which the Board of Appeals domain covers, the medical care itself, fee and accreditation proceedings for representatives, the collection of overpayments after the debt and its notice are set up, which the agency’s debt management center carries out, choosing and overseeing fiduciaries, which the agency’s fiduciary office does, and benefits such as education and home loans. For benefits based on need, it leaves out work requirements, benefit cards and the data matches that states run for food assistance and Medicaid. A fair hearing goes to the Board of Appeals domain.",
         "environment": [
           {
             "title": "A claimant-friendly law",
@@ -1992,6 +2261,10 @@
           {
             "title": "Contract exams",
             "description": "Most exams are done by contractors the agency oversees, so the quality of a report depends on the request and on oversight."
+          },
+          {
+            "title": "Households, not only individuals",
+            "description": "For a benefit based on need, who lives in the home and what they earn decide the result, and both can change any month."
           }
         ],
         "glossary": [
@@ -2066,6 +2339,24 @@
             "term": "Backlog",
             "definition": "Rating claims pending more than 125 days.",
             "record": "claimId"
+          },
+          {
+            "id": "term.household",
+            "term": "Household",
+            "definition": "The people a program counts together. Each program has its own rule, so one home can be two households.",
+            "record": "householdCountId"
+          },
+          {
+            "id": "term.urgent",
+            "term": "Urgent need",
+            "definition": "A need that can’t wait for the ordinary deadline, such as no food or no heat. Food assistance calls the faster decision expedited service.",
+            "record": "issueId"
+          },
+          {
+            "id": "term.adverse",
+            "term": "Notice of adverse action",
+            "definition": "The notice a household gets before a benefit is cut or stopped.",
+            "record": "proposedChangeId"
           }
         ]
       },
@@ -2093,6 +2384,7 @@
           "id": "group.deciding",
           "title": "Deciding and paying",
           "capabilities": [
+            "cap.eligibility",
             "cap.rating",
             "cap.awards",
             "cap.approval",
@@ -2231,6 +2523,27 @@
           "requirements": [
             "req.hlr",
             "req.correct"
+          ]
+        },
+        {
+          "id": "challenge.household",
+          "title": "Families lose help over paperwork",
+          "description": "Households that qualify are denied or cut off for a missed interview, a missing paper or a renewal that went astray, then apply again from the start.",
+          "causes": [
+            "Urgent needs wait in the same line as everything else.",
+            "Each program counts the household its own way, and staff copy one count into another.",
+            "Notices say what to send without saying why, or arrive after the change."
+          ],
+          "requirements": [
+            "req.apply",
+            "req.urgent",
+            "req.interview",
+            "req.facts",
+            "req.household",
+            "req.eligibility",
+            "req.renew",
+            "req.change",
+            "req.debtors"
           ]
         }
       ]
@@ -3119,6 +3432,250 @@
             "searchId",
             "claimId"
           ]
+        },
+        {
+          "id": "req.apply",
+          "title": "Apply once for a household",
+          "step": "step.apply",
+          "capability": "cap.intake",
+          "measure": "measure.needtime",
+          "problem": "Families fill in the same facts for each program, and an application missing one paper is turned away at the door.",
+          "statement": "A person applies online, by mail, by phone or at an office for the benefits their household needs, and one application can ask for several. It is filed as soon as it has a name, an address and a signature, which can be written, electronic, recorded on a call or given by gesture in an interview. The rest can follow. The person lists who lives in the home and how they’re related, and each income, expense and asset with whose it is and how often. They can give a safe way to reach them, say they have no fixed address and name someone to act for them. The application shows what is still missing, and each kind of benefit asked for becomes an issue with its own due date.",
+          "story": "As a parent, I want to apply once for the help my family needs, so I don’t lose a week proving the same thing to three offices.",
+          "rule": "An application with a name, an address and a signature is filed the day it arrives, however much is still missing. Nobody is turned away or told to come back with more.",
+          "sources": [
+            "source.cfr-7-273-2",
+            "source.wac-458-16a"
+          ],
+          "acceptance": [
+            "An application with a name, an address and a signature, and nothing else, is filed that day and lists what is missing.",
+            "One application for food and energy help opens two issues with two due dates.",
+            "A person who asks for no voicemail has that shown on every contact and callback.",
+            "A homeowner who asks for tax relief for two past years has an application for each year."
+          ],
+          "entities": [
+            "claimId",
+            "claimantId",
+            "issueId",
+            "householdMemberId",
+            "financialItemId",
+            "benefitTypeId"
+          ]
+        },
+        {
+          "id": "req.urgent",
+          "title": "Find an urgent need the first day",
+          "step": "step.screen",
+          "capability": "cap.eligibility",
+          "measure": "measure.urgent",
+          "problem": "A family with no food or no heat waits in the same line as everyone else, because nobody read the application until the second week.",
+          "statement": "Each application is checked the day it arrives for a need that can’t wait, such as almost no income or a shut-off notice. An urgent issue gets the shorter deadline its kind of benefit sets, which can be in days or in hours, and moves to the front of the queue. If staff find the need later, the urgent clock starts then, and the record says why it was missed. A fact that can wait is marked, so an urgent benefit can start before it is proved.",
+          "story": "As an eligibility worker, I want urgent applications to stand out the morning they arrive, so no one waits a month for food.",
+          "rule": "Every application is checked for an urgent need the day it arrives. An urgent need found late gets the full urgent deadline from the time it was found, never the ordinary one.",
+          "sources": [
+            "source.cfr-7-273-2",
+            "source.usc-42-8623"
+          ],
+          "acceptance": [
+            "A household with less income than its rent shows as urgent the day it applies, with a due date seven days later.",
+            "An energy crisis reported at 2:00 p.m. on Monday is due by 2:00 p.m. on Wednesday.",
+            "An urgent need found on day 12 is due on day 19, and the record says why it was missed."
+          ],
+          "entities": [
+            "issueId",
+            "claimId",
+            "benefitTypeId",
+            "taskId"
+          ]
+        },
+        {
+          "id": "req.interview",
+          "title": "Interview the household",
+          "step": "step.interview",
+          "capability": "cap.development",
+          "measure": "measure.paperwork",
+          "problem": "Interviews are set for working hours by letter, people miss them, and the denial follows without another chance.",
+          "statement": "The eligibility worker sets an interview at a time the household can keep, by phone unless they ask to meet, with an interpreter where one is needed. The worker goes through the application with them, corrects what was misunderstood and lists the proof still needed. A household that misses its interview gets a notice that day which says how to set another. A kind of benefit that needs no interview skips this step.",
+          "story": "As a parent with a job, I want an interview I can take on my break, so I don’t lose the benefit or the day’s pay.",
+          "rule": "A missed interview is never by itself a denial. The household is told the same day how to set another, and has until the due date to do it.",
+          "sources": [
+            "source.cfr-7-273-2"
+          ],
+          "acceptance": [
+            "A missed interview sends a notice that day with a way to choose another time.",
+            "A household that asks to meet in person is never held to a phone interview.",
+            "An interview held in another language records the language and the interpreter."
+          ],
+          "entities": [
+            "eligibilityInterviewId",
+            "claimId",
+            "messageId"
+          ]
+        },
+        {
+          "id": "req.facts",
+          "title": "Check each fact, and let the household explain",
+          "step": "step.facts",
+          "capability": "cap.development",
+          "measure": "measure.paperwork",
+          "problem": "Households get a list of papers with no reason for each, and a mismatch in a database ends the benefit before anyone asks about it.",
+          "statement": "Each fact that has to be proved is its own line: what it is, whose it is, what would prove it, when it was asked for and when it is due. A paper, a match with another agency’s data, a signed statement or a call to someone who knows can prove it, and one paper can prove several. The worker offers help getting what is hard to get. When a source disagrees with the household, the household sees what the source says and can explain before anything is decided, and both stay in the file.",
+          "story": "As a claimant, I want to know exactly which paper you need and why, so I don’t send a folder and still get denied.",
+          "rule": "A household has at least 10 days to send proof, or longer where the program says so. A mismatch is a question, not an answer. Nothing is denied, cut or stopped on one until the household has had its chance to explain, unless the law treats the source as proof.",
+          "sources": [
+            "source.cfr-7-273-2"
+          ],
+          "acceptance": [
+            "A request for pay stubs names the job, the weeks and the date they are due, at least 10 days away.",
+            "One lease proves both the address and the rent.",
+            "A wage match the household disputes shows the match and the explanation side by side.",
+            "A neighbor who confirms where the household lives is recorded with the date of the call."
+          ],
+          "entities": [
+            "factId",
+            "claimId",
+            "issueId",
+            "householdMemberId",
+            "financialItemId",
+            "documentId"
+          ]
+        },
+        {
+          "id": "req.household",
+          "title": "Count the right people for each benefit",
+          "step": "step.test",
+          "capability": "cap.eligibility",
+          "measure": "measure.accuracy",
+          "problem": "One program’s household is copied into another, so a roommate’s wages end a family’s food assistance.",
+          "statement": "The household is listed once, and each benefit records who counts for it. A person can count, not count, or have only their income counted, and the record says why. The size used for each limit comes from that count, never from the number of people at the address.",
+          "story": "As an eligibility worker, I want to say who counts for food and who counts for energy, so each decision rests on the right family.",
+          "rule": "Each benefit has its own count of the household, with a reason for anyone who lives there and doesn’t count.",
+          "sources": [
+            "source.cfr-7-273-1",
+            "source.usc-42-8622",
+            "source.wac-458-16a"
+          ],
+          "acceptance": [
+            "A sister who buys her own food isn’t counted for food assistance, and is counted for the energy bill the home shares.",
+            "A co-owner who lives in the house has their income counted for property tax relief.",
+            "A household size that doesn’t match the count can’t be used for a limit."
+          ],
+          "entities": [
+            "householdCountId",
+            "householdMemberId",
+            "issueId"
+          ]
+        },
+        {
+          "id": "req.eligibility",
+          "title": "Test each rule and show the numbers",
+          "step": "step.test",
+          "capability": "cap.eligibility",
+          "measure": "measure.accuracy",
+          "problem": "A denial says “over income” and nothing more, and nobody can say later which limit was used.",
+          "statement": "Each kind of benefit has its rules as data: the test, the limit for each household size and place, what passing gives and the dates it applies. The claim system sets each rule beside the household’s proved numbers and suggests a result. The eligibility worker confirms or changes it, and says why when they change it. The worker also checks whether anyone is barred from the program and until when. The decision shows each rule with the limit and the amount used, copied as they were that day. If something is still missing on the due date, the notice says what caused the delay and the last day the household can finish without applying again. The decision then goes to a senior reviewer to release.",
+          "story": "As a claimant, I want to see the limit and the number you used for me, so I can tell whether you got it right.",
+          "rule": "A person confirms every result, and no benefit is denied by the system alone. Each result keeps the rule, the limit and the amount as they were on the day. When the agency caused a delay, the household doesn’t lose the benefit for it.",
+          "sources": [
+            "source.cfr-7-273-2",
+            "source.cfr-7-273-16",
+            "source.usc-42-8624",
+            "source.wac-458-16a"
+          ],
+          "acceptance": [
+            "A denial for income shows the household size, the limit and the income counted.",
+            "Raising a limit on October 1 doesn’t change a decision made in September.",
+            "A household already on food assistance passes the energy program’s test through that rule.",
+            "A person barred until next June shows as barred, and the rest of the household is still decided.",
+            "A household denied for a missing paper that sends it before its last day is decided without a new application."
+          ],
+          "entities": [
+            "eligibilityRuleId",
+            "eligibilityResultId",
+            "issueId",
+            "benefitTypeId",
+            "disqualificationId",
+            "decisionId",
+            "referenceId"
+          ]
+        },
+        {
+          "id": "req.renew",
+          "title": "Renew on time and report a change",
+          "step": "step.renew",
+          "capability": "cap.continuing",
+          "measure": "measure.paperwork",
+          "problem": "Households still eligible lose their benefit because the renewal letter went to an old address or asked for everything again.",
+          "statement": "The claim system sends the renewal ahead of the date the benefit runs out, with what the agency already knows filled in and a reminder before it is due. The claimant changes what is different, signs and sends it. They can report a change at any time, such as a new job, a birth or a move, and the report is a filing that points to the one before it. The claimant sees which changes they have to report and by when.",
+          "story": "As a claimant, I want my renewal filled in with what you already know, so I only fix what changed.",
+          "rule": "A household is told before its benefit runs out how to renew and by when. One that renews on time has no break in its benefit while the agency decides.",
+          "sources": [
+            "source.cfr-7-273-12",
+            "source.cfr-7-273-14",
+            "source.wac-458-16a"
+          ],
+          "acceptance": [
+            "A benefit that ends on June 30 sends its renewal before June 1, with the household already filled in.",
+            "A renewal sent by June 15 has no break in July.",
+            "A new job reported online opens a filing that points to the last application."
+          ],
+          "entities": [
+            "claimId",
+            "awardId",
+            "householdMemberId",
+            "financialItemId"
+          ]
+        },
+        {
+          "id": "req.change",
+          "title": "Propose a cut or a stop, then wait",
+          "step": "step.change",
+          "capability": "cap.continuing",
+          "measure": "measure.notice",
+          "problem": "The first a family hears of a cut is a declined card at the store.",
+          "statement": "A cut, a stop or a hold starts as a proposal with its cause, its reason in plain words and the new amount. The notice says when it takes effect, how to answer and how to ask for a hearing. The claim system works out the earliest day from the notice, and won’t carry the change out sooner. The household’s answer is read before the change is made, changed or dropped. If they ask for a hearing before that day, the benefit stays as it is until the hearing is decided, unless they say otherwise. Where the law needs no notice, such as after a death, the record says so.",
+          "story": "As a claimant, I want to know about a cut before it happens and why, so I can fix a mistake or plan for it.",
+          "rule": "No benefit drops before its notice has run, which for food assistance is at least 10 days, unless the record names the reason the law gives for none. A hearing asked for in time keeps the benefit where it was.",
+          "sources": [
+            "source.cfr-7-273-13",
+            "source.cfr-7-273-15"
+          ],
+          "acceptance": [
+            "A cut with a notice mailed October 5 can’t take effect before October 15.",
+            "A hearing asked for on October 12 leaves the benefit unchanged on October 15.",
+            "A change with no notice can’t be saved without the reason the law gives."
+          ],
+          "entities": [
+            "proposedChangeId",
+            "awardId",
+            "messageId",
+            "decisionAppealId"
+          ]
+        },
+        {
+          "id": "req.debtors",
+          "title": "Name everyone who owes an overpayment",
+          "step": "step.change",
+          "capability": "cap.debt",
+          "measure": "measure.debt",
+          "problem": "One parent is billed for a debt two adults owe, or both are billed for the whole amount and it is collected twice.",
+          "statement": "When a household was paid too much, the debt lists each person who owes it and why, such as an adult who lived there then or a representative who caused it. The debt keeps one balance, whoever pays. Each person gets their own notice at their own address. Someone can be taken off with a reason, such as a bankruptcy, and the others still owe. The debt records its cause: the household’s mistake, the agency’s or a deliberate violation.",
+          "story": "As a former roommate, I want my own notice of what I owe and why, so I’m not surprised when my tax refund is taken.",
+          "rule": "A debt owed by several people has one balance, and is never collected twice. No one is collected from until they have had their own notice.",
+          "sources": [
+            "source.cfr-7-273-18"
+          ],
+          "acceptance": [
+            "An overpayment to a home with two adults lists both, and a payment by one lowers the balance for both.",
+            "A person with no notice of their own can’t be sent on for collection.",
+            "Taking someone off after a bankruptcy leaves the other’s debt as it was."
+          ],
+          "entities": [
+            "debtId",
+            "debtPersonId",
+            "householdMemberId",
+            "balanceEntryId"
+          ]
         }
       ],
       "lifecycles": [
@@ -3152,7 +3709,7 @@
             {
               "id": "state.claim.rating",
               "title": "Rating",
-              "description": "A rating specialist is deciding the issues."
+              "description": "A rating specialist, or an eligibility worker for a benefit based on need, is deciding the issues."
             },
             {
               "id": "state.claim.award",
@@ -3420,6 +3977,110 @@
               "requirement": "req.examine"
             }
           ]
+        },
+        {
+          "id": "life.change",
+          "title": "Proposed change",
+          "entity": "proposedChangeId",
+          "description": "A cut, a stop or a hold is proposed, waits while its notice runs, and is then made, changed or dropped. A hearing asked for in time holds it.",
+          "initial": "state.change.proposed",
+          "states": [
+            {
+              "id": "state.change.proposed",
+              "title": "Proposed",
+              "description": "The cause, the reason and the new amount are written, and no notice has gone out."
+            },
+            {
+              "id": "state.change.waiting",
+              "title": "Notice running",
+              "description": "The household has the notice and time to answer."
+            },
+            {
+              "id": "state.change.held",
+              "title": "Held for a hearing",
+              "description": "The benefit stays as it was until the hearing is decided."
+            },
+            {
+              "id": "state.change.made",
+              "title": "Made",
+              "description": "The benefit changed on or after the earliest day.",
+              "final": true
+            },
+            {
+              "id": "state.change.dropped",
+              "title": "Dropped",
+              "description": "The benefit stays as it was.",
+              "final": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "move.change.notice",
+              "from": "state.change.proposed",
+              "to": "state.change.waiting",
+              "label": "Send the notice",
+              "event": "The eligibility worker sends the notice.",
+              "actor": "role.eligibility",
+              "condition": "The reason and the new amount are written.",
+              "result": "The earliest day is worked out.",
+              "requirement": "req.change"
+            },
+            {
+              "id": "move.change.hold",
+              "from": "state.change.waiting",
+              "to": "state.change.held",
+              "label": "Ask for a hearing",
+              "event": "The claimant asks for a hearing.",
+              "actor": "role.claimant",
+              "condition": "The change hasn’t taken effect.",
+              "result": "The benefit stays as it was.",
+              "requirement": "req.change"
+            },
+            {
+              "id": "move.change.make",
+              "from": "state.change.waiting",
+              "to": "state.change.made",
+              "label": "Carry it out",
+              "event": "The eligibility worker makes the change.",
+              "actor": "role.eligibility",
+              "condition": "The notice has run and any answer was read.",
+              "result": "The next payment has the new amount.",
+              "requirement": "req.change"
+            },
+            {
+              "id": "move.change.drop",
+              "from": "state.change.waiting",
+              "to": "state.change.dropped",
+              "label": "Drop it",
+              "event": "The household’s answer shows the change is wrong.",
+              "actor": "role.eligibility",
+              "condition": "The reason is recorded.",
+              "result": "The household is told nothing will change.",
+              "requirement": "req.change"
+            },
+            {
+              "id": "move.change.lost",
+              "from": "state.change.held",
+              "to": "state.change.made",
+              "label": "Hearing upholds it",
+              "event": "The hearing decides for the agency.",
+              "actor": "role.eligibility",
+              "condition": "The decision is recorded.",
+              "result": "The change takes effect, and what was overpaid meanwhile can be a debt.",
+              "requirement": "req.change"
+            },
+            {
+              "id": "move.change.won",
+              "from": "state.change.held",
+              "to": "state.change.dropped",
+              "label": "Hearing reverses it",
+              "event": "The hearing decides for the household.",
+              "actor": "role.eligibility",
+              "condition": "The decision is recorded.",
+              "result": "The benefit stays as it was.",
+              "requirement": "req.change"
+            }
+          ]
         }
       ]
     },
@@ -3494,7 +4155,9 @@
             "req.prepare",
             "req.selfserve",
             "req.hearing",
-            "req.substitute"
+            "req.substitute",
+            "req.apply",
+            "req.renew"
           ],
           "entities": [
             "claimId",
@@ -3506,7 +4169,11 @@
             "decisionAppealId",
             "hearingId",
             "issueId",
-            "substitutionId"
+            "substitutionId",
+            "householdMemberId",
+            "financialItemId",
+            "benefitTypeId",
+            "awardId"
           ]
         },
         {
@@ -3581,6 +4248,51 @@
             "repaymentPlanId",
             "waiverId",
             "paymentReceivedId"
+          ]
+        },
+        {
+          "id": "component.eligibility",
+          "title": "Eligibility workspace",
+          "description": "Eligibility workers see each household’s application, interviews and proof, test each rule, decide, and propose any later change.",
+          "layer": "layer.experience",
+          "capabilities": [
+            "cap.eligibility",
+            "cap.development",
+            "cap.continuing",
+            "cap.debt"
+          ],
+          "requirements": [
+            "req.urgent",
+            "req.interview",
+            "req.facts",
+            "req.household",
+            "req.eligibility",
+            "req.change",
+            "req.debtors"
+          ],
+          "entities": [
+            "issueId",
+            "claimId",
+            "benefitTypeId",
+            "taskId",
+            "eligibilityInterviewId",
+            "messageId",
+            "factId",
+            "householdMemberId",
+            "financialItemId",
+            "documentId",
+            "householdCountId",
+            "eligibilityRuleId",
+            "eligibilityResultId",
+            "disqualificationId",
+            "decisionId",
+            "referenceId",
+            "proposedChangeId",
+            "awardId",
+            "decisionAppealId",
+            "debtId",
+            "debtPersonId",
+            "balanceEntryId"
           ]
         },
         {
@@ -3942,17 +4654,25 @@
           "description": "The service receives online, mailed and representatives’ filings and intents to file, keeps each date of receipt and numbers each claim.",
           "layer": "layer.services",
           "capabilities": [
-            "cap.intake"
+            "cap.intake",
+            "cap.continuing"
           ],
           "requirements": [
             "req.intent",
             "req.claim",
-            "req.establish"
+            "req.establish",
+            "req.apply",
+            "req.renew"
           ],
           "entities": [
             "claimId",
             "intentId",
-            "claimantId"
+            "claimantId",
+            "issueId",
+            "householdMemberId",
+            "financialItemId",
+            "benefitTypeId",
+            "awardId"
           ]
         },
         {
@@ -3963,17 +4683,21 @@
           "capabilities": [
             "cap.assignment",
             "cap.reporting",
-            "cap.decisionreview"
+            "cap.decisionreview",
+            "cap.eligibility"
           ],
           "requirements": [
             "req.route",
             "req.correct",
-            "req.caseload"
+            "req.caseload",
+            "req.urgent"
           ],
           "entities": [
             "assignmentId",
             "claimId",
-            "taskId"
+            "taskId",
+            "issueId",
+            "benefitTypeId"
           ]
         },
         {
@@ -3983,13 +4707,17 @@
           "layer": "layer.services",
           "capabilities": [
             "cap.development",
-            "cap.approval"
+            "cap.approval",
+            "cap.continuing"
           ],
           "requirements": [
             "req.task",
             "req.authorize",
             "req.ready",
-            "req.hearing"
+            "req.hearing",
+            "req.interview",
+            "req.change",
+            "req.renew"
           ],
           "entities": [
             "taskId",
@@ -3997,7 +4725,13 @@
             "claimId",
             "hearingId",
             "issueId",
-            "documentId"
+            "documentId",
+            "eligibilityInterviewId",
+            "messageId",
+            "proposedChangeId",
+            "decisionAppealId",
+            "householdMemberId",
+            "financialItemId"
           ]
         },
         {
@@ -4007,19 +4741,34 @@
           "layer": "layer.services",
           "capabilities": [
             "cap.communication",
-            "cap.representation"
+            "cap.representation",
+            "cap.development",
+            "cap.continuing"
           ],
           "requirements": [
             "req.correspond",
             "req.decision",
-            "req.substitute"
+            "req.substitute",
+            "req.interview",
+            "req.facts",
+            "req.change",
+            "req.renew"
           ],
           "entities": [
             "messageId",
             "decisionId",
             "substitutionId",
             "claimId",
-            "claimantId"
+            "claimantId",
+            "eligibilityInterviewId",
+            "factId",
+            "issueId",
+            "householdMemberId",
+            "financialItemId",
+            "documentId",
+            "proposedChangeId",
+            "awardId",
+            "decisionAppealId"
           ]
         },
         {
@@ -4031,14 +4780,18 @@
             "cap.awards",
             "cap.debt",
             "cap.rating",
-            "cap.continuing"
+            "cap.continuing",
+            "cap.eligibility"
           ],
           "requirements": [
             "req.award",
             "req.pay",
             "req.continue",
             "req.debt",
-            "req.fiduciary"
+            "req.fiduciary",
+            "req.change",
+            "req.debtors",
+            "req.eligibility"
           ],
           "entities": [
             "awardId",
@@ -4053,7 +4806,16 @@
             "repaymentPlanId",
             "waiverId",
             "paymentReceivedId",
-            "disbursementId"
+            "disbursementId",
+            "proposedChangeId",
+            "decisionAppealId",
+            "debtPersonId",
+            "householdMemberId",
+            "eligibilityRuleId",
+            "eligibilityResultId",
+            "benefitTypeId",
+            "disqualificationId",
+            "referenceId"
           ]
         },
         {
@@ -4092,7 +4854,10 @@
             "cap.retention",
             "cap.search",
             "cap.development",
-            "cap.decisionreview"
+            "cap.decisionreview",
+            "cap.eligibility",
+            "cap.continuing",
+            "cap.debt"
           ],
           "requirements": [
             "req.establish",
@@ -4105,7 +4870,16 @@
             "req.recordsearch",
             "req.hearing",
             "req.substitute",
-            "req.fiduciary"
+            "req.fiduciary",
+            "req.apply",
+            "req.urgent",
+            "req.interview",
+            "req.facts",
+            "req.household",
+            "req.eligibility",
+            "req.renew",
+            "req.change",
+            "req.debtors"
           ],
           "entities": [
             "claimId",
@@ -4127,7 +4901,22 @@
             "documentId",
             "substitutionId",
             "messageId",
-            "fiduciaryId"
+            "fiduciaryId",
+            "householdMemberId",
+            "financialItemId",
+            "benefitTypeId",
+            "taskId",
+            "eligibilityInterviewId",
+            "factId",
+            "householdCountId",
+            "eligibilityRuleId",
+            "eligibilityResultId",
+            "disqualificationId",
+            "referenceId",
+            "proposedChangeId",
+            "debtId",
+            "debtPersonId",
+            "balanceEntryId"
           ]
         },
         {
@@ -4155,16 +4944,24 @@
         {
           "id": "component.library",
           "title": "Reference library",
-          "description": "The library keeps the law, regulations, procedures and precedent decisions claims work relies on, with the dates each version was in effect, for staff, representatives and agents alike.",
+          "description": "The library keeps the law, regulations, procedures, precedent decisions and eligibility rules claims work relies on, with the dates each version was in effect, for staff, representatives and agents alike.",
           "layer": "layer.records",
           "capabilities": [
-            "cap.rating"
+            "cap.rating",
+            "cap.eligibility"
           ],
           "requirements": [
-            "req.reference"
+            "req.reference",
+            "req.eligibility"
           ],
           "entities": [
-            "referenceId"
+            "referenceId",
+            "eligibilityRuleId",
+            "eligibilityResultId",
+            "issueId",
+            "benefitTypeId",
+            "disqualificationId",
+            "decisionId"
           ]
         },
         {
@@ -4480,6 +5277,7 @@
             "claimantId",
             "representativeId",
             "kind",
+            "earlierClaimId",
             "receivedAt",
             "intentDate",
             "method",
@@ -4494,9 +5292,13 @@
             "dailyActivities",
             "workHistory",
             "preparedBy",
-            "signedAt"
+            "signedAt",
+            "signatureKind",
+            "language",
+            "safeContact",
+            "changeReported"
           ],
-          "relationship": "Each claim belongs to one claimant and holds the issues decided together."
+          "relationship": "Each claim or application belongs to one claimant and holds the issues decided together. A renewal or a reported change points to the one before it."
         },
         {
           "title": "Claimant",
@@ -4584,6 +5386,7 @@
             "claimantWords",
             "condition",
             "kind",
+            "benefitTypeId",
             "specialIssues",
             "status",
             "serviceConnected",
@@ -4592,9 +5395,15 @@
             "favorableFindings",
             "unmetElements",
             "reasons",
-            "diagnosticCode"
+            "diagnosticCode",
+            "periodFrom",
+            "periodTo",
+            "urgentSince",
+            "dueAt",
+            "delayCause",
+            "finishBy"
           ],
-          "relationship": "Each issue is one condition claimed in one claim."
+          "relationship": "Each issue is one condition claimed, or one kind of benefit asked for, in one claim."
         },
         {
           "title": "Evidence document",
@@ -4672,6 +5481,7 @@
             "issueIds",
             "combinedRating",
             "evidenceSummary",
+            "denialReason",
             "lawsApplied",
             "ratedBy",
             "ratedAt",
@@ -4699,7 +5509,10 @@
             "endsAt",
             "reviewAt",
             "fiduciaryId",
-            "backPayHeldUntil"
+            "backPayHeldUntil",
+            "payee",
+            "frequency",
+            "renewBy"
           ],
           "relationship": "Each award pays one decision."
         },
@@ -4749,7 +5562,187 @@
             "conference",
             "dutyToAssistError"
           ],
-          "relationship": "Each one takes issues of one decision to a supplemental claim, a higher-level review or the Board."
+          "relationship": "Each one takes issues of one decision to a supplemental claim, a higher-level review, the Board or a hearing."
+        },
+        {
+          "title": "Kind of benefit",
+          "key": "benefitTypeId",
+          "fields": [
+            "program",
+            "title",
+            "decisionTime",
+            "urgentTime",
+            "timeUnit",
+            "clockStart",
+            "interviewNeeded",
+            "daysToSendProof",
+            "daysToFinishLate",
+            "noticeDays",
+            "renewalMonths",
+            "daysToAppeal",
+            "continuesDuringAppeal",
+            "referenceId",
+            "effectiveFrom",
+            "effectiveTo"
+          ],
+          "relationship": "Each kind of help a program gives has its own deadlines, and can be asked for in many claims."
+        },
+        {
+          "title": "Household member",
+          "key": "householdMemberId",
+          "fields": [
+            "claimId",
+            "name",
+            "birthDate",
+            "relationship",
+            "movedInAt",
+            "movedOutAt"
+          ],
+          "relationship": "Each application lists the people who live in the home as they were then."
+        },
+        {
+          "title": "Household count",
+          "key": "householdCountId",
+          "fields": [
+            "issueId",
+            "householdMemberId",
+            "counts",
+            "reason"
+          ],
+          "relationship": "Each one says whether and how one person counts for one benefit."
+        },
+        {
+          "title": "Income, expense or asset",
+          "key": "financialItemId",
+          "fields": [
+            "claimId",
+            "householdMemberId",
+            "kind",
+            "type",
+            "source",
+            "statedAmount",
+            "frequency",
+            "isEstimate",
+            "startsAt",
+            "endsAt",
+            "verifiedAmount"
+          ],
+          "relationship": "Each one belongs to one member of the household, or to all of them."
+        },
+        {
+          "title": "Fact to prove",
+          "key": "factId",
+          "fields": [
+            "claimId",
+            "issueId",
+            "householdMemberId",
+            "financialItemId",
+            "fact",
+            "proofAccepted",
+            "method",
+            "askedAt",
+            "dueAt",
+            "canWait",
+            "documentId",
+            "sourceSays",
+            "explanation",
+            "result",
+            "checkedBy",
+            "checkedAt"
+          ],
+          "relationship": "Each fact is proved once for a claim, and one document can prove several."
+        },
+        {
+          "title": "Eligibility interview",
+          "key": "eligibilityInterviewId",
+          "fields": [
+            "claimId",
+            "scheduledAt",
+            "method",
+            "language",
+            "interpreter",
+            "status",
+            "missedNoticeAt",
+            "replacesId",
+            "heldBy",
+            "heldAt",
+            "summary"
+          ],
+          "relationship": "An application can have several interviews, when one is missed and set again."
+        },
+        {
+          "title": "Eligibility rule",
+          "key": "eligibilityRuleId",
+          "fields": [
+            "benefitTypeId",
+            "kind",
+            "text",
+            "limit",
+            "householdSize",
+            "place",
+            "level",
+            "referenceId",
+            "effectiveFrom",
+            "effectiveTo"
+          ],
+          "relationship": "Each rule is one test for one kind of benefit, with the dates it applies."
+        },
+        {
+          "title": "Eligibility result",
+          "key": "eligibilityResultId",
+          "fields": [
+            "issueId",
+            "eligibilityRuleId",
+            "ruleUsed",
+            "limitUsed",
+            "amountUsed",
+            "householdSizeUsed",
+            "suggested",
+            "result",
+            "reason",
+            "confirmedBy",
+            "confirmedAt"
+          ],
+          "relationship": "Each one is how one issue did on one rule, with the numbers used."
+        },
+        {
+          "title": "Disqualification",
+          "key": "disqualificationId",
+          "fields": [
+            "person",
+            "benefitTypeId",
+            "reason",
+            "occurrence",
+            "startsAt",
+            "endsAt",
+            "decidedBy",
+            "decidedAt"
+          ],
+          "relationship": "Each one bars one person from one kind of benefit for a time. The rest of the household can still qualify."
+        },
+        {
+          "title": "Proposed change",
+          "key": "proposedChangeId",
+          "fields": [
+            "awardId",
+            "claimId",
+            "kind",
+            "cause",
+            "reason",
+            "newAmount",
+            "noNoticeReason",
+            "noticeAt",
+            "replyBy",
+            "reply",
+            "repliedAt",
+            "earliestAt",
+            "effectiveAt",
+            "continuesDuringAppeal",
+            "outcome",
+            "decidedBy",
+            "decidedAt"
+          ],
+          "relationship": "Each one is a plan to cut, stop or hold one award, and may come from a reported change."
         },
         {
           "title": "Assignment",
@@ -4867,6 +5860,7 @@
             "handledBy",
             "assistant",
             "resolution",
+            "responseDueAt",
             "resolvedAt",
             "handedOffTo",
             "claimantId",
@@ -4913,10 +5907,28 @@
             "transferredAt",
             "closedAt",
             "payOrder",
+            "holdReason",
+            "heldAt",
             "claimId",
             "months"
           ],
           "relationship": "A claim can have debts, each an overpayment of its benefits."
+        },
+        {
+          "title": "Person who owes a debt",
+          "key": "debtPersonId",
+          "fields": [
+            "debtId",
+            "person",
+            "reason",
+            "mostOwed",
+            "addedAt",
+            "noticeAt",
+            "sentTo",
+            "removedAt",
+            "removedReason"
+          ],
+          "relationship": "A debt lists each person who owes it. They share one balance."
         },
         {
           "title": "Balance entry",
@@ -5193,6 +6205,121 @@
           "parent": "disbursementId",
           "child": "disbursementId",
           "field": "replacesId"
+        },
+        {
+          "parent": "claimId",
+          "child": "claimId",
+          "field": "earlierClaimId"
+        },
+        {
+          "parent": "benefitTypeId",
+          "child": "issueId",
+          "field": "benefitTypeId"
+        },
+        {
+          "parent": "referenceId",
+          "child": "benefitTypeId",
+          "field": "referenceId"
+        },
+        {
+          "parent": "claimId",
+          "child": "householdMemberId",
+          "field": "claimId"
+        },
+        {
+          "parent": "issueId",
+          "child": "householdCountId",
+          "field": "issueId"
+        },
+        {
+          "parent": "householdMemberId",
+          "child": "householdCountId",
+          "field": "householdMemberId"
+        },
+        {
+          "parent": "claimId",
+          "child": "financialItemId",
+          "field": "claimId"
+        },
+        {
+          "parent": "householdMemberId",
+          "child": "financialItemId",
+          "field": "householdMemberId"
+        },
+        {
+          "parent": "claimId",
+          "child": "factId",
+          "field": "claimId"
+        },
+        {
+          "parent": "issueId",
+          "child": "factId",
+          "field": "issueId"
+        },
+        {
+          "parent": "householdMemberId",
+          "child": "factId",
+          "field": "householdMemberId"
+        },
+        {
+          "parent": "financialItemId",
+          "child": "factId",
+          "field": "financialItemId"
+        },
+        {
+          "parent": "documentId",
+          "child": "factId",
+          "field": "documentId"
+        },
+        {
+          "parent": "claimId",
+          "child": "eligibilityInterviewId",
+          "field": "claimId"
+        },
+        {
+          "parent": "eligibilityInterviewId",
+          "child": "eligibilityInterviewId",
+          "field": "replacesId"
+        },
+        {
+          "parent": "benefitTypeId",
+          "child": "eligibilityRuleId",
+          "field": "benefitTypeId"
+        },
+        {
+          "parent": "referenceId",
+          "child": "eligibilityRuleId",
+          "field": "referenceId"
+        },
+        {
+          "parent": "issueId",
+          "child": "eligibilityResultId",
+          "field": "issueId"
+        },
+        {
+          "parent": "eligibilityRuleId",
+          "child": "eligibilityResultId",
+          "field": "eligibilityRuleId"
+        },
+        {
+          "parent": "benefitTypeId",
+          "child": "disqualificationId",
+          "field": "benefitTypeId"
+        },
+        {
+          "parent": "awardId",
+          "child": "proposedChangeId",
+          "field": "awardId"
+        },
+        {
+          "parent": "claimId",
+          "child": "proposedChangeId",
+          "field": "claimId"
+        },
+        {
+          "parent": "debtId",
+          "child": "debtPersonId",
+          "field": "debtId"
         }
       ],
       "controls": [
@@ -5206,6 +6333,7 @@
             "component.portal",
             "component.intakework",
             "component.processor",
+            "component.eligibility",
             "component.rater",
             "component.review",
             "component.claimfile",
@@ -5290,6 +6418,7 @@
             "component.claimfile",
             "component.intakework",
             "component.processor",
+            "component.eligibility",
             "component.rater",
             "component.intakeagent",
             "component.evidenceagent",
@@ -5315,7 +6444,7 @@
           "id": "impl.power-platform",
           "vendor": "Microsoft",
           "title": "A benefit claims system with Microsoft Power Platform",
-          "description": "The agency builds the intake, processor, rating and review workspaces and the workload dashboard in Power Apps on Dataverse, which holds the claim file. Power Pages carries the claimant and examiner portals, Blob Storage keeps the evidence, Logic Apps runs letters, tasks and the interfaces, Azure Functions run the work queue and award calculation, and Power BI reports on workload and accuracy.",
+          "description": "The agency builds the intake, processor, eligibility, rating and review workspaces and the workload dashboard in Power Apps on Dataverse, which holds the claim file. Power Pages carries the claimant and examiner portals, Blob Storage keeps the evidence, Logic Apps runs letters, tasks and the interfaces, Azure Functions run the work queue and award calculation, and Power BI reports on workload and accuracy.",
           "consideration": "Claim files can run to thousands of pages, so evidence belongs in Blob Storage, not Dataverse. The work queue’s routing rules and the award calculation need tests against known cases, because errors in either reach every claim.",
           "hosting": "Runs in the agency’s Power Platform and Azure Government tenant. Claims hold medical records, Social Security numbers and payment accounts, so the tenant needs at least a FedRAMP Moderate authorization.",
           "zones": [
@@ -5688,6 +6817,13 @@
               "component": "component.processor",
               "product": "Power Apps",
               "implementation": "Build a model-driven app for notices, records and exam requests, readiness and awards.",
+              "source": "source.apps",
+              "node": "node.apps"
+            },
+            {
+              "component": "component.eligibility",
+              "product": "Power Apps",
+              "implementation": "Build a model-driven app that shows each household’s facts and proof beside the rules for each benefit.",
               "source": "source.apps",
               "node": "node.apps"
             },
@@ -6078,6 +7214,10 @@
                   {
                     "label": "Earlier decisions",
                     "to": "screen.decision"
+                  },
+                  {
+                    "label": "Apply for your household",
+                    "to": "screen.apply"
                   }
                 ]
               }
@@ -7158,6 +8298,453 @@
                 "ui": "buttons",
                 "items": [
                   "Submit the questionnaires"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.apply",
+          "title": "Apply for your household",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Lets a person apply once for the benefits their household needs, starting with a name, an address and a signature.",
+          "personas": [
+            "role.claimant",
+            "role.representative"
+          ],
+          "requirements": [
+            "req.apply"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Apply for help"
+              },
+              {
+                "ui": "steps",
+                "items": [
+                  "You",
+                  "Your household",
+                  "Money in and out",
+                  "Sign"
+                ],
+                "current": 2
+              }
+            ],
+            "main": [
+              {
+                "ui": "checklist",
+                "label": "What do you need help with?",
+                "items": [
+                  "Food",
+                  "Heating or electricity",
+                  "Property tax"
+                ],
+                "requirement": "req.apply"
+              },
+              {
+                "ui": "form",
+                "label": "Who lives with you",
+                "items": [
+                  "Name",
+                  "Date of birth",
+                  "How they’re related to you",
+                  "Do you buy food together?"
+                ]
+              },
+              {
+                "ui": "form",
+                "label": "Income, expenses and savings",
+                "items": [
+                  "Whose it is",
+                  "What it is",
+                  "How much",
+                  "How often"
+                ]
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Your name, address and signature are enough to start today. You can send the rest later."
+              },
+              {
+                "ui": "form",
+                "label": "Reaching you safely",
+                "items": [
+                  "Best way to reach you",
+                  "Leave a message?",
+                  "No fixed address"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign and send",
+                  {
+                    "label": "Renew or report a change",
+                    "to": "screen.renew"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.renew",
+          "title": "Renew or report a change",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Shows what the agency already knows about the household, so the claimant fixes only what changed.",
+          "personas": [
+            "role.claimant"
+          ],
+          "requirements": [
+            "req.renew"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Renew your food assistance · due by June 15"
+              }
+            ],
+            "main": [
+              {
+                "ui": "list",
+                "label": "What we have on file",
+                "items": [
+                  "3 people in your home",
+                  "Wages: $1,150 every two weeks",
+                  "Rent: $1,240 a month"
+                ]
+              },
+              {
+                "ui": "form",
+                "label": "What changed?",
+                "items": [
+                  "Someone moved in or out",
+                  "A job started or ended",
+                  "Rent or bills changed",
+                  "We moved"
+                ],
+                "requirement": "req.renew"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Your benefit runs out on June 30. If we have this by June 15, there will be no break."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Sign and send",
+                  {
+                    "label": "Apply for something else",
+                    "to": "screen.apply"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.household",
+          "title": "Household application",
+          "component": "component.eligibility",
+          "type": "detail",
+          "purpose": "Shows a new application with each benefit’s due date, any urgent need and who counts for each benefit.",
+          "personas": [
+            "role.eligibility"
+          ],
+          "requirements": [
+            "req.urgent",
+            "req.household"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Application 26-20417 · received Monday, March 2, 2:00 p.m."
+              },
+              {
+                "ui": "notice",
+                "label": "Urgent: a shut-off notice, and rent higher than income",
+                "requirement": "req.urgent"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Benefits asked for",
+                "items": [
+                  "Benefit",
+                  "Urgent",
+                  "Due",
+                  "Status"
+                ]
+              },
+              {
+                "ui": "table",
+                "label": "Who counts",
+                "items": [
+                  "Person",
+                  "Relationship",
+                  "Food",
+                  "Energy",
+                  "Reason"
+                ],
+                "requirement": "req.household"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Due next",
+                "items": [
+                  "Energy crisis · Wednesday, March 4, 2:00 p.m.",
+                  "Food · Monday, March 9"
+                ],
+                "requirement": "req.urgent"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Mark as urgent",
+                  {
+                    "label": "Interview and proof",
+                    "to": "screen.proof"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.proof",
+          "title": "Interview and proof",
+          "component": "component.eligibility",
+          "type": "detail",
+          "purpose": "Keeps the interview and each fact to prove, with what the household and each source say.",
+          "personas": [
+            "role.eligibility"
+          ],
+          "requirements": [
+            "req.interview",
+            "req.facts"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Application 26-20417 · interview and proof"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Interview",
+                "items": [
+                  "When",
+                  "By phone or in person",
+                  "Language and interpreter",
+                  "What was said"
+                ],
+                "requirement": "req.interview"
+              },
+              {
+                "ui": "table",
+                "label": "Facts to prove",
+                "items": [
+                  "Fact",
+                  "What would prove it",
+                  "Due",
+                  "What the source says",
+                  "Result"
+                ],
+                "requirement": "req.facts"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "The household’s explanation",
+                "items": [
+                  "Wage match: a job at Hill Bakery. “That ended in January. I’ll send the last pay stub.”"
+                ]
+              },
+              {
+                "ui": "checklist",
+                "label": "Can wait until after the first payment",
+                "items": [
+                  "Proof of rent"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Ask for proof",
+                  "Set another interview",
+                  {
+                    "label": "Test the rules",
+                    "to": "screen.test"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.test",
+          "title": "Test each rule",
+          "component": "component.eligibility",
+          "type": "review",
+          "purpose": "Sets each rule beside the household’s proved numbers for the eligibility worker to confirm.",
+          "personas": [
+            "role.eligibility"
+          ],
+          "requirements": [
+            "req.eligibility"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Application 26-20417 · food assistance · household of 2"
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Rules",
+                "items": [
+                  "Rule",
+                  "Limit",
+                  "Amount counted",
+                  "Suggested",
+                  "Your result",
+                  "Reason if different"
+                ],
+                "requirement": "req.eligibility"
+              },
+              {
+                "ui": "form",
+                "label": "Decision",
+                "items": [
+                  "Approve or deny",
+                  "Reason, in plain words",
+                  "Last day to finish without applying again"
+                ]
+              }
+            ],
+            "aside": [
+              {
+                "ui": "checklist",
+                "label": "Before you decide",
+                "items": [
+                  "Who counts is settled",
+                  "No one in the household is barred",
+                  "Every mismatch has an answer"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send to a senior reviewer",
+                  {
+                    "label": "Back to the application",
+                    "to": "screen.household"
+                  },
+                  {
+                    "label": "Change a benefit",
+                    "to": "screen.change"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.change",
+          "title": "Change a benefit",
+          "component": "component.eligibility",
+          "type": "form",
+          "purpose": "Proposes a cut or a stop with its notice, and lists who owes any overpayment.",
+          "personas": [
+            "role.eligibility"
+          ],
+          "requirements": [
+            "req.change",
+            "req.debtors"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Food assistance · proposed cut · notice mailed October 5"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Proposed change",
+                "items": [
+                  "Cause",
+                  "Reason, in plain words",
+                  "New amount",
+                  "Answer by"
+                ],
+                "requirement": "req.change"
+              },
+              {
+                "ui": "notice",
+                "label": "The earliest this can take effect is October 15. A hearing asked for before then keeps the benefit as it is."
+              },
+              {
+                "ui": "table",
+                "label": "Who owes the overpayment",
+                "items": [
+                  "Person",
+                  "Why they owe it",
+                  "Notice sent",
+                  "Removed"
+                ],
+                "requirement": "req.debtors"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "The household’s answer",
+                "items": [
+                  "October 9 · “The new job is only 10 hours a week.”"
+                ]
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Carry out the change",
+                  "Change the amount",
+                  "Drop it",
+                  {
+                    "label": "Household application",
+                    "to": "screen.household"
+                  }
                 ]
               }
             ]

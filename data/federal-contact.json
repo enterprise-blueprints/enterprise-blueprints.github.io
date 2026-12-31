@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.57.0",
+  "formatVersion": "0.58.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1607,6 +1607,12 @@
             "term": "Average handle time",
             "definition": "The average time an agent spends on a contact: talking, the caller on hold and the work after it ends.",
             "record": "contactId"
+          },
+          {
+            "id": "term.topic",
+            "term": "Topic",
+            "definition": "What a contact is about. Topics have parents, and each names the office that answers what an agent can’t.",
+            "record": "topicId"
           }
         ]
       },
@@ -1846,7 +1852,7 @@
           "capability": "cap.routing",
           "measure": "measure.answered",
           "problem": "Contacts land in a general queue and are transferred from agent to agent, and each transfer starts the wait again.",
-          "statement": "The routing rules send each call, chat, email and letter to a queue by its program, topic, language and channel, and from the queue to an agent with the skills it needs. A contact keeps its place in line across a transfer or a change of channel. The team supervisor sets the queues, their skills and their target waits, and every change records who made it and why. A transfer passes the conversation so far to the next agent. Contacts move up the tiers: self-service, the general queues, the specialist queues, then the program office. An agent can consult a supervisor or a specialist during a contact, or introduce the caller to the next agent before transferring them, and the caller keeps their place.",
+          "statement": "The routing rules send each call, chat, email and letter to a queue by its program, topic, language and channel, and from the queue to an agent with the skills it needs. A contact keeps its place in line across a transfer or a change of channel. The team supervisor sets the queues, their skills and their target waits, and every change records who made it and why. A transfer passes the conversation so far to the next agent. Contacts move up the tiers: self-service, the general queues, the specialist queues, then the program office. An agent can consult a supervisor or a specialist during a contact, or introduce the caller to the next agent before transferring them, and the caller keeps their place. Topics have parents, so a count of payment questions includes the missing payments. Each topic names the office that answers what agents can’t, how many days that office has and the identity check it needs.",
           "story": "As a member of the public, I want to reach someone who can help me the first time, so I don’t explain my problem three times.",
           "rule": "A transferred contact keeps its original arrival time. Every wait is counted from the moment the contact first asked for an agent.",
           "sources": [
@@ -1856,11 +1862,13 @@
           "acceptance": [
             "A chat transferred from the general queue to the grants queue keeps its place ahead of chats that arrived later.",
             "A queue change records the supervisor who made it and the reason.",
-            "An agent who asks a specialist a question during a call keeps the caller on the line, and the contact records the consult."
+            "An agent who asks a specialist a question during a call keeps the caller on the line, and the contact records the consult.",
+            "A contact about a missing payment also counts under payments."
           ],
           "entities": [
             "contactId",
-            "queueId"
+            "queueId",
+            "topicId"
           ]
         },
         {
@@ -1897,7 +1905,7 @@
           "capability": "cap.contact",
           "measure": "measure.firstcontact",
           "problem": "Agents answer from their own notes and separate program screens, so the same question gets different answers by phone, chat and letter.",
-          "statement": "Every call, chat, text message, email, web form, letter and visit is a contact in one workspace, with the caller’s earlier contacts and, once identity is checked, the program’s view of their case. The agent answers from the published articles, makes the changes the program allows on the caller’s behalf and records the contact’s channel, program, topic, identity level, the articles used and how it ended. A contact the help assistant or the phone menu hands on arrives with its transcript.",
+          "statement": "Every call, chat, text message, email, web form, letter and visit is a contact in one workspace, with the caller’s earlier contacts and, once identity is checked, the program’s view of their case. The agent answers from the published articles, makes the changes the program allows on the caller’s behalf and records the contact’s channel, program, topic, identity level, the articles used and how it ended. A contact the help assistant or the phone menu hands on arrives with its transcript. A caller can say how to reach them safely, such as never to leave a message, and every callback and letter shows it.",
           "story": "As a contact center agent, I want the answer, the case and the earlier contacts on one screen, so I resolve each contact the first time.",
           "rule": "Every channel gives the same answer from the same rules and records, and nothing about a person’s case is shown or changed until their identity has been checked to the level that needs. Every contact is recorded with how it ended, and a contact can’t be closed without a topic.",
           "sources": [
@@ -1906,7 +1914,8 @@
           ],
           "acceptance": [
             "The answer an agent reads for a question matches the article the help center shows for it.",
-            "A chat the help assistant hands on opens with its transcript and the identity check already done."
+            "A chat the help assistant hands on opens with its transcript and the identity check already done.",
+            "A caller who asks for no messages has that shown to the agent before a callback is dialed."
           ],
           "entities": [
             "contactId",
@@ -1944,7 +1953,7 @@
           "capability": "cap.routing",
           "measure": "measure.passedon",
           "problem": "Problems passed to program offices by email lose the caller’s details, and the caller calls back to start again.",
-          "statement": "A contact only a program office can resolve, such as a missing payment or a wrong date, goes to that office’s own system with the transcript, the identity check, the case it concerns and what the caller asked for. The caller gets a reference and the date to expect an answer, which comes from the office’s standard for that kind of problem. When the office answers, the contact closes with the answer, and an agent who takes a later call sees it. Where the program office calls the person back, the agent books a time from the office’s open callback times, and the office’s staff get a list of each day’s callbacks. A report of fraud, waste, abuse or wrongdoing by the agency’s staff, contractors or grantees goes to the Inspector General’s hotline, never to the program office it concerns. The phone menu offers a choice to report fraud. With the caller’s consent the agent transfers the call to the hotline or sends the report there, and the caller may stay anonymous.",
+          "statement": "A contact only a program office can resolve, such as a missing payment or a wrong date, goes to that office’s own system with the transcript, the identity check, the case it concerns and what the caller asked for. The caller gets a reference and the date to expect an answer, which comes from the topic’s standard and is kept on the contact. When the office answers, the contact closes with the answer, and an agent who takes a later call sees it. Where the program office calls the person back, the agent books a time from the office’s open callback times, and the office’s staff get a list of each day’s callbacks. A report of fraud, waste, abuse or wrongdoing by the agency’s staff, contractors or grantees goes to the Inspector General’s hotline, never to the program office it concerns. The phone menu offers a choice to report fraud. With the caller’s consent the agent transfers the call to the hotline or sends the report there, and the caller may stay anonymous.",
           "story": "As a member of the public, I want to know who has my problem and when they will answer, so I don’t have to call again to find out.",
           "rule": "A contact is passed only to the office the routing rules name for its program and topic, never by personal email. The caller is told the date the office’s standard gives, or the time booked. A report of fraud, waste or abuse goes only to the Inspector General’s hotline, and the contact keeps no more than that it was referred.",
           "sources": [
@@ -1955,11 +1964,13 @@
             "A missing grants payment goes to the grants office with the transcript, and the caller hears they will get an answer within 5 business days.",
             "A later call from the same person shows the open contact and its due date.",
             "A caller whose problem needs a claims examiner is booked for a one-hour window the next business day and hears it before the call ends.",
-            "A caller who says a claims processor asked for a payment is offered the Inspector General’s hotline, and the contact records only that it was referred there."
+            "A caller who says a claims processor asked for a payment is offered the Inspector General’s hotline, and the contact records only that it was referred there.",
+            "A topic with a standard of 5 business days sets the date the caller hears."
           ],
           "entities": [
             "contactId",
-            "taskId"
+            "taskId",
+            "topicId"
           ]
         },
         {
@@ -2101,7 +2112,7 @@
           "capability": "cap.knowledge",
           "measure": "measure.knowledge",
           "problem": "Agents who find a wrong answer work around it with their own notes, and the article stays wrong for the public.",
-          "statement": "From the contact, an agent flags an article that gave a wrong or unclear answer, or a question no article answers, with what the caller asked. The flag goes to the knowledge manager with the contact, and the agent sees when the article changes.",
+          "statement": "From the contact, an agent flags an article that gave a wrong or unclear answer, or a question no article answers, with what the caller asked. The flag goes to the knowledge manager with the contact, and the agent sees when the article changes. Each flag is a record of its own, with what was wrong, the answer and the edition that fixed it, so the manager can see which articles are flagged most.",
           "story": "As a contact center agent, I want to flag a wrong answer in one step, so the next caller and the website get the right one.",
           "rule": "Every flag reaches the knowledge manager with the contact that raised it, and gets an answer within five business days.",
           "sources": [
@@ -2109,11 +2120,14 @@
           ],
           "acceptance": [
             "Flagging an article from a chat sends the knowledge manager the chat and the article.",
-            "An agent sees that the article they flagged was updated on Thursday."
+            "An agent sees that the article they flagged was updated on Thursday.",
+            "A flag about a question no article answers is kept without an article, and shows the new one once it is published."
           ],
           "entities": [
             "articleId",
-            "contactId"
+            "contactId",
+            "flagId",
+            "releaseId"
           ]
         },
         {
@@ -2882,7 +2896,10 @@
             "callbackId",
             "taskId",
             "articleId",
-            "suggestionId"
+            "suggestionId",
+            "flagId",
+            "topicId",
+            "releaseId"
           ]
         },
         {
@@ -2908,7 +2925,8 @@
             "taskId",
             "complaintId",
             "scheduleId",
-            "correctiveActionId"
+            "correctiveActionId",
+            "topicId"
           ]
         },
         {
@@ -3171,7 +3189,8 @@
             "callbackId",
             "scheduleId",
             "languageId",
-            "articleId"
+            "articleId",
+            "topicId"
           ]
         },
         {
@@ -3302,7 +3321,8 @@
             "searchId",
             "languageId",
             "articleId",
-            "qualityErrorId"
+            "qualityErrorId",
+            "topicId"
           ]
         },
         {
@@ -3324,7 +3344,8 @@
           ],
           "entities": [
             "articleId",
-            "releaseId"
+            "releaseId",
+            "flagId"
           ]
         },
         {
@@ -3347,7 +3368,8 @@
             "contactId",
             "taskId",
             "verificationId",
-            "forecastId"
+            "forecastId",
+            "topicId"
           ]
         },
         {
@@ -3550,6 +3572,7 @@
             "handledBy",
             "assistant",
             "resolution",
+            "responseDueAt",
             "resolvedAt",
             "handedOffTo",
             "program",
@@ -3564,9 +3587,23 @@
             "language",
             "articleIds",
             "transcript",
-            "summary"
+            "summary",
+            "safeContact"
           ],
           "relationship": "Each call, chat, email, letter or visit is one contact, about one program."
+        },
+        {
+          "title": "Contact topic",
+          "key": "topicId",
+          "fields": [
+            "title",
+            "parentId",
+            "program",
+            "office",
+            "replyDays",
+            "identityLevel"
+          ],
+          "relationship": "Topics have parents, such as payments and a missing payment. Each contact has one."
         },
         {
           "title": "Identity check",
@@ -3718,6 +3755,23 @@
             "correction"
           ],
           "relationship": "Each edition of an article is one public release."
+        },
+        {
+          "title": "Article flag",
+          "key": "flagId",
+          "fields": [
+            "contactId",
+            "articleId",
+            "kind",
+            "question",
+            "raisedAt",
+            "raisedBy",
+            "dueAt",
+            "answer",
+            "answeredAt",
+            "releaseId"
+          ],
+          "relationship": "Each flag comes from one contact and is about one article, or about a question no article answers."
         },
         {
           "title": "Quality review",
@@ -3931,6 +3985,31 @@
           "parent": "qualityId",
           "child": "qualityErrorId",
           "field": "qualityId"
+        },
+        {
+          "parent": "topicId",
+          "child": "topicId",
+          "field": "parentId"
+        },
+        {
+          "parent": "topicId",
+          "child": "contactId",
+          "field": "topic"
+        },
+        {
+          "parent": "contactId",
+          "child": "flagId",
+          "field": "contactId"
+        },
+        {
+          "parent": "articleId",
+          "child": "flagId",
+          "field": "articleId"
+        },
+        {
+          "parent": "releaseId",
+          "child": "flagId",
+          "field": "releaseId"
         }
       ],
       "controls": [
@@ -4724,7 +4803,8 @@
                 "items": [
                   "Topic",
                   "Articles used",
-                  "How it ended"
+                  "How it ended",
+                  "How to reach them safely"
                 ],
                 "requirement": "req.contact"
               },
