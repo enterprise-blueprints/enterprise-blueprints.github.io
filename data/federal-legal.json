@@ -4606,10 +4606,9 @@
             "startsAt",
             "endsAt",
             "legalMatterId",
-            "conflictCheckId",
             "enteredBy"
           ],
-          "relationship": "A wall is one of these. It names the person who stays out and the matter, and the reason stays with the check."
+          "relationship": "A wall is one of these. It names the person who stays out and the matter. It gives no reason and points to nothing that does."
         },
         {
           "title": "Conflict declaration",
@@ -5123,11 +5122,6 @@
           "parent": "legalMatterId",
           "child": "recusalId",
           "field": "legalMatterId"
-        },
-        {
-          "parent": "conflictCheckId",
-          "child": "recusalId",
-          "field": "conflictCheckId"
         },
         {
           "parent": "legalMatterId",
