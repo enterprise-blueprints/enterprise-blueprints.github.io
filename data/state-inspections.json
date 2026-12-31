@@ -166,6 +166,12 @@
           "persona": "role.supervisor",
           "title": "Assign the visits",
           "handoff": "The supervisor gives each visit to an inspector who is trained for it and has no tie to the place."
+        },
+        {
+          "id": "step.agree-date",
+          "persona": "role.supervisor",
+          "title": "Agree on a date",
+          "handoff": "When the visit isn’t a surprise, the supervisor agrees on a date with the operator and sends reminders."
         }
       ]
     },
@@ -220,7 +226,8 @@
       "title": "Inspect",
       "description": "The inspector reads the file, gets in lawfully, checks each item, keeps evidence and goes over the results before leaving. An immediate danger is dealt with on the spot.",
       "capabilities": [
-        "cap.siteinspection"
+        "cap.siteinspection",
+        "cap.sameresults"
       ],
       "steps": [
         {
@@ -264,6 +271,12 @@
           "persona": "role.inspector",
           "title": "Let it open again",
           "handoff": "The inspector looks again after the danger is gone, and lifts the closing the same day."
+        },
+        {
+          "id": "step.accept-results",
+          "persona": "role.supervisor",
+          "title": "Accept the results",
+          "handoff": "In programs that ask for it, someone who didn’t inspect accepts the results or sends them back."
         }
       ]
     },
@@ -375,6 +388,12 @@
           "handoff": "The officer sends the bill, agrees to payments over time and follows what isn’t paid."
         },
         {
+          "id": "step.match-money",
+          "persona": "role.assistant",
+          "title": "Match the money",
+          "handoff": "The assistant compares each day’s payments with the bank, and explains any difference."
+        },
+        {
           "id": "step.carry-out",
           "persona": "role.enforcement",
           "title": "Carry out the order",
@@ -403,6 +422,7 @@
         "cap.contact",
         "cap.tracking",
         "cap.sameresults",
+        "cap.communication",
         "cap.assurance",
         "cap.reporting",
         "cap.search",
@@ -434,6 +454,12 @@
           "persona": "role.supervisor",
           "title": "Keep the rules current",
           "handoff": "The supervisor updates the checklists, dates and penalties when a rule changes, from the day it applies."
+        },
+        {
+          "id": "step.teach",
+          "persona": "role.inspector",
+          "title": "Teach people the rules",
+          "handoff": "Inspectors visit, speak and hold classes, so fewer places break a rule in the first place."
         },
         {
           "id": "step.go-along",
@@ -605,10 +631,11 @@
       "id": "cap.communication",
       "title": "Correspondence",
       "description": "Staff send updates and keep a record of what each person received.",
-      "scope": "The office writes to operators, owners and people who reported a problem. The law often says how a notice must be delivered.",
+      "scope": "The office writes to operators, owners and people who reported a problem. The law often says how a notice must be delivered. The office also teaches the rules at events and visits.",
       "sources": [
         "source.fl-162-12",
-        "source.wac-246-215-08440"
+        "source.wac-246-215-08440",
+        "source.fda-standard-7"
       ]
     },
     {
@@ -1453,6 +1480,38 @@
       "description": "The inspection form gives each main risk one of four answers: it meets the rule, it doesn’t, it wasn’t seen or it doesn’t apply. The program sets how often to visit by risk, and has a policy for fixes on the spot and follow-up."
     },
     {
+      "id": "source.fda-standard-7",
+      "kind": "guidance",
+      "title": "FDA · Retail food program standard 7, working with the community",
+      "url": "https://www.fda.gov/media/86853/download",
+      "checked": "2026-12-30",
+      "description": "Each year the program takes part in at least one forum with businesses and consumers, and does at least one thing to teach food safety. It keeps a record of both."
+    },
+    {
+      "id": "source.cfr-24-5-705",
+      "kind": "guidance",
+      "title": "24 CFR 5.705 · What a housing inspection covers",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title24-vol1/xml/CFR-2025-title24-vol1-sec5-705.xml",
+      "checked": "2026-12-30",
+      "description": "An inspection of federally supported housing looks at the inside, the outside and the homes. A property with a high score is inspected every two or three years, and one with a low score every year."
+    },
+    {
+      "id": "source.cfr-24-5-711",
+      "kind": "guidance",
+      "title": "24 CFR 5.711 · Results of a housing inspection",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title24-vol1/xml/CFR-2025-title24-vol1-sec5-711.xml",
+      "checked": "2026-12-30",
+      "description": "The owner hears about severe and life-threatening problems at the end of each day. They can ask within 45 days for a review of the results. When there was a serious error, the agency inspects again, corrects the report or changes the score."
+    },
+    {
+      "id": "source.usc-21-372",
+      "kind": "guidance",
+      "title": "21 U.S.C. 372 · Who may inspect for the FDA",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapVII-partA-sec372.htm",
+      "checked": "2026-12-30",
+      "description": "A state’s health officers can inspect for the FDA once it commissions them. A state can’t enforce the federal tobacco rules in Indian country without the tribe’s written consent."
+    },
+    {
       "id": "source.fda-standard-4",
       "kind": "guidance",
       "title": "FDA · Retail food program standard 4, inspectors who agree",
@@ -1555,6 +1614,54 @@
       "url": "https://comptroller.nyc.gov/reports/audit-report-on-the-new-york-city-department-of-health-and-mental-hygienes-follow-up-on-health-code-violations-at-restaurants",
       "checked": "2026-12-30",
       "description": "Supervisors were meant to go along on 5 percent of each inspector’s visits, and often didn’t. Nobody wrote down why some restaurants stayed open after an inspector advised closing them. The department disagreed with the findings, but agreed to record those reasons."
+    },
+    {
+      "id": "source.boston-request",
+      "kind": "agency-example",
+      "title": "Boston Public Health Commission · Permit and case system, 2023",
+      "url": "https://boston.gov/sites/default/files/file/2024/01/Electronic%20Permit%20and%20Case%20Record%20System_0.pdf",
+      "checked": "2026-12-30",
+      "description": "The city wants one system for permits, complaints, inspections and fines. It also wants to record its visits to teach businesses, its community events and its training classes."
+    },
+    {
+      "id": "source.malibu-code-request",
+      "kind": "agency-example",
+      "title": "City of Malibu · Code enforcement in its 2022 system request",
+      "url": "https://www.malibucity.org/DocumentCenter/View/30673",
+      "checked": "2026-12-30",
+      "description": "The city’s code officers list about 80 things. Among them are monthly statements for unpaid citations, notes in the order they were written, and cases sent to the city attorney."
+    },
+    {
+      "id": "source.texas-request",
+      "kind": "agency-example",
+      "title": "Texas Railroad Commission · Inspection and enforcement system, 2018",
+      "url": "https://www.rrc.texas.gov/media/3bknjckv/455-18-9003_solicitation.pdf",
+      "checked": "2026-12-30",
+      "description": "A reviewer accepts an inspection’s results before they are final, and nobody can edit the report meanwhile. Cases can be joined, split or linked, and each keeps its parties and the people who speak for them."
+    },
+    {
+      "id": "source.hud-request",
+      "kind": "agency-example",
+      "title": "HUD · Housing inspections by contractors, draft, 2026",
+      "url": "https://sam.gov/opp/036baca14afb4451a60ecfc3d7cedcf4/view",
+      "checked": "2026-12-30",
+      "description": "The owner hears 28 days ahead, and again 14 and 2 days before the visit. The size of the property sets how many homes to inspect. HUD accepts or rejects each inspection, and a rejected one is done again by someone else."
+    },
+    {
+      "id": "source.fda-request",
+      "kind": "agency-example",
+      "title": "FDA · State tobacco retail inspections, 2025",
+      "url": "https://sam.gov/opp/49549d52c8554ad180efeab0b195efae/view",
+      "checked": "2026-12-30",
+      "description": "Only inspectors with an FDA commission may inspect. A coordinator reviews each result within two days and recommends a finding. The FDA can then ask for something to be made clear."
+    },
+    {
+      "id": "source.hawaii-request",
+      "kind": "agency-example",
+      "title": "Hawaii Department of Health · Food inspection system",
+      "url": "https://hiepro.ehawaii.gov/resources/6621/Specifications-RFQ%20Inspection%20System-SANfinal2nbpo%20(3).pdf",
+      "checked": "2026-12-30",
+      "description": "The state posts a colored sign at each food business after a visit, and shows its color online. It sets four levels of how often to visit, and matches each day’s payments by account."
     },
     {
       "id": "source.wa-schedule",
@@ -1693,8 +1800,8 @@
             ]
           }
         ],
-        "includes": "The model covers the list of places, risk ratings, how often to visit, tests done by outside contractors, assigning visits, reports of problems from the public and workers, protecting who made a report, priorities, sending a report to another office, unannounced visits, refusals and warrants, checklists, evidence and samples, closing a dangerous place and letting it open again, notices and proof of delivery, dates to fix violations, more time, proof of a fix, second looks, repeats, changes of owner, citations and penalties, agreements, hearings, decisions, daily fines, fees, liens, repairs the city makes, what follows an appeal, public results, checking that inspectors agree, the yearly report and records.",
-        "excludes": "The model leaves out inspections that a building or operating permit calls for, which are in Permits and plan review. Discipline of licensed people, such as nurses or contractors, belongs with licensing. It leaves out how an appeal is heard, criminal investigations, and tracing how a disease spreads. The agency’s own buildings and staff safety are separate, too. The model uses a place’s address and parcel from the agency’s land records, and doesn’t keep those records.",
+        "includes": "The model covers the list of places, risk ratings, how often to visit, tests done by outside contractors, assigning visits, reports of problems from the public and workers, protecting who made a report, priorities, sending a report to another office, unannounced visits, refusals and warrants, checklists, evidence and samples, closing a dangerous place and letting it open again, notices and proof of delivery, dates to fix violations, more time, proof of a fix, second looks, accepting an inspector’s results, repeats, changes of owner, citations and penalties, cases sent to a lawyer or a court, agreements, hearings, decisions, daily fines, fees, liens, repairs the city makes, what follows an appeal, public results, checking that inspectors agree, teaching people the rules, the yearly report and records.",
+        "excludes": "The model leaves out inspections that a building or operating permit calls for, which are in Permits and plan review. Discipline of licensed people, such as nurses or contractors, belongs with licensing. It leaves out how an appeal is heard, criminal investigations, tracing how a disease spreads, and visits where someone under age tries to buy a product. The agency’s own buildings and staff safety are separate, too. The model uses a place’s address and parcel from the agency’s land records, and doesn’t keep those records.",
         "environment": [
           {
             "title": "More places than time",
@@ -1817,6 +1924,7 @@
             "req.schedule",
             "req.overdue",
             "req.assign",
+            "req.setdate",
             "req.yearly",
             "req.caseload"
           ]
@@ -1847,12 +1955,16 @@
           "causes": [
             "Checklists are out of date.",
             "Nobody watches inspectors at work.",
-            "There is no agreed next step."
+            "There is no agreed next step.",
+            "Nobody reads a report before it counts."
           ],
           "requirements": [
             "req.prepare",
+            "req.notes",
             "req.tellahead",
             "req.checklist",
+            "req.parts",
+            "req.signoff",
             "req.programrules",
             "req.joint",
             "req.sample",
@@ -1867,9 +1979,11 @@
           "causes": [
             "Second looks aren’t planned.",
             "Notices don’t say what would fix the problem.",
-            "Nothing links a repeat to the first time."
+            "Nothing links a repeat to the first time.",
+            "Nobody told operators about the rule."
           ],
           "requirements": [
+            "req.outreach",
             "req.danger",
             "req.reopen",
             "req.goover",
@@ -1895,10 +2009,12 @@
             "The person who investigated also decides."
           ],
           "requirements": [
+            "req.credentials",
             "req.entry",
             "req.evidence",
             "req.deliver",
             "req.case",
+            "req.refer",
             "req.citeby",
             "req.propose",
             "req.answer",
@@ -1916,9 +2032,11 @@
           "description": "The office sends few bills and follows up on fewer. Some owners treat a fine as a cost of doing business.",
           "causes": [
             "Nobody adds the fee after a second look.",
-            "Daily fines are counted by hand."
+            "Daily fines are counted by hand.",
+            "Payments aren’t matched with the bank."
           ],
           "requirements": [
+            "req.money",
             "req.fee",
             "req.debt",
             "req.daily",
@@ -1995,17 +2113,19 @@
           "capability": "cap.siterisk",
           "measure": "measure.listed",
           "problem": "A fire breaks out in a school that was never on the fire department’s list.",
-          "statement": "The office keeps one list of every place it must inspect, with its address, its use and who runs it. The system compares that list with the agency’s permits, licenses and land records, and with lists from others, such as a state’s list of schools. Each place that is missing, closed or listed twice goes to the supervisor to look into.",
+          "statement": "The office keeps one list of every place it must inspect, with its address, its use and who runs it. The system compares that list with the agency’s permits, licenses and land records, and with lists from others, such as a state’s list of schools. Each place that is missing, closed or listed twice goes to the supervisor to look into. So does one that still runs after its permit ended. Each place says which list or person it came from.",
           "story": "As a supervisor, I want to see which places we’ve left out, so nobody goes without an inspection because of a gap in a list.",
-          "rule": "A place leaves the list only when someone records why, such as that it closed. A place is never removed because its inspection is late.",
+          "rule": "A place leaves the list only when someone records why, such as that it closed. A place is never removed because its inspection is late. A place where the program has no authority, such as one on tribal land, stays off the plan and says why.",
           "sources": [
             "source.chicago-audit",
             "source.sf-audit",
-            "source.berkeley-audit"
+            "source.berkeley-audit",
+            "source.usc-21-372"
           ],
           "acceptance": [
             "The state’s school list has 212 schools in the city and the office has 209, so three go to the supervisor.",
-            "The Blue Heron Diner appears once, although it has a food permit and a sign permit."
+            "The Blue Heron Diner appears once, although it has a food permit and a sign permit.",
+            "A shop whose tobacco permit ended on May 31 is still selling on June 4, so it goes to the supervisor."
           ],
           "entities": [
             "siteId",
@@ -2092,13 +2212,14 @@
           "capability": "cap.visitplanning",
           "measure": "measure.ontime",
           "problem": "The office visits whoever is on the inspector’s route, and the far side of town waits for years.",
-          "statement": "Each program says how many days can pass between visits at each level of risk. The system sets the next date from the last full visit and the rating, and changes it when either one changes. A visit after a report doesn’t count as the routine one unless the inspector did the whole checklist.",
+          "statement": "Each program says how many levels of risk it uses, and the most and the fewest days between visits at each one. The system sets the next date from the last full visit and the rating, and changes it when either one changes. A visit after a report doesn’t count as the routine one unless the inspector did the whole checklist.",
           "story": "As a supervisor, I want dates that come from the rule, so I don’t depend on anyone’s memory.",
           "rule": "Nobody types a due date for a routine visit. A longer gap than the rule allows needs a written schedule that treats similar places the same way.",
           "sources": [
             "source.wac-246-215-08400",
             "source.fda-standard-3",
-            "source.berkeley-audit"
+            "source.berkeley-audit",
+            "source.hawaii-request"
           ],
           "acceptance": [
             "The diner’s full visit on March 9, 2027 and its high rating make the next one due by July 7, 120 days later.",
@@ -2106,6 +2227,7 @@
           ],
           "entities": [
             "riskRatingId",
+            "visitFrequencyId",
             "inspectionProgramId",
             "inspectionId",
             "siteId"
@@ -2163,23 +2285,77 @@
           ]
         },
         {
+          "id": "req.credentials",
+          "title": "Know who may inspect, and until when",
+          "step": "step.assign",
+          "capability": "cap.visitplanning",
+          "measure": "measure.ontime",
+          "problem": "An inspector’s commission ran out in May. Nobody notices until a lawyer asks about it at a hearing in August.",
+          "statement": "Each program lists what an inspector must have, such as a commission, a license, a background check, current training or proof of insurance. The file keeps each one with its number, who gave it and its dates. The supervisor and the inspector hear before one runs out. When someone leaves, the file shows what they returned and how to reach them if a case needs them later.",
+          "story": "As a supervisor, I want to see whose papers run out next month, so no visit is thrown out because of them.",
+          "rule": "A visit is never offered to someone with a required paper missing or out of date. The file says that a background check was passed and when, and never what it found. Contractors’ inspectors follow the same rule.",
+          "sources": [
+            "source.usc-21-372",
+            "source.hud-request",
+            "source.fda-request"
+          ],
+          "acceptance": [
+            "Omar’s food license ends on August 31, 2027. He and his supervisor hear on July 2.",
+            "An inspector who left in May turned in their badge on their last day, and can still be reached as a witness."
+          ],
+          "entities": [
+            "inspectorCredentialId",
+            "inspectorAssignmentId",
+            "inspectionProgramId",
+            "taskId"
+          ]
+        },
+        {
+          "id": "req.setdate",
+          "title": "Agree on a date when the visit isn’t a surprise",
+          "step": "step.agree-date",
+          "capability": "cap.visitplanning",
+          "measure": "measure.ontime",
+          "problem": "The inspector drives two hours to an apartment building. The manager is away, and no tenant knew about it.",
+          "statement": "For a kind of visit that is told ahead, the program says how early to tell the operator, when to remind them and what happens after a second no. The operator accepts a date online or asks for another. The file keeps each date with the answer and the reason for a change. The operator says when they told the people who live there.",
+          "story": "As an operator, I want to choose between two dates, so someone with the keys is there.",
+          "rule": "Only the office can put a visit off, and the reason and the first date stay on file. A place that keeps refusing goes to the supervisor. It isn’t counted as inspected, and it isn’t counted as passed.",
+          "sources": [
+            "source.hud-request",
+            "source.cfr-24-5-705"
+          ],
+          "acceptance": [
+            "The owner of 90 Harbor Road hears on May 3 about a visit on June 1. They ask for another day and choose June 3.",
+            "Reminders go out on May 20 and June 1, and ask whether the tenants were told."
+          ],
+          "entities": [
+            "visitDateId",
+            "inspectionId",
+            "inspectionTypeId",
+            "messageId",
+            "taskId"
+          ]
+        },
+        {
           "id": "req.report",
           "title": "Take a report from anyone, any way",
           "step": "step.report",
           "capability": "cap.problemreports",
           "measure": "measure.responded",
           "problem": "A tenant with no heat gives up after 40 minutes on hold.",
-          "statement": "A person can report a problem online, by phone, by email or at the counter, in the languages the office offers. The form asks what they saw, where, when and whether anyone is hurt or in danger now. It takes photos. It tells someone in immediate danger to call 911, and gives everyone a number to follow the report.",
+          "statement": "A person can report a problem online, by phone, by email or at the counter, in the languages the office offers. The form asks what they saw, where, when and whether anyone is hurt or in danger now. It takes photos, and more than one kind of problem. It tells someone in immediate danger to call 911, and gives everyone a number to follow the report.",
           "story": "As a tenant, I want to report a danger from my phone in a few minutes, so someone looks at it.",
-          "rule": "Nobody has to give a name to make a report. When the law keeps the office from acting on a report with no name, the form says so before it is sent.",
+          "rule": "Staff who notice a problem make a report too, marked as theirs. Nobody has to give a name to make a report. When the law keeps the office from acting on a report with no name, the form says so before it is sent.",
           "sources": [
             "source.fl-162-06",
             "source.cfr-28-42-405",
-            "source.cfr-29-1903-11"
+            "source.cfr-29-1903-11",
+            "source.boston-request"
           ],
           "acceptance": [
             "Dana reports getting sick after a meal at the Blue Heron Diner, and gets a number.",
-            "In a Florida city, the form explains that most cases need a name, and that an immediate danger doesn’t."
+            "In a Florida city, the form explains that most cases need a name, and that an immediate danger doesn’t.",
+            "Omar drives past a pile of tires at 14 Mill Road, and makes a report from his tablet."
           ],
           "entities": [
             "regulatoryComplaintId",
@@ -2194,12 +2370,13 @@
           "capability": "cap.problemreports",
           "measure": "measure.responded",
           "problem": "Six people report one broken railing, and three inspectors go to see it.",
-          "statement": "The assistant finds the place on the list, or adds it. The system shows open reports about the same address, and reports of the same kind nearby. The assistant joins those about the same problem and keeps each person’s report as its own record. Several reports of illness from one place go to the supervisor at once.",
+          "statement": "The assistant finds the place on the list, or adds it. A report with no address keeps the words that say where, such as a landmark, and a point on the map. A place outside the office’s area is caught here, with the office that covers it. The system shows open reports about the same address, and reports of the same kind nearby. The assistant joins those about the same problem and keeps each person’s report as its own record. Several reports of illness from one place go to the supervisor at once.",
           "story": "As a program assistant, I want to see at once whether we already know about a problem, so we send one inspector and answer everyone.",
-          "rule": "Joining reports never deletes one, and each person still hears the result. The joined case takes the highest priority of its reports.",
+          "rule": "Joining reports never deletes one, and each person still hears the result. The joined case takes the highest priority of its reports. When the assistant corrects an address, the person who reported it is told.",
           "sources": [
             "source.berkeley-audit",
-            "source.sandiego-audit"
+            "source.sandiego-audit",
+            "source.malibu-code-request"
           ],
           "acceptance": [
             "A second person who got sick at the diner on March 6 is joined to Dana’s report.",
@@ -2332,6 +2509,33 @@
           ]
         },
         {
+          "id": "req.notes",
+          "title": "Leave a note for whoever comes next",
+          "step": "step.prepare",
+          "capability": "cap.siteinspection",
+          "measure": "measure.complete",
+          "problem": "The last inspector learned that the boiler room key is at the bakery next door. The next one waits an hour.",
+          "statement": "Staff can leave a short note on a place, a report or a case, with their name and the date. Notes appear in the order they were written, and one can wait for a kind of visit. They sit beside the letters and the evidence, and never replace them.",
+          "story": "As an inspector, I want to pass on what I learned, so the next person doesn’t start from nothing.",
+          "rule": "A note never decides anything, and a violation never lives only in a note. A note isn’t changed after a day: a correction is a new note that points to it. Notes are records, and the page says so, because a records request can reach them.",
+          "sources": [
+            "source.malibu-code-request",
+            "source.boston-request",
+            "source.texas-request"
+          ],
+          "acceptance": [
+            "“Ask at the bakery for the key” shows up when the next visit to 90 Harbor Road is opened.",
+            "A note that names the wrong floor is followed by a correction, and both stay."
+          ],
+          "entities": [
+            "staffNoteId",
+            "siteId",
+            "regulatoryComplaintId",
+            "enforcementCaseId",
+            "inspectionTypeId"
+          ]
+        },
+        {
           "id": "req.tellahead",
           "title": "Tell a place ahead only when the rule allows",
           "step": "step.prepare",
@@ -2362,9 +2566,9 @@
           "capability": "cap.siteinspection",
           "measure": "measure.complete",
           "problem": "A court throws out a case, because nobody can show that the tenant agreed to let the inspector in.",
-          "statement": "The inspector shows identification, says why they came and records what happened: someone let them in, nobody was there, someone refused, they had a warrant or there was an emergency. After a refusal, the app shows what the rule says to tell the person. It then sends the facts to the supervisor, who can ask the agency’s lawyers for a warrant.",
+          "statement": "The inspector shows identification, says why they came and records what happened: someone let them in, nobody was there, someone refused, they had a warrant or there was an emergency. When a visit can’t go ahead for another reason, such as police activity, the inspector or the office closes it with that reason. After a refusal, the app shows what the rule says to tell the person. It then sends the facts to the supervisor, who can ask the agency’s lawyers for a warrant.",
           "story": "As an inspector, I want the right words in front of me when someone says no, so I stay calm and lawful.",
-          "rule": "Every visit has an entry result, even when the inspector never got in. After a refusal, the inspector leaves the parts they were refused. They go back in only with permission or a warrant, or in an emergency that the law recognizes.",
+          "rule": "Every visit has a result, even when the inspector never got in or the office called it off. After a refusal, the inspector leaves the parts they were refused. They go back in only with permission or a warrant, or in an emergency that the law recognizes.",
           "sources": [
             "source.camara",
             "source.cfr-29-1903-4",
@@ -2407,15 +2611,41 @@
           ]
         },
         {
+          "id": "req.parts",
+          "title": "Choose which homes and areas to inspect",
+          "step": "step.check",
+          "capability": "cap.siteinspection",
+          "measure": "measure.complete",
+          "problem": "The manager offers to show the inspector six apartments. All six were painted last week.",
+          "statement": "A place with many homes, rooms or machines is inspected in parts. The program says how many to look at for a place of that size. The system picks them at random, with a few spares. The inspector confirms how many there are, then records each part, how they got in and what they found. A part that can’t be inspected gets a reason and a spare in its place.",
+          "story": "As an inspector, I want the system to pick the apartments, so nobody can steer me away from the bad ones.",
+          "rule": "Neither the operator nor the inspector picks the parts. The outside and the shared areas are always looked at. Every violation says which part it was in, so someone can find it.",
+          "sources": [
+            "source.cfr-24-5-705",
+            "source.hud-request"
+          ],
+          "acceptance": [
+            "At 90 Harbor Road, the system picks the homes and three spares on the morning of June 3.",
+            "Nobody opens the door at apartment 4C, so the inspector goes to the first spare, 2A, and the report says why."
+          ],
+          "entities": [
+            "inspectionPartId",
+            "inspectionId",
+            "inspectionResultId",
+            "inspectionTypeId",
+            "siteId"
+          ]
+        },
+        {
           "id": "req.evidence",
           "title": "Keep evidence that will hold up",
           "step": "step.collect",
           "capability": "cap.siteinspection",
           "measure": "measure.complete",
           "problem": "At the hearing, nobody can say when the photo was taken or who took the sample.",
-          "statement": "Each photo, sample, measurement, document and statement is a record with who collected it, when and where, and the violation it supports. A sample shows each person who held it, the lab and the result. The operator can take a matching sample where the rule allows. A worker can talk to the inspector in private.",
+          "statement": "Each photo, sample, measurement, document and statement is a record with who collected it, when and where, and the violation it supports. A sample shows each person who held it, the lab and the result. The operator can take a matching sample where the rule allows. A worker can talk to the inspector in private. A checklist item can ask for a photo each time it fails.",
           "story": "As an enforcement officer, I want each piece of evidence to explain itself, so I can use it months later.",
-          "rule": "The original of a photo or a recording never changes, and a marked-up copy is a copy. A statement given in private names the person only to staff who need it.",
+          "rule": "The original of a photo or a recording never changes, and a marked-up copy is a copy. Inspectors keep people and their private papers out of a photo, and cover them in any copy that goes out. A statement given in private names the person only to staff who need it.",
           "sources": [
             "source.cfr-29-1903-7",
             "source.epa-inspections",
@@ -2489,14 +2719,16 @@
           "capability": "cap.siteinspection",
           "measure": "measure.reportsent",
           "problem": "The operator learns about a violation from a letter, three weeks after the visit.",
-          "statement": "Before leaving, the inspector explains each violation to the person in charge: what is wrong, why it matters, what would fix it and by when. The person can answer, and what they say goes in the report. They sign on the screen and get a copy at once by email or on paper. The report comes in the language they read, where the office offers it.",
+          "statement": "Before leaving, the inspector explains each violation to the person in charge: what is wrong, why it matters, what would fix it and by when. The person can answer, and what they say goes in the report. They sign on the screen and get a copy at once by email or on paper. The inspector signs too, to say that the report is true. When a visit takes several days, the operator hears about each serious violation at the end of the day it was found. In a program that posts a sign at the door, the inspector leaves the right one. The report comes in the language they read, where the office offers it.",
           "story": "As an operator, I want to ask questions while the inspector is still here, so I fix the right thing.",
           "rule": "A signature shows that the report was received, and nothing more. The app says so before the person signs, and a refusal to sign is recorded without any penalty.",
           "sources": [
             "source.wac-246-215-08440",
             "source.wac-246-215-08445",
             "source.cfr-29-1903-7",
-            "source.epa-inspections"
+            "source.epa-inspections",
+            "source.cfr-24-5-711",
+            "source.hawaii-request"
           ],
           "acceptance": [
             "Minh signs at 10:35 a.m. and has the report by email at 10:36.",
@@ -2534,13 +2766,41 @@
           ]
         },
         {
+          "id": "req.signoff",
+          "title": "Accept the results before they are final",
+          "step": "step.accept-results",
+          "capability": "cap.sameresults",
+          "measure": "measure.complete",
+          "problem": "A contractor’s report reuses last year’s photos. The office finds out after the owner has been fined.",
+          "statement": "Some programs want a second person to accept the results of some or all visits. The report goes to that person when the inspector finishes, and nobody can change it meanwhile. They accept it, ask for something to be made clear, or reject it with a reason. The system points out a missing photo, a short visit and a photo used before. A rejected visit is done again by someone else.",
+          "story": "As a supervisor, I want to stop a bad report before it reaches the owner, so nobody has to take it back.",
+          "rule": "The program says which visits need this and how many days it can take. Waiting never delays an order about an immediate danger. The reviewer didn’t take part in the visit and never changes an answer. An operator who shows a serious mistake can ask for the results to be looked at again.",
+          "sources": [
+            "source.hud-request",
+            "source.fda-request",
+            "source.texas-request",
+            "source.cfr-24-5-711"
+          ],
+          "acceptance": [
+            "The report on 90 Harbor Road goes back on June 4, because one violation has no photo. It is accepted on June 5.",
+            "One contractor’s inspector had five of 20 reports sent back, so the supervisor goes along on the next visit."
+          ],
+          "entities": [
+            "resultReviewId",
+            "inspectionId",
+            "inspectionResultId",
+            "evidenceId",
+            "taskId"
+          ]
+        },
+        {
           "id": "req.notice",
           "title": "Write each violation so it can be fixed",
           "step": "step.send-notice",
           "capability": "cap.sitecorrection",
           "measure": "measure.fixed",
           "problem": "The notice says “violation of 14.2(b).” The owner calls three people to find out what that is.",
-          "statement": "The notice lists each violation with where it is, what the inspector saw, the rule in plain words with its number, what would fix it, what counts as proof and the date. It says how to ask for more time, how to disagree and what happens if nothing is done. Standard wording for each rule keeps notices alike.",
+          "statement": "The notice lists each violation with where it is, what the inspector saw, the rule in plain words with its number, a photo if there is one, what would fix it, what counts as proof and the date. It says how to ask for more time, how to disagree and what happens if nothing is done. Standard wording for each rule keeps notices alike.",
           "story": "As an operator, I want to know exactly what to do, so I fix it the first time.",
           "rule": "A notice can’t go out with a violation that has no rule, no date or no description of what was seen. The notice keeps the words of the rule as they were that day.",
           "sources": [
@@ -2766,19 +3026,22 @@
           "capability": "cap.penalties",
           "measure": "measure.casetime",
           "problem": "The officer spends a week asking three people for photos, letters and dates.",
-          "statement": "An enforcement case draws together its violations, visits, evidence, notices with their delivery, proof the operator sent and what was said. It shows what is still missing for each violation. The officer can add statements and ask the agency’s lawyers for their view.",
+          "statement": "An enforcement case draws together its violations, visits, evidence, notices with their delivery, proof the operator sent and what was said. It shows what is still missing for each violation. The case names everyone with a part in it, such as a tenant, a contractor or a lawyer, and whom each lawyer speaks for. The officer can add statements, join two cases about the same matter, take them apart again, or link cases that are related.",
           "story": "As an enforcement officer, I want to open a case and find everything there, so I can judge whether it will hold.",
-          "rule": "Nothing is copied into a case: it points to the records, so it always matches them. The operator can see what the office will use against them.",
+          "rule": "Nothing is copied into a case: it points to the records, so it always matches them. Joined cases keep their own numbers and histories. The operator can see what the office will use against them.",
           "sources": [
             "source.fl-162-07",
-            "source.sandiego-audit"
+            "source.sandiego-audit",
+            "source.texas-request"
           ],
           "acceptance": [
             "The diner’s case holds two violations, three visits, 11 photos and one signed report.",
-            "A violation with no photo or statement shows a warning before the case moves on."
+            "A violation with no photo or statement shows a warning before the case moves on.",
+            "Canal Street Holdings has cases at two addresses, so the officer links them."
           ],
           "entities": [
             "enforcementCaseId",
+            "casePartyId",
             "violationId",
             "evidenceId",
             "violationNoticeId",
@@ -2806,6 +3069,33 @@
             "violationId",
             "enforcementCaseId",
             "regulatoryDeadlineId",
+            "taskId"
+          ]
+        },
+        {
+          "id": "req.refer",
+          "title": "Send a case to a lawyer, a court or another agency",
+          "step": "step.build-case",
+          "capability": "cap.penalties",
+          "measure": "measure.casetime",
+          "problem": "The file went to the city attorney in March. In October the officer calls to ask, and nobody there has seen it.",
+          "statement": "Some cases need more than a fine, such as a court order, a prosecution or another agency’s law. The officer sends the file with the reason and what the office is asking for, and records who has it and when they said so. The case shows the court’s number, the next date and the outcome. Another agency that took part in the visit gets the results it needs.",
+          "story": "As an enforcement officer, I want to see where each case I sent stands, so none is forgotten on someone’s desk.",
+          "rule": "The office stays responsible for the violation until it is fixed, wherever the case goes. The last day to act keeps running and stays in view. What the lawyers advise is open only to the staff who need it.",
+          "sources": [
+            "source.malibu-code-request",
+            "source.fda-request",
+            "source.texas-request"
+          ],
+          "acceptance": [
+            "The case about 14 Mill Road goes to the city attorney on August 2, who confirms it on August 4.",
+            "The agency isn’t told anything for 30 days, so the officer gets a task to ask."
+          ],
+          "entities": [
+            "caseReferralId",
+            "enforcementCaseId",
+            "violationId",
+            "messageId",
             "taskId"
           ]
         },
@@ -2843,7 +3133,7 @@
           "capability": "cap.penalties",
           "measure": "measure.upheld",
           "problem": "An owner writes “I disagree” on the bill and pays it. The office counts that as giving up the right to a hearing.",
-          "statement": "The operator can pay, agree and fix, disagree with any violation, amount or date, or ask for a hearing. They can do it online, by mail or in person. The page shows the last day to answer and what happens after it. Someone can speak for them, with permission.",
+          "statement": "The operator can pay, agree and fix, disagree with any violation, amount or date, or ask for a hearing. They can do it online, by mail or in person. The page shows the last day to answer and what happens after it. They can add documents, and see that each one arrived. Someone can speak for them, with permission.",
           "story": "As an operator, I want to disagree with one item and accept the rest, so I don’t have to fight all of it.",
           "rule": "Paying or agreeing never gives up a hearing unless the operator clearly chose that. An answer that comes late is kept, with the reason, and an official decides whether to accept it.",
           "sources": [
@@ -2868,7 +3158,7 @@
           "capability": "cap.penalties",
           "measure": "measure.casetime",
           "problem": "Everyone agrees on what to do, and the case still takes eight months.",
-          "statement": "The officer and the operator can agree on what will be fixed, by when, what will be paid and what happens if it isn’t done. The agreement says whether the violation still counts as one. Each promise becomes a task with a date, and the office checks it like any other fix.",
+          "statement": "The officer and the operator can agree on what will be fixed, by when, what will be paid and what happens if it isn’t done. The agreement says whether the violation still counts as one. The operator can sign it online. Each promise becomes a task with a date and a reminder, and the office checks it like any other fix.",
           "story": "As an enforcement officer, I want an agreement I can hold someone to, so the danger is gone sooner.",
           "rule": "An agreement is in writing, signed by both and approved by someone with the authority. It never keeps the public from learning about a danger.",
           "sources": [
@@ -2892,7 +3182,7 @@
           "capability": "cap.penalties",
           "measure": "measure.upheld",
           "problem": "The owner arrives at the hearing and sees the photos for the first time.",
-          "statement": "The assistant sets a date, tells everyone and shares each side’s evidence ahead. The official first checks that the owner was properly told. The office explains the violation, and the owner answers, brings witnesses and asks questions. The hearing is recorded. People can join online, ask for an interpreter or ask for a new date.",
+          "statement": "The assistant sets a date, tells everyone and shares each side’s evidence ahead. The official first checks that the owner was properly told. The office explains the violation, and the owner answers, brings witnesses and asks questions. The hearing is recorded. People can join online, ask for an interpreter or ask for a new date. The public site lists the hearings that anyone can attend.",
           "story": "As an operator, I want to see the evidence before the hearing, so I can answer it.",
           "rule": "A hearing goes ahead without the owner only when there is proof that they were told. The recording, the evidence and the list of who spoke stay together.",
           "sources": [
@@ -3024,7 +3314,7 @@
           "capability": "cap.debt",
           "measure": "measure.collected",
           "problem": "Half the fines from two years ago were never billed.",
-          "statement": "When a penalty becomes final, or the city makes a repair, the officer sets up the debt and sends the bill the same day. The bill says what it is for, when to pay, what a late payment costs and how to ask for a payment plan. Finance gets the amount. What stays unpaid goes to the next step the law allows, such as a lien, a collection agency or a court.",
+          "statement": "When a penalty becomes final, or the city makes a repair, the officer sets up the debt and sends the bill the same day. The bill says what it is for, when to pay, what a late payment costs and how to ask for a payment plan. Finance gets the amount. The program says when to send a statement and a reminder. What stays unpaid goes to the next step the law allows, such as a lien, a collection agency or a court.",
           "story": "As an operator, I want to pay a fine in parts, so one mistake doesn’t close my business.",
           "rule": "Each debt is demanded promptly in writing with its amount, its basis, the date to pay, the charges that apply and the debtor’s rights, and a debt still unpaid is offset against later payments or sent on for collection by the deadline, such as to Treasury for a federal debt, unless a review or another exception applies. Each payment, offset, charge and write-off is a dated entry of its own that names the part of the debt it changes, and the balance is worked out from them. A second entry reverses a mistake. One payment can cover several debts. Nothing is collected while an appeal has put the order on hold.",
           "sources": [
@@ -3067,6 +3357,30 @@
             "violationId",
             "debtId",
             "evidenceId"
+          ]
+        },
+        {
+          "id": "req.money",
+          "title": "Match the money every day",
+          "step": "step.match-money",
+          "capability": "cap.fees",
+          "measure": "measure.collected",
+          "problem": "The bank has $400 more than the system, and nobody knows whose fine was paid.",
+          "statement": "At the end of each day, the system compares the payments it recorded with the count at the counter, the bank, the card processor and the finance system, and lists each difference. Each fine and fee names the account it belongs to. Each payment gets a receipt with a number.",
+          "story": "As a program assistant, I want each difference found the same day, so I can still remember what happened.",
+          "rule": "Whoever takes money doesn’t set a fine or approve a refund. A difference is explained in writing and never adjusted away. A payment entered with an earlier date is listed for whoever checks the day.",
+          "sources": [
+            "source.hawaii-request"
+          ],
+          "acceptance": [
+            "On June 14 the diner’s $400 is matched to the bank and to the account for food safety fines.",
+            "A check for $75 with no name on it stays on the list until someone finds the owner."
+          ],
+          "entities": [
+            "closeoutId",
+            "paymentReceivedId",
+            "balanceEntryId",
+            "feeScheduleItemId"
           ]
         },
         {
@@ -3127,12 +3441,13 @@
           "capability": "cap.ordersatwork",
           "measure": "measure.fixed",
           "problem": "A restaurant that was ordered to close renews its permit online the same week.",
-          "statement": "When a decision or an emergency means that a place may not operate, the office places a hold that other offices can see. The permit office suspends the permit, and the inspector checks that the place is closed. The hold says what it stops and whom to call. It is lifted when the order’s terms are met.",
+          "statement": "When a decision or an emergency means that a place may not operate, the office places a hold that other offices can see. The permit office suspends the permit, and the inspector checks that the place is closed. The hold says what it stops and whom to call. It is lifted when the order’s terms are met. Where the law allows, a hold can also stop a permit’s renewal over an unpaid fine, or only warn other offices about a place.",
           "story": "As an enforcement officer, I want every counter to know that this place may not open, so nobody helps it by mistake.",
           "rule": "Except in an emergency or a willful violation, the holder of a permit has had written notice and a chance to comply first. A hold never says why to someone who doesn’t need to know.",
           "sources": [
             "source.usc-5-558",
-            "source.nyc-audit"
+            "source.nyc-audit",
+            "source.boston-request"
           ],
           "acceptance": [
             "The permit office sees “May not open. Call Inspections,” and refuses the renewal.",
@@ -3178,12 +3493,13 @@
           "capability": "cap.inspectionresults",
           "measure": "measure.published",
           "problem": "The city’s page shows a clean record for a restaurant that failed last week.",
-          "statement": "Anyone can search by name or address, or on a map, and read the last inspections: the date, the reason, each violation in plain words, how serious it was and whether it was fixed. If the program gives a score or a grade, the page says what it means. An operator can add a short reply. The data can be downloaded.",
+          "statement": "Anyone can search by name or address, or on a map, and read the last inspections: the date, the reason, each violation in plain words, how serious it was and whether it was fixed. If the program gives a score, a grade or a colored sign, the page shows it and says what it means. The page also shows final decisions and penalties. An operator can add a short reply. The data can be downloaded.",
           "story": "As a parent, I want to see how the pool did at its last inspection, so I can decide where to swim.",
           "rule": "The page comes from the same record as the report, so the two always match. A report from the public, and a violation still being looked into, never appear. The page shows when it was last updated.",
           "sources": [
             "source.wac-246-215-08450",
-            "source.berkeley-audit"
+            "source.berkeley-audit",
+            "source.hawaii-request"
           ],
           "acceptance": [
             "The diner’s page shows the March 9 visit, the fridge violation and “Fixed April 7.”",
@@ -3193,6 +3509,8 @@
             "siteId",
             "inspectionId",
             "violationId",
+            "enforcementCaseId",
+            "hearingId",
             "inspectionProgramId"
           ]
         },
@@ -3295,9 +3613,34 @@
             "inspectionTypeId",
             "checklistItemId",
             "regulatoryDeadlineId",
+            "visitFrequencyId",
             "penaltyRuleId",
             "nextStepRuleId",
             "feeScheduleItemId"
+          ]
+        },
+        {
+          "id": "req.outreach",
+          "title": "Teach people the rules before there is a problem",
+          "step": "step.teach",
+          "capability": "cap.communication",
+          "measure": "measure.questions",
+          "problem": "Forty restaurants break the same new rule in one month. Nobody had told them about it.",
+          "statement": "Staff visit, speak at meetings and hold classes about the rules. Each one is a short record with the date, the place, the topics, the language and how many people came. A visit to help one place appears in that place’s history, apart from its inspections. The supervisor chooses topics from the most common violations and questions.",
+          "story": "As an operator, I want to learn about a new rule before it starts, so I can get ready.",
+          "rule": "Asking for help never starts an inspection or a penalty. The one exception is an immediate danger, and staff say so before they begin.",
+          "sources": [
+            "source.fda-standard-7",
+            "source.boston-request"
+          ],
+          "acceptance": [
+            "On June 9, 26 people from 18 restaurants come to a class about cold food, given in English and Vietnamese.",
+            "Minh asks for help with the new fridge, and someone who doesn’t inspect the diner comes by."
+          ],
+          "entities": [
+            "outreachEventId",
+            "siteId",
+            "contactId"
           ]
         },
         {
@@ -3360,7 +3703,7 @@
           "capability": "cap.reporting",
           "measure": "measure.ontime",
           "problem": "The council votes on the budget without knowing that half the inspections weren’t done.",
-          "statement": "Each year the office reports how many places it had to inspect, how many it reached on time by risk, how fast it answered reports, how long violations took to fix, what it fined and what was paid. The report lists the most common violations, and what the office will do about them, such as a class for restaurants. The same figures are on the website through the year.",
+          "statement": "Each year the office reports how many places it had to inspect, how many it reached on time by risk, how fast it answered reports, how long violations took to fix, what it fined and what was paid. It says how many reports of problems proved true. The report lists the most common violations and where they are, and what the office will do about them, such as a class for restaurants. The same figures are on the website through the year. A program that owes another agency a report each month or quarter takes it from the same files.",
           "story": "As a supervisor, I want the figures to come from the files, so I can defend each one.",
           "rule": "A figure for work done always stands beside the work that was due. The report says what changed in how something is counted.",
           "sources": [
@@ -3970,10 +4313,12 @@
           "layer": "layer.experience",
           "capabilities": [
             "cap.inspectionresults",
+            "cap.penalties",
             "cap.problemreports"
           ],
           "requirements": [
             "req.lookup",
+            "req.hearing",
             "req.report",
             "req.tellreporter"
           ],
@@ -3981,7 +4326,11 @@
             "siteId",
             "inspectionId",
             "violationId",
+            "enforcementCaseId",
+            "hearingId",
             "inspectionProgramId",
+            "evidenceId",
+            "violationNoticeId",
             "regulatoryComplaintId",
             "reporterDetailsId",
             "messageId"
@@ -3995,6 +4344,7 @@
           "capabilities": [
             "cap.siteinspection",
             "cap.communication",
+            "cap.visitplanning",
             "cap.sitecorrection",
             "cap.penalties",
             "cap.debt",
@@ -4003,6 +4353,7 @@
           "requirements": [
             "req.goover",
             "req.correspond",
+            "req.setdate",
             "req.notice",
             "req.proof",
             "req.moretime",
@@ -4019,6 +4370,9 @@
             "enforcementCaseId",
             "regulatoryComplaintId",
             "violationNoticeId",
+            "visitDateId",
+            "inspectionTypeId",
+            "taskId",
             "checklistItemId",
             "evidenceId",
             "siteOperatorId",
@@ -4046,9 +4400,10 @@
             "cap.visitplanning",
             "cap.tracking",
             "cap.sitecorrection",
-            "cap.communication",
-            "cap.contact",
             "cap.sameresults",
+            "cap.communication",
+            "cap.fees",
+            "cap.contact",
             "cap.assurance",
             "cap.reporting",
             "cap.search",
@@ -4067,15 +4422,20 @@
             "req.schedule",
             "req.overdue",
             "req.assign",
+            "req.setdate",
+            "req.credentials",
             "req.caseload",
             "req.task",
             "req.nextstep",
+            "req.signoff",
             "req.newowner",
             "req.repeat",
             "req.correspond",
             "req.deliver",
+            "req.money",
             "req.contact",
             "req.programrules",
+            "req.outreach",
             "req.joint",
             "req.sample",
             "req.yearly",
@@ -4095,20 +4455,29 @@
             "violationId",
             "testReportId",
             "riskRatingId",
+            "visitFrequencyId",
             "inspectionProgramId",
             "inspectorAssignmentId",
             "inspectionTypeId",
+            "visitDateId",
+            "inspectorCredentialId",
             "enforcementCaseId",
             "nextStepRuleId",
+            "resultReviewId",
+            "inspectionResultId",
+            "evidenceId",
             "violationNoticeId",
             "noticeAttemptId",
+            "closeoutId",
+            "paymentReceivedId",
+            "balanceEntryId",
+            "feeScheduleItemId",
             "contactId",
             "checklistItemId",
             "penaltyRuleId",
-            "feeScheduleItemId",
+            "outreachEventId",
             "jointVisitId",
             "jointAnswerId",
-            "inspectionResultId",
             "qualityId",
             "qualityErrorId",
             "sanctionId",
@@ -4134,10 +4503,12 @@
             "req.checkfix",
             "req.prepare",
             "req.tellahead",
+            "req.notes",
             "req.entry",
             "req.checklist",
             "req.evidence",
             "req.repeat",
+            "req.parts",
             "req.danger",
             "req.reopen",
             "req.notice",
@@ -4158,12 +4529,14 @@
             "siteId",
             "inspectionTypeId",
             "inspectionProgramId",
+            "staffNoteId",
+            "enforcementCaseId",
             "siteOperatorId",
             "inspectionResultId",
             "checklistItemId",
             "evidenceHandoffId",
+            "inspectionPartId",
             "regulatoryHoldId",
-            "enforcementCaseId",
             "violationNoticeId",
             "messageId",
             "regulatoryDeadlineId",
@@ -4179,6 +4552,7 @@
           "capabilities": [
             "cap.tracking",
             "cap.penalties",
+            "cap.siteinspection",
             "cap.debt",
             "cap.fees",
             "cap.ordersatwork"
@@ -4187,6 +4561,8 @@
             "req.citeby",
             "req.case",
             "req.separate",
+            "req.notes",
+            "req.refer",
             "req.propose",
             "req.settle",
             "req.hearing",
@@ -4204,10 +4580,17 @@
             "enforcementCaseId",
             "regulatoryDeadlineId",
             "taskId",
+            "casePartyId",
             "evidenceId",
             "violationNoticeId",
             "inspectionId",
             "hearingId",
+            "staffNoteId",
+            "siteId",
+            "regulatoryComplaintId",
+            "inspectionTypeId",
+            "caseReferralId",
+            "messageId",
             "sanctionId",
             "penaltyRuleId",
             "decisionAppealId",
@@ -4219,7 +4602,6 @@
             "waiverId",
             "feeId",
             "feeScheduleItemId",
-            "siteId",
             "propertyWorkId",
             "regulatoryHoldId"
           ]
@@ -4368,15 +4750,16 @@
         {
           "id": "component.schedule",
           "title": "Dates and tasks",
-          "description": "The service works out when each place is due, the last day for each step and the count of daily fines. It suggests who makes each visit, sets tasks and sends reminders.",
+          "description": "The service works out when each place is due, the last day for each step and the count of daily fines. It suggests who makes each visit, sets tasks and sends reminders. It picks which homes to inspect.",
           "layer": "layer.services",
           "capabilities": [
             "cap.siterisk",
             "cap.visitplanning",
+            "cap.siteinspection",
+            "cap.sameresults",
             "cap.problemreports",
             "cap.sitecorrection",
             "cap.tracking",
-            "cap.siteinspection",
             "cap.penalties"
           ],
           "requirements": [
@@ -4384,6 +4767,10 @@
             "req.schedule",
             "req.overdue",
             "req.assign",
+            "req.credentials",
+            "req.setdate",
+            "req.parts",
+            "req.signoff",
             "req.tests",
             "req.priority",
             "req.fixdate",
@@ -4403,16 +4790,22 @@
             "inspectionProgramId",
             "violationId",
             "regulatoryComplaintId",
+            "visitFrequencyId",
             "inspectionId",
             "inspectorAssignmentId",
             "inspectionTypeId",
+            "inspectorCredentialId",
+            "taskId",
+            "visitDateId",
+            "messageId",
+            "inspectionPartId",
+            "inspectionResultId",
+            "resultReviewId",
+            "evidenceId",
             "testReportId",
             "regulatoryDeadlineId",
-            "taskId",
             "checklistItemId",
             "newDateRequestId",
-            "messageId",
-            "evidenceId",
             "siteOperatorId",
             "nextStepRuleId",
             "enforcementCaseId",
@@ -4429,7 +4822,10 @@
             "cap.sitecorrection",
             "cap.communication",
             "cap.problemreports",
-            "cap.siteinspection"
+            "cap.siteinspection",
+            "cap.visitplanning",
+            "cap.penalties",
+            "cap.debt"
           ],
           "requirements": [
             "req.notice",
@@ -4437,7 +4833,10 @@
             "req.correspond",
             "req.tellreporter",
             "req.goover",
-            "req.newowner"
+            "req.newowner",
+            "req.setdate",
+            "req.refer",
+            "req.debt"
           ],
           "entities": [
             "violationNoticeId",
@@ -4451,7 +4850,16 @@
             "regulatoryComplaintId",
             "reporterDetailsId",
             "inspectionId",
-            "inspectionResultId"
+            "inspectionResultId",
+            "visitDateId",
+            "inspectionTypeId",
+            "caseReferralId",
+            "debtId",
+            "sanctionId",
+            "balanceEntryId",
+            "paymentReceivedId",
+            "repaymentPlanId",
+            "waiverId"
           ]
         },
         {
@@ -4471,7 +4879,8 @@
             "req.yearly",
             "req.caseload",
             "req.sample",
-            "req.joint"
+            "req.joint",
+            "req.signoff"
           ],
           "entities": [
             "riskRatingId",
@@ -4489,7 +4898,10 @@
             "jointVisitId",
             "jointAnswerId",
             "inspectionResultId",
-            "checklistItemId"
+            "checklistItemId",
+            "resultReviewId",
+            "evidenceId",
+            "taskId"
           ]
         },
         {
@@ -4520,6 +4932,7 @@
             "inspectionTypeId",
             "checklistItemId",
             "regulatoryDeadlineId",
+            "visitFrequencyId",
             "penaltyRuleId",
             "nextStepRuleId",
             "feeScheduleItemId",
@@ -4545,16 +4958,18 @@
           "layer": "layer.records",
           "capabilities": [
             "cap.siterisk",
+            "cap.visitplanning",
             "cap.problemreports",
             "cap.siteinspection",
-            "cap.sitecorrection",
+            "cap.sameresults",
             "cap.penalties",
-            "cap.debt",
             "cap.fees",
+            "cap.communication",
+            "cap.sitecorrection",
+            "cap.debt",
             "cap.ordersatwork",
             "cap.inspectionresults",
             "cap.contact",
-            "cap.sameresults",
             "cap.assurance",
             "cap.search",
             "cap.retention",
@@ -4565,10 +4980,18 @@
             "req.owner",
             "req.tests",
             "req.risk",
+            "req.credentials",
+            "req.setdate",
             "req.report",
             "req.intake",
             "req.firststep",
             "req.prepare",
+            "req.notes",
+            "req.parts",
+            "req.signoff",
+            "req.refer",
+            "req.money",
+            "req.outreach",
             "req.entry",
             "req.checklist",
             "req.danger",
@@ -4614,32 +5037,43 @@
             "riskRatingId",
             "inspectionProgramId",
             "regulatoryComplaintId",
-            "reporterDetailsId",
+            "inspectorCredentialId",
+            "inspectorAssignmentId",
+            "visitDateId",
             "inspectionId",
+            "inspectionTypeId",
             "messageId",
+            "reporterDetailsId",
+            "staffNoteId",
+            "enforcementCaseId",
+            "inspectionPartId",
             "inspectionResultId",
+            "resultReviewId",
+            "evidenceId",
+            "caseReferralId",
+            "closeoutId",
+            "paymentReceivedId",
+            "balanceEntryId",
+            "feeScheduleItemId",
+            "outreachEventId",
+            "contactId",
             "checklistItemId",
             "regulatoryHoldId",
-            "enforcementCaseId",
-            "evidenceId",
             "violationNoticeId",
             "noticeAttemptId",
             "newDateRequestId",
             "nextStepRuleId",
+            "casePartyId",
             "sanctionId",
             "penaltyRuleId",
             "hearingId",
             "debtId",
-            "balanceEntryId",
-            "paymentReceivedId",
             "repaymentPlanId",
             "waiverId",
             "feeId",
-            "feeScheduleItemId",
             "lienId",
             "propertyWorkId",
             "decisionAppealId",
-            "contactId",
             "jointVisitId",
             "jointAnswerId",
             "qualityId",
@@ -4691,6 +5125,7 @@
             "inspectionId",
             "violationId",
             "enforcementCaseId",
+            "casePartyId",
             "violationNoticeId",
             "hearingId",
             "siteOperatorId",
@@ -4728,15 +5163,17 @@
         {
           "id": "component.permitlink",
           "title": "Permit and license interface",
-          "description": "The interface compares the list of places with permits and licenses, tells the permit office about a hold and checks a contractor’s license.",
+          "description": "The interface compares the list of places with permits and licenses, and brings back the permits issued for a place. It tells the permit office about a hold or a finished visit, and checks a contractor’s license.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.siterisk",
+            "cap.siteinspection",
             "cap.ordersatwork",
             "cap.problemreports"
           ],
           "requirements": [
             "req.sites",
+            "req.prepare",
             "req.stopoperating",
             "req.tests",
             "req.firststep"
@@ -4745,13 +5182,14 @@
             "siteId",
             "siteOperatorId",
             "taskId",
+            "inspectionId",
+            "violationId",
+            "regulatoryComplaintId",
+            "riskRatingId",
             "regulatoryHoldId",
             "enforcementCaseId",
             "sanctionId",
             "testReportId",
-            "violationId",
-            "regulatoryComplaintId",
-            "inspectionId",
             "messageId"
           ]
         },
@@ -4778,7 +5216,7 @@
         {
           "id": "component.payments",
           "title": "Payment interface",
-          "description": "The interface sends people to the payment processor, records the reference that comes back, and sends fines, fees and payments to finance.",
+          "description": "The interface sends people to the payment processor, records the reference that comes back, and sends fines, fees and payments to finance. It brings back what the processor and the bank received.",
           "layer": "layer.exchange",
           "capabilities": [
             "cap.fees",
@@ -4788,6 +5226,7 @@
           "requirements": [
             "req.fee",
             "req.debt",
+            "req.money",
             "req.appeal"
           ],
           "entities": [
@@ -4800,6 +5239,7 @@
             "debtId",
             "sanctionId",
             "repaymentPlanId",
+            "closeoutId",
             "decisionAppealId",
             "enforcementCaseId",
             "lienId"
@@ -4878,7 +5318,7 @@
           "id": "integration.publicview",
           "fromComponent": "component.casefile",
           "toComponent": "component.publicpage",
-          "exchange": "The public site gets the finished results of each visit, and each violation’s status."
+          "exchange": "The public site gets the finished results of each visit, each violation’s status, final decisions and the hearings anyone can attend."
         },
         {
           "id": "integration.answers",
@@ -4944,7 +5384,7 @@
           "id": "integration.lists",
           "fromComponent": "component.casefile",
           "toComponent": "component.permitlink",
-          "exchange": "The case file sends holds and gets back the places with a permit or license."
+          "exchange": "The case file sends holds and the results that a permit waits for, and gets back the places with a permit or license."
         },
         {
           "id": "integration.samples",
@@ -5004,6 +5444,8 @@
             "openedAt",
             "closedAt",
             "closedReason",
+            "addedFrom",
+            "whyNotOurs",
             "safetyWarning",
             "warningEndsAt"
           ],
@@ -5038,10 +5480,16 @@
             "authority",
             "usualMinutes",
             "tellAhead",
+            "tellAheadDays",
+            "remindDays",
+            "hoursAllowed",
+            "howManyParts",
+            "needsReview",
+            "reviewDays",
             "effectiveAt",
             "endsAt"
           ],
-          "relationship": "Each kind of inspection has its own checklist, and says whether the operator is told ahead."
+          "relationship": "Each kind of inspection has its own checklist. It says whether the operator is told ahead, how many parts to look at and whether someone accepts the results."
         },
         {
           "title": "Inspection program",
@@ -5052,18 +5500,31 @@
             "title",
             "organization",
             "authority",
-            "highRiskDays",
-            "mediumRiskDays",
-            "lowRiskDays",
             "newSiteDays",
             "newInspectorAfter",
+            "papersNeeded",
             "deliveryOrder",
             "repeatWithinMonths",
+            "postsSign",
             "publishAfterDays",
             "effectiveAt",
             "endsAt"
           ],
           "relationship": "A program is one kind of oversight, such as restaurants. It names its routine inspection and its rules."
+        },
+        {
+          "title": "How often to visit",
+          "key": "visitFrequencyId",
+          "fields": [
+            "inspectionProgramId",
+            "riskLevel",
+            "mostDays",
+            "fewestDays",
+            "authority",
+            "effectiveAt",
+            "endsAt"
+          ],
+          "relationship": "A program has one for each level of risk it uses."
         },
         {
           "title": "Time limit",
@@ -5101,7 +5562,8 @@
             "effectiveAt",
             "endsAt",
             "noticeWording",
-            "proofAccepted"
+            "proofAccepted",
+            "photoNeeded"
           ],
           "relationship": "An inspection type has many items. Each has the words for the notice and the proof that is enough."
         },
@@ -5119,6 +5581,25 @@
             "endsAt"
           ],
           "relationship": "An inspector has one for each program and area they cover."
+        },
+        {
+          "title": "Inspector’s credential",
+          "key": "inspectorCredentialId",
+          "fields": [
+            "inspectionProgramId",
+            "person",
+            "kind",
+            "number",
+            "givenBy",
+            "startsAt",
+            "endsAt",
+            "checkedBy",
+            "checkedAt",
+            "document",
+            "endReason",
+            "returnedAt"
+          ],
+          "relationship": "An inspector has one for each paper a program asks for, such as a commission or a passed background check."
         },
         {
           "title": "Site risk rating",
@@ -5174,7 +5655,11 @@
             "number",
             "receivedAt",
             "method",
+            "madeByStaff",
+            "kinds",
             "whatHappened",
+            "whereInWords",
+            "mapPoint",
             "happenedAt",
             "someoneHurt",
             "immediateDanger",
@@ -5219,7 +5704,10 @@
             "regulatoryComplaintId",
             "checksCaseId",
             "followsInspectionId",
+            "replacesInspectionId",
             "reason",
+            "askedForBy",
+            "otherChecklists",
             "dueAt",
             "scheduledFor",
             "inspectorId",
@@ -5232,6 +5720,7 @@
             "warrantCourt",
             "warrantNumber",
             "warrantEndsAt",
+            "notDoneReason",
             "startedAt",
             "finishedAt",
             "result",
@@ -5241,17 +5730,69 @@
             "personSaid",
             "signedAt",
             "refusedToSign",
+            "inspectorSignedAt",
+            "signPosted",
             "reportDueAt",
             "reportGivenAt",
             "publishedAt"
           ],
-          "relationship": "Each visit is one inspection of one place, even when nobody let the inspector in. A second look points to the first."
+          "relationship": "Each visit is one inspection of one place, even when nobody let the inspector in. A second look points to the first, and so does one that replaces a rejected visit."
+        },
+        {
+          "title": "Visit date",
+          "key": "visitDateId",
+          "fields": [
+            "inspectionId",
+            "plannedFor",
+            "toldAt",
+            "toldHow",
+            "answer",
+            "answeredAt",
+            "changeReason",
+            "changeAllowedBy",
+            "remindedAt",
+            "residentsToldAt"
+          ],
+          "relationship": "A visit that is told ahead has one for each date the office offered."
+        },
+        {
+          "title": "Part inspected",
+          "key": "inspectionPartId",
+          "fields": [
+            "inspectionId",
+            "insteadOfId",
+            "kind",
+            "name",
+            "howChosen",
+            "entryResult",
+            "notDoneReason",
+            "startedAt",
+            "finishedAt"
+          ],
+          "relationship": "A visit to an apartment building has one for each home, shared area and outside area. A spare points to the home it replaced."
+        },
+        {
+          "title": "Results review",
+          "key": "resultReviewId",
+          "fields": [
+            "inspectionId",
+            "sentAt",
+            "dueAt",
+            "reviewer",
+            "pointedOut",
+            "decision",
+            "reason",
+            "decidedAt",
+            "askedForBy"
+          ],
+          "relationship": "A visit has one each time its results were sent to be accepted, or looked at again after the operator asked."
         },
         {
           "title": "Inspection result",
           "key": "inspectionResultId",
           "fields": [
             "inspectionId",
+            "inspectionPartId",
             "checklistItemId",
             "text",
             "result",
@@ -5259,7 +5800,7 @@
             "photos",
             "fixedDuringVisit"
           ],
-          "relationship": "An inspection has one result for each item checked."
+          "relationship": "An inspection has one result for each item checked, in each part."
         },
         {
           "title": "Enforcement case",
@@ -5267,6 +5808,8 @@
           "fields": [
             "siteId",
             "siteOperatorId",
+            "joinedToCaseId",
+            "relatedCaseId",
             "number",
             "kind",
             "openedAt",
@@ -5281,6 +5824,7 @@
             "answeredAt",
             "lateAnswerReason",
             "settlementTerms",
+            "operatorSignedAt",
             "settledAt",
             "settlementApprovedBy",
             "decidedBy",
@@ -5290,7 +5834,43 @@
             "onHoldSince",
             "status"
           ],
-          "relationship": "A case can hold several violations at one place by one operator."
+          "relationship": "A case can hold several violations at one place by one operator. Two cases can be joined or linked."
+        },
+        {
+          "title": "Person in a case",
+          "key": "casePartyId",
+          "fields": [
+            "enforcementCaseId",
+            "name",
+            "role",
+            "speaksFor",
+            "isStaff",
+            "email",
+            "phone",
+            "permissionShownAt",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "A case has one for each person or company with a part in it, and each lawyer names whom they speak for."
+        },
+        {
+          "title": "Case sent elsewhere",
+          "key": "caseReferralId",
+          "fields": [
+            "enforcementCaseId",
+            "sentTo",
+            "kind",
+            "askedFor",
+            "reason",
+            "sentBy",
+            "sentAt",
+            "receivedAt",
+            "theirNumber",
+            "nextDate",
+            "outcome",
+            "decidedAt"
+          ],
+          "relationship": "A case can go to a lawyer, a court or another agency, with an entry for each."
         },
         {
           "title": "Notice of violation",
@@ -5481,6 +6061,7 @@
             "interpreter",
             "evidenceSharedAt",
             "ownerToldAt",
+            "publicCanAttend",
             "whoSpoke",
             "recording",
             "newDateReason",
@@ -5523,7 +6104,7 @@
             "liftedBy",
             "liftedAt"
           ],
-          "relationship": "A closing is a hold on a site. It says what it stops and whom to call. The reason stays on the case."
+          "relationship": "A closing is a hold on a site. It says what it stops and whom to call. A hold can also only warn. The reason stays on the case."
         },
         {
           "title": "Work by the agency",
@@ -5568,6 +6149,7 @@
             "unitAmount",
             "freeQuantity",
             "maximum",
+            "account",
             "authority",
             "appliesFrom",
             "appliesUntil"
@@ -5618,6 +6200,8 @@
           "title": "Payment received",
           "key": "paymentReceivedId",
           "fields": [
+            "closeoutId",
+            "receiptNumber",
             "receivedAt",
             "amount",
             "method",
@@ -5628,6 +6212,24 @@
             "returnedAt"
           ],
           "relationship": "One payment can cover several fees and fines, with a balance entry for each."
+        },
+        {
+          "title": "Daily closeout",
+          "key": "closeoutId",
+          "fields": [
+            "counter",
+            "businessDate",
+            "cashCounted",
+            "recordedTotal",
+            "processorTotal",
+            "bankTotal",
+            "difference",
+            "explanation",
+            "countedBy",
+            "checkedBy",
+            "checkedAt"
+          ],
+          "relationship": "Each counter has one for each day it takes money, and it covers that day’s payments."
         },
         {
           "title": "Repayment plan",
@@ -5701,6 +6303,24 @@
           "relationship": "The supervisor’s own answer to each item stands beside the inspector’s."
         },
         {
+          "title": "Outreach event",
+          "key": "outreachEventId",
+          "fields": [
+            "siteId",
+            "kind",
+            "title",
+            "place",
+            "heldAt",
+            "topics",
+            "language",
+            "ledBy",
+            "askedForBy",
+            "peopleReached",
+            "followUp"
+          ],
+          "relationship": "A class or a talk is one event. A visit to help one place names that place."
+        },
+        {
           "title": "Required report",
           "key": "requiredReportId",
           "fields": [
@@ -5719,7 +6339,7 @@
             "previousReportId",
             "figures"
           ],
-          "relationship": "The yearly report has one entry for each year."
+          "relationship": "The yearly report has one entry for each year. A monthly report to another agency has one for each month."
         },
         {
           "title": "Task",
@@ -5738,6 +6358,21 @@
             "completedAt"
           ],
           "relationship": "Each task is one visit, check, letter or promise that someone owes by a date."
+        },
+        {
+          "title": "Staff note",
+          "key": "staffNoteId",
+          "fields": [
+            "siteId",
+            "regulatoryComplaintId",
+            "enforcementCaseId",
+            "inspectionTypeId",
+            "correctsNoteId",
+            "text",
+            "writtenBy",
+            "writtenAt"
+          ],
+          "relationship": "A place, a report or a case can have many notes. One can wait for a kind of visit."
         },
         {
           "title": "Message",
@@ -5876,6 +6511,11 @@
         },
         {
           "parent": "inspectionProgramId",
+          "child": "visitFrequencyId",
+          "field": "inspectionProgramId"
+        },
+        {
+          "parent": "inspectionProgramId",
           "child": "regulatoryDeadlineId",
           "field": "inspectionProgramId"
         },
@@ -5887,6 +6527,11 @@
         {
           "parent": "inspectionProgramId",
           "child": "inspectorAssignmentId",
+          "field": "inspectionProgramId"
+        },
+        {
+          "parent": "inspectionProgramId",
+          "child": "inspectorCredentialId",
           "field": "inspectionProgramId"
         },
         {
@@ -5941,8 +6586,28 @@
         },
         {
           "parent": "inspectionId",
+          "child": "visitDateId",
+          "field": "inspectionId"
+        },
+        {
+          "parent": "inspectionId",
+          "child": "inspectionPartId",
+          "field": "inspectionId"
+        },
+        {
+          "parent": "inspectionId",
+          "child": "resultReviewId",
+          "field": "inspectionId"
+        },
+        {
+          "parent": "inspectionId",
           "child": "inspectionResultId",
           "field": "inspectionId"
+        },
+        {
+          "parent": "inspectionPartId",
+          "child": "inspectionResultId",
+          "field": "inspectionPartId"
         },
         {
           "parent": "checklistItemId",
@@ -5958,6 +6623,16 @@
           "parent": "siteOperatorId",
           "child": "enforcementCaseId",
           "field": "siteOperatorId"
+        },
+        {
+          "parent": "enforcementCaseId",
+          "child": "casePartyId",
+          "field": "enforcementCaseId"
+        },
+        {
+          "parent": "enforcementCaseId",
+          "child": "caseReferralId",
+          "field": "enforcementCaseId"
         },
         {
           "parent": "siteOperatorId",
@@ -6130,6 +6805,11 @@
           "field": "paymentReceivedId"
         },
         {
+          "parent": "closeoutId",
+          "child": "paymentReceivedId",
+          "field": "closeoutId"
+        },
+        {
           "parent": "debtId",
           "child": "repaymentPlanId",
           "field": "debtId"
@@ -6171,6 +6851,11 @@
         },
         {
           "parent": "siteId",
+          "child": "outreachEventId",
+          "field": "siteId"
+        },
+        {
+          "parent": "siteId",
           "child": "taskId",
           "field": "siteId"
         },
@@ -6188,6 +6873,26 @@
           "parent": "regulatoryComplaintId",
           "child": "taskId",
           "field": "regulatoryComplaintId"
+        },
+        {
+          "parent": "siteId",
+          "child": "staffNoteId",
+          "field": "siteId"
+        },
+        {
+          "parent": "regulatoryComplaintId",
+          "child": "staffNoteId",
+          "field": "regulatoryComplaintId"
+        },
+        {
+          "parent": "enforcementCaseId",
+          "child": "staffNoteId",
+          "field": "enforcementCaseId"
+        },
+        {
+          "parent": "inspectionTypeId",
+          "child": "staffNoteId",
+          "field": "inspectionTypeId"
         },
         {
           "parent": "siteId",
@@ -6310,7 +7015,7 @@
         {
           "id": "control.public",
           "title": "What the public sees",
-          "description": "Send the public site a chosen list of fields from finished inspections. Hold back reports of problems, cases still being looked into and private contact details.",
+          "description": "Send the public site a chosen list of fields from finished inspections and final decisions. Hold back reports of problems, cases still being looked into and private contact details.",
           "family": "privacy",
           "threat": "A rumor about a café appears on the city’s site before anyone has checked it.",
           "components": [
@@ -6335,7 +7040,7 @@
         {
           "id": "control.evidence",
           "title": "Evidence that can’t be changed",
-          "description": "Store each original with a mark that shows any change, the time, the place and the person. Keep a record of who held each sample. Let people mark up a copy only.",
+          "description": "Store each original with a mark that shows any change, the time, the place and the person. Keep a record of who held each sample. Let people mark up a copy only. Compare each new photo with the earlier ones from any visit.",
           "family": "integrity",
           "threat": "A photo is cropped before the hearing, and the case falls apart.",
           "components": [
@@ -6364,6 +7069,7 @@
           "threat": "An inspector offers to forget a violation for cash.",
           "components": [
             "component.casedesk",
+            "component.workspace",
             "component.payments",
             "component.casefile"
           ],
@@ -6372,7 +7078,7 @@
         {
           "id": "control.history",
           "title": "History",
-          "description": "Record who changed a result, a severity, a date, a penalty, a hold or a rule, and when, with the value before and after. Review unusual changes each month, such as a failed item that later passed.",
+          "description": "Record who changed a result, a severity, a date, a penalty, a hold or a rule, and when, with the value before and after. Lock a visit’s results once they are finished, and record a later change as a new entry. Review unusual changes each month, such as a failed item that later passed.",
           "family": "audit",
           "threat": "A failed inspection becomes a pass, and no one can say who changed it.",
           "components": [
@@ -6875,7 +7581,8 @@
             "role.reporter"
           ],
           "requirements": [
-            "req.lookup"
+            "req.lookup",
+            "req.hearing"
           ],
           "layout": {
             "header": [
@@ -6916,6 +7623,14 @@
               },
               {
                 "ui": "list",
+                "label": "Decisions",
+                "items": [
+                  "Fine of $600 · $200 held back"
+                ],
+                "requirement": "req.lookup"
+              },
+              {
+                "ui": "list",
                 "label": "The diner’s reply",
                 "items": [
                   "We bought a new fridge, and we check it twice a day."
@@ -6927,6 +7642,14 @@
               {
                 "ui": "notice",
                 "label": "Updated today at 6 a.m."
+              },
+              {
+                "ui": "list",
+                "label": "Hearings you can attend",
+                "items": [
+                  "May 6, 10 a.m. · Blue Heron Diner"
+                ],
+                "requirement": "req.hearing"
               },
               {
                 "ui": "notice",
@@ -6978,7 +7701,8 @@
                 "label": "What happened?",
                 "items": [
                   "What did you see or what happened?",
-                  "Where?",
+                  "What kinds of problem?",
+                  "Where? An address or a landmark",
                   "When?",
                   "Is anyone hurt or in danger now?"
                 ],
@@ -7173,7 +7897,81 @@
                     "label": "Pay",
                     "to": "screen.pay"
                   },
+                  {
+                    "label": "Choose a date",
+                    "to": "screen.visitdate"
+                  },
                   "Ask a question"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.visitdate",
+          "title": "Choose a date",
+          "component": "component.portal",
+          "type": "form",
+          "purpose": "Tells an operator about a planned visit, and lets them accept the date or ask for another.",
+          "personas": [
+            "role.operator"
+          ],
+          "requirements": [
+            "req.setdate"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "90 Harbor Road · housing inspection"
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "When can we come?",
+                "items": [
+                  "June 1, 9 a.m.",
+                  "June 3, 9 a.m.",
+                  "Neither, because"
+                ],
+                "requirement": "req.setdate"
+              },
+              {
+                "ui": "form",
+                "label": "Before the visit",
+                "items": [
+                  "Who will meet us, with the keys",
+                  "How many homes there are",
+                  "The day you told the tenants"
+                ],
+                "requirement": "req.setdate"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "What we look at",
+                "items": [
+                  "The outside and the shared areas",
+                  "Some homes, picked at random that morning"
+                ]
+              },
+              {
+                "ui": "notice",
+                "label": "If neither date works, we call you. A second no goes to our supervisor.",
+                "requirement": "req.setdate"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send",
+                  {
+                    "label": "My place",
+                    "to": "screen.myplace"
+                  }
                 ]
               }
             ]
@@ -7378,6 +8176,11 @@
                   "Someone who will speak for you",
                   "An interpreter"
                 ],
+                "requirement": "req.answer"
+              },
+              {
+                "ui": "upload",
+                "label": "Add documents",
                 "requirement": "req.answer"
               }
             ],
@@ -7585,7 +8388,8 @@
           ],
           "requirements": [
             "req.prepare",
-            "req.tellahead"
+            "req.tellahead",
+            "req.notes"
           ],
           "layout": {
             "header": [
@@ -7623,6 +8427,14 @@
                 "requirement": "req.prepare"
               },
               {
+                "ui": "list",
+                "label": "Notes from staff",
+                "items": [
+                  "September 14, 2026 · The back door is on the alley. · Omar Reyes"
+                ],
+                "requirement": "req.notes"
+              },
+              {
                 "ui": "form",
                 "label": "Telling the operator ahead",
                 "items": [
@@ -7654,6 +8466,7 @@
                     "to": "screen.entry"
                   },
                   "Get directions",
+                  "Leave a note",
                   {
                     "label": "Today’s visits",
                     "to": "screen.today"
@@ -7719,8 +8532,13 @@
                     "label": "They let me in",
                     "to": "screen.checklist"
                   },
+                  {
+                    "label": "Homes to inspect",
+                    "to": "screen.parts"
+                  },
                   "They refused",
                   "Nobody is here",
+                  "Call it off",
                   {
                     "label": "Get ready",
                     "to": "screen.prepare"
@@ -7822,6 +8640,98 @@
                   {
                     "label": "Write it up",
                     "to": "screen.writeup"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.parts",
+          "title": "Homes to inspect",
+          "component": "component.fieldapp",
+          "type": "queue",
+          "purpose": "Shows which homes and areas the system picked, and takes a reason when one can’t be inspected.",
+          "personas": [
+            "role.inspector"
+          ],
+          "requirements": [
+            "req.parts"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "90 Harbor Road · June 3, 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "5 of 9 · Homes done",
+                  "2 · Spares left"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Picked at random this morning",
+                "items": [
+                  "Home",
+                  "How you got in",
+                  "Violations",
+                  "Done"
+                ],
+                "requirement": "req.parts"
+              },
+              {
+                "ui": "table",
+                "label": "Always inspected",
+                "items": [
+                  "Area",
+                  "Violations",
+                  "Done"
+                ],
+                "requirement": "req.parts"
+              },
+              {
+                "ui": "form",
+                "label": "Can’t inspect this home",
+                "items": [
+                  "Reason",
+                  "Spare to use"
+                ],
+                "requirement": "req.parts"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "form",
+                "label": "Count them first",
+                "items": [
+                  "Buildings",
+                  "Homes",
+                  "Does it match our list?"
+                ],
+                "requirement": "req.parts"
+              },
+              {
+                "ui": "notice",
+                "label": "The manager can’t swap a home for another one."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Use the next spare",
+                  {
+                    "label": "Open the checklist",
+                    "to": "screen.checklist"
+                  },
+                  {
+                    "label": "Get in",
+                    "to": "screen.entry"
                   }
                 ]
               }
@@ -8025,8 +8935,9 @@
                 "items": [
                   "Email or paper",
                   "Language",
-                  "Signature",
-                  "Refused to sign"
+                  "Their signature",
+                  "Refused to sign",
+                  "My signature: this report is true"
                 ],
                 "requirement": "req.goover"
               }
@@ -8571,7 +9482,8 @@
           "requirements": [
             "req.schedule",
             "req.overdue",
-            "req.assign"
+            "req.assign",
+            "req.setdate"
           ],
           "layout": {
             "header": [
@@ -8612,6 +9524,17 @@
                   "Suggested inspector"
                 ],
                 "requirement": "req.schedule"
+              },
+              {
+                "ui": "table",
+                "label": "Dates to agree on",
+                "items": [
+                  "Place",
+                  "Date offered",
+                  "Answer",
+                  "Next reminder"
+                ],
+                "requirement": "req.setdate"
               }
             ],
             "aside": [
@@ -8635,6 +9558,10 @@
                   "Accept the plan",
                   "Choose who waits, and why",
                   {
+                    "label": "Who may inspect",
+                    "to": "screen.credentials"
+                  },
+                  {
                     "label": "Balance the work",
                     "to": "screen.caseload"
                   },
@@ -8645,6 +9572,89 @@
                   {
                     "label": "Reports of problems",
                     "to": "screen.reports"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.credentials",
+          "title": "Who may inspect",
+          "component": "component.workspace",
+          "type": "queue",
+          "purpose": "Shows each inspector’s commission, training and other papers, with the ones that run out soon.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.credentials"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Who may inspect"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "14 · Inspectors",
+                  "1 · Can’t inspect today",
+                  "2 · Papers end within 60 days"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "Running out",
+                "items": [
+                  "Inspector",
+                  "What",
+                  "Number",
+                  "Ends",
+                  "Visits planned after"
+                ],
+                "requirement": "req.credentials"
+              },
+              {
+                "ui": "table",
+                "label": "Leaving",
+                "items": [
+                  "Inspector",
+                  "Last day",
+                  "Badge returned",
+                  "Cases that may need them"
+                ],
+                "requirement": "req.credentials"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "Restaurants ask for",
+                "items": [
+                  "Food safety license",
+                  "Training on this year’s checklist",
+                  "Background check passed"
+                ],
+                "requirement": "req.credentials"
+              },
+              {
+                "ui": "notice",
+                "label": "The file says that a background check was passed, and never what it found."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Add a paper",
+                  "Take visits off someone",
+                  {
+                    "label": "Plan the visits",
+                    "to": "screen.plan"
                   }
                 ]
               }
@@ -8739,6 +9749,10 @@
                     "to": "screen.plan"
                   },
                   {
+                    "label": "Accept results",
+                    "to": "screen.signoff"
+                  },
+                  {
                     "label": "Inspectors",
                     "to": "screen.joint"
                   },
@@ -8749,6 +9763,86 @@
                   {
                     "label": "The year",
                     "to": "screen.year"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.signoff",
+          "title": "Accept results",
+          "component": "component.workspace",
+          "type": "review",
+          "purpose": "Shows finished visits that wait to be accepted, with what the system points out about each one.",
+          "personas": [
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.signoff"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "90 Harbor Road · visit of June 3, 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "6 · Waiting",
+                  "1 · Due today"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "What to look at",
+                "items": [
+                  "Violation",
+                  "Home",
+                  "Photo",
+                  "What we noticed"
+                ],
+                "requirement": "req.signoff"
+              },
+              {
+                "ui": "form",
+                "label": "Your decision",
+                "items": [
+                  "Accept it, ask about it or reject it",
+                  "Reason",
+                  "Who goes again"
+                ],
+                "requirement": "req.signoff"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "We noticed",
+                "items": [
+                  "Apartment 2A · a violation has no photo",
+                  "Nine homes in two hours · about usual"
+                ],
+                "requirement": "req.signoff"
+              },
+              {
+                "ui": "notice",
+                "label": "The report is locked. You can’t change the inspector’s answers."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Accept",
+                  "Ask the inspector",
+                  "Reject",
+                  {
+                    "label": "All open work",
+                    "to": "screen.caseload"
                   }
                 ]
               }
@@ -8914,6 +10008,83 @@
                   {
                     "label": "Records",
                     "to": "screen.records"
+                  },
+                  {
+                    "label": "Match the money",
+                    "to": "screen.closeout"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.closeout",
+          "title": "Match the money",
+          "component": "component.workspace",
+          "type": "form",
+          "purpose": "Compares a day’s payments with the counter, the card processor and the bank, and lists each difference.",
+          "personas": [
+            "role.assistant"
+          ],
+          "requirements": [
+            "req.money"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "June 14, 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "$2,315 · Recorded",
+                  "$2,390 · In the bank",
+                  "$75 · Difference"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "table",
+                "label": "By account",
+                "items": [
+                  "Account",
+                  "Recorded",
+                  "Counted",
+                  "Bank"
+                ],
+                "requirement": "req.money"
+              },
+              {
+                "ui": "table",
+                "label": "To explain",
+                "items": [
+                  "Payment",
+                  "Amount",
+                  "What is wrong",
+                  "Explanation"
+                ],
+                "requirement": "req.money"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "Someone else checks the day before it closes.",
+                "requirement": "req.money"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send it to be checked",
+                  "Print a receipt",
+                  {
+                    "label": "Letters",
+                    "to": "screen.mail"
                   }
                 ]
               }
@@ -9057,9 +10228,9 @@
                 "ui": "list",
                 "label": "Time between visits",
                 "items": [
-                  "High risk · 120 days",
-                  "Medium risk · 180 days",
-                  "Low risk · 365 days"
+                  "High risk · up to 120 days",
+                  "Medium risk · up to 180 days",
+                  "Low risk · up to 365 days"
                 ],
                 "requirement": "req.programrules"
               },
@@ -9079,8 +10250,94 @@
                     "to": "screen.joint"
                   },
                   {
+                    "label": "Classes and visits",
+                    "to": "screen.outreach"
+                  },
+                  {
                     "label": "All open work",
                     "to": "screen.caseload"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.outreach",
+          "title": "Classes and visits",
+          "component": "component.workspace",
+          "type": "form",
+          "purpose": "Keeps a record of each class, talk and visit to help, and suggests topics from common violations.",
+          "personas": [
+            "role.inspector",
+            "role.supervisor"
+          ],
+          "requirements": [
+            "req.outreach"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Teaching the rules · 2027"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "11 · Classes and talks",
+                  "214 · People reached",
+                  "9 · Visits to help"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Record one",
+                "items": [
+                  "Class, talk, meeting or visit to help",
+                  "Date and place",
+                  "Topics",
+                  "Language",
+                  "How many came"
+                ],
+                "requirement": "req.outreach"
+              },
+              {
+                "ui": "table",
+                "label": "This year",
+                "items": [
+                  "Date",
+                  "What",
+                  "Topic",
+                  "People"
+                ],
+                "requirement": "req.outreach"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "list",
+                "label": "People need help with",
+                "items": [
+                  "Food kept too warm · 61 violations this year",
+                  "New rule on hand sinks · 34 questions"
+                ],
+                "requirement": "req.outreach"
+              },
+              {
+                "ui": "notice",
+                "label": "A visit to help isn’t an inspection. Only an immediate danger leads to one."
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Save",
+                  {
+                    "label": "Program rules",
+                    "to": "screen.rules"
                   }
                 ]
               }
@@ -9476,7 +10733,8 @@
           ],
           "requirements": [
             "req.case",
-            "req.separate"
+            "req.separate",
+            "req.notes"
           ],
           "layout": {
             "header": [
@@ -9500,9 +10758,9 @@
                 "items": [
                   "Violations",
                   "Evidence",
-                  "Notices",
+                  "People",
                   "Letters",
-                  "Money"
+                  "Notes"
                 ],
                 "current": 0
               }
@@ -9515,8 +10773,8 @@
                   "Violation",
                   "Found",
                   "Evidence",
-                  "Notice delivered",
-                  "Still missing"
+                  "Notice",
+                  "Missing"
                 ],
                 "requirement": "req.case"
               },
@@ -9544,8 +10802,16 @@
                 "requirement": "req.separate"
               },
               {
+                "ui": "list",
+                "label": "Notes",
+                "items": [
+                  "March 22 · The repair shop says the part comes in a week. · Omar Reyes"
+                ],
+                "requirement": "req.notes"
+              },
+              {
                 "ui": "notice",
-                "label": "The owner can see this file."
+                "label": "The owner can see what we will use against them."
               }
             ],
             "footer": [
@@ -9553,7 +10819,11 @@
                 "ui": "buttons",
                 "items": [
                   "Add a statement",
-                  "Ask our lawyers",
+                  "Join or link a case",
+                  {
+                    "label": "Send it elsewhere",
+                    "to": "screen.refer"
+                  },
                   {
                     "label": "Propose a penalty",
                     "to": "screen.propose"
@@ -9561,6 +10831,85 @@
                   {
                     "label": "Hearing",
                     "to": "screen.hearing"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen.refer",
+          "title": "Send it elsewhere",
+          "component": "component.casedesk",
+          "type": "form",
+          "purpose": "Sends a case to a lawyer, a court or another agency, and follows it until it ends.",
+          "personas": [
+            "role.enforcement"
+          ],
+          "requirements": [
+            "req.refer"
+          ],
+          "layout": {
+            "header": [
+              {
+                "ui": "heading",
+                "label": "Cases sent elsewhere"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "5 · Open",
+                  "1 · Not confirmed yet"
+                ]
+              }
+            ],
+            "main": [
+              {
+                "ui": "form",
+                "label": "Send a case",
+                "items": [
+                  "To whom",
+                  "Why",
+                  "What we are asking for",
+                  "What goes with it"
+                ],
+                "requirement": "req.refer"
+              },
+              {
+                "ui": "table",
+                "label": "Where they stand",
+                "items": [
+                  "Place",
+                  "Sent to",
+                  "Confirmed",
+                  "Next date"
+                ],
+                "requirement": "req.refer"
+              }
+            ],
+            "aside": [
+              {
+                "ui": "notice",
+                "label": "The violation stays ours until it is fixed."
+              },
+              {
+                "ui": "list",
+                "label": "Days left to act",
+                "items": [
+                  "14 Mill Road · no limit in this program"
+                ],
+                "requirement": "req.refer"
+              }
+            ],
+            "footer": [
+              {
+                "ui": "buttons",
+                "items": [
+                  "Send the file",
+                  "Ask for news",
+                  {
+                    "label": "Case file",
+                    "to": "screen.casefile"
                   }
                 ]
               }
