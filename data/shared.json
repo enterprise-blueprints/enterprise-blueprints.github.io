@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -761,6 +761,22 @@
         "endsAt"
       ],
       "description": "A person who must stay out of anything that involves someone, an organization or a subject, from one date until another. Whoever assigns the work can see it, so it never says why, and nothing on it leads to the reason. It covers every case. A conflict declaration, which a reviewer signs for one case, is a separate record."
+    },
+    {
+      "id": "record.eligibilitycheck",
+      "key": "eligibilityCheckId",
+      "title": "Eligibility check",
+      "fields": [
+        "checked",
+        "kind",
+        "source",
+        "result",
+        "details",
+        "checkedBy",
+        "checkedAt",
+        "validUntil"
+      ],
+      "description": "One look at whether an organization or a person can get an award: whether it is registered, whether it is barred, and what it owes. It says where someone looked, when and what they found. An answer goes out of date, so the next look is a new record and the old one stays."
     }
   ],
   "components": [

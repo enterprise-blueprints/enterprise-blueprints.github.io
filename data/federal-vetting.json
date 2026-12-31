@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",

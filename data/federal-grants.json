@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -213,7 +213,8 @@
       "capabilities": [
         "cap.communication",
         "cap.riskreview",
-        "cap.awardreporting"
+        "cap.awardreporting",
+        "cap.awardterms"
       ],
       "steps": [
         {
@@ -445,6 +446,15 @@
         "source.usc-31-3354",
         "source.learn-fac-search",
         "source.learn-donotpay"
+      ]
+    },
+    {
+      "id": "cap.awardterms",
+      "title": "Award terms",
+      "description": "Staff turn each selection into an award with its amount, budget, goals, dates and terms, and an official with the authority signs it.",
+      "scope": "Every federal award states its number, periods, amounts, approved budget, cost sharing and indirect cost rate, and its performance goals where they apply.",
+      "sources": [
+        "source.cfr-200-211"
       ]
     },
     {
@@ -728,7 +738,8 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "awardId"
+        "awardId",
+        "goalId"
       ],
       "sources": [
         "source.cfr-200-329",
@@ -749,7 +760,8 @@
       "direction": "higher",
       "frequency": "Each competition",
       "records": [
-        "applicationId"
+        "applicationId",
+        "applicationDocumentId"
       ]
     },
     {
@@ -826,7 +838,8 @@
       "records": [
         "paymentId",
         "awardId",
-        "disbursementId"
+        "disbursementId",
+        "budgetLineId"
       ],
       "sources": [
         "source.cfr-200-403"
@@ -931,7 +944,8 @@
       "direction": "higher",
       "frequency": "Quarterly",
       "records": [
-        "awardId"
+        "awardId",
+        "goalId"
       ],
       "sources": [
         "source.cfr-200-329"
@@ -1808,6 +1822,22 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.cfr-200-211",
+      "kind": "guidance",
+      "title": "2 CFR 200.211 · Information contained in a Federal award",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.211",
+      "checked": "2026-12-30",
+      "description": "Every federal award states its number, its date, its periods, the amount committed now and in total, the approved budget, any cost sharing, the indirect cost rate and, where they apply, its performance goals with targets and starting points."
+    },
+    {
+      "id": "source.fr-2026-10817",
+      "kind": "guidance",
+      "title": "Federal Register, May 29, 2026 · Regulation for Federal Financial Assistance (proposed)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-05-29/html/2026-10817.htm",
+      "checked": "2026-12-30",
+      "description": "OMB and the grant-making agencies propose to rewrite the rules in Title 2 for grants and other financial assistance. It is a proposal, so the rules in force still apply."
     }
   ],
   "referenceModels": {
@@ -1834,6 +1864,12 @@
             "sources": [
               "source.uniform-guidance",
               "source.gao-grants"
+            ]
+          },
+          {
+            "text": "In May 2026, OMB and the grant-making agencies proposed to rewrite these rules. The proposal would have a senior appointee review the applications picked for discretionary awards, and would give agencies wider grounds to end an award. As of December 30, 2026, the Federal Register shows no final rule, so this domain follows the rules in force.",
+            "sources": [
+              "source.fr-2026-10817"
             ]
           }
         ],
@@ -1971,7 +2007,8 @@
           "requirements": [
             "req.payment",
             "req.amend",
-            "req.spending"
+            "req.spending",
+            "req.award"
           ]
         },
         {
@@ -2064,7 +2101,8 @@
           "title": "Selecting projects",
           "capabilities": [
             "cap.meritreview",
-            "cap.riskreview"
+            "cap.riskreview",
+            "cap.awardterms"
           ]
         },
         {
@@ -2117,7 +2155,7 @@
           "capability": "cap.applicationintake",
           "measure": "measure.readiness",
           "problem": "A specialist needs to know which applications contain the materials reviewers will need.",
-          "statement": "The workspace lists each expected document and shows whether it arrived with the application. It also records the eligibility checks the announcement requires, such as an active SAM.gov registration.",
+          "statement": "The workspace lists each document the announcement asks for and shows whether it arrived with the application, who checked it and any problem with it. It also records the eligibility checks the announcement requires, such as an active SAM.gov registration.",
           "story": "As a grants specialist, I want to see the document list beside the submission so I can prepare a complete review file.",
           "rule": "The document list comes from the edition of the announcement that applies to the submission.",
           "sources": [
@@ -2129,7 +2167,10 @@
             "An applicant whose SAM.gov registration has expired is flagged before the application goes to review."
           ],
           "entities": [
-            "applicationId"
+            "applicationId",
+            "applicationDocumentId",
+            "documentRequirementId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -2199,7 +2240,8 @@
           ],
           "entities": [
             "awardId",
-            "applicationId"
+            "applicationId",
+            "goalId"
           ]
         },
         {
@@ -2226,7 +2268,8 @@
           "entities": [
             "paymentId",
             "awardId",
-            "disbursementId"
+            "disbursementId",
+            "budgetLineId"
           ]
         },
         {
@@ -2255,7 +2298,37 @@
             "riskId",
             "applicationId",
             "awardId",
-            "remedyId"
+            "remedyId",
+            "eligibilityCheckId"
+          ]
+        },
+        {
+          "id": "req.award",
+          "title": "Issue each award with its budget, goals and terms",
+          "step": "step.issue",
+          "capability": "cap.awardterms",
+          "measure": "measure.decisions",
+          "problem": "The award letter names a total and attaches the application, so nobody can say later which costs were approved or what the recipient promised.",
+          "statement": "The award starts from the selection: the recipient, the amount, the dates, the approved budget line by line, any match, the indirect cost rate, and each goal with its starting point and target. The specialist settles any difference from what the applicant asked for, and the reason for the selection goes on file. The award official signs it once the budget office confirms the funds, and the recipient accepts it in the portal.",
+          "story": "As a grants management specialist, I want each award’s budget and goals entered line by line, so every payment and report can be checked against them.",
+          "rule": "An award’s budget lines add up to its amount, and each goal has a measure and a target. No award is signed before its funds are confirmed and the recipient’s registration and exclusions are checked again.",
+          "sources": [
+            "source.cfr-200-211",
+            "source.cfr-2-25-205",
+            "source.cfr-2-180-425"
+          ],
+          "acceptance": [
+            "A $212,000 award with budget lines that add up to $209,500 can’t be signed.",
+            "A goal of 300 adults a year without a starting point or a target is sent back to the specialist.",
+            "An award to a recipient whose registration expired after the review is held."
+          ],
+          "entities": [
+            "awardId",
+            "budgetLineId",
+            "goalId",
+            "fundingId",
+            "eligibilityCheckId",
+            "applicationId"
           ]
         },
         {
@@ -2313,7 +2386,9 @@
             "amendmentId",
             "awardId",
             "paymentId",
-            "remedyId"
+            "remedyId",
+            "budgetLineId",
+            "goalId"
           ]
         },
         {
@@ -2567,7 +2642,7 @@
           "capability": "cap.competitionplan",
           "measure": "measure.consistent",
           "problem": "Criteria and dates settled late, or changed after the call opens, leave applicants guessing and make scores hard to defend.",
-          "statement": "The program officer records the competition’s goals, the merit review criteria with their weights, who will review and the dates for applying, reviewing and awarding. The funding notice takes its criteria and dates from this plan, so applicants read the criteria the reviewers will use.",
+          "statement": "The program officer records the competition’s goals, the merit review criteria with their weights, the documents each application needs, who will review and the dates for applying, reviewing and awarding. The funding notice takes its criteria and dates from this plan, so applicants read the criteria the reviewers will use. The budget office confirms the money for the competition before the notice is posted.",
           "story": "As a program officer, I want the criteria, reviewers and dates agreed before the call goes out, so the review follows what we published.",
           "rule": "The funding notice describes the merit review process and its criteria, and reviewers score against the criteria it publishes. The notice stays open for applications at least 60 calendar days, unless the officer records why a shorter period, never under 30 days, is enough.",
           "sources": [
@@ -2578,11 +2653,15 @@
             "The published notice shows the same criteria and weights as the plan.",
             "A reviewer’s score sheet lists the criteria from the published notice.",
             "After the notice is published, the officer can’t change a criterion or its points.",
-            "A notice set to close 45 days after it is posted can't be published until the officer records why 45 days is enough."
+            "A notice set to close 45 days after it is posted can't be published until the officer records why 45 days is enough.",
+            "The notice can’t be posted until the $6 million it offers is confirmed."
           ],
           "entities": [
             "opportunityId",
-            "applicationId"
+            "applicationId",
+            "criterionId",
+            "documentRequirementId",
+            "fundingId"
           ]
         },
         {
@@ -2606,7 +2685,8 @@
           ],
           "entities": [
             "paymentId",
-            "awardId"
+            "awardId",
+            "budgetLineId"
           ]
         },
         {
@@ -2814,7 +2894,11 @@
             "applicationId",
             "declarationId",
             "reviewId",
-            "taskId"
+            "taskId",
+            "documentRequirementId",
+            "applicationDocumentId",
+            "eligibilityCheckId",
+            "fundingId"
           ]
         },
         {
@@ -2858,7 +2942,8 @@
             "cap.performancereporting",
             "cap.awardchanges",
             "cap.objections",
-            "cap.spendingoversight"
+            "cap.spendingoversight",
+            "cap.awardterms"
           ],
           "requirements": [
             "req.assess",
@@ -2877,7 +2962,8 @@
             "req.object",
             "req.spending",
             "req.publish",
-            "req.closeout"
+            "req.closeout",
+            "req.award"
           ],
           "entities": [
             "awardId",
@@ -2899,7 +2985,11 @@
             "balanceEntryId",
             "repaymentPlanId",
             "paymentReceivedId",
-            "disbursementId"
+            "disbursementId",
+            "eligibilityCheckId",
+            "fundingId",
+            "budgetLineId",
+            "goalId"
           ]
         },
         {
@@ -2913,7 +3003,8 @@
             "cap.applicationintake",
             "cap.awardcloseout",
             "cap.performancereporting",
-            "cap.objections"
+            "cap.objections",
+            "cap.awardterms"
           ],
           "requirements": [
             "req.receive",
@@ -2922,7 +3013,8 @@
             "req.correspond",
             "req.eligible",
             "req.repay",
-            "req.object"
+            "req.object",
+            "req.award"
           ],
           "entities": [
             "applicationId",
@@ -2931,7 +3023,11 @@
             "messageId",
             "auditFindingId",
             "paymentId",
-            "remedyId"
+            "remedyId",
+            "documentRequirementId",
+            "applicationDocumentId",
+            "budgetLineId",
+            "goalId"
           ]
         },
         {
@@ -3022,7 +3118,9 @@
           ],
           "entities": [
             "applicationId",
-            "suggestionId"
+            "suggestionId",
+            "documentRequirementId",
+            "applicationDocumentId"
           ],
           "limits": [
             "Never rejects an application or marks it ineligible.",
@@ -3101,7 +3199,9 @@
             "paymentId",
             "amendmentId",
             "suggestionId",
-            "disbursementId"
+            "disbursementId",
+            "budgetLineId",
+            "goalId"
           ],
           "limits": [
             "Never holds a payment, sends a notice or imposes a remedy.",
@@ -3162,7 +3262,10 @@
             "req.receive"
           ],
           "entities": [
-            "applicationId"
+            "applicationId",
+            "documentRequirementId",
+            "applicationDocumentId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3204,7 +3307,9 @@
           "entities": [
             "awardId",
             "reportId",
-            "paymentId"
+            "paymentId",
+            "budgetLineId",
+            "goalId"
           ]
         },
         {
@@ -3237,7 +3342,10 @@
             "contactId",
             "retentionId",
             "awardId",
-            "searchId"
+            "searchId",
+            "documentRequirementId",
+            "applicationDocumentId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3276,7 +3384,8 @@
             "cap.payments",
             "cap.performancereporting",
             "cap.awardchanges",
-            "cap.objections"
+            "cap.objections",
+            "cap.awardterms"
           ],
           "requirements": [
             "req.results",
@@ -3290,7 +3399,8 @@
             "req.recordsearch",
             "req.object",
             "req.publish",
-            "req.closeout"
+            "req.closeout",
+            "req.award"
           ],
           "entities": [
             "awardId",
@@ -3307,7 +3417,10 @@
             "balanceEntryId",
             "repaymentPlanId",
             "paymentReceivedId",
-            "disbursementId"
+            "disbursementId",
+            "fundingId",
+            "budgetLineId",
+            "goalId"
           ]
         },
         {
@@ -3362,7 +3475,8 @@
             "cap.awardcloseout",
             "cap.meritreview",
             "cap.payments",
-            "cap.awardchanges"
+            "cap.awardchanges",
+            "cap.awardterms"
           ],
           "requirements": [
             "req.assess",
@@ -3372,7 +3486,8 @@
             "req.repay",
             "req.debt",
             "req.publish",
-            "req.closeout"
+            "req.closeout",
+            "req.award"
           ],
           "entities": [
             "applicationId",
@@ -3385,7 +3500,10 @@
             "balanceEntryId",
             "repaymentPlanId",
             "paymentReceivedId",
-            "disbursementId"
+            "disbursementId",
+            "eligibilityCheckId",
+            "fundingId",
+            "budgetLineId"
           ]
         },
         {
@@ -3491,6 +3609,20 @@
           "relationship": "One application may have several independent reviews."
         },
         {
+          "title": "Application document",
+          "key": "applicationDocumentId",
+          "fields": [
+            "applicationId",
+            "documentRequirementId",
+            "receivedAt",
+            "status",
+            "problem",
+            "checkedBy",
+            "checkedAt"
+          ],
+          "relationship": "An application has an entry for each document it needs, whether or not it has arrived."
+        },
+        {
           "title": "Funding opportunity",
           "key": "opportunityId",
           "fields": [
@@ -3498,9 +3630,32 @@
             "number",
             "postedAt",
             "closesAt",
-            "shortPeriodReason"
+            "shortPeriodReason",
+            "availableAmount",
+            "expectedAwards",
+            "smallestAward",
+            "largestAward"
           ],
           "relationship": "Each opportunity has its criteria, its applications and its reviewers' declarations."
+        },
+        {
+          "title": "Funding confirmation",
+          "key": "fundingId",
+          "fields": [
+            "opportunityId",
+            "awardId",
+            "program",
+            "fund",
+            "fiscalYear",
+            "amountThisYear",
+            "amountNextYear",
+            "result",
+            "availableFrom",
+            "confirmedBy",
+            "confirmedAt",
+            "declineReason"
+          ],
+          "relationship": "Each fund that pays for a competition or an award is confirmed on its own."
         },
         {
           "title": "Criterion",
@@ -3511,6 +3666,18 @@
             "maximumScore"
           ],
           "relationship": "Every application for this opportunity uses the same criteria."
+        },
+        {
+          "title": "Document requirement",
+          "key": "documentRequirementId",
+          "fields": [
+            "opportunityId",
+            "title",
+            "required",
+            "blankForm",
+            "position"
+          ],
+          "relationship": "An opportunity lists each document an application needs."
         },
         {
           "title": "Review",
@@ -3554,17 +3721,55 @@
           "key": "awardId",
           "fields": [
             "applicationId",
+            "number",
+            "recipient",
             "approvedAmount",
-            "goal",
-            "budgetLines",
+            "periodStart",
             "periodEnd",
             "matchRequired",
             "monitoringLevel",
             "onHold",
             "publishedAt",
-            "closedAt"
+            "closedAt",
+            "indirectCostRate",
+            "reportFrequency",
+            "signedBy",
+            "signedAt",
+            "acceptedAt"
           ],
-          "relationship": "The award links the approved goal to the selected application."
+          "relationship": "An award carries out one selected application, and its budget lines, goals, payments and reports belong to it."
+        },
+        {
+          "title": "Award budget line",
+          "key": "budgetLineId",
+          "fields": [
+            "awardId",
+            "title",
+            "objectCode",
+            "approvedAmount",
+            "matchAmount",
+            "indirect",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "An award has a line for each kind of cost it covers. A change to the budget ends one line and starts another."
+        },
+        {
+          "title": "Award goal",
+          "key": "goalId",
+          "fields": [
+            "awardId",
+            "goal",
+            "measure",
+            "startingValue",
+            "targetValue",
+            "latestValue",
+            "latestAt",
+            "targetDate",
+            "result",
+            "reason"
+          ],
+          "relationship": "An award lists each result the recipient promised, with its target."
         },
         {
           "title": "Payment request",
@@ -3572,7 +3777,7 @@
           "fields": [
             "awardId",
             "period",
-            "budgetLine",
+            "budgetLineId",
             "amount",
             "status",
             "receivedAt",
@@ -3610,14 +3815,29 @@
           "key": "riskId",
           "fields": [
             "applicationId",
-            "registrationStatus",
-            "exclusionsChecked",
             "pastPerformance",
             "auditFindings",
             "level",
             "conditions"
           ],
           "relationship": "Each risk review belongs to one application."
+        },
+        {
+          "title": "Eligibility check",
+          "key": "eligibilityCheckId",
+          "fields": [
+            "applicationId",
+            "awardId",
+            "checked",
+            "kind",
+            "source",
+            "result",
+            "details",
+            "checkedBy",
+            "checkedAt",
+            "validUntil"
+          ],
+          "relationship": "An applicant is checked before review and again before an award, and each check is kept."
         },
         {
           "title": "Progress report",
@@ -4124,6 +4344,56 @@
           "parent": "disbursementId",
           "child": "disbursementId",
           "field": "replacesId"
+        },
+        {
+          "parent": "opportunityId",
+          "child": "documentRequirementId",
+          "field": "opportunityId"
+        },
+        {
+          "parent": "applicationId",
+          "child": "applicationDocumentId",
+          "field": "applicationId"
+        },
+        {
+          "parent": "documentRequirementId",
+          "child": "applicationDocumentId",
+          "field": "documentRequirementId"
+        },
+        {
+          "parent": "applicationId",
+          "child": "eligibilityCheckId",
+          "field": "applicationId"
+        },
+        {
+          "parent": "awardId",
+          "child": "eligibilityCheckId",
+          "field": "awardId"
+        },
+        {
+          "parent": "opportunityId",
+          "child": "fundingId",
+          "field": "opportunityId"
+        },
+        {
+          "parent": "awardId",
+          "child": "fundingId",
+          "field": "awardId"
+        },
+        {
+          "parent": "awardId",
+          "child": "budgetLineId",
+          "field": "awardId"
+        },
+        {
+          "parent": "budgetLineId",
+          "child": "paymentId",
+          "field": "budgetLineId"
+        },
+        {
+          "parent": "awardId",
+          "child": "goalId",
+          "field": "awardId"
         }
       ],
       "implementations": [
@@ -5016,6 +5286,16 @@
                   "Points",
                   "What reviewers look for"
                 ]
+              },
+              {
+                "ui": "table",
+                "label": "Documents each application needs",
+                "items": [
+                  "Document",
+                  "Required",
+                  "Blank form"
+                ],
+                "requirement": "req.plan"
               }
             ],
             "aside": [
@@ -5207,7 +5487,8 @@
             "role.officer"
           ],
           "requirements": [
-            "req.risk"
+            "req.risk",
+            "req.award"
           ],
           "layout": {
             "header": [
@@ -5265,6 +5546,18 @@
                   "How to ask for reconsideration"
                 ],
                 "requirement": "req.risk"
+              },
+              {
+                "ui": "form",
+                "label": "Award · Ridgeview Schools",
+                "items": [
+                  "Amount: $212,000",
+                  "Budget lines",
+                  "Goals, with their targets",
+                  "Dates and match",
+                  "Funds confirmed: yes"
+                ],
+                "requirement": "req.award"
               }
             ],
             "aside": [
@@ -6317,7 +6610,9 @@
           "personas": [
             "role.applicant"
           ],
-          "requirements": [],
+          "requirements": [
+            "req.award"
+          ],
           "layout": {
             "header": [
               {
@@ -6341,7 +6636,8 @@
                   "Ridgeview Schools will train 40 volunteer tutors and serve 300 adults each year.",
                   "Funds may be drawn as costs are incurred. Pre-award costs are not allowed.",
                   "Changes to the key staff or the budget over 10% need the program officer’s approval."
-                ]
+                ],
+                "requirement": "req.award"
               },
               {
                 "ui": "form",

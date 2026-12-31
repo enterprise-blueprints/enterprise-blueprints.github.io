@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -1736,7 +1736,7 @@
             "id": "term.price",
             "term": "Fair and reasonable price",
             "definition": "A price the contracting officer has shown, by comparing it with other offers, past prices or the government’s estimate, to be what the work should cost.",
-            "record": "proposalId"
+            "record": "priceId"
           },
           {
             "id": "term.fair",
@@ -1969,7 +1969,7 @@
           "capability": "cap.need",
           "measure": "measure.planned",
           "problem": "A request sits in the contracting office’s queue for weeks before anyone notices the estimate is missing.",
-          "statement": "The program manager fills in the purchase request in the program workspace: the statement of work, the independent government cost estimate, the date the work is needed and the funding line, which the financial management system certifies. The program manager states how the estimate was built, such as from prices paid before, quotes or labor hours and rates, and can name suggested sources. Where the agency enters requisitions in its financial system, the request arrives from there with its funds certified. The request can’t be sent until each part is there. When next year’s funds will pay for a continuing service, such as a phone line the agency runs every year, the request can go ahead before those funds exist. The program manager names the fiscal year and says why the service qualifies, and the contracting officer confirms it. After sending, the program manager can amend it, such as to add money or move the date, and the contract specialist sees what changed. The program manager can see where the acquisition stands and the date of its next milestone from then on.",
+          "statement": "The program manager fills in the purchase request in the program workspace: the statement of work, the independent government cost estimate, the date the work is needed and the funding line, which the financial management system certifies. The program manager states how the estimate was built, such as from prices paid before, quotes or labor hours and rates, and can name suggested sources. A request for more than one thing lists each item with its quantity and estimated price. Where the agency enters requisitions in its financial system, the request arrives from there with its funds certified. The request can’t be sent until each part is there. When next year’s funds will pay for a continuing service, such as a phone line the agency runs every year, the request can go ahead before those funds exist. The program manager names the fiscal year and says why the service qualifies, and the contracting officer confirms it. After sending, the program manager can amend it, such as to add money or move the date, and the contract specialist sees what changed. The program manager can see where the acquisition stands and the date of its next milestone from then on.",
           "story": "As a program manager, I want to know what a complete request needs before I send it, so the buy starts the day it arrives.",
           "rule": "The contracting office’s clock starts on the day a complete request arrives with certified funds, or with the contracting officer’s confirmation that the buy can be conditioned on next year’s funds.",
           "sources": [
@@ -1982,12 +1982,14 @@
             "A request whose funds aren’t certified shows as waiting on the budget office, unless it is conditioned on next year’s funds.",
             "A request for new equipment can’t be conditioned on next year’s funds, because it isn’t a continuing service.",
             "An amended request shows the specialist each change.",
-            "A $300,000 request paid from two programs waits until both have confirmed their share."
+            "A $300,000 request paid from two programs waits until both have confirmed their share.",
+            "A request for 40 laptops and 40 docking stations shows two items, and their total is the estimate."
           ],
           "entities": [
             "requestId",
             "acquisitionId",
-            "fundingId"
+            "fundingId",
+            "requestItemId"
           ]
         },
         {
@@ -2090,7 +2092,7 @@
           "capability": "cap.solicitation",
           "measure": "measure.offers",
           "problem": "The solicitation’s evaluation factors don’t match the plan, and offerors can’t tell what matters most.",
-          "statement": "The workspace starts the solicitation from the approved plan: the statement of work, the instructions to offerors, the evaluation factors and subfactors with their relative importance, including how the non-price factors compare with price, any minimum qualifications offerors must meet as pass-fail factors, and the clauses for the contract type, the set-aside and a buy conditioned on next year’s funds. The contract specialist completes it and sends it for review.",
+          "statement": "The workspace starts the solicitation from the approved plan: the statement of work, the instructions to offerors, the evaluation factors and subfactors with their relative importance, including how the non-price factors compare with price, any minimum qualifications offerors must meet as pass-fail factors, and the clauses for the contract type, the set-aside and a buy conditioned on next year’s funds. The contract specialist completes it and sends it for review. Each factor is an entry of its own, with its weight or how it is rated, so findings and scores can point to it.",
           "story": "As a contract specialist, I want the solicitation started from the plan, so its factors and clauses match what was approved.",
           "rule": "Every solicitation states each evaluation factor and its relative importance, and how the non-price factors together compare with price.",
           "sources": [
@@ -2101,11 +2103,13 @@
           "acceptance": [
             "A solicitation without the relative importance of its factors can’t be sent for review.",
             "A small business set-aside adds its clause automatically.",
-            "A buy conditioned on next year’s funds adds the Availability of Funds clause automatically."
+            "A buy conditioned on next year’s funds adds the Availability of Funds clause automatically.",
+            "After the solicitation is issued, a factor can change only through an amendment."
           ],
           "entities": [
             "solicitationId",
-            "planId"
+            "planId",
+            "factorId"
           ]
         },
         {
@@ -2229,7 +2233,7 @@
           "capability": "cap.pricing",
           "measure": "measure.upheld",
           "problem": "The award’s price was never compared with anything, and GAO finds the price evaluation unreasonable.",
-          "statement": "The contract specialist compares each proposal’s price with the other proposals, with prices paid before for the same or similar work, with the independent government cost estimate and with the market research, and records whether it is fair and reasonable. A price far from the estimate or the other offers is explained before the decision. For a cost-reimbursement contract, the specialist also checks each offeror’s proposed costs for realism and sets its probable cost, which is the price the decision weighs.",
+          "statement": "The contract specialist compares each proposal’s price with the other proposals, with prices paid before for the same or similar work, with the independent government cost estimate and with the market research, and records whether it is fair and reasonable. A price far from the estimate or the other offers is explained before the decision. For a cost-reimbursement contract, the specialist also checks each offeror’s proposed costs for realism and sets its probable cost, which is the price the decision weighs. Each round’s price is kept, so the first, the revised and the final offers can be compared.",
           "story": "As a contract specialist, I want each price compared with the other offers, past prices and the estimate in one place, so the decision rests on a price the record supports.",
           "rule": "No award is made at a price the record hasn’t shown to be fair and reasonable, and a cost-reimbursement contract is evaluated on each offeror’s probable cost.",
           "sources": [
@@ -2241,7 +2245,8 @@
           ],
           "entities": [
             "proposalId",
-            "acquisitionId"
+            "acquisitionId",
+            "priceId"
           ]
         },
         {
@@ -2251,7 +2256,7 @@
           "capability": "cap.sourceselection",
           "measure": "measure.evaluated",
           "problem": "Evaluators’ notes say “strong team” without saying where in the proposal, and the protest finds the ratings inconsistent.",
-          "statement": "Each evaluator rates each proposal against only the solicitation’s factors and records each strength, weakness, significant weakness, deficiency and risk with the page of the proposal it comes from. The panel then agrees a consensus rating for each factor, and the consensus report keeps each evaluator’s findings. Evaluators see price only where the plan allows.",
+          "statement": "Each evaluator rates each proposal against only the solicitation’s factors and records each strength, weakness, significant weakness, deficiency and risk with the page of the proposal it comes from. The panel then agrees a consensus rating for each factor, and the consensus report keeps each evaluator’s findings. Prices are kept apart from the proposals, and an evaluator sees them only where the plan allows.",
           "story": "As a technical evaluator, I want to record each finding where the proposal says it, so the consensus and the decision rest on the proposal.",
           "rule": "A finding names its factor and the part of the proposal it comes from, and no proposal is rated on anything the solicitation didn’t say.",
           "sources": [
@@ -2259,11 +2264,14 @@
           ],
           "acceptance": [
             "A finding without a factor can’t be saved.",
-            "The consensus report lists each evaluator’s findings under each rating."
+            "The consensus report lists each evaluator’s findings under each rating.",
+            "An evaluator the plan keeps from prices can open a technical volume but not the price that came with it."
           ],
           "entities": [
             "findingId",
-            "proposalId"
+            "proposalId",
+            "factorId",
+            "teamMemberId"
           ]
         },
         {
@@ -2286,7 +2294,8 @@
           ],
           "entities": [
             "proposalId",
-            "findingId"
+            "findingId",
+            "priceId"
           ]
         },
         {
@@ -2309,7 +2318,9 @@
           "entities": [
             "decisionId",
             "findingId",
-            "proposalId"
+            "proposalId",
+            "factorId",
+            "priceId"
           ]
         },
         {
@@ -2319,7 +2330,7 @@
           "capability": "cap.responsibility",
           "measure": "measure.responsible",
           "problem": "An award goes to a firm whose SAM.gov registration has lapsed, or that is excluded, and has to be undone.",
-          "statement": "For the apparent awardee, the workspace reads its SAM.gov registration and exclusions, its responsibility and integrity record and its CPARS evaluations. The contracting officer adds finances and capacity where needed and signs the determination. A small business found not responsible is referred to the Small Business Administration.",
+          "statement": "For the apparent awardee, the workspace reads its SAM.gov registration and exclusions, its responsibility and integrity record and its CPARS evaluations. The contracting officer adds finances and capacity where needed and signs the determination. A small business found not responsible is referred to the Small Business Administration. Each look at a registration or an exclusion is kept with its date and source.",
           "story": "As a contracting officer, I want the awardee’s registration, exclusions and record gathered for me, so I can sign the determination the day of the decision.",
           "rule": "No award goes to an offeror without a signed determination of responsibility, or to an offeror SAM.gov lists as excluded.",
           "sources": [
@@ -2330,11 +2341,13 @@
           ],
           "acceptance": [
             "Awarding to an offeror with an active exclusion is refused.",
-            "The determination shows the offeror’s CPARS ratings for the last three years."
+            "The determination shows the offeror’s CPARS ratings for the last three years.",
+            "A registration checked in May and again in August shows both checks with their dates."
           ],
           "entities": [
             "responsibilityId",
-            "offerorId"
+            "offerorId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -2663,7 +2676,7 @@
           "capability": "cap.sourceselection",
           "measure": "measure.evaluated",
           "problem": "An evaluator’s spouse works for an offeror, and the award is protested for it.",
-          "statement": "Before an evaluator, adviser or source selection authority sees any proposal, they declare any financial interest in an offeror or its subcontractors and any family member or recent employer among them, and sign a nondisclosure agreement for source selection information. A person with a conflict is replaced before the proposals are released. A support contractor that helped write the statement of work or the estimate is recorded on the acquisition, and a proposal from it is flagged to the contracting officer, because it may not compete unless it is the only source or several contractors wrote the statement together.",
+          "statement": "Before an evaluator, adviser or source selection authority sees any proposal, they declare any financial interest in an offeror or its subcontractors and any family member or recent employer among them, and sign a nondisclosure agreement for source selection information. A person with a conflict is replaced before the proposals are released. A support contractor that helped write the statement of work or the estimate is recorded on the acquisition, and a proposal from it is flagged to the contracting officer, because it may not compete unless it is the only source or several contractors wrote the statement together. The team list shows each member’s role, whether they have signed and whether they may see prices.",
           "story": "As a contracting officer, I want every member of the team’s declaration on file before the proposals are released, so no rating can be questioned.",
           "rule": "No one reviews a case until they have declared any conflict with the people in it, and anyone with a conflict takes no part in it. Each member declares again when a new offeror or subcontractor appears in a final proposal.",
           "sources": [
@@ -2680,7 +2693,8 @@
           "entities": [
             "declarationId",
             "findingId",
-            "proposalId"
+            "proposalId",
+            "teamMemberId"
           ]
         },
         {
@@ -3189,7 +3203,8 @@
           "entities": [
             "requestId",
             "acquisitionId",
-            "fundingId"
+            "fundingId",
+            "requestItemId"
           ]
         },
         {
@@ -3266,7 +3281,12 @@
             "retentionId",
             "searchId",
             "reviewRequestId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "requestItemId",
+            "factorId",
+            "priceId",
+            "teamMemberId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3288,7 +3308,10 @@
             "findingId",
             "proposalId",
             "declarationId",
-            "decisionId"
+            "decisionId",
+            "factorId",
+            "priceId",
+            "teamMemberId"
           ]
         },
         {
@@ -3383,7 +3406,8 @@
             "planId",
             "suggestionId",
             "researchId",
-            "proposalId"
+            "proposalId",
+            "factorId"
           ],
           "limits": [
             "Never issues or changes an issued solicitation.",
@@ -3523,7 +3547,8 @@
             "researchId",
             "planId",
             "taskId",
-            "fundingId"
+            "fundingId",
+            "requestItemId"
           ]
         },
         {
@@ -3552,7 +3577,8 @@
             "questionId",
             "amendmentId",
             "orderId",
-            "reviewRequestId"
+            "reviewRequestId",
+            "factorId"
           ]
         },
         {
@@ -3572,7 +3598,8 @@
             "proposalId",
             "offerorId",
             "acquisitionId",
-            "orderId"
+            "orderId",
+            "priceId"
           ]
         },
         {
@@ -3597,7 +3624,10 @@
             "acquisitionId",
             "findingId",
             "decisionId",
-            "declarationId"
+            "declarationId",
+            "factorId",
+            "priceId",
+            "teamMemberId"
           ]
         },
         {
@@ -3629,7 +3659,9 @@
             "debriefingId",
             "findingId",
             "reviewRequestId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "priceId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3734,7 +3766,11 @@
             "retentionId",
             "searchId",
             "reviewRequestId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "factorId",
+            "priceId",
+            "teamMemberId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3761,7 +3797,8 @@
             "orderId",
             "fundingId",
             "reviewRequestId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "requestItemId"
           ]
         },
         {
@@ -3791,7 +3828,8 @@
             "proposalId",
             "orderId",
             "reviewRequestId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -4000,6 +4038,23 @@
           "relationship": "An acquisition starts from one purchase request."
         },
         {
+          "title": "Purchase request item",
+          "key": "requestItemId",
+          "fields": [
+            "requestId",
+            "lineNumber",
+            "description",
+            "kind",
+            "quantity",
+            "unit",
+            "unitPrice",
+            "total",
+            "objectCode",
+            "neededBy"
+          ],
+          "relationship": "A purchase request lists each thing it asks for."
+        },
+        {
           "title": "Funding confirmation",
           "key": "fundingId",
           "fields": [
@@ -4066,12 +4121,26 @@
             "issuedAt",
             "questionsDueAt",
             "closesAt",
-            "factors",
             "relativeImportance",
             "minimumQualifications",
             "status"
           ],
           "relationship": "An acquisition issues one solicitation, changed only by amendment."
+        },
+        {
+          "title": "Evaluation factor",
+          "key": "factorId",
+          "fields": [
+            "solicitationId",
+            "title",
+            "description",
+            "parentFactorId",
+            "kind",
+            "weight",
+            "maximumScore",
+            "position"
+          ],
+          "relationship": "A solicitation lists each factor it will judge proposals on, and a factor can have subfactors."
         },
         {
           "title": "Review request",
@@ -4125,11 +4194,25 @@
           "fields": [
             "name",
             "uei",
-            "smallBusiness",
-            "registrationActiveTo",
-            "exclusionCheckedAt"
+            "smallBusiness"
           ],
           "relationship": "An offeror can submit proposals for many solicitations."
+        },
+        {
+          "title": "Eligibility check",
+          "key": "eligibilityCheckId",
+          "fields": [
+            "offerorId",
+            "checked",
+            "kind",
+            "source",
+            "result",
+            "details",
+            "checkedBy",
+            "checkedAt",
+            "validUntil"
+          ],
+          "relationship": "An offeror is checked again whenever an answer goes out of date, and each check is kept."
         },
         {
           "title": "Proposal",
@@ -4141,22 +4224,32 @@
             "late",
             "compliant",
             "amendmentsAcknowledged",
-            "price",
-            "priceAnalysis",
-            "priceReasonable",
-            "probableCost",
             "inCompetitiveRange",
-            "finalProposalAt",
             "status"
           ],
           "relationship": "Each offeror submits one proposal for a solicitation."
+        },
+        {
+          "title": "Proposal price",
+          "key": "priceId",
+          "fields": [
+            "proposalId",
+            "round",
+            "amount",
+            "receivedAt",
+            "probableCost",
+            "reasonable",
+            "analysis",
+            "analyzedBy"
+          ],
+          "relationship": "A proposal has a price for each round, kept apart from the proposal so only the people the plan allows can open it."
         },
         {
           "title": "Evaluation finding",
           "key": "findingId",
           "fields": [
             "proposalId",
-            "factor",
+            "factorId",
             "kind",
             "text",
             "proposalReference",
@@ -4180,13 +4273,25 @@
           "relationship": "An acquisition has one source selection decision, or a new one after corrective action."
         },
         {
+          "title": "Evaluation team member",
+          "key": "teamMemberId",
+          "fields": [
+            "acquisitionId",
+            "personId",
+            "role",
+            "maySeePrices",
+            "declarationId",
+            "startsAt",
+            "endsAt"
+          ],
+          "relationship": "Each person on the source selection team is listed with their role, their signed declaration and whether they may see prices."
+        },
+        {
           "title": "Responsibility determination",
           "key": "responsibilityId",
           "fields": [
             "acquisitionId",
             "offerorId",
-            "registrationCheckedAt",
-            "exclusions",
             "pastPerformance",
             "financialCapacity",
             "integrityRecord",
@@ -4525,6 +4630,46 @@
           "parent": "signingAuthorityId",
           "child": "orderId",
           "field": "signingAuthorityId"
+        },
+        {
+          "parent": "requestId",
+          "child": "requestItemId",
+          "field": "requestId"
+        },
+        {
+          "parent": "solicitationId",
+          "child": "factorId",
+          "field": "solicitationId"
+        },
+        {
+          "parent": "factorId",
+          "child": "factorId",
+          "field": "parentFactorId"
+        },
+        {
+          "parent": "factorId",
+          "child": "findingId",
+          "field": "factorId"
+        },
+        {
+          "parent": "proposalId",
+          "child": "priceId",
+          "field": "proposalId"
+        },
+        {
+          "parent": "acquisitionId",
+          "child": "teamMemberId",
+          "field": "acquisitionId"
+        },
+        {
+          "parent": "declarationId",
+          "child": "teamMemberId",
+          "field": "declarationId"
+        },
+        {
+          "parent": "offerorId",
+          "child": "eligibilityCheckId",
+          "field": "offerorId"
         }
       ],
       "controls": [
@@ -4545,7 +4690,7 @@
         {
           "id": "control.sourceinfo",
           "title": "Protect source selection information",
-          "description": "Keep proposals sealed until the closing time, then show them, the findings and the decision only to the source selection team, each of whom has declared no conflict. Mark them as source selection information and keep them from the program workspace until award.",
+          "description": "Keep proposals sealed until the closing time, then show them, the findings and the decision only to the source selection team, each of whom has declared no conflict. Mark them as source selection information and keep them from the program workspace until award. Keep prices apart from the proposals, and show them only to the members the plan names.",
           "family": "protection",
           "threat": "A competitor or an evaluator with a conflict learns of a proposal or a rating before award.",
           "components": [
@@ -4554,7 +4699,7 @@
             "component.evaluation",
             "component.file"
           ],
-          "check": "Sign in as the program manager before award and try to open a proposal or a finding, then as an evaluator who hasn’t signed a declaration."
+          "check": "Sign in as the program manager before award and try to open a proposal or a finding, then as an evaluator who hasn’t signed a declaration. Then sign in as an evaluator the plan keeps from prices, and confirm that opening a proposal doesn’t show its price."
         },
         {
           "id": "control.authority",
@@ -4997,6 +5142,17 @@
                   "Needed by October 1, 2027",
                   "Funding line: fiscal year 2028, conditioned on available funds",
                   "Why it qualifies: a service the agency runs every year"
+                ],
+                "requirement": "req.request"
+              },
+              {
+                "ui": "table",
+                "label": "Items",
+                "items": [
+                  "Item",
+                  "Quantity",
+                  "Unit price",
+                  "Total"
                 ],
                 "requirement": "req.request"
               },
@@ -5566,6 +5722,7 @@
                 "label": "Prices compared",
                 "items": [
                   "Offeror",
+                  "Round",
                   "Price",
                   "Against the estimate",
                   "Against past prices"
@@ -5915,6 +6072,17 @@
                   "Rating",
                   "Findings"
                 ]
+              },
+              {
+                "ui": "table",
+                "label": "Evaluation team",
+                "items": [
+                  "Member",
+                  "Role",
+                  "Declaration signed",
+                  "May see prices"
+                ],
+                "requirement": "req.conflict"
               }
             ],
             "footer": [

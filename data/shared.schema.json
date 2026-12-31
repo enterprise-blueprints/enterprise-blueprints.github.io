@@ -13,7 +13,7 @@
       "type": "string"
     },
     "formatVersion": {
-      "const": "0.52.0"
+      "const": "0.53.0"
     },
     "patterns": {
       "type": "array",

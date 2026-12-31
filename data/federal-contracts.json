@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "An agency oversees a contract from award to closeout: a designated representative checks the work against its standards, the agency pays for accepted work on time, only the contracting officer changes the contract, and each contractor’s performance is evaluated for the next award.",
   "overview": "Once a contract is awarded, the contracting officer designates a contracting officer’s representative, or COR, and holds a post-award conference. The COR checks the contractor’s work against the standards in the surveillance plan, accepts or rejects deliverables and checks each invoice against the work accepted before the billing office pays it. Problems go to the contracting officer, who alone can change the contract, ask for corrective action or end it. Each year and at the end, the COR drafts a performance evaluation that the contracting officer signs and the contractor can answer, and when the work is done the contracting officer closes the contract and frees its unspent money.",
   "example": "An agency awards Clearline Services a contract to answer the first tier of its benefits line, with a base year and two option years. The contracting officer designates Dana Ortiz, a program analyst who holds a COR certification, as its COR. In June, Dana’s monthly sample of 50 calls finds 44 handled correctly against a 90 percent standard, so she raises an issue, and the contracting officer asks Clearline for a corrective action plan. The standard is met from July. When the invoice assistant flags a May invoice line for a report Dana had rejected, she rejects that line, and the rest is paid by its due date. In January, Dana drafts the annual evaluation from the year’s record, Clearline comments on its technical rating, and the contracting officer exercises the first option year in time.",
-  "variation": "Large agencies often delegate administration of complex contracts to a contract administration office, such as the Defense Contract Management Agency, and the Defense Department has its own COR certification. Some agencies receive invoices through the Treasury’s Invoice Processing Platform or their own payment system, and agencies that have adopted the FAR rewrite by class deviation use its section numbers. In a county or city, a contract or an amendment above a set amount needs the governing board’s approval, which plays the part of the warrant, and a contract monitoring unit often does the COR’s checks for many contracts.",
+  "variation": "Large agencies often delegate administration of complex contracts to a contract administration office, such as the Defense Contract Management Agency, and the Defense Department has its own COR certification. Some agencies receive invoices through the Treasury’s Invoice Processing Platform or their own payment system, and agencies that have adopted the FAR rewrite by class deviation use its section numbers. In a county or city, a contract or an amendment above a set amount needs the governing board’s approval, which plays the part of the warrant, and a contract monitoring unit often does the COR’s checks for many contracts. On public works, a state or city often holds back part of each payment until the work is done. Washington State allows up to 5 percent, or a bond in its place.",
   "personas": [
     {
       "id": "role.co",
@@ -1459,6 +1459,14 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.rcw-60-28-011",
+      "kind": "guidance",
+      "title": "RCW 60.28.011 · Washington State: retained percentage on public works",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=60.28.011",
+      "checked": "2026-12-30",
+      "description": "A Washington public body holds back up to 5 percent of what a contractor earns on public works, to protect workers, suppliers and taxes owed. It pays the rest 60 days after the work is finished, and the contractor can give a bond in its place."
     }
   ],
   "referenceModels": {
@@ -1789,7 +1797,7 @@
           "capability": "cap.schedule",
           "measure": "measure.designated",
           "problem": "The contractor learns how invoices must look from the first rejected invoice.",
-          "statement": "The contracting officer schedules the post-award conference from the contract, with an agenda drawn from it: the performance standards, deliverables and their due dates, invoicing and who in the government may direct what. The minutes and the attendance list stay in the contract file, and the contract’s status becomes performing.",
+          "statement": "The contracting officer schedules the post-award conference from the contract, with an agenda drawn from it: the lines and their prices, the performance standards, deliverables and milestones with their due dates, invoicing and who in the government may direct what. The minutes and the attendance list stay in the contract file, and the contract’s status becomes performing.",
           "story": "As a contracting officer, I want an agenda drawn from the contract and the minutes kept with it, so nobody can later say they weren’t told.",
           "rule": "The conference minutes record who may direct the contractor, and that only the contracting officer may change the contract.",
           "sources": [
@@ -1803,7 +1811,9 @@
           "entities": [
             "contractId",
             "standardId",
-            "deliverableId"
+            "deliverableId",
+            "contractLineId",
+            "milestoneId"
           ]
         },
         {
@@ -1835,16 +1845,18 @@
           "capability": "cap.surveillance",
           "measure": "measure.standards",
           "problem": "Deliverables arrive by email to whoever the contractor knows, and no one can tell whether one came in on time.",
-          "statement": "The contractor’s program manager sees each deliverable and report due under the contract with its date, uploads it in the portal and sees whether it was accepted or rejected and why. Each upload is dated and goes to the COR’s queue.",
+          "statement": "The contractor’s program manager sees each deliverable and report due under the contract with its date, uploads it in the portal and sees whether it was accepted or rejected and why. Each upload is dated and goes to the COR’s queue. Milestones show beside the deliverables they depend on, with any payment due when each one is met.",
           "story": "As a contractor’s program manager, I want to see what is due and whether each submission was accepted, so I fix a rejected one at once.",
           "rule": "A deliverable counts as delivered on the date it was uploaded.",
           "acceptance": [
             "A monthly report uploaded the day after its due date shows as late to the COR.",
-            "A rejected deliverable shows the COR’s reason in the portal."
+            "A rejected deliverable shows the COR’s reason in the portal.",
+            "A milestone with a $25,000 payment shows as met only after its last deliverable is accepted."
           ],
           "entities": [
             "deliverableId",
-            "contractId"
+            "contractId",
+            "milestoneId"
           ]
         },
         {
@@ -1854,7 +1866,7 @@
           "capability": "cap.surveillance",
           "measure": "measure.standards",
           "problem": "Surveillance lives in the COR’s notes, so the evaluation, the invoice check and any dispute start from memory.",
-          "statement": "For each scheduled check and each deliverable, the COR records the method, the sample, the result and whether it met the standard, and accepts or rejects a deliverable with a reason within the period the contract allows. On a contract conditioned on next year’s funds, no work can be accepted until the contracting officer’s written notice that the funds are available. Each record stays in the contract file, and a check that missed the standard can become a performance issue in one step. Each month the workspace drafts the COR’s status report for the contracting officer from the period’s checks, deliverables, issues and invoices. The COR adds what the record doesn’t show and sends it, and it stays in the COR’s file.",
+          "statement": "For each scheduled check and each deliverable, the COR records the method, the sample, the result and whether it met the standard, and accepts or rejects a deliverable with a reason within the period the contract allows. Each delivery of goods gets a receipt with its date, its quantity and how much was accepted, so a line that arrives in parts can be paid in parts. On a contract conditioned on next year’s funds, no work can be accepted until the contracting officer’s written notice that the funds are available. Each record stays in the contract file, and a check that missed the standard can become a performance issue in one step. Each month the workspace drafts the COR’s status report for the contracting officer from the period’s checks, deliverables, issues and invoices. The COR adds what the record doesn’t show and sends it, and it stays in the COR’s file.",
           "story": "As a COR, I want each check recorded against its standard as I do it, so the record is there when the evaluation or an invoice needs it.",
           "rule": "Rejecting a deliverable needs a reason the contractor can see. A check that missed its standard stays open until it is raised as an issue or the COR records why not.",
           "sources": [
@@ -1867,12 +1879,15 @@
             "A sample of 50 calls with 44 handled correctly against a 90 percent standard is recorded as missed.",
             "Rejecting a deliverable without a reason is refused.",
             "June’s status report lists the missed call sample and its open issue without the COR typing them.",
-            "Accepting a deliverable under a contract still waiting for its funds is refused."
+            "Accepting a deliverable under a contract still waiting for its funds is refused.",
+            "A line for 40 laptops that arrives as 25 and then 15 shows two receipts and 40 accepted."
           ],
           "entities": [
             "surveillanceId",
             "deliverableId",
-            "standardId"
+            "standardId",
+            "receiptId",
+            "contractLineId"
           ]
         },
         {
@@ -1905,7 +1920,7 @@
           "capability": "cap.correction",
           "measure": "measure.corrected",
           "problem": "A problem raised in March is still being discussed in September, and the file can’t support a cure notice.",
-          "statement": "The contracting officer asks the contractor for a corrective action plan with a due date, and the COR records whether the fix worked. If it didn’t, the contracting officer sends a cure notice giving at least 10 days, then asks the contractor to show cause. A termination for default needs a review by technical and legal staff first, and a notice to a small business is copied to the Small Business Administration. Each stage keeps its dates and its letter.",
+          "statement": "The contracting officer asks the contractor for a corrective action plan with a due date, and the COR records whether the fix worked. If it didn’t, the contracting officer sends a cure notice giving at least 10 days, then asks the contractor to show cause. A termination for default needs a review by technical and legal staff first, and a notice to a small business is copied to the Small Business Administration. Each stage keeps its dates and its letter. A stage’s response date and the contractor’s answer are kept with it.",
           "story": "As a contracting officer, I want each issue to move through its stages with dates and letters, so I can act on it and the record holds up.",
           "rule": "A cure notice gives at least 10 days. No contract is terminated for default until technical and legal staff have reviewed the case.",
           "sources": [
@@ -1913,11 +1928,13 @@
           ],
           "acceptance": [
             "A cure notice can’t set a date less than 10 days away.",
-            "Terminating for default is refused until a lawyer’s review is recorded."
+            "Terminating for default is refused until a lawyer’s review is recorded.",
+            "An issue that went from a corrective action request to a cure notice shows both steps, each with its letter, its due date and the answer."
           ],
           "entities": [
             "issueId",
-            "contractId"
+            "contractId",
+            "issueStepId"
           ]
         },
         {
@@ -1940,7 +1957,9 @@
           ],
           "entities": [
             "invoiceId",
-            "contractId"
+            "contractId",
+            "invoiceLineId",
+            "contractLineId"
           ]
         },
         {
@@ -1950,7 +1969,7 @@
           "capability": "cap.invoicing",
           "measure": "measure.ontime",
           "problem": "The COR approves invoices from memory, or holds them for weeks while the due date runs.",
-          "statement": "The COR sees each invoice beside the contract’s prices and the deliverables and hours accepted in its period, with the days left before it is due. The COR approves it, which records acceptance for the billing office, or rejects it with the lines that are wrong. The COR and the contracting officer also see what has been billed to date against the money obligated and the ceiling. When billing is expected to pass 75 percent of the money obligated within 60 days, or the contractor gives that notice under the limitation of funds or cost clause, the program manager gets a task to ask for more funding or a decision to stop the work.",
+          "statement": "The COR sees each line of an invoice beside the contract line it bills, its price and the quantity, deliverables and hours accepted in its period, with the days left before it is due. The COR approves it, which records acceptance for the billing office, or rejects it with the lines that are wrong. When the contract holds back a share until the work is finished, the workspace works out the amount for each invoice and keeps the running total. The COR and the contracting officer also see what has been billed to date against the money obligated and the ceiling. When billing is expected to pass 75 percent of the money obligated within 60 days, or the contractor gives that notice under the limitation of funds or cost clause, the program manager gets a task to ask for more funding or a decision to stop the work.",
           "story": "As a COR, I want each invoice shown beside the work I accepted, so I approve it quickly or say exactly what is wrong.",
           "rule": "A COR approves an invoice only for work accepted in its period, and never above the contract’s prices.",
           "sources": [
@@ -1960,11 +1979,16 @@
           "acceptance": [
             "An invoice billing a deliverable the COR rejected is shown with that line marked.",
             "The COR’s queue shows each invoice’s days left before its due date.",
-            "A contract with $400,000 obligated and $310,000 billed gives the program manager a funding task."
+            "A contract with $400,000 obligated and $310,000 billed gives the program manager a funding task.",
+            "An invoice that bills 40 laptops when 25 were accepted is marked, with $18,000 of its $28,800 matched at $720 each.",
+            "On a contract that holds back 5 percent, a $40,000 invoice shows $2,000 held back and $38,000 to pay."
           ],
           "entities": [
             "invoiceId",
-            "deliverableId"
+            "deliverableId",
+            "invoiceLineId",
+            "contractLineId",
+            "receiptId"
           ]
         },
         {
@@ -1974,7 +1998,7 @@
           "capability": "cap.invoicing",
           "measure": "measure.ontime",
           "problem": "Invoices wait in a shared mailbox, and the agency pays interest it could have avoided.",
-          "statement": "The billing queue shows each invoice with its receipt date and its due date, 30 days after the later of receipt and acceptance. The technician returns a defective invoice within 7 days with its reasons, and sends an approved one to the financial management system for payment by its due date. Interest on a late payment is added automatically. Before the financial management system pays, it checks the contractor against Do Not Pay, and a match holds the payment for the technician.",
+          "statement": "The billing queue shows each invoice with its receipt date and its due date, 30 days after the later of receipt and acceptance, unless the contract sets another period. When nobody has accepted delivered work, the clock treats it as accepted seven days after delivery, or later if the contract says so. The technician returns a defective invoice within 7 days with its reasons, and sends an approved one to the financial management system for payment by its due date. Interest on a late payment is added automatically. Before the financial management system pays, it checks the contractor against Do Not Pay, and a match holds the payment for the technician.",
           "story": "As a billing office technician, I want every invoice’s due date and approval in one queue, so I pay on time without chasing anyone.",
           "rule": "A defective invoice goes back within 7 days with its reasons. A late payment carries interest without the contractor asking. No payment goes out until the contractor has been checked against Do Not Pay.",
           "sources": [
@@ -1986,11 +2010,13 @@
           "acceptance": [
             "An invoice received on May 1 and accepted on May 10 is due on June 9.",
             "Returning an invoice on its eighth day shows it as late.",
-            "A payment to a contractor Do Not Pay matches is held, and the hold doesn’t change the invoice’s due date."
+            "A payment to a contractor Do Not Pay matches is held, and the hold doesn’t change the invoice’s due date.",
+            "Goods delivered on May 1 that nobody has accepted count as accepted on May 8 for the payment clock."
           ],
           "entities": [
             "invoiceId",
-            "disbursementId"
+            "disbursementId",
+            "receiptId"
           ]
         },
         {
@@ -2073,7 +2099,7 @@
           "capability": "cap.options",
           "measure": "measure.options",
           "problem": "The option date passes while the program office looks for funds, and the agency has to buy the work again.",
-          "statement": "Ninety days before an option’s notice date, the contracting officer gets a task with what the determination needs: the funds, the continuing need, the price compared with the market, the contractor’s SAM.gov exclusion status, its past performance evaluations and its record on this contract. The contracting officer signs the determination and exercises the option as a modification, or records why it lapses. When a contract’s last period will end within a time the agency sets, such as 12 months, with no option left, the program manager and the contracting officer get a task to start the follow-on acquisition or end the work. The chief sees every contract and option ending in the next 30, 60 and 90 days.",
+          "statement": "Ninety days before an option’s notice date, the contracting officer gets a task with what the determination needs: the funds, the continuing need, the price compared with the market, the contractor’s SAM.gov exclusion status, its past performance evaluations and its record on this contract. The contracting officer signs the determination and exercises the option as a modification, or records why it lapses. When a contract’s last period will end within a time the agency sets, such as 12 months, with no option left, the program manager and the contracting officer get a task to start the follow-on acquisition or end the work. The chief sees every contract and option ending in the next 30, 60 and 90 days. The exclusion check is kept with its date and source.",
           "story": "As a contracting officer, I want each option’s checks gathered before its date, so I decide it on the record and in time.",
           "rule": "No option is exercised without a written determination on file, and never for a contractor SAM.gov lists as excluded.",
           "sources": [
@@ -2087,7 +2113,8 @@
           "entities": [
             "optionId",
             "contractorId",
-            "evaluationId"
+            "evaluationId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -2208,7 +2235,7 @@
           "capability": "cap.closeout",
           "measure": "measure.closed",
           "problem": "Nobody knows how many finished contracts are still open, and their unspent money sits for years.",
-          "statement": "The day a contract is physically complete, closeout starts with a due date from its time standard: 6 months for firm-fixed-price, 36 months where indirect rates must be settled and 20 months for others. The checklist fills from the contract file, the COR confirms the deliverables and returned property, and the contracting officer frees the unspent money in the financial management system and signs the completion statement. The chief sees every open closeout by its due date.",
+          "statement": "The day a contract is physically complete, closeout starts with a due date from its time standard: 6 months for firm-fixed-price, 36 months where indirect rates must be settled and 20 months for others. Each item on the checklist is a task with an owner and a due date, and the ones the contract file can answer are filled in. The money held back is released when its conditions are met, the COR confirms the deliverables and returned property, and the contracting officer frees the unspent money in the financial management system and signs the completion statement. The chief sees every open closeout by its due date.",
           "story": "As the chief of the contracting office, I want every finished contract tracked against its time standard, so none stays open unnoticed.",
           "rule": "A contract in litigation, on appeal or with a termination unsettled stays open. A completion statement can’t be signed while money is still obligated and unexplained.",
           "sources": [
@@ -2217,11 +2244,13 @@
           ],
           "acceptance": [
             "A firm-fixed-price contract finished on March 31 shows a closeout due date of September 30.",
-            "Signing a completion statement with $12,000 still obligated is refused until it is freed or explained."
+            "Signing a completion statement with $12,000 still obligated is refused until it is freed or explained.",
+            "A contract with $6,000 still held back can’t close until the money is released or the reason for keeping it is recorded."
           ],
           "entities": [
             "contractId",
-            "invoiceId"
+            "invoiceId",
+            "taskId"
           ]
         },
         {
@@ -2304,7 +2333,8 @@
           "entities": [
             "messageId",
             "contractId",
-            "issueId"
+            "issueId",
+            "issueStepId"
           ]
         },
         {
@@ -2731,7 +2761,11 @@
             "evaluationId",
             "disallowanceId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "contractLineId",
+            "milestoneId",
+            "issueStepId",
+            "invoiceLineId"
           ]
         },
         {
@@ -2768,7 +2802,11 @@
             "invoiceId",
             "suggestionId",
             "evaluationId",
-            "modificationId"
+            "modificationId",
+            "contractLineId",
+            "milestoneId",
+            "receiptId",
+            "invoiceLineId"
           ]
         },
         {
@@ -2828,7 +2866,11 @@
             "repaymentPlanId",
             "paymentReceivedId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "contractLineId",
+            "milestoneId",
+            "issueStepId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -2844,7 +2886,8 @@
           ],
           "entities": [
             "invoiceId",
-            "disbursementId"
+            "disbursementId",
+            "invoiceLineId"
           ]
         },
         {
@@ -2867,7 +2910,10 @@
             "invoiceId",
             "deliverableId",
             "suggestionId",
-            "evaluationId"
+            "evaluationId",
+            "contractLineId",
+            "receiptId",
+            "invoiceLineId"
           ],
           "limits": [
             "Never approves, returns or pays an invoice.",
@@ -3004,7 +3050,10 @@
             "deliverableId",
             "surveillanceId",
             "issueId",
-            "taskId"
+            "taskId",
+            "milestoneId",
+            "receiptId",
+            "issueStepId"
           ]
         },
         {
@@ -3026,7 +3075,10 @@
             "invoiceId",
             "contractId",
             "deliverableId",
-            "disbursementId"
+            "disbursementId",
+            "contractLineId",
+            "receiptId",
+            "invoiceLineId"
           ]
         },
         {
@@ -3051,7 +3103,8 @@
             "contractorId",
             "evaluationId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3093,7 +3146,8 @@
             "designationId",
             "contractId",
             "issueId",
-            "messageId"
+            "messageId",
+            "issueStepId"
           ]
         },
         {
@@ -3153,7 +3207,13 @@
             "repaymentPlanId",
             "paymentReceivedId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "contractLineId",
+            "milestoneId",
+            "receiptId",
+            "issueStepId",
+            "invoiceLineId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3180,7 +3240,9 @@
             "balanceEntryId",
             "repaymentPlanId",
             "paymentReceivedId",
-            "disbursementId"
+            "disbursementId",
+            "contractLineId",
+            "invoiceLineId"
           ]
         },
         {
@@ -3205,7 +3267,8 @@
             "modificationId",
             "contractId",
             "fundingId",
-            "signingAuthorityId"
+            "signingAuthorityId",
+            "eligibilityCheckId"
           ]
         },
         {
@@ -3369,9 +3432,32 @@
             "deobligated",
             "closedAt",
             "billed",
-            "fundsNoticeAt"
+            "fundsNoticeAt",
+            "paymentDays",
+            "heldBackPercent"
           ],
           "relationship": "Each contract has one contractor, and its oversight, invoices, changes and evaluations belong to it."
+        },
+        {
+          "title": "Contract line",
+          "key": "contractLineId",
+          "fields": [
+            "contractId",
+            "number",
+            "description",
+            "kind",
+            "quantity",
+            "unit",
+            "unitPrice",
+            "total",
+            "startsAt",
+            "endsAt",
+            "fund",
+            "objectCode",
+            "optional",
+            "acceptedQuantity"
+          ],
+          "relationship": "A contract lists what was bought, at what price, line by line."
         },
         {
           "title": "Contractor",
@@ -3380,10 +3466,25 @@
             "name",
             "uei",
             "address",
-            "smallBusiness",
-            "exclusionCheckedAt"
+            "smallBusiness"
           ],
           "relationship": "A contractor can hold many contracts."
+        },
+        {
+          "title": "Eligibility check",
+          "key": "eligibilityCheckId",
+          "fields": [
+            "contractorId",
+            "checked",
+            "kind",
+            "source",
+            "result",
+            "details",
+            "checkedBy",
+            "checkedAt",
+            "validUntil"
+          ],
+          "relationship": "A contractor is checked again whenever an answer goes out of date, and each check is kept."
         },
         {
           "title": "COR designation",
@@ -3433,6 +3534,40 @@
           "relationship": "A contract lists each deliverable the contractor owes."
         },
         {
+          "title": "Contract milestone",
+          "key": "milestoneId",
+          "fields": [
+            "contractId",
+            "kind",
+            "completionCriteria",
+            "critical",
+            "targetDate",
+            "actualDate",
+            "status",
+            "paymentAmount",
+            "responsible"
+          ],
+          "relationship": "A contract can have milestones, and a payment can depend on one."
+        },
+        {
+          "title": "Contract receipt",
+          "key": "receiptId",
+          "fields": [
+            "contractId",
+            "contractLineId",
+            "deliverableId",
+            "receivedAt",
+            "quantity",
+            "receivedBy",
+            "acceptance",
+            "acceptedQuantity",
+            "acceptedBy",
+            "acceptedAt",
+            "rejectionReason"
+          ],
+          "relationship": "Each delivery, or piece of finished work, against a contract line has a receipt, so one line can arrive in parts."
+        },
+        {
           "title": "Surveillance record",
           "key": "surveillanceId",
           "fields": [
@@ -3458,13 +3593,28 @@
             "raisedAt",
             "raisedBy",
             "stage",
-            "responseDueAt",
             "plan",
             "resolvedAt",
             "outcome",
             "referredAt"
           ],
           "relationship": "An issue starts from a check that missed its standard, or from a report."
+        },
+        {
+          "title": "Issue step",
+          "key": "issueStepId",
+          "fields": [
+            "issueId",
+            "stage",
+            "takenAt",
+            "details",
+            "takenBy",
+            "responseDueAt",
+            "response",
+            "respondedAt",
+            "messageId"
+          ],
+          "relationship": "Each stage of a performance issue has its date, its letter and the answer."
         },
         {
           "title": "Invoice",
@@ -3483,9 +3633,28 @@
             "returnedAt",
             "returnReason",
             "dueAt",
-            "interest"
+            "interest",
+            "workAcceptedAt",
+            "heldBack",
+            "approvedAmount",
+            "replacesId"
           ],
           "relationship": "A contract has an invoice for each billing period."
+        },
+        {
+          "title": "Invoice line",
+          "key": "invoiceLineId",
+          "fields": [
+            "invoiceId",
+            "contractLineId",
+            "description",
+            "quantity",
+            "unitPrice",
+            "amount",
+            "approvedAmount",
+            "differenceReason"
+          ],
+          "relationship": "An invoice bills one or more contract lines."
         },
         {
           "title": "Disbursement",
@@ -3574,7 +3743,7 @@
             "price",
             "noticeDueAt",
             "determinationAt",
-            "exclusionCheckedAt",
+            "eligibilityCheckId",
             "decision",
             "decidedAt",
             "modificationId"
@@ -3927,6 +4096,66 @@
         {
           "parent": "disbursementId",
           "child": "disbursementId",
+          "field": "replacesId"
+        },
+        {
+          "parent": "contractId",
+          "child": "contractLineId",
+          "field": "contractId"
+        },
+        {
+          "parent": "contractId",
+          "child": "milestoneId",
+          "field": "contractId"
+        },
+        {
+          "parent": "contractId",
+          "child": "receiptId",
+          "field": "contractId"
+        },
+        {
+          "parent": "contractLineId",
+          "child": "receiptId",
+          "field": "contractLineId"
+        },
+        {
+          "parent": "deliverableId",
+          "child": "receiptId",
+          "field": "deliverableId"
+        },
+        {
+          "parent": "issueId",
+          "child": "issueStepId",
+          "field": "issueId"
+        },
+        {
+          "parent": "messageId",
+          "child": "issueStepId",
+          "field": "messageId"
+        },
+        {
+          "parent": "invoiceId",
+          "child": "invoiceLineId",
+          "field": "invoiceId"
+        },
+        {
+          "parent": "contractLineId",
+          "child": "invoiceLineId",
+          "field": "contractLineId"
+        },
+        {
+          "parent": "contractorId",
+          "child": "eligibilityCheckId",
+          "field": "contractorId"
+        },
+        {
+          "parent": "eligibilityCheckId",
+          "child": "optionId",
+          "field": "eligibilityCheckId"
+        },
+        {
+          "parent": "invoiceId",
+          "child": "invoiceId",
           "field": "replacesId"
         }
       ],
@@ -4702,6 +4931,18 @@
               },
               {
                 "ui": "form",
+                "label": "Receipt",
+                "items": [
+                  "Contract line",
+                  "Date received",
+                  "Quantity received",
+                  "Quantity accepted",
+                  "Reason for any rejection"
+                ],
+                "requirement": "req.inspect"
+              },
+              {
+                "ui": "form",
                 "label": "Raise a problem",
                 "items": [
                   "What happened",
@@ -4765,9 +5006,19 @@
                 "label": "Lines and accepted work",
                 "items": [
                   "Line",
-                  "Billed",
-                  "Price",
-                  "Accepted"
+                  "Quantity billed",
+                  "Price billed",
+                  "Contract price",
+                  "Quantity accepted"
+                ],
+                "requirement": "req.approve-invoice"
+              },
+              {
+                "ui": "metric",
+                "items": [
+                  "$184,320 · Billed",
+                  "$0 · Held back",
+                  "$2.1M · Billed to date"
                 ],
                 "requirement": "req.approve-invoice"
               }
@@ -5028,6 +5279,18 @@
                 "items": [
                   "June 12: check missed, 44 of 50",
                   "June 13: raised by the COR"
+                ],
+                "requirement": "req.correct"
+              },
+              {
+                "ui": "table",
+                "label": "Steps",
+                "items": [
+                  "Stage",
+                  "Date",
+                  "Letter",
+                  "Answer due",
+                  "Answer"
                 ],
                 "requirement": "req.correct"
               },
@@ -5317,6 +5580,7 @@
                   "Deliverables accepted",
                   "Property returned",
                   "$12,000 freed",
+                  "Money held back released",
                   "Completion statement"
                 ],
                 "requirement": "req.closeout"

@@ -6,7 +6,7 @@ The catalog gives a reader one place to discover the available domains. Each ent
 
 ## How the records connect
 
-The draft format is 0.52.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
+The draft format is 0.53.0. Each catalog entry gives the domain's `level` (`overview` or `core`) and its reference models in `sections`. An overview has no reference models. The order of the processes describes a typical sequence. Agencies may repeat steps or do some work in parallel.
 
 | Field | What an application can do with it |
 | --- | --- |
@@ -50,6 +50,35 @@ The optional `referenceModels` object groups four collections. The appeals, budg
 | `experience` | Each screen names the experience component it belongs to, its people and the requirements it carries out. A component opens on its first screen. |
 
 The core has no interactive demo. The Demonstration pack had one for each featured domain, and the `packs-v1` tag keeps it.
+
+### A shared eligibility check, and more records for money, in 0.53.0
+
+Acquisition, Contract administration and Grants each check that an organization is registered and not barred before they pay it. They kept the answer as a date on another record, so a second look erased the first. `record.eligibilitycheck` now holds each look: what was checked, where, by whom, the result and how long it's good for.
+
+The rest of this change fixes rules that promised a record that wasn't there. A rule said "each", and one field had to hold them all.
+
+| Domain | New records |
+| --- | --- |
+| Budget | Review question, spending plan line, spending review, budget adjustment and revenue estimate |
+| Acquisition | Purchase request item, evaluation factor, evaluation team member and proposal price |
+| Contract administration | Contract line, contract milestone, contract receipt, issue step and invoice line |
+| Grants | Document requirement, application document, award budget line and award goal. It also uses the shared funding confirmation. |
+
+**A price is now apart from its proposal,** so someone can open one without the other. The FAR leaves it to each agency whether technical evaluators see prices.
+
+**Budget's OMB decision is now a Budget decision,** and can come from any deciding body, such as the Congress, a governor or a council.
+
+**Closeout has no record of its own.** Each item on its checklist is a task, as in the other domains.
+
+To convert a 0.52.0 domain:
+
+- Rename `passbackId` in Budget to `budgetDecisionId`, and add `body`, `authority`, `decidedAt`, `final` and `appealSentAt`. Add `fiscalYear` to the cost line.
+- Move `price`, `priceAnalysis`, `priceReasonable`, `probableCost` and `finalProposalAt` from the proposal to a proposal price for each round.
+- Move the solicitation's `factors` to evaluation factors, and rename `factor` on a finding to `factorId`.
+- Move the registration and exclusion dates on the offeror, responsibility determination, contractor, option and grant risk review to eligibility checks.
+- Move `responseDueAt` from a performance issue to its steps.
+- Move `goal` and `budgetLines` from the award to award goals and award budget lines, and rename `budgetLine` on a payment request to `budgetLineId`.
+- Set `formatVersion` to 0.53.0.
 
 ### A shared recusal, in 0.52.0
 
@@ -298,7 +327,7 @@ Some records are held by several domains that do different work with them. A pos
 | `record.requiredreport` | `requiredReportId` | authority, periodStart, periodEnd, frequency, recipient, dueAt, approvedBy, approvedAt, sentAt, lateReason, publishedAt, address, previousReportId | Audits, EEO complaints, Ethics, FOIA, Investigations |
 | `record.timeentry` | `timeId` | workedOn, hours, category, activity, approvedBy, approvedAt, correctsTimeId | Audits, Investigations |
 | `record.qualityerror` | `qualityErrorId` | qualityId, kind, description, affectsPerson, sentTo, sentAt, correctedAt | Appeals, Benefit claims, Contact center, Ethics, State court case management |
-| `record.funding` | `fundingId` | program, fund, fiscalYear, amountThisYear, amountNextYear, result, availableFrom, confirmedBy, confirmedAt, declineReason | Acquisition, Contract administration, Personnel administration, Position management and classification |
+| `record.funding` | `fundingId` | program, fund, fiscalYear, amountThisYear, amountNextYear, result, availableFrom, confirmedBy, confirmedAt, declineReason | Acquisition, Contract administration, Grants, Personnel administration, Position management and classification |
 | `record.reviewrequest` | `reviewRequestId` | kind, office, requestedBy, requestedAt, dueAt, question, version, answer, comments, answeredBy, answeredAt | Acquisition, Audits, Ethics, Investigations, Workplace misconduct |
 | `record.disbursement` | `disbursementId` | payee, payeeRef, amount, reason, fund, dueAt, approvedBy, approvedAt, status, sentAt, paidAt, serviceRef, returnedAt, returnReason, replacesId | Benefit claims, Contract administration, Grants |
 | `record.signingauthority` | `signingAuthorityId` | person, kind, limit, otherLimits, grantedBy, grantedAt, startsAt, endsAt, document | Acquisition, Contract administration, Personnel administration |
@@ -314,6 +343,7 @@ Some records are held by several domains that do different work with them. A pos
 | `record.officereportfigure` | `officeReportFigureId` | officeReportId, code, section, count, amount, method, countedAt, checkedBy | Audits, Investigations |
 | `record.oversightreferral` | `oversightReferralId` | kind, sentTo, details, sentBy, sentAt, neededBy, answer, checkAgainAt, answeredBy, answeredAt | Audits, Investigations |
 | `record.recusal` | `recusalId` | recusedPerson, conflictsWith, subject, startsAt, endsAt | Ethics, State court case management |
+| `record.eligibilitycheck` | `eligibilityCheckId` | checked, kind, source, result, details, checkedBy, checkedAt, validUntil | Acquisition, Contract administration, Grants |
 
 A shared record has an `id`, such as `record.position`, the record's `key`, `title` and `fields`, and a `description`. Unlike a pattern, it names no requirement, because each domain uses the record for its own work. A domain whose record has the same key keeps the shared title and every shared field, and may add fields of its own, such as Budget's annual pay or Hiring's risk level. The build fails if a copy drifts, or if a shared record is held by fewer than two domains. The viewer gives each shared record a page at `#shared/record.position`, and each domain's copy links to it.
 

@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.52.0",
+  "formatVersion": "0.53.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -10,7 +10,7 @@
   "summary": "Program offices explain what they need for the coming year. The budget office combines their requests and later tracks how the agency uses its funding.",
   "overview": "Every year, an agency decides which services it wants to deliver and what those services will cost. Program managers prepare estimates, budget analysts compare the requests, and agency leaders agree on a proposal. Once funding becomes available, the agency plans when to spend it and monitors progress throughout the year.",
   "example": "A regional office wants to run ten training courses next year. Its manager estimates the cost of instructors, travel and materials. The budget analyst includes those costs in the agency request. When funding is available, the team schedules the courses and compares the cost of each class with its estimate.",
-  "variation": "Some agencies ask each program to build a request from the ground up. Others start with the current year’s budget and ask managers to explain the changes. Teams often plan next year’s budget while they track spending for this year.",
+  "variation": "Some agencies ask each program to build a request from the ground up. Others start with the current year’s budget and ask managers to explain the changes. Teams often plan next year’s budget while they track spending for this year. In a state, the governor’s budget office plays OMB’s part and the legislature passes the budget. In a city, it’s the manager and the council. They also budget what they expect to take in, by fund, and some states, such as Washington, budget two years at a time.",
   "personas": [
     {
       "id": "role.manager",
@@ -135,6 +135,12 @@
             "List each cost, such as the number of classes and the price of each.",
             "Explain each change from last year and submit the request."
           ]
+        },
+        {
+          "id": "step.estimate-revenue",
+          "persona": "role.analyst",
+          "title": "Estimate what comes in",
+          "handoff": "The budget analyst estimates what each fund will take in, such as fees or taxes, so the requests can be compared with the money there will be."
         }
       ]
     },
@@ -274,6 +280,12 @@
             "Leave out costs already counted in spending to date.",
             "Record the forecast with its source and date."
           ]
+        },
+        {
+          "id": "step.move-money",
+          "persona": "role.director",
+          "title": "Move money between programs",
+          "handoff": "When one program needs more and another will spend less, the budget director moves the money, with every approval the move needs, and both spending plans change."
         },
         {
           "id": "step.report-violation",
@@ -481,7 +493,7 @@
       "direction": "lower",
       "frequency": "Annually",
       "records": [
-        "passbackId",
+        "budgetDecisionId",
         "versionId"
       ],
       "sources": [
@@ -631,7 +643,8 @@
       "frequency": "Each budget call",
       "records": [
         "requestId",
-        "versionId"
+        "versionId",
+        "revenueId"
       ],
       "sources": [
         "source.a11-51"
@@ -652,7 +665,8 @@
       "frequency": "Annually",
       "records": [
         "postingId",
-        "programId"
+        "programId",
+        "planLineId"
       ],
       "sources": [
         "source.usc-31-902"
@@ -1153,6 +1167,30 @@
       "url": "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
       "checked": "2026-12-18",
       "description": "The National Archives’ requirements for a system that manages electronic records, such as capturing records and disposing of them under their schedule. Agencies use them to write requirements and check products."
+    },
+    {
+      "id": "source.rcw-43-88-030",
+      "kind": "guidance",
+      "title": "RCW 43.88.030 · Washington State: contents of the budget",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=43.88.030",
+      "checked": "2026-12-30",
+      "description": "Washington State’s budget document shows revenue by fund and source for the past, current and coming periods, each fund’s balance, and spending by fund, function and agency. The state budgets for two years at a time."
+    },
+    {
+      "id": "source.rcw-43-88-110",
+      "kind": "guidance",
+      "title": "RCW 43.88.110 · Washington State: expenditure programs and allotments",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=43.88.110",
+      "checked": "2026-12-30",
+      "description": "Within 45 days after the fiscal period begins or the governor signs the two-year funding law, whichever is later, each agency sends the governor a statement of its proposed spending. Allotments have to follow the terms of the appropriation."
+    },
+    {
+      "id": "source.rcw-35a-33-120",
+      "kind": "guidance",
+      "title": "RCW 35A.33.120 · Washington cities: transfers and adjustments",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35A.33.120",
+      "checked": "2026-12-30",
+      "description": "In a Washington code city, the chief administrative officer can order a transfer within one fund, under any rules the council sets. Taking money out of a fund for another purpose takes an ordinance, passed by one more vote than a majority of the council."
     }
   ],
   "referenceModels": {
@@ -1327,7 +1365,8 @@
           "requirements": [
             "req.apportion",
             "req.allot",
-            "req.violation"
+            "req.violation",
+            "req.move"
           ]
         },
         {
@@ -1340,7 +1379,9 @@
           ],
           "requirements": [
             "req.forecast",
-            "req.variance"
+            "req.variance",
+            "req.revenue",
+            "req.spendplan"
           ]
         },
         {
@@ -1446,7 +1487,7 @@
           "capability": "cap.formulation",
           "measure": "measure.timely",
           "problem": "When offices calculate costs in different ways, analysts spend time reconstructing the totals.",
-          "statement": "The workspace calculates each line amount from its quantity and unit cost and shows a total for the request. Each line carries its fund and object code, so a program funded from several sources shows each one.",
+          "statement": "The workspace calculates each line amount from its quantity and unit cost and shows a total for the request. Each line carries its fund and object code, so a program funded from several sources shows each one. When a budget covers two years, each line names its year.",
           "story": "As a program manager, I want to enter the cost of one course so I can see how many courses the proposed budget would support.",
           "rule": "The number of courses must be a whole number. Each line belongs to one program and fiscal year.",
           "sources": [
@@ -1509,7 +1550,8 @@
             "programId",
             "postingId",
             "versionId",
-            "positionId"
+            "positionId",
+            "planLineId"
           ]
         },
         {
@@ -1519,7 +1561,7 @@
           "capability": "cap.budgetexecution",
           "measure": "measure.planned",
           "problem": "A monthly report shows that a program is over or under its spending plan, but not why, so the budget analyst asks each program manager and waits for an answer before telling the budget director.",
-          "statement": "Each month the report shows, for each program, the difference between spending to date and the spending plan, and the analyst records the reason for each difference larger than the agency’s threshold, such as a contract awarded late or vacancies filled later than planned.",
+          "statement": "Each month the report shows, for each program, the difference between spending to date and the spending plan, and the analyst records the reason for each difference larger than the agency’s threshold, such as a contract awarded late or vacancies filled later than planned. Each month’s figures and reason are kept as a spending review.",
           "story": "As a budget analyst, I want each large difference from the plan to carry its reason so I can tell the budget director which programs need attention.",
           "rule": "A difference needs a reason when it is larger than the threshold in the budget call, in dollars or in percent. Each reason names the postings or positions behind it.",
           "sources": [
@@ -1533,7 +1575,9 @@
           "entities": [
             "programId",
             "postingId",
-            "positionId"
+            "positionId",
+            "planLineId",
+            "spendingReviewId"
           ]
         },
         {
@@ -1561,6 +1605,32 @@
             "violationId",
             "allotmentId",
             "postingId"
+          ]
+        },
+        {
+          "id": "req.move",
+          "title": "Move money during the year with the right approval",
+          "step": "step.move-money",
+          "capability": "cap.fundscontrol",
+          "measure": "measure.limits",
+          "problem": "Money moves between programs by email, and the financial system, the spending plans and the approval never quite match.",
+          "statement": "A program manager who needs more, or will spend less, asks for money to move and says why. The workspace shows what the move leaves in each program and whose approval it needs: the budget director’s, or the legislature’s or the council’s when the law asks for it. Once every approval is in, both allotments and both spending plans change together, and the financial system gets the new limits.",
+          "story": "As a budget director, I want each move with its reason and approvals in one place, so I can show where any dollar went.",
+          "rule": "What leaves one allotment equals what arrives in the other, and no money moves until every approval is recorded. In a Washington city, for example, the administrator can order a move within one fund, and taking money out of a fund takes an ordinance.",
+          "sources": [
+            "source.rcw-35a-33-120",
+            "source.usc-31-1514"
+          ],
+          "acceptance": [
+            "Moving $30,000 takes one program from $1.42 million to $1.39 million and raises the other by $30,000.",
+            "A move that would leave a program below what it has already committed is refused.",
+            "A move between funds waits until the council’s ordinance is recorded."
+          ],
+          "entities": [
+            "adjustmentId",
+            "allotmentId",
+            "planLineId",
+            "programId"
           ]
         },
         {
@@ -1614,12 +1684,12 @@
         },
         {
           "id": "req.passback",
-          "title": "Carry OMB’s decisions into the budget",
+          "title": "Carry each decision into the budget",
           "step": "step.carry-omb-decisions",
           "capability": "cap.passback",
           "measure": "measure.passback",
           "problem": "OMB cuts a program’s request, an appeal drags on, and the published justification still shows the old amount.",
-          "statement": "The director records OMB’s amount for each request, any conditions and the date appeals are due. The workspace makes a new version at OMB’s amount right away and asks the program which of its changes no longer fit. For a decision the agency disputes, the director records the amount to restore and the reason. If OMB changes its decision, the workspace makes another version, and the program manager sees the final amount.",
+          "statement": "The director records OMB’s amount for each request, any conditions and the date appeals are due. The workspace makes a new version at OMB’s amount right away and asks the program which of its changes no longer fit. For a decision the agency disputes, the director records the amount to restore and the reason. If OMB changes its decision, the workspace makes another version, and the program manager sees the final amount. The amount in the funding law is recorded the same way when the Congress passes it.",
           "story": "As the budget director, I want each OMB decision to update the request, so every later figure starts from the right amount.",
           "rule": "The budget carries OMB’s amount, not the agency’s, until OMB changes it on appeal. Each request ends with one final version. OMB’s decisions stay inside the agency until the President’s budget goes to the Congress.",
           "sources": [
@@ -1629,10 +1699,11 @@
           "acceptance": [
             "When OMB decides on $115 million for Higher education’s $118 million request, a new version at $115 million shows the $3 million cut.",
             "An open appeal leaves the amount at $115 million. When OMB restores $1 million, a version at $116 million becomes the final one.",
-            "Someone without access to OMB’s decisions can’t open them before the President’s budget is released."
+            "Someone without access to OMB’s decisions can’t open them before the President’s budget is released.",
+            "A request shows OMB’s amount and the funding law’s amount as two decisions, each with its date."
           ],
           "entities": [
-            "passbackId",
+            "budgetDecisionId",
             "requestId",
             "versionId",
             "changeId"
@@ -1664,6 +1735,30 @@
             "positionId",
             "callId",
             "requestId",
+            "lineId"
+          ]
+        },
+        {
+          "id": "req.revenue",
+          "title": "Estimate what each fund will take in",
+          "step": "step.estimate-revenue",
+          "capability": "cap.formulation",
+          "measure": "measure.compared",
+          "problem": "Requests are weighed against each other, and nobody notices until spring that the fees meant to pay for them are falling.",
+          "statement": "For each fund that takes in money of its own, such as license fees or a tax, the analyst records the estimate by source and fiscal year, how it was worked out and what came in last year. The workspace adds the fund’s opening balance and shows what would be left after the requests. When an estimate changes, the earlier one stays on file.",
+          "story": "As a budget analyst, I want each fund’s expected money beside the requests that would spend it, so nobody approves more than the fund will hold.",
+          "rule": "Each estimate names one fund, one source and one fiscal year, and says how it was worked out. Requests that would take a fund below zero are marked before anyone approves them. An agency funded only by yearly appropriations has none.",
+          "sources": [
+            "source.rcw-43-88-030"
+          ],
+          "acceptance": [
+            "A licensing fund that opens with $200,000, expects $1.1 million in fees and has $1.4 million in requests shows a shortfall of $100,000.",
+            "An estimate without a basis can’t be saved.",
+            "A two-year budget shows an estimate for each year."
+          ],
+          "entities": [
+            "revenueId",
+            "callId",
             "lineId"
           ]
         },
@@ -1717,6 +1812,32 @@
             "apportionmentId",
             "programId",
             "postingId"
+          ]
+        },
+        {
+          "id": "req.spendplan",
+          "title": "Plan the year’s spending by month",
+          "step": "step.plan-spending",
+          "capability": "cap.fundscontrol",
+          "measure": "measure.planned",
+          "problem": "Each month the analyst compares spending with a plan that lives in someone’s spreadsheet, or with one twelfth of the allotment.",
+          "statement": "Once a program has its allotment, the program manager plans what it will commit each month by fund and object class. The workspace starts the plan from last year’s pattern and the pay for the program’s positions, and shows the months where large contracts fall. A later change keeps the first amount and the reason.",
+          "story": "As a program manager, I want to plan the months when our contracts will be signed, so a quiet spring isn’t mistaken for a problem.",
+          "rule": "A program’s plan for the year adds up to its allotment. The first plan is kept, and each change to it has a reason.",
+          "sources": [
+            "source.rcw-43-88-110",
+            "source.usc-31-902"
+          ],
+          "acceptance": [
+            "A plan that adds up to $1.38 million against a $1.42 million allotment shows $40,000 still to plan.",
+            "A contract moved from March to June shows both amounts and the reason.",
+            "The year-end comparison uses the first plan, not the last."
+          ],
+          "entities": [
+            "planLineId",
+            "allotmentId",
+            "programId",
+            "positionId"
           ]
         },
         {
@@ -1857,7 +1978,8 @@
           "entities": [
             "versionId",
             "lineId",
-            "requestId"
+            "requestId",
+            "reviewQuestionId"
           ]
         }
       ],
@@ -2037,7 +2159,8 @@
             "req.personnel",
             "req.allot",
             "req.submit",
-            "req.questions"
+            "req.questions",
+            "req.spendplan"
           ],
           "entities": [
             "requestId",
@@ -2049,7 +2172,10 @@
             "positionId",
             "callId",
             "allotmentId",
-            "apportionmentId"
+            "apportionmentId",
+            "reviewQuestionId",
+            "planLineId",
+            "adjustmentId"
           ]
         },
         {
@@ -2079,7 +2205,9 @@
             "req.apportion",
             "req.allot",
             "req.violation",
-            "req.questions"
+            "req.questions",
+            "req.revenue",
+            "req.move"
           ],
           "entities": [
             "versionId",
@@ -2090,12 +2218,17 @@
             "releaseId",
             "retentionId",
             "searchId",
-            "passbackId",
+            "budgetDecisionId",
             "apportionmentId",
             "allotmentId",
             "programId",
             "postingId",
-            "violationId"
+            "violationId",
+            "reviewQuestionId",
+            "planLineId",
+            "spendingReviewId",
+            "adjustmentId",
+            "revenueId"
           ]
         },
         {
@@ -2115,7 +2248,9 @@
           "entities": [
             "programId",
             "postingId",
-            "versionId"
+            "versionId",
+            "planLineId",
+            "spendingReviewId"
           ]
         },
         {
@@ -2229,7 +2364,9 @@
             "versionId",
             "lineId",
             "positionId",
-            "suggestionId"
+            "suggestionId",
+            "planLineId",
+            "spendingReviewId"
           ],
           "limits": [
             "Never moves money between programs, funds or periods, and never changes the spending plan or a forecast.",
@@ -2343,7 +2480,8 @@
           "entities": [
             "postingId",
             "versionId",
-            "positionId"
+            "positionId",
+            "planLineId"
           ]
         },
         {
@@ -2392,7 +2530,8 @@
             "req.retain",
             "req.recordsearch",
             "req.target",
-            "req.passback"
+            "req.passback",
+            "req.revenue"
           ],
           "entities": [
             "requestId",
@@ -2403,7 +2542,9 @@
             "releaseId",
             "retentionId",
             "searchId",
-            "passbackId"
+            "budgetDecisionId",
+            "reviewQuestionId",
+            "revenueId"
           ]
         },
         {
@@ -2421,7 +2562,9 @@
             "req.retain",
             "req.apportion",
             "req.allot",
-            "req.violation"
+            "req.violation",
+            "req.spendplan",
+            "req.move"
           ],
           "entities": [
             "postingId",
@@ -2431,7 +2574,10 @@
             "apportionmentId",
             "changeId",
             "allotmentId",
-            "violationId"
+            "violationId",
+            "planLineId",
+            "spendingReviewId",
+            "adjustmentId"
           ]
         },
         {
@@ -2469,9 +2615,10 @@
           "entities": [
             "versionId",
             "requestId",
-            "passbackId",
+            "budgetDecisionId",
             "changeId",
-            "lineId"
+            "lineId",
+            "reviewQuestionId"
           ]
         },
         {
@@ -2494,7 +2641,8 @@
             "programId",
             "lineId",
             "allotmentId",
-            "apportionmentId"
+            "apportionmentId",
+            "adjustmentId"
           ]
         },
         {
@@ -2619,6 +2767,23 @@
           "relationship": "Each budget call sets the assumptions for every request made in answer to it."
         },
         {
+          "title": "Revenue estimate",
+          "key": "revenueId",
+          "fields": [
+            "fund",
+            "source",
+            "fiscalYear",
+            "kind",
+            "amount",
+            "lastYearActual",
+            "basis",
+            "estimatedBy",
+            "estimatedAt",
+            "callId"
+          ],
+          "relationship": "Each estimate is what one source will bring into one fund in one year. A budget call collects them."
+        },
+        {
           "title": "Request",
           "key": "requestId",
           "fields": [
@@ -2639,21 +2804,26 @@
           "relationship": "Each version preserves the lines submitted together."
         },
         {
-          "title": "OMB decision",
-          "key": "passbackId",
+          "title": "Budget decision",
+          "key": "budgetDecisionId",
           "fields": [
             "requestId",
+            "body",
             "amount",
             "conditions",
+            "authority",
+            "decidedAt",
             "receivedAt",
+            "final",
             "appealDueAt",
+            "appealSentAt",
             "appealAmount",
             "appealReason",
             "appealResult",
             "finalAmount",
             "finalVersionId"
           ],
-          "relationship": "Each OMB decision answers one request, and leads to the version that carries the final amount."
+          "relationship": "Each deciding body’s answer to a request is a record of its own: OMB’s, then the Congress’s. In a state or a city, it’s the governor’s or the council’s. The last one leads to the version that carries the final amount."
         },
         {
           "title": "Apportionment",
@@ -2686,6 +2856,42 @@
             "changeReason"
           ],
           "relationship": "Each allotment gives one program a share of one apportionment."
+        },
+        {
+          "title": "Budget adjustment",
+          "key": "adjustmentId",
+          "fields": [
+            "kind",
+            "fromAllotmentId",
+            "toAllotmentId",
+            "amount",
+            "fund",
+            "reason",
+            "requestedBy",
+            "requestedAt",
+            "approvalNeeded",
+            "approvedBy",
+            "approvedAt",
+            "authority",
+            "effectiveAt"
+          ],
+          "relationship": "Each adjustment moves money from one allotment to another during the year."
+        },
+        {
+          "title": "Spending plan line",
+          "key": "planLineId",
+          "fields": [
+            "programId",
+            "allotmentId",
+            "fiscalYear",
+            "period",
+            "fund",
+            "objectCode",
+            "amount",
+            "firstAmount",
+            "changeReason"
+          ],
+          "relationship": "Each line is what a program plans to commit in one month from one allotment."
         },
         {
           "title": "Funding violation",
@@ -2775,9 +2981,27 @@
             "baseAmount",
             "fund",
             "objectCode",
-            "changeId"
+            "changeId",
+            "fiscalYear"
           ],
-          "relationship": "An activity ID identifies the same activity across versions."
+          "relationship": "An activity ID identifies the same activity across versions. A budget for two years has a line for each year."
+        },
+        {
+          "title": "Review question",
+          "key": "reviewQuestionId",
+          "fields": [
+            "versionId",
+            "lineId",
+            "changeId",
+            "text",
+            "askedBy",
+            "askedAt",
+            "dueAt",
+            "answer",
+            "answeredBy",
+            "answeredAt"
+          ],
+          "relationship": "Each question is about one version of a request, and names the line or the change it asks about."
         },
         {
           "title": "Posting",
@@ -2791,6 +3015,22 @@
             "allotmentId"
           ],
           "relationship": "Each posting contributes to the actual spending for a program and year."
+        },
+        {
+          "title": "Spending review",
+          "key": "spendingReviewId",
+          "fields": [
+            "programId",
+            "period",
+            "planned",
+            "actual",
+            "difference",
+            "reason",
+            "action",
+            "reviewedBy",
+            "reviewedAt"
+          ],
+          "relationship": "A program has a review for each month, with the reason for any large difference from its plan."
         },
         {
           "title": "Suggestion",
@@ -3042,12 +3282,12 @@
         },
         {
           "parent": "requestId",
-          "child": "passbackId",
+          "child": "budgetDecisionId",
           "field": "requestId"
         },
         {
           "parent": "versionId",
-          "child": "passbackId",
+          "child": "budgetDecisionId",
           "field": "finalVersionId"
         },
         {
@@ -3069,6 +3309,51 @@
           "parent": "allotmentId",
           "child": "postingId",
           "field": "allotmentId"
+        },
+        {
+          "parent": "versionId",
+          "child": "reviewQuestionId",
+          "field": "versionId"
+        },
+        {
+          "parent": "lineId",
+          "child": "reviewQuestionId",
+          "field": "lineId"
+        },
+        {
+          "parent": "changeId",
+          "child": "reviewQuestionId",
+          "field": "changeId"
+        },
+        {
+          "parent": "programId",
+          "child": "planLineId",
+          "field": "programId"
+        },
+        {
+          "parent": "allotmentId",
+          "child": "planLineId",
+          "field": "allotmentId"
+        },
+        {
+          "parent": "programId",
+          "child": "spendingReviewId",
+          "field": "programId"
+        },
+        {
+          "parent": "allotmentId",
+          "child": "adjustmentId",
+          "field": "fromAllotmentId"
+        },
+        {
+          "parent": "allotmentId",
+          "child": "adjustmentId",
+          "field": "toAllotmentId"
+        },
+        {
+          "parent": "callId",
+          "child": "revenueId",
+          "field": "callId"
         }
       ],
       "implementations": [
@@ -3817,7 +4102,8 @@
           ],
           "requirements": [
             "req.forecast",
-            "req.allot"
+            "req.allot",
+            "req.spendplan"
           ],
           "layout": {
             "header": [
@@ -3852,6 +4138,17 @@
                   "Travel · 21",
                   "Training · 43"
                 ]
+              },
+              {
+                "ui": "table",
+                "label": "Spending plan by month",
+                "items": [
+                  "Month",
+                  "Planned",
+                  "Committed",
+                  "Reason for a change"
+                ],
+                "requirement": "req.spendplan"
               }
             ],
             "aside": [
@@ -4073,7 +4370,8 @@
             "role.director"
           ],
           "requirements": [
-            "req.target"
+            "req.target",
+            "req.revenue"
           ],
           "layout": {
             "header": [
@@ -4118,6 +4416,18 @@
                   "Change from last year",
                   "Status"
                 ]
+              },
+              {
+                "ui": "table",
+                "label": "What each fund will take in",
+                "items": [
+                  "Fund",
+                  "Opening balance",
+                  "Expected",
+                  "Requests",
+                  "Left"
+                ],
+                "requirement": "req.revenue"
               }
             ],
             "aside": [
@@ -4433,7 +4743,8 @@
           ],
           "requirements": [
             "req.apportion",
-            "req.allot"
+            "req.allot",
+            "req.move"
           ],
           "layout": {
             "header": [
@@ -4474,6 +4785,18 @@
                   "Left"
                 ],
                 "requirement": "req.allot"
+              },
+              {
+                "ui": "form",
+                "label": "Move money",
+                "items": [
+                  "From program",
+                  "To program",
+                  "Amount",
+                  "Reason",
+                  "Approval needed"
+                ],
+                "requirement": "req.move"
               }
             ],
             "aside": [
