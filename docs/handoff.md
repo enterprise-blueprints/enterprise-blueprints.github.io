@@ -7,7 +7,7 @@ Where this repository stood on December 29, 2026, for whoever picks it up next. 
 ## Where things stand
 
 - **`main` is the live site.** Each push to `main` runs `npm test` and deploys to [enterprise-blueprints.github.io](https://enterprise-blueprints.github.io/).
-- **It has twenty-three domains:** twenty-two federal ones and Court case management, the first state domain. This library replaced the original Enterprise Blueprints site on December 18, 2026. The tag `enterprise-blueprints-classic` marks the original's last version.
+- **It has twenty-four domains:** twenty-two federal ones, and two for states and cities: Court case management and Permits and plan review. This library replaced the original Enterprise Blueprints site on December 18, 2026. The tag `enterprise-blueprints-classic` marks the original's last version.
 - **[The backlog](backlog.md) lists the open work.**
 
 ## Work only here
