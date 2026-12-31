@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.56.0",
+  "formatVersion": "0.57.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -211,7 +211,13 @@
           "id": "step.establish-the-position",
           "persona": "role.specialist",
           "title": "Establish the position",
-          "handoff": "The specialist gives an approved position its number and place on the organization chart, and the manager describes it for classification."
+          "handoff": "The specialist gives an approved position its number and place on the organization chart, and the manager describes it for classification.",
+          "leadsTo": [
+            {
+              "domain": "labor",
+              "step": "step.place-employees"
+            }
+          ]
         }
       ]
     },
@@ -2353,7 +2359,7 @@
           "capability": "cap.register",
           "measure": "measure.decided",
           "problem": "Approved positions get their numbers in the personnel system weeks later, and classification starts without knowing the board approved them.",
-          "statement": "On the effective date the board set, the specialist establishes an approved position in the register with its number, organization, supervisor, expected series and grade, funding and the board decision that created it. The manager then describes it for classification, and the series, title and grade the classifier certifies come back to the register. The position is ready to fill when it is classified. The register also sends each program’s positions to the budget system, so the next budget request costs the new one. A change or abolishment takes effect on its effective date too: a vacant position the board will abolish from a later date is frozen. It stays in the register, but can’t be released for filling before then.",
+          "statement": "On the effective date the board set, the specialist establishes an approved position in the register with its number, organization, supervisor, expected series and grade, funding and the board decision that created it. The manager then describes it for classification, and the series, title and grade the classifier certifies come back to the register. The labor relations office marks the bargaining unit it belongs to, or why it’s in none. The position is ready to fill when it is classified. The register also sends each program’s positions to the budget system, so the next budget request costs the new one. A change or abolishment takes effect on its effective date too: a vacant position the board will abolish from a later date is frozen. It stays in the register, but can’t be released for filling before then.",
           "story": "As a specialist, I want an approved position to reach classification the day it is established, so hiring doesn’t wait on us.",
           "rule": "Every position in the register has a unique number, one organization and the decision that created it. Only classification sets its series, title and grade.",
           "sources": [
@@ -2362,13 +2368,15 @@
           "acceptance": [
             "Establishing an approved position gives it the next number and asks its manager to describe it.",
             "A classified position comes back with its grade, and the register marks it ready to fill.",
-            "A position the board abolishes from October 1 can’t be released for filling in September."
+            "A position the board abolishes from October 1 can’t be released for filling in September.",
+            "A supervisor’s position shows no bargaining unit, with the reason."
           ],
           "entities": [
             "positionId",
             "requestId",
             "organizationId",
-            "requestItemId"
+            "requestItemId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -2430,7 +2438,7 @@
           "capability": "cap.register",
           "measure": "measure.matched",
           "problem": "The budget office, human resources and managers each keep their own list of positions, and they don’t agree on how many are filled.",
-          "statement": "After each pay period the register compares each position’s number, organization, grade, status and employee with the personnel system. It records each employee who started in a position or left one, with the date, so the register shows who has held it. It lists every other difference for the specialist, who settles it in whichever system is wrong. Some differences are expected for a time: an employee on a career ladder below the position’s grade, two employees overlapping in one position during a handover, or one employee holding two part-time positions. The specialist records each as an exception with a reason and an end date, and the register reminds the specialist when it ends.",
+          "statement": "After each pay period the register compares each position’s number, organization, grade, bargaining unit, status and employee with the personnel system. It records each employee who started in a position or left one, with the date, so the register shows who has held it. It lists every other difference for the specialist, who settles it in whichever system is wrong. Some differences are expected for a time: an employee on a career ladder below the position’s grade, two employees overlapping in one position during a handover, or one employee holding two part-time positions. The specialist records each as an exception with a reason and an end date, and the register reminds the specialist when it ends.",
           "story": "As a specialist, I want the register to find the differences with the personnel system for me, so the count of positions is one everyone trusts.",
           "rule": "The register is the record of which positions exist and their funding. The personnel system is the record of who fills them.",
           "acceptance": [
@@ -2442,7 +2450,8 @@
           "entities": [
             "discrepancyId",
             "positionId",
-            "assignmentId"
+            "assignmentId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -3275,7 +3284,8 @@
             "searchId",
             "requestId",
             "requestItemId",
-            "assignmentId"
+            "assignmentId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -3734,7 +3744,8 @@
             "lineId",
             "requestId",
             "requestItemId",
-            "assignmentId"
+            "assignmentId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -3873,7 +3884,8 @@
             "organizationId",
             "requestItemId",
             "assignmentId",
-            "vacancyId"
+            "vacancyId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -3919,7 +3931,8 @@
             "positionId",
             "requestId",
             "organizationId",
-            "requestItemId"
+            "requestItemId",
+            "bargainingUnitId"
           ]
         },
         {
@@ -4102,9 +4115,27 @@
             "interdisciplinarySeries",
             "careerLadder",
             "descriptionId",
-            "releasedAt"
+            "releasedAt",
+            "bargainingUnitId",
+            "noUnitReason"
           ],
-          "relationship": "Each position belongs to one organization, reports to one supervisory position and has one official description at a time."
+          "relationship": "Each position belongs to one organization, reports to one supervisory position has one official description at a time, and is in one bargaining unit or has a reason why it’s in none."
+        },
+        {
+          "title": "Bargaining unit",
+          "key": "bargainingUnitId",
+          "fields": [
+            "code",
+            "name",
+            "union",
+            "organization",
+            "covers",
+            "leavesOut",
+            "recognizedAt",
+            "status",
+            "statusAt"
+          ],
+          "relationship": "Each unit holds many positions. The labor relations office keeps the unit’s record, and the register reads it."
         },
         {
           "title": "Position request",
@@ -4522,6 +4553,11 @@
           "parent": "organizationId",
           "child": "positionId",
           "field": "organizationId"
+        },
+        {
+          "parent": "bargainingUnitId",
+          "child": "positionId",
+          "field": "bargainingUnitId"
         },
         {
           "parent": "organizationId",

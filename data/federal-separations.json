@@ -1,6 +1,6 @@
 {
   "$schema": "./reference.schema.json",
-  "formatVersion": "0.56.0",
+  "formatVersion": "0.57.0",
   "release": "0.19.0-draft.1",
   "status": "illustrative",
   "level": "core",
@@ -254,7 +254,13 @@
           "id": "step.decide-rif",
           "persona": "role.leader",
           "title": "Decide on a reduction",
-          "handoff": "Leadership decides which positions to abolish, why and when, and approves the competitive areas."
+          "handoff": "Leadership decides which positions to abolish, why and when, and approves the competitive areas.",
+          "leadsTo": [
+            {
+              "domain": "labor",
+              "step": "step.plan-change"
+            }
+          ]
         },
         {
           "id": "step.set-competition",

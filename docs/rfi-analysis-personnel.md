@@ -43,7 +43,7 @@ Illinois’s Treasurer wants a small office’s HR system. We scored the three s
 - **Benefits, pay administration and retirement.** These include life insurance elections, benefits ending after a year without pay, allowances on a move, grossed-up awards and reemployed annuitants (OPM 102, 120, 129, 205, 222, 230).
 - **The payroll system’s own self-service.** Address, tax, bank and savings plan changes are made there (OPM 210, 212, Illinois B.4).
 - **Recruitment, retention and relocation incentives** (OPM 229). These are real personnel requests, with a service agreement and payments. We added them after the test, as the process “Pay an incentive to recruit, relocate or retain”.
-- **Reorganizations, bargaining units and workforce reporting.** These belong to Position management (OPM 203, 208, Illinois B.6). Grievances and union interactions belong to labor relations.
+- **Reorganizations, bargaining units and workforce reporting.** These belong to Position management (OPM 203, 208, Illinois B.6). Grievances and union interactions belong to labor relations. Since then, in format 0.57.0, the Labor relations domain covers them.
 - **Continuation of pay and work schedules.** Continuation of pay is part of a workers’ compensation claim, and alternative work schedules are timekeeping (OPM 109).
 - **An HR help desk agent.** OPM 46 wants an agent that answers employees’ questions from their record and starts requests. The domain’s request picker is the entry point for requests. Answering questions is a help desk, like the Contact center.
 - **Transportation’s contract terms.** Its staffing, qualifications, invoices, reports and conflict-of-interest rules describe the contract, not the work.

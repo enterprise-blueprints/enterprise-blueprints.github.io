@@ -244,6 +244,7 @@ input::placeholder { color: var(--text-muted); }
 .retirement { --dc: var(--c-green); --dc-bg: var(--c-green-bg); }
 .performance { --dc: var(--c-cyan); --dc-bg: var(--c-cyan-bg); }
 .learning { --dc: var(--c-amber); --dc-bg: var(--c-amber-bg); }
+.labor { --dc: var(--c-indigo); --dc-bg: var(--c-indigo-bg); }
 .separations { --dc: var(--c-slate); --dc-bg: var(--c-slate-bg); }
 .vetting { --dc: var(--c-teal); --dc-bg: var(--c-teal-bg); }
 .ethics { --dc: var(--c-blue); --dc-bg: var(--c-blue-bg); }

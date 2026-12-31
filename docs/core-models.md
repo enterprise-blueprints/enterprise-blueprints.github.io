@@ -104,6 +104,7 @@ A new domain moves through three stages. Public records and hiring reached the s
 | Federal retirement | Core |
 | Federal performance management | Core |
 | Federal learning and development | Core |
+| Labor relations and grievances | Core |
 | Federal separations and reductions in force | Core |
 | Federal personnel vetting | Core |
 | Federal ethics and financial disclosure | Core |

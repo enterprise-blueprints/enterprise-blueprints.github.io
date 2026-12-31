@@ -1,6 +1,6 @@
 {
   "$schema": "shared.schema.json",
-  "formatVersion": "0.56.0",
+  "formatVersion": "0.57.0",
   "patterns": [
     {
       "id": "pattern.letters",
@@ -1473,6 +1473,23 @@
         "status",
         "statusAt",
         "statusReason"
+      ]
+    },
+    {
+      "id": "record.bargainingunit",
+      "key": "bargainingUnitId",
+      "title": "Bargaining unit",
+      "description": "A group of jobs that one union speaks for, with what it covers and whether it has bargaining rights now.",
+      "fields": [
+        "code",
+        "name",
+        "union",
+        "organization",
+        "covers",
+        "leavesOut",
+        "recognizedAt",
+        "status",
+        "statusAt"
       ]
     }
   ],
